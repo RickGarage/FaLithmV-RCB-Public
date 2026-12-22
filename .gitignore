@@ -14,3 +14,4 @@ offsets/
 *.db.bak
 benchmarks/results/partial.json
 benchmarks/datasets/v2/.cache/
+benchmarks/datasets/v3/.cache/

@@ -1,0 +1,177 @@
+# split|tag|intents|text  («/» = both fine; «>>» = earlier messages). Written and labelled by the author of the bot (an AI agent).
+dev|slang|weather|تبریز یخبندونه یا نه الان؟
+dev|slang|weather|هوا مشهد چطو مطوره
+dev|slang|datetime|ساعت چن شد
+dev|slang|datetime|امروز چند شنبس داداش
+dev|slang|recommend|یه فیلم خفن بنداز ببینیم
+dev|slang|recommend|واسه جاده چی گوش بدم؟
+dev|slang|identity|تو کی باشی حالا
+dev|slang|identity|چی بلدی مثلا؟
+dev|slang|chitchat|عاشقتم ینی 😍
+dev|slang|chitchat|چقد لوسی تو
+dev|slang|emotion|امروز له شدم زیر کار
+dev|slang|emotion|دمغم حسابی
+dev|slang|emotion|رو ابرام امروز
+dev|slang|social|خسته نباشی پهلوون
+dev|slang|social|قربون دستت
+dev|slang|social|ما رفتیم فعلا
+dev|slang|calc|۷ تا ۸ تا چن تا میشه
+dev|slang|calc|نصف ۹۰ چقده
+dev|slang|knowledge|پایتخت چین کجاس؟
+dev|slang|knowledge|این لینوکس که میگن چیه اصن
+dev|typo|weather|هوای شیرتز چطوره
+dev|typo|datetime|ساهت چنده
+dev|typo|knowledge|پایتحت ژاپن کجاست
+dev|typo|recommend|یه فیام خوب معرفی کن
+dev|typo|recommend|یه کتلب پیشنهاد بده
+dev|typo|social|ممنونن خیلی لطف کرذی
+dev|typo|identity|اسمت چسه؟
+dev|typo|emotion|خیلی ناراهتم
+dev|typo|chitchat|یه جکو بگو
+dev|typo|calc|۱۲ ضربذر ۵ چند میشه
+dev|abbreviation|social|مرسیی ج
+dev|abbreviation|social|سلام چخبر
+dev|abbreviation|datetime|الان س چنده
+dev|abbreviation|social|بابای تا فردا
+dev|abbreviation|chitchat|خخخخ عالی بودی
+dev|finglish|greeting/social|salam khobi
+dev|finglish|social|merci dadash
+dev|finglish|datetime|saat chande
+dev|finglish|identity|esmet chie
+dev|finglish|weather|havaye tehran chetore
+dev|finglish|recommend|ye film khob moarefi kon
+dev|finglish|knowledge|paytakht faranse kojast
+dev|finglish|emotion|kheili narahatam
+dev|sarcasm|chitchat/emotion|به به چه ربات باهوشی، دو ساعته منتظرم
+dev|sarcasm|chitchat/emotion|آفرین واقعا نابغه ای 🙄
+dev|sarcasm|emotion/chitchat|عالیه، باز نت قطع شد
+dev|sarcasm|emotion/chitchat|چه روز قشنگی، ماشینمو بردن پارکینگ
+dev|sarcasm|chitchat/emotion/social|دستت درد نکنه با این جواب دادنت 😒
+dev|incomplete|weather|هوای رشت
+dev|incomplete|recommend|یه فیلمی چیزی...
+dev|incomplete|clarify/chitchat|اون یکی چی
+dev|incomplete|clarify/chitchat|میشه یه
+dev|incomplete|knowledge|پایتخت ترکیه؟
+dev|incomplete|weather,weather|هوای تبریز >> مشهد چی
+dev|reference|knowledge|پایتخت ایتالیا کجاست؟ >> واحد پولش؟
+dev|reference|calc|۵۰ ضربدر ۴ چنده؟ >> ۲۰ تا ازش کم کن
+dev|reference|recommend|یه کتاب معرفی کن >> اینو خوندم
+dev|reference|weather|هوای لندن چطوره؟ >> فردا بهتره؟
+dev|reference|recommend|یه فیلم بگو >> ترسناک نباشه
+dev|reference|knowledge|جمعیت آلمان چقدره؟ >> ترکیه چی؟
+dev|statement|chitchat/emotion|دیشب رفتیم رستوران خیلی شلوغ بود
+dev|statement|chitchat|دارم قهوه میخورم
+dev|statement|chitchat/user_memory|من سه تا گربه دارم
+dev|statement|chitchat/emotion|فردا قراره برم مسافرت
+dev|statement|emotion/chitchat|بالاخره پایان نامه رو تحویل دادم
+dev|statement|emotion|گوشیم افتاد شکست
+dev|statement|chitchat|تازه از سر کار رسیدم
+dev|multi|greeting,emotion,recommend|سلام امروز خیلی خستم یه آهنگ آروم بده
+dev|multi|datetime,weather|ساعت چنده هوای تهران چطوره
+dev|multi|social,identity|مرسی راستی اسمت چی بود
+dev|multi|knowledge,calc,chitchat|پایتخت عراق کجاست ۹ ضربدر ۹ چنده یه جوکم بگو
+dev|multi|emotion,chitchat|حالم خوب نیست یه چیز خنده دار بگو
+dev|multi|recommend,recommend|یه فیلم و یه کتاب معرفی کن
+dev|multi|weather,datetime,social|هوای مشهد چطوره؟ امروز چندمه؟ مرسی ازت
+dev|multi|identity,identity|کی ساختتت و چیکارا بلدی
+dev|multi|calc,calc|۵ به علاوه ۷ چنده ۹ منهای ۴ چی
+dev|multi|knowledge,weather|دلفین چیه؟ راستی اصفهان بارونیه؟
+dev|unsupported|device|واسه ساعت ۷ بیدارم کن
+dev|unsupported|device/clarify|برام اسنپ بگیر
+dev|unsupported|device/clarify|چراغو خاموش کن قربونت
+blind|slang|weather|رشت بارونیه الان یا چی
+blind|slang|weather|تهران چن درجس
+blind|slang|weather|فردا اصفهان گرمه؟
+blind|slang|datetime|امروز چندم برجه
+blind|slang|datetime|ساعتو بگو بی زحمت
+blind|slang|datetime|فردا چن شنبه‌س
+blind|slang|recommend|یه آهنگ مشتی بگو
+blind|slang|recommend|چی ببینم امشب دلم وا شه
+blind|slang|recommend|یه کتاب بگو خواب از سرم بپره
+blind|slang|identity|بابا تو دیگه کی ای
+blind|slang|identity|کی تو رو درست کرده ناقلا
+blind|slang|identity|به چه دردی میخوری تو
+blind|slang|chitchat|خیلی باحالی به مولا
+blind|slang|chitchat|شیرین زبونی میکنی واسه من؟
+blind|slang|chitchat|بخندون ما رو
+blind|slang|emotion|پکرم امروز
+blind|slang|emotion|اعصاب ندارم اصن
+blind|slang|emotion|بال درآوردم از خوشحالی
+blind|slang|emotion|دلم واسش یه ذره شده
+blind|slang|social|نوکرتم
+blind|slang|social|چطوری مشتی
+blind|slang|social|شبت خوش
+blind|slang|calc|۱۰۰ تقسیم به ۸ چن میشه
+blind|slang|calc|۲۰ درصد ۵۰۰ تومن چقد میشه
+blind|slang|knowledge|پول مصر چیه اسمش
+blind|slang|knowledge|شطرنج اصن چی هست
+blind|typo|weather|هواب تهران چطوره
+blind|typo|weather|هوای اصفحان چطوره
+blind|typo|datetime|امروز چندممه
+blind|typo|datetime|ساعتت چندا
+blind|typo|knowledge|پابتخت آلمان کجاست
+blind|typo|knowledge|جمعیت فرانصه چقدره
+blind|typo|recommend|یه سریال خوب معرقی کن
+blind|typo|recommend|اهنک خوب چی داری
+blind|typo|social|مرصی داداش
+blind|typo|identity|تو ربلتی؟
+blind|typo|emotion|خیلی خستم بخدااا دیگه نمیتونمم
+blind|typo|chitchat|یه جوگ بگو
+blind|typo|calc|۴۵ منها ۱۷ چنده
+blind|abbreviation|social|تنکس
+blind|abbreviation|social|ممنان
+blind|abbreviation|social|شب خش
+blind|abbreviation|chitchat|دمت جیز 😂
+blind|abbreviation|social|چطورایی؟
+blind|finglish|greeting/social|salam chetori
+blind|finglish|social|mamnoon
+blind|finglish|datetime|emrooz chandome
+blind|finglish|identity|to ki hasti
+blind|finglish|weather|havaye shiraz chetore
+blind|finglish|recommend|ye ketab pishnahad bede
+blind|finglish|knowledge|paytakhte alman kojast
+blind|finglish|chitchat|ye jok bego
+blind|finglish|emotion|emrooz khoshhalam
+blind|finglish|social|khodafez
+blind|sarcasm|chitchat/emotion|نه بابا خودت تنهایی به این نتیجه رسیدی؟
+blind|sarcasm|chitchat/emotion|چه جواب به درد بخوری دادی 🙃
+blind|sarcasm|emotion/chitchat|خیلی ممنون زندگی، همینو کم داشتیم
+blind|sarcasm|emotion/chitchat|عالی شد، امتحان افتاد همون روز عروسی
+blind|sarcasm|chitchat/emotion|آره جون عمه‌ت
+blind|sarcasm|emotion/chitchat|به به برق رفت چه سعادتی
+blind|incomplete|weather|آب و هوای تهران
+blind|incomplete|recommend|یه آهنگی...
+blind|incomplete|clarify/chitchat|راجع به همون
+blind|incomplete|clarify/chitchat|میخواستم بگم که
+blind|incomplete|knowledge|جمعیت مصر؟
+blind|incomplete|knowledge|واحد پول ژاپن
+blind|reference|knowledge|پایتخت اسپانیا کجاست؟ >> زبونشون چیه؟
+blind|reference|calc|۱۸ ضربدر ۲ چنده؟ >> به علاوه ۱۰
+blind|reference|recommend|یه فیلم معرفی کن >> قدیمی تر باشه
+blind|reference|recommend|یه آهنگ بگو >> شنیدمش یکی دیگه
+blind|reference|weather|هوای پاریس چطوره؟ >> رم چی
+blind|reference|knowledge|واحد پول ترکیه چیه؟ >> مال ژاپن چی؟
+blind|reference|knowledge|دلفین چیه؟ >> شطرنج چی؟
+blind|reference|datetime|امروز چندمه؟ >> فردا چی؟
+blind|statement|chitchat|داریم اسباب کشی میکنیم
+blind|statement|chitchat|رفتم موهامو کوتاه کردم
+blind|statement|chitchat/emotion|مهمون داریم امشب
+blind|statement|emotion|دوچرخمو دزدیدن
+blind|statement|emotion/chitchat|برای اولین بار نون پختم خوب شد
+blind|statement|chitchat|دارم سریال میبینم
+blind|statement|emotion|با داداشم قهرم
+blind|statement|chitchat/user_memory|من چپ دستم
+blind|multi|social,emotion|چطوری؟ من که داغونم امروز
+blind|multi|greeting,recommend,weather|سلام یه فیلم خوب بگو هوای تهرانم بگو چطوره
+blind|multi|datetime,social|امروز چندمه مرسی
+blind|multi|calc,knowledge,datetime|۶ ضربدر ۷ چنده پایتخت روسیه کجاست ساعت چنده
+blind|multi|chitchat,recommend|یه جوک بگو بعدشم یه سریال معرفی کن
+blind|multi|identity,chitchat|اسمت چیه چن سالته
+blind|multi|knowledge,knowledge|پایتخت و واحد پول ایتالیا چیه
+blind|multi|emotion,recommend,social|دلم گرفته یه آهنگ بگو مرسی
+blind|multi|weather,weather|هوای رشت و تبریز چطوره
+blind|multi|recommend,calc,identity,social|یه کتاب بگو، ۵ ضربدر ۵ چنده، تو رباتی؟ دمت گرم
+blind|unsupported|device/clarify|زنگ بزن به مامانم
+blind|unsupported|device/clarify|صدای تلویزیونو کم کن
+blind|unsupported|device/clarify|یه پیتزا سفارش بده
+blind|unsupported|device/clarify|یادآوری بذار واسه فردا صبح
