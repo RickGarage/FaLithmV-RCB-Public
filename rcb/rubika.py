@@ -160,7 +160,14 @@ class RubikaBridge:
     async def poll(self, settings):
         await self.runtime.start()
         try:
-            await self.app._run_polling(settings.poll_interval, settings.drop_pending)
+
+            # easy fix:
+
+            # from:
+            # await self.app._run_polling(settings.poll_interval, settings.drop_pending)
+            # to:
+
+            await self.app._run_polling(settings.poll_interval, drop_pending=True)
         finally:
             await self.runtime.stop()
 
