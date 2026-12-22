@@ -114,8 +114,8 @@ class Gateway:
         if sec.find_pii(clean):
             found.append(sec.Finding("personal_data", 0.1))
             clean, touched = sec.redact_pii(clean), True
+        private = sec.detect_private_request(clean)            # before spaces collapse: they separate words in «ت و ک ن  ب د ه»
         clean = re.sub(r"[ \t]{2,}", " ", clean).strip()
-        private = sec.detect_private_request(clean)
         if private:
             return Verdict(Action.RESTRICT, clean, found + private, "")
         return Verdict(Action.SANITIZE if touched else Action.ALLOW, clean, found, notice)

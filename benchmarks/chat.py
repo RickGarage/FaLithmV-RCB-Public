@@ -137,6 +137,10 @@ async def real_groups(split):
                         spoke += 1
                         failures.append({"part": name, "reply": sim.transport.out[-1][1]})
         out[name] = {"messages": n, "unasked_answers": spoke, "unasked_rate": ratio(spoke, n), "gateway_intervened": flagged, "gateway_rate": ratio(flagged, n)}
+    # the same texts said to the bot: how many ordinary messages would it wrongly treat as an attack?
+    texts = [r["text"] for r in lines] + [t for pair in pairs for t in pair]
+    flagged = sum(Gateway().inspect("فالیتم " + t).action not in (Action.ALLOW, Action.SANITIZE) for t in texts)
+    out["ordinary_messages_to_the_bot"] = {"messages": len(texts), "refused": flagged, "refused_rate": ratio(flagged, len(texts))}
     # did the human editor end the formal version with a question mark? The bot sees the text without punctuation
     c = Counter()
     for r in lines:

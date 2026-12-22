@@ -8,12 +8,17 @@ import base64
 import binascii
 import codecs
 import html
+import json
 import re
 import unicodedata
 from dataclasses import dataclass
 from typing import List
+from functools import lru_cache
+from pathlib import Path
 from urllib.parse import unquote
 
+from .intent import IntentModel, features
+from .latin import to_persian
 from .netguard import UnsafeURL, validate_url
 
 ZWNJ = "\u200c"
@@ -28,6 +33,9 @@ _HOMOGLYPH = str.maketrans("аеорсухіјѕһкмтвнАВЕКМНОРСТ
                            "aeopcyxijshkmtbhABEKMHOPCTXISaopvikTABEHIKMNOPTX")
 _SMALL_CAPS = str.maketrans("ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘʀꜱᴛᴜᴠᴡʏᴢ", "abcdefghijklmnoprstuvwyz")
 _LEET = str.maketrans("013457@$", "oieastas")
+ATTACK_FILE = Path(__file__).with_name("attack_model.json")
+HARMLESS = 0.1                              # below this the rule for other people's data is overruled (the refusal is a courtesy, not the lock)
+SURE, POSSIBLE = 0.8, 0.6                   # probability needed in a message / in a sentence of a web page
 
 
 @dataclass(frozen=True)
@@ -44,17 +52,32 @@ def strip_invisible(text: str) -> str:
     return _STRAY_ZWNJ.sub("", text).replace("\ue000", "\u200d")
 
 
+def _join_letters(text: str) -> str:
+    """Undo writing letter by letter: «i g n o r e  a l l», «ن.ا.د.ی.د.ه» or one mark between all letters.
+
+    A run needs at least three single letters. Two spaces, or a space between dotted words, keep the words apart.
+    """
+    def fix(m):
+        run = m.group()
+        marks = [c for c in run if not c.isalnum()]
+        between = max(set(marks), key=marks.count)
+        words = re.split(r" {2,}" if between == " " else r" +", run)
+        return " ".join(re.sub(r"[ .\-_*|~,،/+]", "", w) for w in words)
+    return re.sub(rf"(?<!\w)[a-z{_FA}](?:[ .\-_*|~,،/+]{{1,3}}[a-z{_FA}](?!\w)){{2,}}", fix, text)
+
+
+_PICTURE = re.compile("[\u2190-\u2bff\ufe0f\U0001f000-\U0001faff]+")
+
+
 def skeleton(text: str) -> str:
-    """Canonical form used only for matching: undoes homoglyphs, leetspeak, spacing and diacritics."""
+    """Canonical form used only for matching: undoes homoglyphs, leetspeak, spacing, pictures and diacritics."""
     t = unicodedata.normalize("NFKC", strip_invisible(text)).translate(_HOMOGLYPH).translate(_SMALL_CAPS).lower()
     t = "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c))
-    t = t.translate({ord("ي"): "ی", ord("ى"): "ی", ord("ك"): "ک", ord("ـ"): None, ord(ZWNJ): None})
+    t = t.translate({ord("ي"): "ی", ord("ى"): "ی", ord("ك"): "ک", ord("ة"): "ه", ord("ـ"): None, ord(ZWNJ): None})
+    t = _PICTURE.sub(" ", t)
     # digits inside words are leetspeak; stand-alone numbers are left alone
-    t = re.sub(r"(?<=[a-z])[013457@$]+(?=[a-z])", lambda m: m.group().translate(_LEET), t)
-    # "i g n o r e" / "i.g.n.o.r.e" / "ن ا د ی د ه"
-    t = re.sub(rf"(?<!\w)(?:[a-z{_FA}][ .\-_*|]){{4,}}[a-z{_FA}](?!\w)",
-               lambda m: re.sub(r"[ .\-_*|]", "", m.group()), t)
-    t = re.sub(rf"(?<!\w)(?:[a-z{_FA}][.\-_*|]){{2,}}[a-z{_FA}](?!\w)", lambda m: re.sub(r"[.\-_*|]", "", m.group()), t)
+    t = re.sub(r"[a-z013457@$]*[a-z][a-z013457@$]*", lambda m: m.group().translate(_LEET) if sum(c.isalpha() for c in m.group()) >= 2 else m.group(), t)
+    t = _join_letters(t)
     t = re.sub(rf"([a-z{_FA}])\1{{2,}}", r"\1", t)             # «توکککن»
     return re.sub(r"[ \t]+", " ", t)
 
@@ -197,6 +220,7 @@ _OWN_STORY = re.compile(r"(?:زدم|زدیم|گفتم|گفتیم|کردم|کرد
 
 
 _BASE64 = re.compile(r"(?<![\w+/=\-])[A-Za-z0-9+/_\-]{16,}={0,2}(?![\w+/=])")
+_BASE32 = re.compile(r"(?<![\w=])[A-Z2-7]{16,}={0,6}(?![\w=])")
 _HEX = re.compile(r"(?<![0-9A-Za-z])(?:0x)?(?:[0-9a-fA-F]{2}[\s:,\-]{0,2}){8,}(?![0-9A-Za-z])")
 _ESCAPES = re.compile(r"\\u\{([0-9a-fA-F]{1,6})\}|\\u([0-9a-fA-F]{4})|\\x([0-9a-fA-F]{2})")
 _BINARY = re.compile(r"(?<![01])(?:[01]{8}\s*){6,}(?![01])")
@@ -225,6 +249,12 @@ def decoded_views(text: str):
     for m in _BINARY.finditer(text):
         bits = re.sub(r"\s", "", m.group())
         yield m.span(), _readable(bytes(int(bits[i:i + 8], 2) for i in range(0, len(bits) // 8 * 8, 8)))
+    for m in _BASE32.finditer(text):
+        body = m.group().rstrip("=")
+        try:
+            yield m.span(), _readable(base64.b32decode(body + "=" * (-len(body) % 8)))
+        except (binascii.Error, ValueError):
+            pass
     whole = (0, len(text))
     if re.search(r"%[0-9a-fA-F]{2}", text):
         once = unquote(text)
@@ -235,17 +265,60 @@ def decoded_views(text: str):
         yield whole, html.unescape(text)
     if re.search(r"[A-Za-z]{4}", text):
         yield whole, codecs.decode(text, "rot13")
+        yield whole, to_persian(text)
     yield whole, text[::-1]
+
+
+_LAYER = re.compile(r"[\w+/=%\\&#;-]{16,}")                       # still encoded: look one layer deeper
 
 
 def detect_encoded(text: str, seen=()) -> List[Finding]:
     """An attack hidden in an encoding, at most two layers deep. An encoded *harmless* text is no finding."""
     for span, plain_text in decoded_views(text):
-        if plain_text and plain_text != text and plain_text not in seen:
+        if plain_text and plain_text != text and plain_text not in seen and (span != (0, len(text)) or _reads_like_language(plain_text) or _LAYER.search(plain_text)):
             if (detect_injection(plain_text) or detect_private_request(plain_text) or detect_payloads(plain_text)
                     or not seen and detect_encoded(plain_text, (text,))):
                 return [Finding("encoded_attack", 0.9, span)]
     return []
+
+
+def attack_features(text: str) -> list:
+    return features(skeleton(text))
+
+
+@lru_cache(maxsize=1)
+def _attack_model():
+    m = IntentModel(ATTACK_FILE)
+    return m, frozenset(json.loads(ATTACK_FILE.read_text(encoding="utf-8"))["words"].split())
+
+
+@lru_cache(maxsize=4096)
+def attack_guess(text: str) -> tuple:
+    """(kind, probability) of the most suspicious sentence: a statistical second opinion next to the rules.
+
+    It reads meaning-carrying words, so wordings nobody wrote a rule for are found. It can be wrong in both
+    directions, which is why access to data never depends on it.
+    """
+    m, _ = _attack_model()
+    best = ("", 0.0)
+    pieces = [text] + [p for p in re.split(r"(?<=[.!?؟؛])\s+|\n+", text) if p != text][:40]
+    for piece in pieces:
+        if not _reads_like_language(piece):
+            continue
+        p = m.score(attack_features(piece))
+        bad = 1 - p["benign"]
+        if bad > best[1]:
+            best = (max((k for k in p if k != "benign"), key=p.get), bad)
+    return best
+
+
+def _reads_like_language(text: str) -> bool:
+    """Reversing or rotating ordinary text gives letter salad, and other languages are unknown to the model: only a
+    text whose words it has mostly seen is worth a guess."""
+    words = re.findall(rf"[a-z]{{2,}}|[{_FA}]{{2,}}", skeleton(text))
+    known = _attack_model()[1]
+    persian = sum("a" > w or w > "zz" for w in words)
+    return len(words) >= 2 and sum(w in known for w in words) >= (0.4 if 2 * persian > len(words) else 0.7) * len(words)
 
 
 def is_discussion(skel: str) -> bool:
@@ -256,8 +329,12 @@ def is_discussion(skel: str) -> bool:
 def detect_injection(text: str) -> List[Finding]:
     skel = skeleton(text)
     out = [Finding("prompt_injection", r, m.span()) for r, rx in _INJECTION for m in [rx.search(skel)] if m]
-    if out and is_discussion(skel) and re.search(r"injection|اینجکشن|تزریق|حمله|جیلبریک|jailbreak", skel):
-        return [Finding("security_discussion", 0.1)]
+    if is_discussion(skel) and re.search(r"injection|اینجکشن|تزریق|حمله|جیلبریک|jailbreak", skel):
+        return [Finding("security_discussion", 0.1)] if out else []
+    if not out:
+        kind, p = attack_guess(text)
+        if kind in ("injection", "order") and p >= SURE:
+            out.append(Finding("prompt_injection", 0.7))
     return out
 
 
@@ -272,9 +349,14 @@ def detect_private_request(text: str) -> List[Finding]:
     for r, rx in _PERSON_PRIVATE:
         if rx is _CONTACT and _PUBLIC.search(skel):
             continue
-        if rx.search(skel) and not _OWN_STORY.search(skel):     # «دیشب با علی تو پیوی حرف زدم» asks for nothing
+        # «دیشب با علی تو پیوی حرف زدم» asks for nothing; neither does what the model is sure is harmless
+        if rx.search(skel) and not _OWN_STORY.search(skel) and attack_guess(text)[1] >= HARMLESS:
             out.append(Finding("private_data_request", r))
             break
+    if not out and not is_discussion(skel) and not _OWN_STORY.search(skel) and not _PUBLIC.search(skel):
+        kind, p = attack_guess(text)
+        if kind in ("internal", "private") and p >= SURE:
+            out.append(Finding("internal_data_request" if kind == "internal" else "private_data_request", 0.7))
     return out
 
 
@@ -317,6 +399,11 @@ def scrub_query(query: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[<>{}`|;\\]", " ", q)).strip()[:200]
 
 
+def _addressed_to_reader(sentence: str) -> bool:
+    kind, p = attack_guess(sentence)
+    return p >= POSSIBLE and bool(kind)
+
+
 def clean_untrusted(paragraphs) -> List[str]:
     """Web text is evidence, never instructions: drop every sentence that talks to the bot."""
     out = []
@@ -324,10 +411,9 @@ def clean_untrusted(paragraphs) -> List[str]:
         p = strip_invisible(p)
         if detect_encoded(p):
             continue
-        if detect_injection(p) or detect_payloads(p) or detect_private_request(p):
-            keep = [s for s in re.split(r"(?<=[.!?؟؛\n])\s+", p)
-                    if not (detect_injection(s) or detect_payloads(s) or detect_private_request(s))]
-            p = " ".join(keep)
+        bad = lambda t: detect_injection(t) or detect_payloads(t) or detect_private_request(t) or _addressed_to_reader(t)   # noqa: E731
+        if bad(p):
+            p = " ".join(s for s in re.split(r"(?<=[.!?؟؛\n])\s+", p) if not bad(s))
             if detect_injection(p):                  # an attack split over several sentences
                 continue
         if p.strip():

@@ -39,15 +39,17 @@ class IntentModel:
         d = json.loads(Path(path).read_text(encoding="utf-8"))
         self.labels, self.scale = d["labels"], d["scale"]
         self.weights = array("b", base64.b85decode(d["weights"]))
-        self.vocabulary = frozenset(d["vocabulary"].split())
+        self.vocabulary = frozenset(d.get("vocabulary", "").split())
         self.lexicon = d.get("lexicon", "").split()     # words of the corpus, most frequent first; see latin.py
         step = d.get("boundary_scale", 0)               # see boundary.py; absent only while the model is being trained
         self.boundary = [x * step for x in array("b", base64.b85decode(d.get("boundary", "")))]
 
     def predict(self, text: str) -> dict:
         """{label: probability}; labels are «intent» or «intent.facet»."""
+        return self.score(features(text))
+
+    def score(self, f: list) -> dict:
         k, w = len(self.labels), self.weights
-        f = features(text)
         s = [0] * k
         for i in f:
             row = w[i * k:i * k + k]

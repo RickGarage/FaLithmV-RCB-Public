@@ -105,13 +105,13 @@ def corpus(rng):
     return data, dropped, family
 
 
-def train(data, rng, labels=None):
+def train(data, rng, labels=None, features=features, epochs=EPOCHS):
     labels = labels or sorted({lab for _, lab, _ in data})
     X = [(features(t), labels.index(lab), w) for t, lab, w in data]
     K = len(labels)
     W = [[0.0] * K for _ in range(BUCKETS)]
     G = [[1e-6] * K for _ in range(BUCKETS)]             # AdaGrad
-    for _ in range(EPOCHS):
+    for _ in range(epochs):
         rng.shuffle(X)
         for f, y, w in X:
             v = 1 / math.sqrt(len(f))
