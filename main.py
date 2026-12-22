@@ -3,7 +3,7 @@
 
     python main.py            run the Rubika bot (needs RUBIKA_TOKEN)
     python main.py --check    validate configuration, databases and algorithms, then exit (no network)
-    python main.py --profile  measure CPU time and memory on this machine
+    python main.py --profile [MESSAGES]   measure CPU time and memory on this machine; with a number also a long run
     python main.py --chat     talk to the same pipeline in the terminal, without Rubika
     python main.py --sandbox FILE [--permit history,facts]   approve an external algorithm for the isolated process
     python main.py --trust FILE                              approve one you have read; it runs with the bot's own rights
@@ -114,7 +114,8 @@ def main() -> int:
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="validate the installation and exit")
     mode.add_argument("--chat", action="store_true", help="chat in the terminal without Rubika")
-    mode.add_argument("--profile", action="store_true", help="measure CPU time and memory on this machine and exit (no network)")
+    mode.add_argument("--profile", nargs="?", type=int, const=0, metavar="MESSAGES",
+                      help="measure CPU time and memory on this machine and exit (no network); with a number also simulate that many messages over 60 days")
     for name, text in (("--sandbox", "approve an external algorithm; it runs in an isolated process"),
                        ("--trust", "approve an external algorithm you have read; it can do everything the bot can"), ("--revoke", "withdraw an approval")):
         mode.add_argument(name, metavar="FILE", help=text)
@@ -135,10 +136,12 @@ def main() -> int:
         return approve(settings, args)
     if args.check:
         return asyncio.run(check(settings, redact))
-    if args.profile:
-        from rcb.profiling import profile
+    if args.profile is not None:
+        from rcb.profiling import endurance, profile
         logging.disable(logging.WARNING)
         asyncio.run(profile(settings))
+        if args.profile:
+            asyncio.run(endurance(settings, args.profile))
         return 0
     if args.chat:
         settings.batch_window = 0.0

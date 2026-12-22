@@ -1,0 +1,38 @@
+name: Benchmarks
+
+# Long runs with texts of other people (downloaded, checksum-verified). Separate from CI: they take minutes, not seconds.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  full:
+    name: Full benchmark and long run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: All categories and gates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m benchmarks.run
+      - name: Sixty simulated days
+        run: python main.py --profile 24000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-results
+          path: |
+            benchmarks/results/latest.json
+            benchmarks/REPORT.md

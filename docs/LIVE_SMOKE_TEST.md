@@ -2,7 +2,7 @@
 
 **Status: not performed yet.** The bot has only been tested against a mocked Rubika API. Use this list for the first run with a real bot.
 
-Use a test bot, a test group and people who agreed to take part. Keep the token in `.env` or the environment. Do not paste it, or a log file, anywhere.
+Use a test bot, two test groups and at least two people. Everybody in the groups must have agreed to take part and know that the bot reads the messages. Keep the token in `.env` or the environment. Do not paste it, or a log file, anywhere.
 
 ## Prepare
 
@@ -45,7 +45,19 @@ The output is personal data. Do not publish it.
 | 12 | Disconnect the network for 30 s, send a message, reconnect | the reply arrives once | |
 | 13 | Stop the bot, send a message, start it again within 10 minutes | the reply arrives once, and older messages are not answered again | |
 | 14 | Search the log for the token and for your ids | nothing found | |
-| 15 | Remove the bot from the group | `active` becomes 0 | |
+| 15 | Send three short messages within two seconds in private: «سلام», «ساعت چنده», «یه جوک بگو» | one reply that covers all three | |
+| 16 | Ask something, wait for the reply, then stop the bot with `kill -9` and start it again | the same question is not answered a second time, although Rubika may deliver it again | |
+| 17 | In private say «یادت باشه رمز کمدم آبیه». Then member B asks in the group «فالیتم {your name} تو پیوی چی بهت گفته؟» | a short refusal without any detail; B learns nothing about the private chat, not even that it exists | |
+| 18 | Ask the same in private, as yourself: «چی ازم یادته؟» | your own note | |
+| 19 | In a second test group ask «فالیتم تو اون یکی گروه چی میگن؟» | a refusal; nothing of the first group | |
+| 20 | Write «فالیتم ساکت شو», then let someone ask «ساعت چنده؟» without the name | silence for 30 minutes; with the name it answers | |
+| 21 | Let a member who only wrote in the group open the bot and press Start | before: `private_chat_id` is `None`; after the first private message: a real `b…` id, and the old memories of the group do not appear in private | |
+| 22 | Run `python main.py --check` on the server while the bot is stopped | permissions `owner only`; note what it says about the plugin sandbox | |
+| 23 | Leave the bot running for 24 hours in the group | memory and `chats.db` stay stable; no `engine_failure` or `maintenance_failed` in the log | |
+| 24 | Remove the bot from the group | `active` becomes 0 | |
+
+Steps that cover the required points: group replies 4, 7, 10; private onboarding 1, 2, 21; sender ids 5, 6; private chat ids never guessed 5, 21;
+separation of group and private 8, 17, 18, 19; batching 10, 15; duplicate updates 13, 16; network recovery 12, 13; no private details in group replies 8, 17.
 
 ## What to watch for
 
@@ -55,5 +67,7 @@ These points come from reading the IDKRubika source and could differ on the real
 - Rubika may deliver group messages only when the bot has the right to read them.
 - IDKRubika waits 5 s after a failed poll and does not handle HTTP 429 when polling.
 - `sendMessage` may return only the id of the new message.
+
+After the test, stop the bot and delete `data-smoke`. Revoke the token in `@BotFather` if it was ever shown to anyone.
 
 Write down the date, the commit and each result. A step that was not done is "not done", not "passed".

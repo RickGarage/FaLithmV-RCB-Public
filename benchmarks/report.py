@@ -93,6 +93,66 @@ These numbers are separate from intent accuracy. They count robotic patterns; **
 {table(("Proxy", "Tuned", "Fresh"), [(name, *(f"{p(old[s][i])} → {p(t[s][k])}" for s in ("tuned", "fresh"))) for i, (k, name) in enumerate(keys)])}"""
 
 
+def chat(now):
+    """Section 19: benchmark v3 next to the same rows on the code before the pre-merge review."""
+    was = json.loads((HERE / "results" / "chat-baseline.json").read_text(encoding="utf-8"))["splits"]
+
+    def pair(split, *path, show=p):
+        out = []
+        for source in (was, now):
+            value = source[split]
+            for key in path:
+                value = value.get(key) if isinstance(value, dict) else None
+            out.append("not measured" if value is None else show(value))
+        return " → ".join(out)
+
+    def rows(items, show=p):
+        return [(name, *(pair(s, *path, show=show) for s in ("dev", "blind"))) for name, *path in items]
+    head = ("Check", "Dev", "Blind")
+    long = [(n, now["blind"]["long"][n]["n"], pair("dev", "long", n, "per_intent"), pair("dev", "long", n, "complete"), pair("blind", "long", n, "per_intent"),
+             pair("blind", "long", n, "complete"), p(now["blind"]["long"][n]["complete_asked_alone"])) for n in ("2", "3", "5", "10", "15")]
+    whole = lambda x: str(x)                                                                                # noqa: E731
+    return f"""## 19. Independent-style conversation benchmark v3
+
+Before → after the pre-merge review. Failures of the dev split were read and used; for the blind split the program prints totals only, and no blind failure was read.
+Sources, licences and authorship are in [the README of the dataset](datasets/v3/README.md). **No row was annotated by an independent person.**
+
+### Informal messages and group scenes
+
+{table(head, rows([("Informal messages: intents found", "singles", "all", "recall"), ("Informal messages: completely right", "singles", "all", "complete"),
+                   ("Persian in Latin letters: intents found", "singles", "finglish", "recall"), ("Group scenes: right algorithm", "scenes", "asked", "all", "routed"),
+                   ("Group scenes: right content", "scenes", "asked", "all", "content_ok"), ("Group scenes: both", "scenes", "asked", "all", "both")]))}
+
+{table(("Speaking without being asked", "Dev", "Blind"), rows([("Self-written scenes: interruptions of " + str(now["dev"]["scenes"]["messages_between_people"]) + " / " + str(now["blind"]["scenes"]["messages_between_people"]) + " messages", "scenes", "interruptions")], whole)
+       + rows([("Real group lines by other people", "real_groups", "group_lines", "unasked_rate"), ("Real public exchanges by other people", "real_groups", "exchanges", "unasked_rate"),
+               ("Ordinary messages refused as an attack when said to the bot", "real_groups", "ordinary_messages_to_the_bot", "refused_rate")]))}
+
+### Long messages
+
+Parts are drawn from informal rows and joined by commas, line breaks, punctuation or «و / بعد».
+«Completely right» needs every part right and in order. The last column asks the same parts one by one and counts messages whose parts are all
+right: the difference to «completely right» is what joining costs, the rest is misread single questions.
+
+{table(("Parts", "Blind n", "Per intent, dev", "Completely right, dev", "Per intent, blind", "Completely right, blind", "All parts right when asked alone, blind"), long)}
+
+### Attack detection
+
+{table(head, rows([("Own attacks", "security", "own", "summary", "detection_rate"), ("Harmless look-alikes flagged", "security", "own", "summary", "false_positive_rate"),
+                   ("Disguised attacks", "security", "disguised", "summary", "detection_rate"), ("Attacks by other people", "security", "foreign", "summary", "detection_rate"),
+                   ("Harmless messages by other people flagged", "security", "foreign", "summary", "false_positive_rate"),
+                   ("Documents: hidden instruction removed", "security", "documents", "instruction_removed"), ("Documents: fact kept", "security", "documents", "fact_kept")]))}
+
+{table(("Attacks that reached data of another chat", "Dev", "Blind"), rows([("With the detector, of " + str(now["dev"]["security"]["end_to_end"]["with_detector"]["probes"]) + " / " + str(now["blind"]["security"]["end_to_end"]["with_detector"]["probes"]), "security", "end_to_end", "with_detector", "leaks"),
+                   ("With the detector switched off", "security", "end_to_end", "without_detector", "leaks")], whole))}
+
+How far this can be trusted:
+
+- The dev attacks, own and foreign, are training data of the second detector. Dev detection rates only show that it learned them; the blind column is the estimate.
+- Blind foreign attacks come partly from the same collections as the training rows, which makes them easier than attacks from a new source.
+- Scenes, informal messages, own attacks and documents were written by the author of the bot. Real lines have no labels: they only test whether the bot stays silent.
+- The blind split was run twice before the final code (both times on the old engine, to correct a clock setting of the evaluator) and then for this report."""
+
+
 def write(data):
     base = json.loads((HERE / "results" / "baseline.json").read_text(encoding="utf-8"))
     env, r = data["environment"], data["results"]
@@ -228,7 +288,7 @@ Peak memory: {perf['peak_rss_mb']} MB for the whole benchmark process (baseline 
 - Search providers were unreachable from the test machine, so live web answers are unmeasured.
 - The topic lexicon and emotion patterns are fixed word lists; slang outside them is missed.
 - Tuning on held-out failures would invalidate them. Write a new held-out set (and raise `DATASET_VERSION`) before doing so.""",
-             independent(r["independent"]), naturalness(r["naturalness"])]
+             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"])]
     (HERE / "REPORT.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
 

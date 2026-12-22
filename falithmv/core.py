@@ -336,6 +336,8 @@ class FaLithmV:
         real = [s for s in done if s["status"] == "ok" and not s["data"].get("optional")]
         shown = [s for s in done if s["response"] and s.get("duplicate_of") is None
                  and not (s["data"].get("optional") and real)]
+        if any(s["data"].get("emotion") in _MOODS for s in shown):     # «یه چی بگو، خیلی حالم گرفته»: no joke unless one was asked for
+            shown = [s for s in shown if s["data"].get("key") != "joke" or re.search(r"جوک|لطیفه|بخند", s["text"])]
         moods = [s for s in shown if s["data"].get("emotion")]
         if len(moods) > 1:                        # «عالیه، باز نت قطع شد»: one reaction, to the mood that matters most
             keep = min(moods, key=lambda s: (_MOODS + (s["data"]["emotion"],)).index(s["data"]["emotion"]))

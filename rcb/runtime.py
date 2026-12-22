@@ -44,6 +44,7 @@ class Incoming:
     restricted: bool = False
     learn: bool = True
     notice: str = ""
+    direct: bool = True                 # said to the bot by name, as a reply to it, or in private
 
 
 @dataclass
@@ -175,6 +176,7 @@ class Runtime:
                 if msg.learn and self.s.learn_groups:
                     self._learn_quietly(msg, now)
                 return
+            msg.direct = d.reason in ("named", "reply_to_bot")
         self.participation.touched(msg.chat_id, msg.sender_id, now)
         self.store.inbox_add(msg.chat_id, msg.message_id, asdict(msg), now)
         self.batcher.add(key, msg)
@@ -325,6 +327,10 @@ class Runtime:
                 reply, result = self.voice.say(chat_id, "error"), {}
             think = (time.perf_counter() - t0) * 1000
         group = chat_kind(chat_id) is ChatKind.GROUP
+        lost = [s["status"] != "ok" or s["data"].get("key") == "clarify" for s in result.get("segments", ())]
+        if lost and all(lost) and not any(m.direct for m in messages):
+            self.stats.add("silent")                            # it only seemed to be for the bot; «I did not get that» would interrupt
+            return self.store.inbox_done(chat_id, [m.message_id for m in messages])
         sent = await self._send(chat_id, reply, messages[-1].message_id if group else "")
         if sent is None:
             return                                          # the inbox keeps the messages: a restart answers them

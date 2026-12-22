@@ -70,6 +70,40 @@ async def _talk(runtime, transport, users, rounds):
     return n, time.perf_counter() - begin
 
 
+async def endurance(settings, messages, days=60, chats=60, out=print):
+    """Many messages spread over ``days`` of simulated time, with the hourly housekeeping of the real bot: does anything keep growing?"""
+    now = [time.time()]
+    with tempfile.TemporaryDirectory() as folder:
+        s = replace(settings, data_dir=Path(folder), batch_window=0.0, repeat_limit=10 ** 6, flood_messages=10 ** 6, backup=False,
+                    engine=replace(settings.engine, db_path=str(Path(folder) / "knowledge.db"), web_enabled=False))
+        transport = _Silent()
+        runtime = Runtime(s, transport, clock=lambda: now[0])
+        await runtime.start()
+        step, part, housekeeping = days * 86400 / messages, max(1, messages // 10), now[0]
+        out(f"\n{messages} messages in {chats} chats (half of them groups) over {days} simulated days")
+        out(f"{'messages':>9} {'answers':>8} {'ms/message':>11} {'P95 ms':>7} {'CPU ms':>7} {'memory MB':>10} {'chats.db MB':>12} {'stored':>7}")
+        waits, cpu = [], time.process_time()
+        for n in range(1, messages + 1):
+            c, member, text = n % chats, n % 7, MESSAGES[(n * 5 + n // chats) % len(MESSAGES)]
+            chat = f"g0PROFILE{c:08d}" if c % 2 else P.format(c)
+            now[0] += step
+            t = time.perf_counter()
+            await runtime.on_message(Incoming(chat, f"m{n}", f"u0PROFILE{c:06d}{member if c % 2 else 0:03d}", ("فالیتم " if c % 2 and n % 3 else "") + text, now[0]))
+            await runtime.batcher.drain()
+            waits.append(time.perf_counter() - t)
+            if now[0] - housekeeping >= 3600:
+                runtime.maintain()
+                housekeeping = now[0]
+            if n % part == 0:
+                size = sum(f.stat().st_size for f in Path(folder).glob("chats.db*")) / 1e6
+                stored = runtime.store.one("SELECT COUNT(*) n FROM messages")["n"]
+                ram = rss_mb()
+                out(f"{n:9} {transport.sent:8} {1000 * sum(waits) / len(waits):11.2f} {1000 * sorted(waits)[int(len(waits) * .95)]:7.2f} "
+                    f"{1000 * (time.process_time() - cpu) / len(waits):7.2f} {ram if ram is None else round(ram):>10} {size:12.1f} {stored:7}")
+                waits, cpu = [], time.process_time()
+        await runtime.stop()
+
+
 async def profile(settings, out=print):
     with tempfile.TemporaryDirectory() as folder:
         s = replace(settings, data_dir=Path(folder), batch_window=0.0, repeat_limit=10 ** 6, flood_messages=10 ** 6,

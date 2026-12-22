@@ -13,11 +13,11 @@ from .intent import evidence, model
 
 BUCKETS = 1 << 13
 WINDOW = 6                             # words of the right side that are looked at
-CUT = 1.4                              # log-odds needed to cut at a comma, «و», «بعد»
+CUT = 1.4                              # log-odds needed to cut at a comma, «و», «بعد» (0 when the two sides are clearly different wishes)
 CUT_BARE = 3.5                         # the same where nothing but a space joins the words: a cut inside a phrase is worse than a missed one
 SURE = 0.5                             # both sides of a bare cut must be a clear wish of their own
 CUT_APART = 1.0                        # ... unless the two sides are clearly two different wishes: «خیلی خستم یه آهنگ بده»
-CLEAR = 0.7
+CLEAR = 0.75
 HINT = -3.0                            # below this the words alone rule a cut out and the intents are not computed
 _GAP = re.compile(r"\s*[،,]\s*(?:(?:و|بعدش?|راستی)\s+)?|\s+(?:و|بعدش?|راستی|و بعدش?)\s+|\s+")
 _NUM = re.compile(r"\d+")
@@ -77,7 +77,8 @@ def split(piece: str, weights=None) -> list:
         s += sum(w[i] for i in wishes(left, joint, right))
         x, y = evidence(" ".join(left)), evidence(" ".join(right))
         sure = min(x.p, y.p)
-        if s <= (CUT if joint != "_" else CUT_APART if x.best != y.best and sure >= CLEAR else CUT_BARE):
+        apart = x.best != y.best and sure >= CLEAR
+        if s <= ((CUT_APART if apart else CUT_BARE) if joint == "_" else 0.0 if apart else CUT):
             continue
         if joint != "_" or sure >= SURE:
             out.append(piece[start:a])
