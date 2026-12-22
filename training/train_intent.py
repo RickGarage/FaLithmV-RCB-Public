@@ -186,7 +186,9 @@ def main():
     labels, W = train(data, rng)
     scale, weights = quantized([x for row in W for x in row])
     words = sorted({w for t, _, _ in data for w in tokens(plain(t)) if len(w) >= 4})
-    out = {"labels": labels, "buckets": BUCKETS, "scale": scale, "weights": weights, "vocabulary": " ".join(words)}
+    count = collections.Counter(w for t, _, _ in data for w in tokens(plain(t)))
+    out = {"labels": labels, "buckets": BUCKETS, "scale": scale, "weights": weights, "vocabulary": " ".join(words),
+           "lexicon": " ".join(w for w, _ in count.most_common() if re.fullmatch(r"[\u0600-\u06ff]{2,}", w))}
     # The boundary model reads intent evidence. Taken from sentences the intent model was trained on, that evidence
     # would look far more certain than it is for a new message, so each half is read by a model of the other half.
     halves = [[], []]

@@ -9,6 +9,15 @@ from falithmv.qa import question_key as _key, good_answer
 _SELF = re.compile(rf"(?<![{L}])(?:من|ما|منم|ماهم|خودم|خودمون)(?![{L}])|(?<![{L}])ن?می[{L}]+(?:م|یم)(?![{L}])|[{L}]{{2,}}(?:دم|تم|شتم|رم|مون)(?![{L}])")
 
 
+_YOU = re.compile(rf"(?<![{L}])(?:تو|بهت|ازت|خودت|باهات|هستی|بودی|ن?می[{L}]+ی)(?![{L}])")
+
+
+def small_talk(ctx) -> bool:
+    """Not a question of knowledge: the intent model reads a statement, or a sentence to «you» about nothing it knows."""
+    ev = ctx.evidence
+    return ev.best == "statement" and ev.p >= 0.6 or ev.of("knowledge") < 0.2 and bool(_YOU.search(ctx.plain))
+
+
 class WebResearch(BaseAlgorithm):
     number = 7
     name = "web_research"
@@ -22,6 +31,8 @@ class WebResearch(BaseAlgorithm):
         q = ctx.q
         if not q.keywords or ctx.extra.get("unresolved") or ctx.kind in ("social", "thanks", "bye", "filler"):
             return 0.0
+        if not q.pattern and small_talk(ctx):
+            return 0.0                                   # «هیچی، فقط می‌خواستم ببینم هستی»: talk between us, nothing a search engine knows
         return 0.5 if q.is_question else 0.12
 
     def accepts(self, ctx):

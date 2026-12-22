@@ -40,6 +40,7 @@ class IntentModel:
         self.labels, self.scale = d["labels"], d["scale"]
         self.weights = array("b", base64.b85decode(d["weights"]))
         self.vocabulary = frozenset(d["vocabulary"].split())
+        self.lexicon = d.get("lexicon", "").split()     # words of the corpus, most frequent first; see latin.py
         step = d.get("boundary_scale", 0)               # see boundary.py; absent only while the model is being trained
         self.boundary = [x * step for x in array("b", base64.b85decode(d.get("boundary", "")))]
 

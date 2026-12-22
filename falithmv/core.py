@@ -15,9 +15,10 @@ from pathlib import Path
 from .base import BaseAlgorithm, Context, Result
 from .config import Config
 from .db import Database
-from .fa_text import fix_typos, formalize, greeting_reply, normalize, split_greeting, to_fa_digits
+from .fa_text import attach_is, fix_typos, formalize, greeting_reply, normalize, split_greeting, to_fa_digits
 from .followup import Focus, asks_again, is_dependent, resolve
 from .intent import model
+from .latin import to_persian
 from .miner import Miner
 from .qa import question_key
 from .research import Researcher
@@ -28,10 +29,13 @@ VERSION = "1.0.0"
 MIN_SCORE = 0.1                 # زیر این امتیاز، الگوریتم نامربوط است و اجرا نمی‌شود
 CERTAIN = 0.95                  # قانون‌های این‌قدر مطمئن (بحران، حریم خصوصی، حافظه) با آمار زیر سؤال نمی‌روند
 CLAIM = 0.4                     # کمترین احتمالِ مدلِ نیت برای وارد کردنِ یک الگوریتم به رقابت
+LIKELY = 0.35                   # زیر CLAIM ولی با فاصله‌ی روشن از بقیه: بهتر از «نفهمیدم»، ضعیف‌تر از هر قانون
 CONFLICT = 0.85                 # مدل این‌قدر به نیتِ دیگری مطمئن است و قانون را بی‌اساس می‌داند
 FAILURE_LIMIT = 5               # این تعداد خطای پشت‌سرهم -> کنار گذاشتنِ موقت
 FAILURE_COOLDOWN = 60.0
 _CORRECTION = re.compile(r"^(?:نه[،,]? ?(?:یعنی|منظورم)|منظورم) (?:این بود |اینه )?(?:که )?")
+
+_MOODS = ("crisis", "sorry_loss", "sick", "sad", "anxious", "angry", "tired")      # the first one present is answered
 
 
 class FaLithmV:
@@ -102,7 +106,7 @@ class FaLithmV:
     # ------------------------------------------------------------ برنامه‌ی اجرا
     def plan(self, text: str):
         """(متنِ نرمال، سلام، بخش‌ها). هیچ الگوریتمی اجرا نمی‌شود."""
-        norm = fix_typos(normalize(text), model().vocabulary)
+        norm = fix_typos(attach_is(normalize(to_persian(text)), model().vocabulary), model().vocabulary)
         greeting, rest = split_greeting(norm)
         segs = [Segment(rest, "request")] if asks_again(rest) else segment(rest)
         useful = [s for s in segs if s.kind != "filler"] or segs[:1]
@@ -196,6 +200,8 @@ class FaLithmV:
             return rule
         if ev.best == algo.intent and p >= CLAIM and algo.accepts(ctx):
             return max(rule, min(algo.claim_max, 0.52 + 0.33 * p))
+        if ev.best == algo.intent and p >= LIKELY and ev.margin >= 0.15 and rule < 0.35 and algo.accepts(ctx):
+            return 0.35                                          # better than small talk, weaker than any rule that knows the sentence
         if rule > 0.6 and ev.best != algo.intent and ev.p >= CONFLICT and p < 0.05:
             return rule * 0.8
         return rule
@@ -304,6 +310,10 @@ class FaLithmV:
         real = [s for s in done if s["status"] == "ok" and not s["data"].get("optional")]
         shown = [s for s in done if s["response"] and s.get("duplicate_of") is None
                  and not (s["data"].get("optional") and real)]
+        moods = [s for s in shown if s["data"].get("emotion")]
+        if len(moods) > 1:                        # «عالیه، باز نت قطع شد»: one reaction, to the mood that matters most
+            keep = min(moods, key=lambda s: (_MOODS + (s["data"]["emotion"],)).index(s["data"]["emotion"]))
+            shown = [s for s in shown if s is keep or not s["data"].get("emotion")]
         parts = [s["response"] for s in shown]
         if greeting and not any(s["data"].get("greeting_included") for s in done):
             parts.insert(0, chat.say("greet_prefix", name=chat.first_name()) if chat else greeting_reply(greeting))

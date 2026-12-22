@@ -60,7 +60,8 @@ class Chitchat(BaseAlgorithm):
         if self._key(ctx):
             return 0.85
         # جمله‌ی خبری را در وب جستجو نمی‌کنیم؛ حرفِ آدم‌ها پرسش نیست
-        return 0.3 if ctx.kind == "statement" and not ctx.q.pattern else 0.0
+        said = ctx.kind == "statement" or ctx.kind == "question" and ctx.evidence.best == "statement" and "؟" not in ctx.text
+        return 0.3 if said and not ctx.q.pattern else 0.0
 
     def accepts(self, ctx):
         return True

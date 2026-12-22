@@ -158,7 +158,8 @@ class Runtime:
         if not msg.restricted:                                 # requests for someone else's data are never kept
             self.store.add_message(msg.chat_id, msg.message_id, msg.sender_id, "user", msg.ts, msg.text, msg.reply_to)
         other = replied["sender_id"] if replied and replied["role"] == "user" and replied["sender_id"] != msg.sender_id else ""
-        if group and msg.learn and self.s.learn_groups:
+        # a question to the bot says what someone wants to know, not what the group talks about
+        if group and msg.learn and self.s.learn_groups and not self.participation.names_bot(msg.text):
             self.insight.observe(msg.chat_id, msg.sender_id, msg.text, msg.ts, other)
         if now - msg.ts > self.s.max_reply_age:
             return self.stats.add("too_old")

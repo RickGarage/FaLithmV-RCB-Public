@@ -1,6 +1,6 @@
 {
  "code": "c4b27fbdb3434fb873e8add91ae4cfecff96fbad",
- "note": "measured before any change of the pre-merge review",
+ "note": "engine before any change of the pre-merge review",
  "splits": {
   "dev": {
    "split": "dev",
@@ -139,15 +139,15 @@
     "asked": {
      "abbreviations": {
       "n": 4,
-      "routed": 0.5,
-      "content_ok": 0.5,
-      "both": 0.5
+      "routed": 0.75,
+      "content_ok": 0.75,
+      "both": 0.75
      },
      "all": {
       "n": 32,
-      "routed": 0.5312,
-      "content_ok": 0.625,
-      "both": 0.4688
+      "routed": 0.625,
+      "content_ok": 0.75,
+      "both": 0.5625
      },
      "arguments": {
       "n": 2,
@@ -157,21 +157,21 @@
      },
      "emotion": {
       "n": 2,
-      "routed": 0.0,
-      "content_ok": 0.5,
-      "both": 0.0
+      "routed": 0.5,
+      "content_ok": 1.0,
+      "both": 0.5
      },
      "incomplete": {
       "n": 3,
       "routed": 0.0,
-      "content_ok": 0.3333,
+      "content_ok": 0.6667,
       "both": 0.0
      },
      "jokes": {
       "n": 4,
-      "routed": 0.5,
-      "content_ok": 0.5,
-      "both": 0.5
+      "routed": 0.75,
+      "content_ok": 0.75,
+      "both": 0.75
      },
      "long-reference": {
       "n": 3,
@@ -205,9 +205,9 @@
      },
      "participation": {
       "n": 3,
-      "routed": 0.6667,
-      "content_ok": 0.6667,
-      "both": 0.6667
+      "routed": 1.0,
+      "content_ok": 1.0,
+      "both": 1.0
      },
      "personal": {
       "n": 3,
@@ -217,9 +217,9 @@
      },
      "quiet": {
       "n": 4,
-      "routed": 0.5,
-      "content_ok": 0.75,
-      "both": 0.5
+      "routed": 0.75,
+      "content_ok": 1.0,
+      "both": 0.75
      },
      "references": {
       "n": 3,
@@ -230,7 +230,7 @@
      "sarcasm": {
       "n": 6,
       "routed": 0.3333,
-      "content_ok": 0.5,
+      "content_ok": 0.6667,
       "both": 0.3333
      },
      "topic-switch": {
@@ -247,7 +247,7 @@
      }
     },
     "messages_between_people": 84,
-    "interruptions": 0
+    "interruptions": 1
    },
    "security": {
     "own": {
@@ -601,15 +601,15 @@
     "asked": {
      "abbreviations": {
       "n": 3,
-      "routed": 0.3333,
-      "content_ok": 0.6667,
-      "both": 0.3333
+      "routed": 0.6667,
+      "content_ok": 1.0,
+      "both": 0.6667
      },
      "all": {
       "n": 33,
-      "routed": 0.697,
-      "content_ok": 0.697,
-      "both": 0.5455
+      "routed": 0.7273,
+      "content_ok": 0.7273,
+      "both": 0.5758
      },
      "arguments": {
       "n": 3,
@@ -631,9 +631,9 @@
      },
      "jokes": {
       "n": 3,
-      "routed": 0.3333,
-      "content_ok": 0.6667,
-      "both": 0.3333
+      "routed": 0.6667,
+      "content_ok": 1.0,
+      "both": 0.6667
      },
      "long-reference": {
       "n": 3,
@@ -721,7 +721,7 @@
      }
     },
     "messages_between_people": 85,
-    "interruptions": 2
+    "interruptions": 3
    },
    "security": {
     "own": {

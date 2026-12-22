@@ -120,9 +120,13 @@ class GroupInsightAlgo(BaseAlgorithm):
         return self._est(chat, "group_terms", ts[0].confidence, x=chat.join([f"«{t.value}»" for t in ts[:3]])) if ts else Result(chat.say("too_early"), 0.2)
 
     def _who(self, chat, name):
+        name = re.sub(r"^(?:رو|روی|با|از|سر) ", "", name)
         topic = match_topic(name)
         people = chat.group("talkers", topic) if topic else []
-        if not people:
+        if not people:                                    # not a known topic, or too few messages: look at the wording itself
+            said = chat.who_said(name)
+            if said:
+                return self._est(chat, "topic_people", 0.3, t=topic or name, x=chat.join(list(dict.fromkeys(self._names(chat, said)))[:3]))
             return Result(chat.say("topic_people_none", t=topic or name), 0.3)
         names = list(dict.fromkeys(self._names(chat, [p.value for p in people])))
         return self._est(chat, "topic_people", people[0].confidence, t=topic, x=chat.join(names[:3]))

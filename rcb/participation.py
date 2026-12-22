@@ -8,6 +8,7 @@ from falithmv.segmenter import classify
 
 # intents that can be answered from facts without sending the group's words to a search engine
 SAFE_UNSOLICITED = {"weather", "calc", "datetime", "group_info", "group_insight"}
+ANSWERABLE = SAFE_UNSOLICITED | {"recommend", "user_recall", "conversation"}      # a wish even without a question word: «ضربدر ۲»
 _GENERIC = r"ربات|بات|روبات"
 
 
@@ -66,7 +67,7 @@ class Participation:
         if self.mode == "quiet" and not active:
             return Decision(False, "quiet_mode")
         segs = route()
-        if active and any(k in ("question", "request", "thanks") for k, _, _ in segs) and len(segs) <= 6:
+        if active and any(i and (k in ("question", "request", "thanks") or i in ANSWERABLE) for k, i, _ in segs) and len(segs) <= 6:
             return Decision(True, "followup", True)
         if self.mode == "quiet":
             return Decision(False, "quiet_mode")

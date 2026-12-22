@@ -102,7 +102,7 @@ async def scenes(split):
                 asked.clear()
                 reply = await sim.ask(gid, sender, t["text"])
                 ids.append(sim.last_id)
-                got = [s["intent"] for s in asked[-1]["segments"] if s["text"]] if asked else []
+                got = [s["intent"] for s in asked[-1]["segments"] if s["text"] or len(asked[-1]["segments"]) == 1] if asked else []
                 if asked and asked[-1]["input"]["greeting"]:
                     got = ["greeting"] + got
                 routed = in_order(t["intents"], got)

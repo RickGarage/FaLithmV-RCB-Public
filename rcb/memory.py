@@ -14,9 +14,10 @@ import time
 from dataclasses import dataclass
 from typing import List, Optional
 
-from falithmv.fa_text import plain
+from falithmv.fa_text import plain, stem, tokens
 from falithmv.followup import Focus
 from falithmv.security import detect_injection, detect_payloads, find_pii
+from falithmv.segmenter import classify
 
 from .insight import SENSITIVE, GroupInsight, topics_of
 
@@ -216,11 +217,23 @@ class ChatView:
             return self._insight.talkers(gid, args[0], self.now, **kw)
         return getattr(self._insight, what)(gid, self.now, *args, **kw)
 
+    def who_said(self, name, limit=200):
+        """Members whose recent messages in THIS group contain a word, most often first. Questions about it do not count."""
+        word, count = stem(plain(name)), {}
+        for m in self.history(limit) if self.is_group and len(word) >= 3 else ():
+            if m["role"] == "user" and classify(m["text"]) != "question" and not SENSITIVE.search(plain(m["text"])) \
+                    and word in {stem(plain(w)) for w in tokens(m["text"])}:
+                count[m["sender_id"]] = count.get(m["sender_id"], 0) + 1
+        return sorted(count, key=count.get, reverse=True)
+
     def alias(self, member):
         return self._insight.alias(self._who.chat_id, member) if self.is_group else None
 
     def find_member(self, name):
         return self._insight.find_member(self._who.chat_id, name) if self.is_group else None
+
+    def my_alias(self):
+        return self.alias(self._who.sender_id)
 
     def is_me(self, member):
         return member == self._who.sender_id

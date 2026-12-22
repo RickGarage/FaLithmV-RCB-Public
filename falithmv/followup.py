@@ -8,6 +8,7 @@ from dataclasses import asdict, dataclass
 from typing import Optional
 
 from .fa_text import L, ZWNJ, plain, tokens
+from .intent import evidence
 from .segmenter import ATTR
 
 RELATION_FA = {"capital": "پایتخت", "currency": "واحد پول", "language": "زبان رسمی", "population": "جمعیت",
@@ -34,6 +35,9 @@ _COMMENT = re.compile(r"^(?:این|اون)(?: یکی| دیگه)?(?: خیلی| و
 # an operation without a left side continues the last result: «ضربدر ۲ کن», «حالا نصفش کن»
 _OPERATE = re.compile(r"^(?:حالا |بعد |خب |بعدش )?(?:(?:اینو|اونو|همینو|جوابو|حاصلو|این رو) )?(?P<op>ضربدر|ضرب در|تقسیم بر|به علاوه|بعلاوه|منهای|به توان|[+\-*/×÷]) ?(?P<n>\d+(?:[.,]\d+)?)"
                       r"(?: (?:کن|بکن|کنی|چی|چند|چنده|چند میشه|میشه چند))*$")
+_ADJUST = re.compile(r"^(?:حالا |بعد |خب |بعدش )?(?:(?P<a>\d+(?:[.,]\d+)?)(?: تا| تومن| عدد)? )?(?:ازش|از اون|بهش|به اون)(?: (?P<b>\d+(?:[.,]\d+)?)(?: تا| تومن| عدد)?)? ?(?P<op>کم|اضافه|زیاد|جمع)(?: ?کن| ?کنم| ?کنیم| ?بشه)?(?: چند(?:ه| میشه)?)?$")
+_REFINE = re.compile(r"^(?:ولی |فقط |البته |اما )?(?P<x>\S+(?: \S+){0,2}) ?(?:نباشه|باشه)(?: لطفا| خوبه| بهتره)?$")
+_DAY = re.compile(r"^(?:و |پس |حالا )?(?P<d>فردا|امروز|الان)(?: (?!چه خبر)\S+){1,2}$")
 _SCALE = re.compile(r"^(?:حالا |بعد |خب )?(?P<op>نصف|دو برابر|سه برابر|جذر)(?:ش|شو|ش رو)? ?(?:رو )?(?:کن|بکن|بگیر|چنده|چند میشه|چی)*$")
 _LEAD_PREP = re.compile(r"^(?:و |پس |حالا )?(?:برای|واسه|تو|توی|در) (?=\S+ (?:چی|چطوره?)$)")
 _DEPENDENT = re.compile(rf"(?<![{L}])(?:این|اینو|اون|اونو|اینا|اونا|اون یکی|کدومش|کدومشون|همین|همون)(?![{L}])")
@@ -89,18 +93,26 @@ def resolve(text: str, focus: Focus) -> Resolution:
         m = _ONE_THAT.match(q)
         if m:
             return Resolution(focus.again.replace(" معرفی کن", f" {m.group('x')} معرفی کن"), True)
+        if _REFINE.match(q) and "؟" not in text:       # «ترسناک نباشه»: a wish about the last suggestion
+            return Resolution(f"{focus.again.replace(' معرفی کن', '')} که {q} معرفی کن", True)
     if _COMMENT.match(q) and "؟" not in text:
         return Resolution(text)
     if focus.kind == "calc" and focus.value:
         m = _OPERATE.match(q)
         if m:
             return Resolution(f"{focus.value} {m.group('op')} {m.group('n')} چند میشه؟", True)
+        m = _ADJUST.match(q)
+        if m and (m.group("a") or m.group("b")):
+            return Resolution(f"{focus.value} {'منهای' if m.group('op') == 'کم' else 'به علاوه'} {m.group('a') or m.group('b')} چند میشه؟", True)
         m = _SCALE.match(q)
         if m:
             return Resolution(f"{m.group('op')} {focus.value} چند میشه؟", True)
     if _LEAD_PREP.match(q):                       # «واسه فردا چی؟» is «فردا چی؟»
         q = _LEAD_PREP.sub("", q)
 
+    m = _DAY.match(q)
+    if m and focus.kind == "weather" and focus.city and evidence(q).of("datetime") < 0.5:  # «فردا بهتره؟» right after a forecast
+        return Resolution(f"هوای {focus.city} {m.group('d')} چطوره{mark}", True)
     m = _SUFFIX.search(q)
     # «مشهد هواش چطوره»: the owner is named in the same sentence
     lead = [w for w in tokens(q[:m.start()]) if w not in _NOT_ENTITY and w not in _WHEN] if m else []
@@ -152,4 +164,4 @@ def asks_again(text: str) -> bool:
 def is_dependent(text: str) -> bool:
     """Does this segment only make sense together with an earlier one?"""
     return (resolve(text, Focus()).unresolved or resolve(text, Focus("x", "capital", "y", "z", "knowledge", again="x")).changed
-            or resolve(text, Focus(kind="calc", value="1")).changed)
+            or resolve(text, Focus(kind="calc", value="1")).changed or resolve(text, Focus(kind="weather", city="x")).changed)

@@ -2,6 +2,7 @@
 """Algorithm(15): جواب از حافظه‌ی خودِ کاربر («اسمم چیه؟»، «پروژه‌م چی بود؟»، «چی ازم یادته؟»)"""
 import re
 from falithmv.base import BaseAlgorithm, Result
+from falithmv.fa_text import plain, stem, terms
 from rcb.persona import copula
 
 _WHAT = r"(?:چی|چیه|چیا|چه|کجا|کجاست|یادته|یادت|میدونی|بلدی|بود|کدوم)"
@@ -16,6 +17,8 @@ _RULES = [
             r"گفته بودم یادت|یادداشتام"),
     ("talk", r"من[^؟]{0,20}(?:درباره|راجع به|در مورد) چی[^؟]{0,10}(?:حرف|صحبت|پیام)"),
 ]
+_ME = re.compile(r"(?<![آ-ی])(?:من|منو|برام|واسم|خودم)(?![آ-ی])|[آ-ی]{2,}(?:دارم|بودم|هستم|دم|تم)(?![آ-ی])")
+_VAGUE = {"دارم", "داشتم", "بودم", "هستم", "گفتم", "کردم", "یادته", "یادت", "میدونی"}
 _RULES = [(k, re.compile(p)) for k, p in _RULES]
 _PHRASE = {"name": "اسمت {is_}", "city": "{} زندگی می‌کنی", "job": "شغلت {is_}", "like": "{} دوست داری", "dislike": "از {} خوشت نمیاد",
            "project": "روی {} کار می‌کنی", "note": "گفتی یادم بمونه: {}", "style": "جواب {} رو ترجیح می‌دی"}
@@ -32,18 +35,31 @@ class UserRecall(BaseAlgorithm):
     def _key(ctx):
         return next((k for k, rx in _RULES if rx.search(ctx.plain)), "")
 
+    @staticmethod
+    def _noted(ctx):
+        """Things the person asked to remember that share a content word with a question about themselves."""
+        if ctx.kind == "statement" or not _ME.search(ctx.plain):
+            return []
+        asked = {stem(plain(w)) for w in terms(ctx.plain)} - _VAGUE
+        return [f for f in ctx.chat.memory.recall("note", 12) if asked & {stem(plain(w)) for w in terms(f.value)}]
+
     def match(self, ctx):
+        if ctx.chat and not self._key(ctx) and self._noted(ctx):
+            return 0.93
         return 0.94 if ctx.chat and ctx.kind != "statement" and self._key(ctx) else 0.0
 
     def run(self, ctx):
         chat, key = ctx.chat, self._key(ctx)
+        if not key:
+            return Result(chat.say("you_said", x=chat.join([_PHRASE["note"].format(f.value) for f in self._noted(ctx)[:3]])))
         if key == "talk":
             mine = chat.my_topics()
             if not mine:
                 return Result(chat.say("too_early"), 0.3)
             return Result(chat.say("your_topics", x=chat.join([t.value for t in mine])), mine[0].confidence, data={"estimate": True})
         if key == "name":
-            name = chat.first_name()
+            # in a group: the name they introduced themselves with here
+            name = chat.first_name() or chat.my_alias()
             if name:
                 return Result(chat.say("my_name", x=name))
             return Result(chat.say("name_unknown"), 0.5, data={"needs_profile": True})

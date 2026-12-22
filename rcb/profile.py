@@ -81,9 +81,10 @@ def extract(text: str):
     p = _LEAD.sub("", plain(text).strip(" .،,!"))
     if "؟" in p:
         return []
-    m = re.match(rf"^من (?P<v>[{L}]{{2,12}}?)(?:م|ام| هستم)?$", p)
-    if m and m.group("v") in NAMES:
-        return [("name", m.group("v"), 0.9)]
+    m = re.match(rf"^من (?P<v>[{L}]{{2,12}}?)(?:م|ام| هستم)?$|^من (?P<w>[{L}]{{2,12}}?)(?:م|ام| هستم) .*", p)
+    m = m and (m.group("v") or m.group("w"))
+    if m in NAMES:
+        return [("name", m, 0.9)]
     for kind, rx, conf in _RULES:
         m = rx.match(p)
         if not m:
