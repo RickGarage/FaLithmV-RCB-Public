@@ -264,7 +264,10 @@ class FaLithmV:
         if overflow:
             parts.append(chat.say("overflow", n=overflow) if chat else f"({overflow} بخشِ آخر بررسی نشد؛ جداگانه بپرسید.)")
         # در گفتگو، پیامِ چندبخشی خطِ جدا می‌خواهد تا جواب‌ها قاطی نشوند
-        response = ("\n" if chat and len(parts) > 3 else " ").join(parts) or "متوجه نشدم؛ می‌شود دقیق‌تر بپرسید؟"
+        lines = chat and len(parts) > 3
+        if not lines:                             # «۸ «سووشون» رو بخون» بدون نقطه یک جمله خوانده می‌شود
+            parts = [p + "." if (p[-1].isalnum() or p[-1] in "»٪") and "://" not in p.split()[-1] else p for p in parts[:-1]] + parts[-1:]
+        response = ("\n" if lines else " ").join(parts) or "متوجه نشدم؛ می‌شود دقیق‌تر بپرسید؟"
         if self.cfg.persian_digits:
             response = to_fa_digits(response)
         main = next((s for s in done if s["status"] == "ok"), done[0])

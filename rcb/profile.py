@@ -54,6 +54,8 @@ def _bare(v: str) -> str:
     """Removes the attached copula of a spoken name: «علیه» -> «علی», «رضاست» -> «رضا», «ساره» stays."""
     if v in NAMES:
         return v
+    if v.endswith("ست") and v[:-2] + "ا" in NAMES:             # «سارست» = «سارا» + «ست»
+        return v[:-2] + "ا"
     for suf in ("ست", "س", "ه", "م"):
         if v.endswith(suf) and (v[:-len(suf)] in NAMES or (suf in ("ه", "ست") and len(v) - len(suf) >= 3)):
             return v[:-len(suf)]

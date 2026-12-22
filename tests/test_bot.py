@@ -315,6 +315,61 @@ class Reliability(unittest.IsolatedAsyncioTestCase):
                     self.assertTrue(key in BANK, f"{f.name}: {key}")
 
 
+class Handlers(unittest.IsolatedAsyncioTestCase):
+    async def test_separate_answers_are_punctuated(self):
+        async with Sim() as s:
+            for _ in range(6):
+                self.assertNotRegex(await s.ask(P, ALI, "۲+۲*۳ چنده و بعدش یه کتاب معرفی کن"), r"[۰-۹»] «")
+
+    def test_spoken_copula_of_names(self):
+        from rcb.profile import extract
+        for said, name in (("سارست", "سارا"), ("رضاست", "رضا"), ("علیه", "علی"), ("ساره", "ساره")):
+            self.assertIn(name, [f[1] for f in extract("اسمم " + said)], said)
+
+    async def test_removed_waiting_message_is_not_answered_or_kept(self):
+        async with Sim(batch_window=0.05) as s:
+            mid = await s.post(P, ALI, "پایتخت ژاپن کجاست؟")
+            await s.runtime.on_removed(P, mid)
+            await s.settle()
+            self.assertEqual(s.transport.out, [])
+            self.assertIsNone(s.store.message(P, mid))
+            self.assertEqual(list(s.store.inbox_pending()), [])
+            self.assertIn("پکن", await s.ask(P, ALI, "پایتخت چین کجاست؟"))
+
+    async def test_removed_message_leaves_the_rest_of_the_burst(self):
+        async with Sim(batch_window=0.05) as s:
+            mid = await s.post(P, ALI, "پایتخت ژاپن کجاست؟")
+            await s.post(P, ALI, "پایتخت چین کجاست؟")
+            await s.runtime.on_removed(P, mid)
+            await s.settle()
+            self.assertEqual(len(s.transport.out), 1)
+            self.assertIn("پکن", s.transport.out[0][1])
+            self.assertNotIn("توکیو", s.transport.out[0][1])
+
+    async def test_edit_of_a_waiting_message_survives_a_restart(self):
+        async with Sim(batch_window=5) as s:
+            mid = await s.post(P, ALI, "پایتخت ژاپن کجاست؟")
+            await s.runtime.on_edit(s.message(P, ALI, "پایتخت چین کجاست؟", message_id=mid))
+            saved = str(s.store.inbox_pending())
+        self.assertIn("چین", saved)
+        self.assertNotIn("ژاپن", saved)
+
+    async def test_leaving_marks_the_group_and_rejoining_restores_it(self):
+        async with Sim() as s:
+            await s.runtime.on_joined(G)
+            await s.runtime.on_left(G)
+            self.assertEqual(s.store.group(G)["active"], 0)
+            await s.runtime.on_joined(G)
+            self.assertEqual(s.store.group(G)["active"], 1)
+
+    async def test_stop_answers_what_is_still_waiting(self):
+        s = Sim(batch_window=5)
+        async with s:
+            await s.post(P, ALI, "پایتخت ژاپن کجاست؟")
+        self.assertEqual(len(s.transport.out), 1)
+        self.assertIn("توکیو", s.transport.out[0][1])
+
+
 class Startup(unittest.TestCase):
     def run_main(self, *args, env=None, stdin=None):
         with tempfile.TemporaryDirectory() as d:

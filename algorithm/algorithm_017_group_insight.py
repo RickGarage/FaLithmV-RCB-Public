@@ -140,7 +140,7 @@ class GroupInsightAlgo(BaseAlgorithm):
         found = [e for e in chat.group(what) if all(chat.is_me(m) or chat.alias(m) for m in e.value[:2])]
         if not found:
             return Result(chat.say(none), 0.3)
-        text = chat.join([" و ".join(self._names(chat, e.value[:2])) for e in found])
+        text = "؛ ".join(" و ".join(self._names(chat, e.value[:2])) for e in found)
         return Result(chat.say(key, x=text), found[0].confidence, data={"estimate": True})
 
     def _pairs(self, chat, _):
