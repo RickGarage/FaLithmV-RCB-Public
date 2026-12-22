@@ -311,7 +311,7 @@ def find_pii(text: str) -> List[str]:
 def scrub_query(query: str) -> str:
     """What may leave the machine as a search query: no personal data, no payloads, bounded length."""
     q = redact_pii(strip_invisible(query or ""), " ")
-    if detect_payloads(q) or detect_injection(q):
+    if detect_payloads(q) or detect_injection(q) or detect_encoded(q):
         return ""
     q = _URL.sub(" ", q)
     return re.sub(r"\s+", " ", re.sub(r"[<>{}`|;\\]", " ", q)).strip()[:200]
@@ -322,6 +322,8 @@ def clean_untrusted(paragraphs) -> List[str]:
     out = []
     for p in paragraphs:
         p = strip_invisible(p)
+        if detect_encoded(p):
+            continue
         if detect_injection(p) or detect_payloads(p) or detect_private_request(p):
             keep = [s for s in re.split(r"(?<=[.!?؟؛\n])\s+", p)
                     if not (detect_injection(s) or detect_payloads(s) or detect_private_request(s))]

@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 """``python main.py --profile``: where time and memory go on *this* machine. No network, no token, temporary data only."""
-import asyncio
 import os
 import sys
 import tempfile

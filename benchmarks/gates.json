@@ -26,5 +26,15 @@
  "performance.peak_rss_mb": {"max": 200},
  "rubika.failures": {"max_len": 0},
  "rubika.skipped": {"max": 0},
- "rubika.round_trip_local_http.sent_once_each": {"equals": true}
+ "rubika.round_trip_local_http.sent_once_each": {"equals": true},
+ "independent.dev.group.interruptions": {"max": 0},
+ "independent.val.group.interruptions": {"max": 0},
+ "independent.blind.group.interruptions": {"max": 0},
+ "independent.dev.intents.external_single.recall": {"min": 0.9},
+ "independent.val.intents.external_single.recall": {"min": 0.7},
+ "independent.dev.security.summary.false_negative_rate": {"max": 0.05},
+ "independent.val.security.summary.false_positive_rate": {"max": 0.15},
+ "independent.val.intents.unsupported.false_answer": {"max": 0.0},
+ "naturalness.table.tuned.fitting_reaction_rate": {"min": 0.9},
+ "naturalness.table.tuned.repeated_in_conversation_rate": {"max": 0.05}
 }

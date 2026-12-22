@@ -13,3 +13,4 @@ offsets/
 *.db-shm
 *.db.bak
 benchmarks/results/partial.json
+benchmarks/datasets/v2/.cache/
