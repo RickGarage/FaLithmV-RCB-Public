@@ -192,6 +192,8 @@ class FaLithmV:
         if rule >= CERTAIN or not ctx.plain or ctx.extra["unresolved"] or algo.intent not in ev.intents:
             return rule
         p = ev.of(algo.intent)
+        if len(ctx.plain.split()) == 1 and p < 0.85:             # «ریاضی» تنها، جوابِ یک سؤال است نه درخواست
+            return rule
         if ev.best == algo.intent and p >= CLAIM and algo.accepts(ctx):
             return max(rule, min(algo.claim_max, 0.52 + 0.33 * p))
         if rule > 0.6 and ev.best != algo.intent and ev.p >= CONFLICT and p < 0.05:

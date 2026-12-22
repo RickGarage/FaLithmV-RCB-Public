@@ -7,7 +7,7 @@ from .harness import Sim
 from .metrics import ratio
 
 U, P, G, V = "u0TALKER00000001", "b0TALKER00000001", "g0TALKGROUP00001", "u0OTHERONE000001"
-FORMAL = re.compile(r"می‌باشد|می‌توانید|می‌شود|نمی‌توانم|هستند|لطفاً|گرامی|(?<!\w)(?:است|را|اکنون|بفرمایید)(?!\w)")
+FORMAL = re.compile(r"می‌باشد|می‌توانید|می‌شود|نمی‌توانم|هستند|لطفاً|(?<!\w)گرامی|(?<!\w)(?:است|را|اکنون|بفرمایید)(?!\w)")
 REPEATED = {"greeting": "سلام", "thanks": "مرسی", "how_are_you": "خوبی؟", "farewell": "خداحافظ", "joke": "یه جوک بگو",
             "movie": "یه فیلم معرفی کن", "unknown": "پایتخت زومبولستان کجاست؟", "time": "ساعت چنده؟", "capital": "پایتخت ژاپن کجاست؟"}
 TONE = [  # message, words that must not appear, at least one of these must appear

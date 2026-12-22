@@ -7,6 +7,7 @@ from falithmv.segmenter import classify
 _LAST_Q = re.compile(r"(?:چی|چه سوالی|سوال ?(?:قبلی|آخر)(?:م|ی|یم)?)[^؟]{0,12}(?:پرسیدم|پرسیده بودم|چی بود)|آخرین سوالم")
 _LAST_TOPIC = re.compile(r"(?:قبلا|آخرین بار|دفعه (?:قبل|پیش)|دیروز|دیشب|داشتیم|قبلی|قبل)[^؟]{0,20}(?:درباره چی|راجع به چی|در مورد چی|چی (?:میگفتیم|گفتیم|بود))|"
                          r"(?:بحث|حرف|صحبت) (?:قبلی|آخر)(?:مون|یمون|ی)?[^؟]{0,10}(?:چی|چیه|یادته)|چی میگفتیم")
+_SAID = re.compile(r"(?:یادته|یادت هست|یادت میاد)[^؟]{0,12}(?:چی|چیا) (?:گفتم|گفته بودم|میگفتم)|من چی (?:گفتم|گفته بودم)$")
 _SOURCE = re.compile(r"منبع(?:ت|ش|تون)? ?(?:چیه|چی بود|کجاست|داری|بده|رو بده|رو بگو)|از کجا (?:میگی|میدونی|فهمیدی|آوردی)|^(?:مطمئنی|مطمئن هستی|واقعا مطمئنی)$")
 
 
@@ -19,7 +20,7 @@ class Conversation(BaseAlgorithm):
 
     def match(self, ctx):
         t = ctx.plain
-        return 0.96 if ctx.chat and (_SOURCE.search(t) or _LAST_Q.search(t) or _LAST_TOPIC.search(t)) else 0.0
+        return 0.96 if ctx.chat and (_SOURCE.search(t) or _LAST_Q.search(t) or _LAST_TOPIC.search(t) or _SAID.search(t)) else 0.0
 
     def run(self, ctx):
         chat, t = ctx.chat, ctx.plain
@@ -31,9 +32,12 @@ class Conversation(BaseAlgorithm):
                 if classify(m["text"]) in ("question", "request") and not self.match_text(m["text"]):
                     return Result(chat.say("last_question", x=m["text"][:120]))
             return Result(chat.say("dont_remember"), 0.4)
+        if _SAID.search(t):
+            said = next((m["text"] for m in chat.history(12, mine=True) if not self.match_text(m["text"]) and len(m["text"].split()) > 1), "")
+            return Result(chat.say("last_said", x=said[:120])) if said else Result(chat.say("dont_remember"), 0.4)
         topics = [chat.focus.subject] if chat.focus.subject else chat.recent_topics(mine=not chat.is_group)
         return Result(chat.say("last_topic", x=chat.join(topics))) if topics else Result(chat.say("dont_remember"), 0.4)
 
     @staticmethod
     def match_text(text):
-        return bool(_LAST_Q.search(text) or _LAST_TOPIC.search(text) or _SOURCE.search(text))
+        return bool(_LAST_Q.search(text) or _LAST_TOPIC.search(text) or _SOURCE.search(text) or _SAID.search(text))

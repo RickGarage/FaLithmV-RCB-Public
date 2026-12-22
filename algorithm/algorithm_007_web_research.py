@@ -38,7 +38,7 @@ class WebResearch(BaseAlgorithm):
                 ans = None
         if ans and ans.confidence >= self.cfg.confidence_threshold:
             ctx.sources = ans.sources
-            self.db.put_cached(_key(q), q.formal, ans.text, ans.confidence, ans.sources,
+            self.db.put_cached(_key(q), ans.text, ans.confidence, ans.sources,
                                {"kind": ans.kind, "value": ans.value, "support": ans.support, "rival": ans.rival})
             if ans.kind == "pattern":
                 self.db.add_fact(ans.relation, ans.subject, ans.value, ans.text, ans.confidence,

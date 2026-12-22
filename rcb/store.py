@@ -3,7 +3,10 @@
 
 Scopes are enforced by the schema itself: a ``private`` row cannot carry a group id and a
 ``group``/``member`` row cannot exist without one. Callers above this layer never build queries;
-they go through rcb/memory.py, which binds every read to the current chat and sender.
+they go through rcb/memory.py, which binds every read to the current chat and sender, and what they
+read comes from ``Store.scoped()``, where SQLite itself enforces the same boundary (rcb/scoped.py).
+
+The files are not encrypted at rest; they are readable by their owner only (falithmv/files.py).
 """
 import json
 import logging
@@ -14,6 +17,9 @@ import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
+
+from falithmv.files import private_dir, private_file
+from .scoped import GuardedReader
 
 log = logging.getLogger("rcb.store")
 
@@ -53,26 +59,70 @@ CREATE TABLE edges(
   last_ts REAL, PRIMARY KEY(group_id, a, b)) WITHOUT ROWID;
 CREATE TABLE group_stats(
   group_id TEXT PRIMARY KEY, total INTEGER, weight REAL, laugh REAL, question REAL, disagree REAL, thanks REAL, last_ts REAL);
+""", """
+ALTER TABLE users ADD COLUMN name_in_groups INTEGER NOT NULL DEFAULT 0;
 """]
+CORRUPT_DAYS = 7                       # an unreadable database is kept this long for a manual rescue
 
 
-class Store:
+class Reads:
+    """Queries shared by the full store and by the scoped view that algorithms get."""
+
+    def one(self, sql, args=()):
+        rows = self.q(sql, args)
+        return rows[0] if rows else None
+
+    def user(self, sender_id):
+        r = self.one("SELECT * FROM users WHERE sender_id=?", (sender_id,))
+        return dict(r) if r else {}
+
+    def group(self, chat_id):
+        r = self.one("SELECT * FROM groups WHERE chat_id=?", (chat_id,))
+        return dict(r) if r else {}
+
+    def message(self, chat_id, message_id):
+        r = self.one("SELECT * FROM messages WHERE chat_id=? AND message_id=?", (chat_id, message_id)) if message_id else None
+        return {**dict(r), "meta": json.loads(r["meta"])} if r else None
+
+    def recent(self, chat_id, limit=30, sender_id=None, before=None):
+        sql, args = "SELECT * FROM messages WHERE chat_id=? AND ts<=?", [chat_id, before if before is not None else 9e12]
+        if sender_id:
+            sql, args = sql + " AND sender_id=?", args + [sender_id]
+        return [dict(r) for r in self.q(sql + " ORDER BY ts DESC, message_id DESC LIMIT ?", (*args, limit))]
+
+    def get_focus(self, chat_id, sender_id, now, max_age):
+        r = self.one("SELECT data FROM focus WHERE chat_id=? AND sender_id=? AND ts>=?", (chat_id, sender_id, now - max_age))
+        return json.loads(r["data"]) if r else {}
+
+
+class ScopedStore(Reads):
+    """What one chat and sender may read. It has no reference to the full store."""
+
+    def __init__(self, fetch):
+        self.q = fetch
+
+
+class Store(Reads):
     def __init__(self, path, half_life_days: float = 21.0, backup: bool = False):
         self.path = str(path)
         self.lock = threading.RLock()
         self.half_life = half_life_days * 86400
         self._depth = 0
-        self._backup = Path(self.path + ".bak") if backup and self.path != ":memory:" else None
-        if self.path != ":memory:":
-            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        self._backup = Path(self.path + ".bak") if backup else None
+        private_dir(Path(self.path).parent)
         self.conn = self._open()
         self._migrate()
+        self._reader = GuardedReader(self.path, self._decay)
 
     # ------------------------------------------------------------------ opening / recovery
+    def _decay(self, w, dt):
+        return (w or 0.0) * math.pow(0.5, max(0.0, dt or 0.0) / self.half_life)
+
     def _connect(self):
+        private_file(self.path)                            # -wal and -shm inherit the permissions of this file
         conn = sqlite3.connect(self.path, check_same_thread=False, isolation_level=None, timeout=10)
         conn.row_factory = sqlite3.Row
-        conn.create_function("decay", 2, lambda w, dt: (w or 0.0) * math.pow(0.5, max(0.0, dt or 0.0) / self.half_life), deterministic=True)
+        conn.create_function("decay", 2, self._decay, deterministic=True)
         for p in ("journal_mode=WAL", "synchronous=NORMAL", "secure_delete=ON", "busy_timeout=10000", "cache_size=-8000"):
             conn.execute(f"PRAGMA {p}")
         return conn
@@ -81,8 +131,6 @@ class Store:
         try:
             conn = self._connect()
             if conn.execute("PRAGMA quick_check(1)").fetchone()[0] == "ok":
-                if self.path != ":memory:":
-                    os.chmod(self.path, 0o600)
                 return conn
             conn.close()
         except sqlite3.DatabaseError as e:
@@ -91,6 +139,8 @@ class Store:
         os.replace(self.path, broken)
         for ext in ("-wal", "-shm"):
             Path(self.path + ext).unlink(missing_ok=True)
+        private_file(broken)
+        private_file(self.path)
         if self._backup and self._backup.exists():
             Path(self.path).write_bytes(self._backup.read_bytes())
             log.error("restored the chat database from its last backup")
@@ -123,11 +173,13 @@ class Store:
         with self.lock:
             return self.conn.execute(sql, args).fetchall()
 
-    def one(self, sql, args=()):
-        with self.lock:
-            return self.conn.execute(sql, args).fetchone()
+    def scoped(self, who) -> ScopedStore:
+        """Read access for one ``Principal``; the boundary is enforced by the database, not by the caller."""
+        fetch = self._reader.fetch
+        return ScopedStore(lambda sql, args=(): fetch(who, sql, args))
 
     def close(self):
+        self._reader.close()
         with self.lock:
             self.conn.close()
 
@@ -162,12 +214,8 @@ class Store:
             if private_chat_id:
                 c.execute("UPDATE users SET private_chat_id=? WHERE sender_id=?", (private_chat_id, sender_id))
 
-    def user(self, sender_id):
-        r = self.one("SELECT * FROM users WHERE sender_id=?", (sender_id,))
-        return dict(r) if r else {}
-
     def set_user(self, sender_id, **cols):
-        assert set(cols) <= {"first_name", "profile_at", "hinted_at"}
+        assert set(cols) <= {"first_name", "profile_at", "hinted_at", "name_in_groups"}
         with self.tx() as c:
             c.execute(f"UPDATE users SET {','.join(k + '=?' for k in cols)} WHERE sender_id=?", (*cols.values(), sender_id))
 
@@ -175,10 +223,6 @@ class Store:
         with self.tx() as c:
             c.execute("INSERT INTO groups(chat_id,first_seen,active) VALUES(?,?,?) "
                       "ON CONFLICT(chat_id) DO UPDATE SET active=excluded.active", (chat_id, now, active))
-
-    def group(self, chat_id):
-        r = self.one("SELECT * FROM groups WHERE chat_id=?", (chat_id,))
-        return dict(r) if r else {}
 
     def set_group_meta(self, chat_id, title, username, chat_type, now):
         with self.tx() as c:
@@ -191,10 +235,6 @@ class Store:
             c.execute("INSERT OR IGNORE INTO messages VALUES(?,?,?,?,?,?,?,?)",
                       (chat_id, message_id, sender_id, role, ts, text, reply_to or "", json.dumps(meta or {}, ensure_ascii=False)))
 
-    def message(self, chat_id, message_id):
-        r = self.one("SELECT * FROM messages WHERE chat_id=? AND message_id=?", (chat_id, message_id)) if message_id else None
-        return {**dict(r), "meta": json.loads(r["meta"])} if r else None
-
     def edit_message(self, chat_id, message_id, text):
         with self.tx() as c:
             c.execute("UPDATE messages SET text=? WHERE chat_id=? AND message_id=?", (text, chat_id, message_id))
@@ -203,17 +243,7 @@ class Store:
         with self.tx() as c:
             c.execute("DELETE FROM messages WHERE chat_id=? AND message_id=?", (chat_id, message_id))
 
-    def recent(self, chat_id, limit=30, sender_id=None, before=None):
-        sql, args = "SELECT * FROM messages WHERE chat_id=? AND ts<=?", [chat_id, before if before is not None else 9e12]
-        if sender_id:
-            sql, args = sql + " AND sender_id=?", args + [sender_id]
-        return [dict(r) for r in self.q(sql + " ORDER BY ts DESC, message_id DESC LIMIT ?", (*args, limit))]
-
     # ------------------------------------------------------------------ focus
-    def get_focus(self, chat_id, sender_id, now, max_age):
-        r = self.one("SELECT data FROM focus WHERE chat_id=? AND sender_id=? AND ts>=?", (chat_id, sender_id, now - max_age))
-        return json.loads(r["data"]) if r else {}
-
     def set_focus(self, chat_id, sender_id, data, now):
         with self.tx() as c:
             c.execute("INSERT OR REPLACE INTO focus VALUES(?,?,?,?)", (chat_id, sender_id, json.dumps(data, ensure_ascii=False), now))
@@ -221,6 +251,7 @@ class Store:
     # ------------------------------------------------------------------ housekeeping
     def maintain(self, now, history_messages, history_days, memory_limit):
         """Expiry, retention and bounded growth. Safe to call at any time."""
+        self._drop_corrupt(CORRUPT_DAYS)
         with self.tx() as c:
             c.execute("DELETE FROM memories WHERE expires_at < ?", (now,))
             c.execute("DELETE FROM seen WHERE ts < ?", (now - 3 * 86400,))
@@ -241,13 +272,14 @@ class Store:
         if not self._backup:
             return False
         tmp = Path(str(self._backup) + ".tmp")
+        tmp.unlink(missing_ok=True)
+        private_file(tmp)
         with self.lock:
             dst = sqlite3.connect(tmp)
             try:
                 self.conn.backup(dst)
             finally:
                 dst.close()
-        os.chmod(tmp, 0o600)
         os.replace(tmp, self._backup)
         return True
 
@@ -264,4 +296,11 @@ class Store:
             c.execute("DELETE FROM edges WHERE a=? OR b=?", (sender_id, sender_id))
         with self.lock:
             self.conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        self._drop_corrupt(0)
         self.backup()
+
+    def _drop_corrupt(self, max_age_days):
+        """Old unreadable copies hold people's messages too, so they fall under the same deletion promise."""
+        for p in Path(self.path).parent.glob(Path(self.path).name + ".corrupt-*"):
+            if time.time() - p.stat().st_mtime >= max_age_days * 86400:
+                p.unlink(missing_ok=True)

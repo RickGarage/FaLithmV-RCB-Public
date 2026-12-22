@@ -6,6 +6,9 @@
     chat          may read                                        writes go to
     group g1      member facts of the asker *in g1*, g1 insight   scope 'member' (g1, asker)
     private b1    the asker's private facts + own member facts    scope 'private' (asker)
+
+Reads go through ``Store.scoped``: SQLite repeats the same check (rcb/scoped.py). Writes are small closures
+whose chat and sender are fixed here, so no object an algorithm holds leads to the unrestricted store.
 """
 import time
 from dataclasses import dataclass
@@ -37,13 +40,39 @@ class Memory:
     updated_at: float
 
 
+def _write_fact(store, who, now, expires, kind, value, source, confidence) -> str:
+    scope, gid, owner = ("member", who.chat_id, who.sender_id) if who.is_group else ("private", "", who.sender_id)
+    norm = plain(value).replace(" ", "")
+    with store.tx() as c:
+        old = c.execute("SELECT id, norm FROM memories WHERE scope=? AND group_id=? AND owner_id=? AND kind=?",
+                        (scope, gid, owner, kind)).fetchall()
+        same = [r["id"] for r in old if r["norm"] == norm]
+        if same:
+            c.execute("UPDATE memories SET hits=hits+1, updated_at=?, expires_at=?, confidence=min(0.98, max(confidence, ?)+0.03) WHERE id=?",
+                      (now, expires, confidence, same[0]))
+            return "known"
+        replaced = kind in SINGLE and bool(old)
+        if replaced:
+            c.executemany("DELETE FROM memories WHERE id=?", [(r["id"],) for r in old])
+        opposite = {"like": "dislike", "dislike": "like"}.get(kind)
+        if opposite:
+            replaced = c.execute("DELETE FROM memories WHERE scope=? AND group_id=? AND owner_id=? AND kind=? AND norm=?",
+                                 (scope, gid, owner, opposite, norm)).rowcount > 0
+        c.execute("INSERT INTO memories(scope,group_id,owner_id,kind,norm,value,source,confidence,created_at,updated_at,expires_at) "
+                  "VALUES(?,?,?,?,?,?,?,?,?,?,?)", (scope, gid, owner, kind, norm, value, source, confidence, now, now, expires))
+        return "changed" if replaced else "new"
+
+def _delete_facts(store, who, kind) -> int:
+    where, args = ("scope='member' AND group_id=?", [who.chat_id]) if who.is_group else ("scope IN ('private','member')", [])
+    with store.tx() as c:
+        return c.execute(f"DELETE FROM memories WHERE {where} AND owner_id=? AND kind=?", (*args, who.sender_id, kind)).rowcount
+
+
 class ScopedMemory:
     def __init__(self, store, who: Principal, days: int, now: float):
-        self._store, self._who, self._days, self._now = store, who, days, now
-
-    def _target(self):
-        w = self._who
-        return ("member", w.chat_id, w.sender_id) if w.is_group else ("private", "", w.sender_id)
+        self._db, self._who, self._now = store.scoped(who), who, now
+        self._write = lambda *fact: _write_fact(store, who, now, now + days * 86400, *fact)
+        self._delete = lambda kind: _delete_facts(store, who, kind)
 
     @staticmethod
     def storable(value: str) -> bool:
@@ -54,35 +83,11 @@ class ScopedMemory:
     def remember(self, kind: str, value: str, source="statement", confidence=0.8) -> Optional[str]:
         """Returns 'new', 'known', 'changed' or None (refused)."""
         value = value.strip(" .،,!؟")
-        if not self.storable(value):
-            return None
-        scope, gid, owner = self._target()
-        norm, expires = plain(value).replace(" ", ""), self._now + self._days * 86400
-        with self._store.tx() as c:
-            old = c.execute("SELECT id, norm FROM memories WHERE scope=? AND group_id=? AND owner_id=? AND kind=?",
-                            (scope, gid, owner, kind)).fetchall()
-            same = [r["id"] for r in old if r["norm"] == norm]
-            if same:
-                c.execute("UPDATE memories SET hits=hits+1, updated_at=?, expires_at=?, confidence=min(0.98, max(confidence, ?)+0.03) WHERE id=?",
-                          (self._now, expires, confidence, same[0]))
-                return "known"
-            replaced = kind in SINGLE and bool(old)
-            if replaced:
-                c.executemany("DELETE FROM memories WHERE id=?", [(r["id"],) for r in old])
-            opposite = {"like": "dislike", "dislike": "like"}.get(kind)
-            if opposite:
-                replaced = c.execute("DELETE FROM memories WHERE scope=? AND group_id=? AND owner_id=? AND kind=? AND norm=?",
-                                     (scope, gid, owner, opposite, norm)).rowcount > 0
-            c.execute("INSERT INTO memories(scope,group_id,owner_id,kind,norm,value,source,confidence,created_at,updated_at,expires_at) "
-                      "VALUES(?,?,?,?,?,?,?,?,?,?,?)", (scope, gid, owner, kind, norm, value, source, confidence, self._now, self._now, expires))
-            return "changed" if replaced else "new"
+        return self._write(kind, value, source, confidence) if self.storable(value) else None
 
     def forget(self, kind) -> int:
         """Deletes the asker's facts of one kind that are readable from this chat."""
-        w = self._who
-        where, args = ("scope='member' AND group_id=?", [w.chat_id]) if w.is_group else ("scope IN ('private','member')", [])
-        with self._store.tx() as c:
-            return c.execute(f"DELETE FROM memories WHERE {where} AND owner_id=? AND kind=?", (*args, w.sender_id, kind)).rowcount
+        return self._delete(kind)
 
     def recall(self, kind: Optional[str] = None, limit=12) -> List[Memory]:
         w = self._who
@@ -92,7 +97,7 @@ class ScopedMemory:
             where, args = "scope IN ('private','member') AND owner_id=?", [w.sender_id]
         if kind:
             where, args = where + " AND kind=?", args + [kind]
-        rows = self._store.q(f"SELECT * FROM memories WHERE {where} AND expires_at>? ORDER BY scope='private' DESC, updated_at DESC, id DESC LIMIT ?",
+        rows = self._db.q(f"SELECT * FROM memories WHERE {where} AND expires_at>? ORDER BY scope='private' DESC, updated_at DESC, id DESC LIMIT ?",
                              (*args, self._now, limit))
         seen, out = set(), []
         for r in rows:
@@ -111,11 +116,16 @@ class ChatView:
 
     def __init__(self, store, insight: GroupInsight, voice, who: Principal, settings, tone="neutral", now=None,
                  replied=None, upto=None):
-        self._store, self._insight, self._who, self._s = store, insight, who, settings
+        db = store.scoped(who)
+        self._db, self._who, self._insight = db, who, GroupInsight(db)          # read-only and bound to this chat
+        self._names_in_groups = settings.use_first_name
+        self._set_user = lambda **cols: store.set_user(who.sender_id, **cols)
+        self._set_alias = lambda name: insight.set_alias(who.chat_id, who.sender_id, name, self.now) if settings.learn_groups else None
+        self._forget_user = lambda: store.forget_user(who.sender_id)
         self.now = time.time() if now is None else now
         self.is_group, self.tone, self.replied = who.is_group, tone, replied
         self.memory = ScopedMemory(store, who, settings.memory_days, self.now)
-        state = store.get_focus(who.chat_id, who.sender_id, self.now, settings.focus_minutes * 60)
+        state = db.get_focus(who.chat_id, who.sender_id, self.now, settings.focus_minutes * 60)
         base = (replied or {}).get("meta", {}).get("focus")
         if not base and replied and replied["role"] == "user" and len(replied["text"].split()) <= 4:
             base = {"subject": replied["text"].strip(" ؟?!."), "kind": "knowledge"}     # «این چیه؟» under a short message
@@ -140,32 +150,43 @@ class ChatView:
 
     # ---- the person who is talking
     def first_name(self):
-        """How to address this person: the name they told the bot here, else their observed profile name."""
-        return self.memory.get("name") or (self._store.user(self._who.sender_id).get("first_name")
-                                           if self._s.use_first_name or not self.is_group else None)
+        """The name they told the bot here. The profile name, known from their private chat, needs their own
+        consent *and* the operator's setting before it is used in a group; the database view checks the consent."""
+        name = self.memory.get("name")
+        if name or self.is_group and not self._names_in_groups:
+            return name
+        return self._user().get("first_name")
+
+    def _user(self):
+        return self._db.user(self._who.sender_id)
+
+    def allow_name(self, allow: bool) -> bool:
+        """Stores the person's decision about their profile name in groups; False when the operator turned it off."""
+        self._set_user(name_in_groups=int(allow))
+        return self._names_in_groups or not allow
 
     @property
     def opened_private(self) -> bool:
-        return bool(self._store.user(self._who.sender_id).get("private_chat_id"))
+        return bool(self._user().get("opened_private"))
 
     def take_hint(self, min_gap_days=14) -> bool:
         """True when the «open my private chat» hint may be shown now; marks it as shown."""
-        u = self._store.user(self._who.sender_id)
-        if not self.is_group or u.get("private_chat_id") or self.now - (u.get("hinted_at") or 0) < min_gap_days * 86400:
+        u = self._user()
+        if not self.is_group or u.get("opened_private") or self.now - (u.get("hinted_at") or 0) < min_gap_days * 86400:
             return False
-        self._store.set_user(self._who.sender_id, hinted_at=self.now)
+        self._set_user(hinted_at=self.now)
         return True
 
     def set_name(self, name):
-        if self.is_group and self._s.learn_groups:
-            self._insight.set_alias(self._who.chat_id, self._who.sender_id, name, self.now)
+        if self.is_group:
+            self._set_alias(name)
 
     def forget_me(self):
-        self._store.forget_user(self._who.sender_id)
+        self._forget_user()
 
     def history(self, limit=30, mine=False):
         """Earlier messages of THIS chat, newest first."""
-        return self._store.recent(self._who.chat_id, limit, self._who.sender_id if mine else None, self._upto)
+        return self._db.recent(self._who.chat_id, limit, self._who.sender_id if mine else None, self._upto)
 
     def my_topics(self):
         return self._insight.topics(self._who.chat_id, self.now, self._who.sender_id) if self.is_group else []
@@ -183,7 +204,7 @@ class ChatView:
     def group_info(self) -> dict:
         if not self.is_group:
             return {}
-        g = self._store.group(self._who.chat_id)
+        g = self._db.group(self._who.chat_id)
         return {"title": g.get("title"), "username": g.get("username"), "seen_members": self._insight.member_count(self._who.chat_id)}
 
     def group(self, what, *args, **kw):

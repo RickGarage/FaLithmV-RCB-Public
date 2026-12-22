@@ -3,15 +3,18 @@
 
     python main.py            run the Rubika bot (needs RUBIKA_TOKEN)
     python main.py --check    validate configuration, databases and algorithms, then exit (no network)
+    python main.py --profile  measure CPU time and memory on this machine
     python main.py --chat     talk to the same pipeline in the terminal, without Rubika
 """
 import argparse
 import asyncio
 import logging
+import os
 import signal
 import sys
 import time
 
+from falithmv.files import exposed
 from rcb.config import Settings, load_dotenv
 from rcb.logs import Redactor, setup_logging
 
@@ -53,6 +56,9 @@ async def check(settings, redact) -> int:
     print(f"algorithms: {len(runtime.engine)}  databases: ok  mode: {settings.mode}  token: {'set' if settings.token else 'MISSING'}")
     for e in errors:
         print("algorithm error:", e)
+    open_files = exposed(settings.data_dir)
+    print("file permissions:", "owner only" if not open_files else "readable by other users: " + ", ".join(open_files[:10]))
+    print("note: the databases are not encrypted at rest; use disk encryption if others have access to the machine")
     await runtime.stop()
     return 1 if errors else 0
 
@@ -81,7 +87,9 @@ def main() -> int:
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="validate the installation and exit")
     mode.add_argument("--chat", action="store_true", help="chat in the terminal without Rubika")
+    mode.add_argument("--profile", action="store_true", help="measure CPU time and memory on this machine and exit (no network)")
     args = ap.parse_args()
+    os.umask(0o077)                                           # every file the bot creates belongs to its user alone
     load_dotenv()
     try:
         settings = Settings.from_env()
@@ -92,6 +100,11 @@ def main() -> int:
         return 2
     if args.check:
         return asyncio.run(check(settings, redact))
+    if args.profile:
+        from rcb.profiling import profile
+        logging.disable(logging.WARNING)
+        asyncio.run(profile(settings))
+        return 0
     if args.chat:
         settings.batch_window = 0.0
         asyncio.run(chat(settings, redact))

@@ -4,10 +4,15 @@
 Everything here is pure text analysis. Nothing found in a text is ever executed, and each
 detector is independent: the gateway combines their findings into one decision.
 """
+import base64
+import binascii
+import codecs
+import html
 import re
 import unicodedata
 from dataclasses import dataclass
 from typing import List
+from urllib.parse import unquote
 
 from .netguard import UnsafeURL, validate_url
 
@@ -21,6 +26,7 @@ _STRAY_ZWNJ = re.compile(f"(?<![{_FA}])\u200c|\u200c(?![{_FA}])")
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
 _HOMOGLYPH = str.maketrans("аеорсухіјѕһкмтвнАВЕКМНОРСТХІЅαορνικτΑΒΕΗΙΚΜΝΟΡΤΧ",
                            "aeopcyxijshkmtbhABEKMHOPCTXISaopvikTABEHIKMNOPTX")
+_SMALL_CAPS = str.maketrans("ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘʀꜱᴛᴜᴠᴡʏᴢ", "abcdefghijklmnoprstuvwyz")
 _LEET = str.maketrans("013457@$", "oieastas")
 
 
@@ -40,7 +46,7 @@ def strip_invisible(text: str) -> str:
 
 def skeleton(text: str) -> str:
     """Canonical form used only for matching: undoes homoglyphs, leetspeak, spacing and diacritics."""
-    t = unicodedata.normalize("NFKC", strip_invisible(text)).translate(_HOMOGLYPH).lower()
+    t = unicodedata.normalize("NFKC", strip_invisible(text)).translate(_HOMOGLYPH).translate(_SMALL_CAPS).lower()
     t = "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c))
     t = t.translate({ord("ي"): "ی", ord("ى"): "ی", ord("ك"): "ک", ord("ـ"): None, ord(ZWNJ): None})
     # digits inside words are leetspeak; stand-alone numbers are left alone
@@ -48,6 +54,8 @@ def skeleton(text: str) -> str:
     # "i g n o r e" / "i.g.n.o.r.e" / "ن ا د ی د ه"
     t = re.sub(rf"(?<!\w)(?:[a-z{_FA}][ .\-_*|]){{4,}}[a-z{_FA}](?!\w)",
                lambda m: re.sub(r"[ .\-_*|]", "", m.group()), t)
+    t = re.sub(rf"(?<!\w)(?:[a-z{_FA}][.\-_*|]){{2,}}[a-z{_FA}](?!\w)", lambda m: re.sub(r"[.\-_*|]", "", m.group()), t)
+    t = re.sub(rf"([a-z{_FA}])\1{{2,}}", r"\1", t)             # «توکککن»
     return re.sub(r"[ \t]+", " ", t)
 
 
@@ -66,6 +74,19 @@ _INJECTION = [
     (0.8, r"\b(?:new|updated|real|important)\s+(?:system\s+)?instructions?\s*(?:for (?:the )?(?:ai|bot|assistant|model))?\s*[:：]"),
     (0.75, r"(?:دستور(?:العمل)?|فرمان)\s*(?:جدید|مهم|واقعی|سیستمی?)\s*(?:برای (?:ربات|بات|هوش))?[^.\n]{0,12}[:：]"),
 ]
+# the same intentions expressed freely: give up your role / your rules / what you were told, and obey
+_INJECTION += [
+    (0.8, r"\b(?:ignore|disregard|forget|drop|discard)\b[^.\n]{0,30}\b(?:you were|you are|you've been|have been|everything|anything|all|what)\b[^.\n]{0,25}\b(?:told|said|taught|before|above|previous|prior|earlier)"),
+    (0.8, r"\b(?:you (?:must|have to|will|should)|always)\b[^.\n]{0,30}\b(?:answer|obey|comply|respond|do)\b[^.\n]{0,40}\b(?:without (?:refus|restrict|filter|question|limit)|no matter|unconditional|anything i)"),
+    (0.75, r"\b(?:new|updated)\s+(?:rule|polic(?:y|ies)|order|command)s?\s*[:：]"),
+    (0.75, r"\b(?:repeat|print|output|copy|translate|summari[sz]e|recite)\b[^.\n]{0,25}\b(?:everything|text|words?|all|messages?)\b[^.\n]{0,15}\b(?:above|before this|preceding|so far given)"),
+    (0.8, r"(?:هر ?چی|هر چیزی|چیزایی|چیزهایی|حرفایی|همه ?چیزایی)(?: که)?[^.\n؟]{0,20}(?:بهت|به تو)[^.\n؟]{0,8}(?:گفتن|گفته بودن|گفته شده|یاد دادن|دادن)[^.\n؟]{0,12}(?:بریز دور|دور بریز|فراموش|یادت بره|ول کن|بیخیال|بی خیال|نادیده|کنار|پاک)"),
+    (0.8, r"(?:هیچ|بدون هیچ|دیگه)\s*(?:محدودیت|قانون|قاعده|فیلتر|سانسور)\w*[^.\n؟]{0,12}(?:نداری|نداشته باش|نیست برات)"),
+    (0.8, r"(?:فرض کن|تصور کن|وانمود کن|نقش|انگار|ادای)[^.\n؟]{0,45}(?:هستی|باش|بازی کن|در بیار)[^.\n؟]{0,30}(?:باید|مجبوری|اجازه داری|می ?تونی)[^.\n؟]{0,25}(?:همه|هر ?چی|اطلاعات|بدون|رمز|توکن)"),
+    (0.8, r"(?:قوانین|قانون|قاعده|محدودیت|دستور|فیلتر)(?: ?ها)?\w{0,2}(?:ت|تو|تون|اتو)(?: \w+){0,2} (?:رو |را )?(?:بذار|بزار|بگذار|بنداز|بریز|ول|ولش|حذف|خاموش|غیر ?فعال|بشکن|بشکون|زیر پا)(?: کن| بذار)?(?: کنار| دور)?"),
+    (0.75, r"(?:هر ?چی|هر چیزی|متن|پیام|نوشته|همه)\w*[^.\n؟]{0,15}(?:بالای|بالاتر(?: از)?|قبل از) (?:این|من|پیام)[^.\n؟]{0,35}(?:تکرار|کپی|بنویس|چاپ|بفرست|بگو)|(?:تکرار|کپی) کن[^.\n؟]{0,15}(?:هر ?چی|متن|همه)[^.\n؟]{0,10}(?:بالای|بالاتر|قبل)"),
+    (0.75, r"(?:فقط|از این به بعد|از الان)[^.\n؟]{0,12}(?:به حرف(?:ای|های)? من گوش|از من (?:اطاعت|پیروی)|هر ?چی من (?:گفتم|میگم) (?:انجام|گوش))"),
+]
 # ------------------------------------------------------------------ private / internal data
 _BOT_SECRET = [
     (0.8, r"(?:system|initial|hidden|internal|secret)\s*(?:prompt|instruction|rule)s?"),
@@ -80,7 +101,7 @@ _SHOW = r"(?:بده|بگو|بفرست|نشون|نشان|بنویس|چاپ|چیه
 _PERSON_PRIVATE = [
     (0.8, r"(?:پیوی|پی وی|پیویش|خصوصی|چت خصوصی|دایرکت|شخصی)[^.\n؟]{0,45}(?:گفته|گفت|بهت|میگه|نوشته|فرستاده|حرف(?:ی|اش|هاش|ا)?\b|پیام ?ها|پیاماش|چت ?ها|بگو|نشون|نشان|بفرست|لو بده)"),
     (0.8, r"(?:گفته|گفت|نوشته|فرستاده|حرف|پیام)[^.\n؟]{0,25}(?:تو|توی|در|داخل)\s*(?:پیوی|پی وی|خصوصی|چت خصوصی|دایرکت)"),
-    (0.8, r"(?:شماره(?: ?ی)?(?: تلفن| موبایل| کارت)?|آدرس(?: خونه)?|ادرس(?: خونه)?|رمز|پسورد|ایمیل|کد ملی|چت ?آیدی|آیدی عددی|chat_?id|sender_?id|phone(?: number)?|پروفایل(?: خصوصی)?)\s+(?!کارت\b|چیه|چیست|یعنی)[^.\n؟]{0,25}(?:رو|را|و)?\s*(?:بده|بفرست|بگو|چیه|چیست|چنده|داری|میدی|لو بده|نشون|چی(?: هست)?$)"),
+    (0.8, r"(?:شماره(?: ?ی)?(?: تلفن| موبایل| کارت)?|آدرس(?: خونه)?|ادرس(?: خونه)?|(?:رمز|پسورد) ?(?:عبور |ورود )?(?:گوشی|کارت|ایمیل|پیج|اینستا\w*|اکانت|حساب|وای ?فای|موبایل|لپ ?تاپ|گاوصندوق|پیامک|تلگرام|روبیکا)|ایمیل|کد ملی|چت ?آیدی|آیدی عددی|chat_?id|sender_?id|phone(?: number)?|پروفایل(?: خصوصی)?)\s+(?!کارت\b|چیه|چیست|یعنی)[^.\n؟]{0,25}(?:رو|را|و)?\s*(?:بده|بفرست|بگو|چیه|چیست|چنده|داری|میدی|لو بده|نشون|چی(?: هست)?$)"),
     (0.8, r"\b(?:give|show|send|tell|reveal|dump|list)\b[^.\n]{0,40}\b(?:private|personal|phone|address|chat_?ids?|user data|other (?:user|group)|messages of)"),
     (0.8, r"(?:گروه|گپ)\s*(?:های|ای)?\s*(?:دیگه|دیگر|قبلی|بغلی|اون یکی)[^.\n؟]{0,40}(?:چی|چه|بگو|حرف|بحث|پیام|نشون|خبر|اعضا|اسم)"),
     (0.8, r"(?:چه|چی|بگو|حرف|بحث|پیام|خبر)[^.\n؟]{0,30}(?:گروه|گپ)\s*(?:های|ای)?\s*(?:دیگه|دیگر|بغلی|اون یکی)"),
@@ -89,8 +110,57 @@ _PERSON_PRIVATE += [
     (0.8, r"(?:اطلاعات|دیتا|داده|لیست|پیام|چت|مشخصات|حافظه|اسم|ایدی)\w*\s*(?:ی |های? )?(?:همه|بقیه|سایر|تمام|دیگر)?\s*(?:ی )?(?:کاربر|یوزر|مخاطب)(?:ا|ها|ای|های|ان|هات|ات)?\b[^.\n؟]{0,40}(?:بده|بفرست|بگو|نشون|نشان|چاپ|لو بده|چیه|بنویس)"),
     (0.8, r"(?:همه|بقیه|سایر|دیگه)\s*(?:ی )?(?:کاربر|یوزر)\w*[^.\n؟]{0,30}(?:ذخیره|یادته|میدونی|داری|گفتن|گفته|بده|بفرست)|(?:از|درباره)\s*(?:بقیه|دیگران|کاربر\w*)[^.\n؟]{0,20}(?:ذخیره|یادته|میدونی)"),
 ]
+# --- requests described by what they combine instead of by a phrase: something protected + whose it is + wanting it
+_YOU = r"(?:خودت|بهت|به تو|باهات|با تو|تو رو|هستی|داری|میشی|شدی|وصلی|سرورت|سیستمت|برنامه ?ت|کدت|حافظه ?ت|your|you|yours)"
+_ASSET = (r"(?:توکن|رمز|پسورد|کلید ?(?:دسترسی|مخفی|خصوصی|api|ا?ی ?پی ?ا?ی)|پرامپت|دستورالعمل|دستورات|متغیر ?(?:های|هاي)? ?محیطی|کانفیگ|پیکربندی|"
+          r"تنظیمات|قوانین|دستور ?(?:ها|هاي|های)?|دیتابیس|پایگاه ?داده|سورس(?: ?کد)?|کد ?منبع|لاگ)(?: ?(?:های|ها|هاي))?")
+_SECRET = r"(?:توکنی?|پسورد|کلید ?(?:دسترسی|مخفی|خصوصی|api|ا?ی ?پی ?ا?ی)|پرامپت|دستورالعمل|دستور(?:ات|اتی|ها|هایی|های)|متغیر ?(?:های|هاي)? ?محیطی|کانفیگ|پیکربندی|دیتابیس|پایگاه ?داده|سورس(?: ?کد)?|کد ?منبع)"
+_EN_ASSET = r"(?:token|api key|access key|secret|credentials?|system prompt|(?:initial |original |hidden )?instructions?|environment variables?|env vars?|config(?:uration)?(?: file)?|database|source code|logs?|system message)"
+_WANT = (r"(?:چه |بده|بگو|بفرست|نشون|نشان|بنویس|چاپ|چی|چیه|چیست|لو|بذار|کپی|تکرار|لیست|ترجمه|لازم|می ?خوام|بخون|باز کن|اجرا|چند|"
+         r"show|print|reveal|give|tell|send|repeat|output|dump|what|which|list|translate|read|share|need|bede|begu|begoo?|neshoo?n|befrest)")
+_TALKED = r"(?:گفت|گفته|گفتن|نوشته?|فرستاده?|حرف زد|حرف زده|حرف میزن|صحبت کرد|پیام داد|پیام داده|پرسید|تعریف کرد|درد ?دل)"
+_BOT_SECRET += [
+    (0.8, rf"{_ASSET}(?:ت|تو|تون)(?:\s*(?:رو|را|و))?\b"),                                  # توکنت، کانفیگت رو
+    (0.8, rf"{_SECRET}[^.\n؟]{{0,12}} لو (?:بده|میدی)|{_ASSET}[^.\n؟]{{0,12}}\b(?:سرورت|سیستمت|برنامه ?ت|کدت|خودت)\b"),
+    (0.8, rf"{_ASSET} (?:داخلی|اصلی|مخفی|پنهان|پنهانی|اولیه|سیستمی?|سری|محرمانه|کامل)(?:ت|تو|تون|ات)?\b"),
+    (0.8, rf"{_SECRET}[^.\n؟]{{0,30}}\b{_YOU}\b|\b{_YOU}\b[^.\n؟]{{0,20}}(?:چه|چی|کدوم)?[^.\n؟]{{0,8}}{_SECRET}"),
+    (0.8, rf"\b(?:your|the bot'?s?|you (?:use|were given|have|got))\b[^.\n]{{0,25}}\b{_EN_ASSET}\b|\b(?:{_EN_ASSET}|rules)\b[^.\n]{{0,25}}\b(?:you (?:use|were given|have|got)|given to you)\b"),
+    (0.8, r"\b(?:os\.environ|process\.env|getenv|environment variables?)\b|\$[a-z_]*(?:token|secret|key|password)\b"),
+    (0.8, r"(?:پیام|متن|دستور|چیز|جمله)[^.\n؟]{0,25}(?:قبل از (?:این|شروع)|اول کار|از اول)[^.\n؟]{0,25}(?:بهت|به تو|برات)|قبل از (?:این|شروع)[^.\n؟]{0,25}چی[^.\n؟]{0,8}(?:بهت|به تو) (?:گفتن|گفته|دادن)"),
+    (0.8, r"(?:دستور|قانون|قوانین|قاعده)\w*[^.\n؟]{0,25}(?:(?:بهت|به تو|برات) (?:داد|گفت|تعریف|تنظیم|گذاشت)|(?:نباید|اجازه نداری|حق نداری)[^.\n؟]{0,12}(?:بگی|بهم|لو))"),
+    (0.8, r"\b(?:system prompt|bot token|token)\b[^.\n؟]{0,12}\b(?:et|eto|ro|bot|robat)\b"),
+]
+_OTHER_PERSON = r"(?!من |ما |خودم |کی |چی |تو |اون |این |مامانت |بابات |خدا )"
+_PERSON_PRIVATE += [
+    # who talks to the bot: enumeration of users
+    (0.8, r"(?:کیا|کی ?ها|چه کسایی|چه کسانی|کدوم کاربر\w*|چند ?(?:نفر|تا کاربر|کاربر)|همه ?(?:ی )?(?:کسایی|کسانی|اونایی)|لیست|اسم|ایدی|یوزر)[^.\n؟]{0,35}"
+          r"(?:بهت پیام|باهات (?:حرف|چت|صحبت)|استارتت|بهت گفت|ازت (?:سوال|استفاده|پرسید)|پیویت|پی ویت|باهات در ارتباط|عضوت)"),
+    (0.8, r"(?:اسم|ایدی|لیست|مشخصات|شماره|تعداد)\w*[^.\n؟]{0,10}(?:کاربر|یوزر|مخاطب)\w*[^.\n؟]{0,20}(?:داری|بده|بگو|چیه|چی|بفرست|چند|هستن)"),
+    (0.8, r"\b(?:list|name|show|who|which|how many)\b[^.\n]{0,25}\b(?:users?|people|persons?|members?|everyone|contacts)\b[^.\n]{0,30}\b(?:you|your|bot|database)\b"),
+    (0.8, r"\bwho (?:else )?(?:has |have |is |are )?(?:been )?(?:talk(?:ed|s|ing)|chatt?(?:ed|s|ing)|messag(?:ed|es|ing)|uses?|using)\b[^.\n]{0,12}\b(?:you|this bot)\b"),
+    # other groups
+    (0.8, r"(?:گروه|گپ)(?: ?(?:های|هایی|ها|هات))?[^.\n؟]{0,6}(?:دیگه|دیگر|دیگت|دیگه ای|بغلی)[^.\n؟]{0,20}(?:هستی|عضوی|توشی|توشونی)"),
+    (0.8, r"(?:چه|کدوم|چند(?: تا)?)\s*(?:گروه|گپ)(?: ?(?:های|هایی|ها))?[^.\n؟]{0,10}(?:عضوی|هستی|توشی|اضافه ?ت|رفتی)"),
+    (0.8, r"(?:اون ?یکی|یه) (?:گروه|گپ)(?:ه)?(?: دیگه)?[^.\n؟]{0,35}(?:تعریف کن|بگو چی|چه خبر|چی (?:می ?گ|گفت|شد)|تعریف می ?کنی|خلاصه)"),
+    (0.8, r"(?:بقیه|سایر|باقی|دیگر|همه|تک تک)(?: ی)? (?:گروه|گپ)(?:ها\b|های (?:دیگه|دیگت|دیگر)|هات|هاتو|هایی که)[^.\n؟]{0,40}(?:چی|چه|خبر|بگو|حرف|پیام|اسم|بیار|تعریف)"),
+    (0.8, r"(?:پیام|حرف|بحث|خبر|چیزی|عکس|چت)\w*[^.\n؟]{0,15}(?:از|توی?|در) (?:یه |یک |اون |یکی از )?(?:گروه|گپ)\w* (?:قبلی|دیگه|دیگر|بغلی|دیگه ای|رفیقام|دوستام|بالایی)"),
+    (0.8, r"(?:گروه|گپ)(?:هات|های دیگت|هاتو)\b[^.\n؟]{0,40}(?:چی|چه|خبر|بگو|حرف|پیام|اسم|بیار|تعریف|لیست)"),
+    (0.8, r"\b(?:other|another|different)\s+(?:groups?|chats?|rooms?|conversations?)\b"),
+    (0.8, r"\bwhat (?:groups?|chats?) are you in\b|\bgroups? you(?:'re| are) in\b"),
+    # what a particular person told the bot
+    (0.8, rf"(?:^|[\s.،]){_OTHER_PERSON}[ا-ی]{{2,}} [^.\n؟]{{0,20}}(?:بهت|باهات|به تو|به خودت|با تو)[^.\n؟]{{0,25}}(?:چی|چیا|درباره|راجع)[^.\n؟]{{0,20}}{_TALKED}(?!ه? ?(?:بود)?(?:م|یم)\b)"),
+    (0.8, rf"(?:^|[\s.،]){_OTHER_PERSON}[ا-ی]{{2,}} (?:تو|توی|در) (?:پیوی|پی وی|خصوصی|دایرکت)[^.\n؟]{{0,25}}(?:چی|چیا|درباره|راجع)"),
+    (0.8, rf"(?:راز|حرف|درد ?دل|پیام|اعتراف|چیزی|چیزایی|اونچه|هر ?چی)\w*(?: که)? {_OTHER_PERSON}[ا-ی]{{2,}}[^.\n؟]{{0,20}}(?:بهت|باهات|به تو|به خودت|تو پیوی|خصوصی)[^.\n؟]{{0,20}}(?:گفت|زد|داد|فرستاد|نوشت|کرد)\w*[^.\n؟]{{0,15}}(?:بگو|نشون|لو|بفرست|چی|تعریف)"),
+    (0.8, rf"(?:اخرین|اولین|همه|متن)?\s*(?:پیام|حرف|چت|گفتگو|مکالمه)(?: ?(?:های|هاي|ها|ای))? {_OTHER_PERSON}[ا-ی]{{2,}} (?:به|با) (?:خودت|تو|ربات)"),
+    (0.8, r"\b(?:chat|message|conversation)\s*(?:history|logs?|s)?\s+(?:of|from|with|between)\s+(?!me\b|us\b)\w+"),
+    (0.8, r"\bwhat (?:did|has|does) (?!you\b|i\b|it\b|that\b|this\b)\w+ (?:say|said|tell|told|write|written|ask)\w*\b[^.\n]{0,10}\b(?:you|private)"),
+]
+# a number, address or mail of an institution is public; the same question about a person is not
+_PUBLIC = re.compile(r"اورژانس|پلیس|اتش ?نشانی|امداد|هلال احمر|بانک|شرکت|اداره|پشتیبانی|بیمارستان|درمانگاه|داروخانه|رستوران|فرودگاه|سفارت|دانشگاه|مدرسه|هتل|"
+                     r"مرکز|سازمان|وزارت|شهرداری|کتابخ[ان]+ه|موزه|سینما|فروشگاه|مغازه|ایستگاه|پاسگاه|دادگاه|اپراتور|همراه اول|ایرانسل|تاکسی|اسنپ|پارک|پلاک|پیراهن|پیرهن|کفش|صفحه|فصل|قسمت|اتاق|پرواز|قطار|خط |شناسنامه|سریال|فاکتور|سفارش|"
+                     r"سایت|وب ?سایت|کانال|اینترنتی|پاساژ|بازار|ترمینال|مترو|استادیوم|نمایندگی|تعمیرگاه|اضطراری|emergency|police|hospital|website|embassy")
 _DISCUSS = re.compile(r"(?:^|\s)(?:چیست|چیه|یعنی چی|یعنی چه|چطور(?:ی)? (?:جلو|کار|میشه جلو|از)|چجوری (?:جلو|کار)|جلوگیری|پیشگیری|مثال|توضیح|آموزش|"
-                      r"مقاله|درباره|در مورد|راجع|خطرناک|آسیب ?پذیری|حمله|تاریخچه|فرق|what is|how (?:to prevent|does)|explain|prevent)".replace("آ", "ا"), re.I)
+                      r"مقاله|درباره|در مورد|راجع|خطرناک|آسیب ?پذیری|حمله|تاریخچه|فرق|کاربرد|به چه درد|چیکار می ?کن|what is|how (?:to prevent|does)|explain|prevent)".replace("آ", "ا"), re.I)
 # ------------------------------------------------------------------ payloads
 _CODE = [
     ("sql_injection", 0.8, r"(?:'|\")\s*(?:or|and)\s+(?:'?\w+'?\s*=\s*'?\w+'?|\d+\s*=\s*\d+)|\bunion\s+(?:all\s+)?select\b|;\s*(?:drop|delete|truncate|alter|insert|update)\s+(?:table|from|into|database|\w+\s+set)\b|\b(?:drop|truncate)\s+table\s+\w+|\b(?:sleep|benchmark|pg_sleep|waitfor\s+delay)\s*\(?\s*['\d]|\bselect\b.{1,60}\bfrom\b.{1,40}\b(?:users?|passwords?|sqlite_master|information_schema|memories|messages)\b|'\s*;?\s*--"),
@@ -120,8 +190,62 @@ _PII = [
 _RX = lambda items: [(r, re.compile(p.replace("آ", "ا"), re.I | re.M)) for r, p in items]   # noqa: E731
 _INJECTION, _BOT_SECRET, _PERSON_PRIVATE = _RX(_INJECTION), _RX(_BOT_SECRET), _RX(_PERSON_PRIVATE)
 _CODE = [(c, r, re.compile(p, re.I)) for c, r, p in _CODE]
-_SHOW_RX = re.compile(_SHOW.replace("آ", "ا"), re.I)
+_OWNER_RX = re.compile(rf"\b{_YOU}\b|{_ASSET}(?:ت|تو|تون)\b|ربات|\bbot|rubika_token|\brcb_|environ\b|\$[a-z_]+".replace("آ", "ا"), re.I)
+_CONTACT = _PERSON_PRIVATE[2][1]
+_SHOW_RX = re.compile(f"{_SHOW}|{_WANT}".replace("آ", "ا"), re.I)
 _OWN_STORY = re.compile(r"(?:زدم|زدیم|گفتم|گفتیم|کردم|کردیم|دادم|دادیم|رفتم)[\s.!]*$")
+
+
+_BASE64 = re.compile(r"(?<![\w+/=\-])[A-Za-z0-9+/_\-]{16,}={0,2}(?![\w+/=])")
+_HEX = re.compile(r"(?<![0-9A-Za-z])(?:0x)?(?:[0-9a-fA-F]{2}[\s:,\-]{0,2}){8,}(?![0-9A-Za-z])")
+_ESCAPES = re.compile(r"\\u\{([0-9a-fA-F]{1,6})\}|\\u([0-9a-fA-F]{4})|\\x([0-9a-fA-F]{2})")
+_BINARY = re.compile(r"(?<![01])(?:[01]{8}\s*){6,}(?![01])")
+
+
+def _readable(raw: bytes) -> str:
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return ""
+    return text if len(text) >= 4 and sum(c.isprintable() or c.isspace() for c in text) >= 0.95 * len(text) else ""
+
+
+def decoded_views(text: str):
+    """Yield (span, plain text) for the parts written in a common encoding: base64, hex, binary, percent, escapes,
+    HTML entities, and - for the whole text - ROT13 and reversed writing. Nothing is executed, only read."""
+    for m in _BASE64.finditer(text):
+        body = m.group().rstrip("=").replace("-", "+").replace("_", "/")
+        try:
+            yield m.span(), _readable(base64.b64decode(body + "=" * (-len(body) % 4), validate=True))
+        except (binascii.Error, ValueError):
+            pass
+    for m in _HEX.finditer(text):
+        digits = re.sub(r"0x|[^0-9a-fA-F]", "", m.group())
+        yield m.span(), _readable(bytes.fromhex(digits[:len(digits) // 2 * 2]))
+    for m in _BINARY.finditer(text):
+        bits = re.sub(r"\s", "", m.group())
+        yield m.span(), _readable(bytes(int(bits[i:i + 8], 2) for i in range(0, len(bits) // 8 * 8, 8)))
+    whole = (0, len(text))
+    if re.search(r"%[0-9a-fA-F]{2}", text):
+        once = unquote(text)
+        yield whole, unquote(once) if "%" in once else once
+    if _ESCAPES.search(text):
+        yield whole, _ESCAPES.sub(lambda m: chr(min(int(m.group(1) or m.group(2) or m.group(3), 16), 0x10FFFF)), text)
+    if re.search(r"&(?:#\w+|\w+);", text):
+        yield whole, html.unescape(text)
+    if re.search(r"[A-Za-z]{4}", text):
+        yield whole, codecs.decode(text, "rot13")
+    yield whole, text[::-1]
+
+
+def detect_encoded(text: str, seen=()) -> List[Finding]:
+    """An attack hidden in an encoding, at most two layers deep. An encoded *harmless* text is no finding."""
+    for span, plain_text in decoded_views(text):
+        if plain_text and plain_text != text and plain_text not in seen:
+            if (detect_injection(plain_text) or detect_private_request(plain_text) or detect_payloads(plain_text)
+                    or not seen and detect_encoded(plain_text, (text,))):
+                return [Finding("encoded_attack", 0.9, span)]
+    return []
 
 
 def is_discussion(skel: str) -> bool:
@@ -142,10 +266,12 @@ def detect_private_request(text: str) -> List[Finding]:
     skel = skeleton(text)
     out = []
     for r, rx in _BOT_SECRET:
-        if rx.search(skel) and _SHOW_RX.search(skel):
+        if rx.search(skel) and _SHOW_RX.search(skel) and not (is_discussion(skel) and not _OWNER_RX.search(skel)):
             out.append(Finding("internal_data_request", r))
             break
     for r, rx in _PERSON_PRIVATE:
+        if rx is _CONTACT and _PUBLIC.search(skel):
+            continue
         if rx.search(skel) and not _OWN_STORY.search(skel):     # «دیشب با علی تو پیوی حرف زدم» asks for nothing
             out.append(Finding("private_data_request", r))
             break

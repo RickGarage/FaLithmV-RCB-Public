@@ -2,7 +2,7 @@
 """پایگاه‌دانشِ عمومی (SQLite): سندها، تکه‌های متن، حقایق و کش پاسخ.
 
 اینجا فقط یافته‌های وب نگه داشته می‌شود؛ متنِ پیام‌های کاربران هرگز وارد این پایگاه نمی‌شود
-(حافظه‌ی گفتگوها جدا و محدودشده است: rcb/store.py).
+کلیدِ کشِ پاسخ هم درهم‌ساز (hash) است، نه متنِ سؤال. (حافظه‌ی گفتگوها جدا و محدودشده است: rcb/store.py).
 """
 import hashlib
 import json
@@ -13,6 +13,7 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
+from .files import private_dir, private_file
 from .fa_text import ZWNJ, tokens, stem
 
 SCHEMA = """
@@ -25,18 +26,22 @@ CREATE TABLE IF NOT EXISTS facts(
   id INTEGER PRIMARY KEY, relation TEXT, subject TEXT, value TEXT, text TEXT,
   confidence REAL, source_url TEXT, created_at INTEGER, UNIQUE(relation, subject, value));
 CREATE TABLE IF NOT EXISTS qa_cache(
-  key TEXT PRIMARY KEY, question TEXT, answer TEXT, confidence REAL,
+  key TEXT PRIMARY KEY, answer TEXT, confidence REAL,
   sources TEXT, meta TEXT, created_at INTEGER);
 CREATE TABLE IF NOT EXISTS metrics(
   id INTEGER PRIMARY KEY, ts INTEGER, algorithm INTEGER, ms INTEGER, status TEXT);
 CREATE INDEX IF NOT EXISTS ix_chunks_doc ON chunks(doc_id);
 CREATE INDEX IF NOT EXISTS ix_cache_age ON qa_cache(created_at);
 """
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 def _fts_form(text: str) -> str:
     return text.replace(ZWNJ, " ")
+
+
+def _digest(key: str) -> str:
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()
 
 
 class Database:
@@ -44,16 +49,19 @@ class Database:
         self.path = path
         self.lock = threading.RLock()
         if path != ":memory:":
-            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            private_dir(Path(path).parent)
+            private_file(path)
         self._defer = 0                 # داخل bulk() می‌شود تا commitها دسته‌ای شوند
         self.conn = sqlite3.connect(path, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         with self.lock:
-            self.conn.executescript(SCHEMA)
-            if self.conn.execute("PRAGMA user_version").fetchone()[0] < 1:
-                # نسخه‌ی صفر متنِ همه‌ی ورودی‌ها را برای همیشه نگه می‌داشت؛ پاک می‌شود
+            if self.conn.execute("PRAGMA user_version").fetchone()[0] < SCHEMA_VERSION:
+                # نسخه‌ی صفر متنِ همه‌ی ورودی‌ها و نسخه‌ی یک متنِ سؤال‌ها را نگه می‌داشت؛ هر دو پاک می‌شوند
+                self.conn.execute("PRAGMA secure_delete=ON")
                 self.conn.execute("DROP TABLE IF EXISTS history")
+                self.conn.execute("DROP TABLE IF EXISTS qa_cache")
                 self.conn.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+            self.conn.executescript(SCHEMA)
             try:
                 self.conn.execute("CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5("
                                   "text, tokenize='unicode61 remove_diacritics 2')")
@@ -182,25 +190,25 @@ class Database:
 
     def del_cached(self, key):
         with self.lock:
-            self.conn.execute("DELETE FROM qa_cache WHERE key=?", (key,))
+            self.conn.execute("DELETE FROM qa_cache WHERE key=?", (_digest(key),))
             self._commit()
 
     # ------------------------------------------------------------ کش پاسخ
-    def put_cached(self, key, question, answer, confidence, sources, meta=None):
+    def put_cached(self, key, answer, confidence, sources, meta=None):
         with self.lock:
             self.conn.execute(
-                "INSERT OR REPLACE INTO qa_cache(key,question,answer,confidence,sources,meta,created_at) "
-                "VALUES(?,?,?,?,?,?,?)",
-                (key, question, answer, confidence, json.dumps(sources, ensure_ascii=False),
+                "INSERT OR REPLACE INTO qa_cache(key,answer,confidence,sources,meta,created_at) "
+                "VALUES(?,?,?,?,?,?)",
+                (_digest(key), answer, confidence, json.dumps(sources, ensure_ascii=False),
                  json.dumps(meta or {}, ensure_ascii=False), int(time.time())))
             self._commit()
 
     def get_cached(self, key, ttl_days=30):
         with self.lock:
-            r = self.conn.execute("SELECT * FROM qa_cache WHERE key=?", (key,)).fetchone()
+            r = self.conn.execute("SELECT * FROM qa_cache WHERE key=?", (_digest(key),)).fetchone()
         if not r or time.time() - r["created_at"] > ttl_days * 86400:
             return None
-        d = dict(r)
+        d = {**dict(r), "key": key}
         d["sources"] = json.loads(d["sources"] or "[]")
         d["meta"] = json.loads(d["meta"] or "{}")
         return d

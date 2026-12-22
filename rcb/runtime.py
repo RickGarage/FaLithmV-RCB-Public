@@ -155,7 +155,7 @@ class Runtime:
             return await self._explain(raw, verdict.notice, group, replied)
 
         msg = replace(raw, text=verdict.text, restricted=verdict.action is Action.RESTRICT, learn=raw.learn and verdict.learn, notice=verdict.notice)
-        if not (msg.restricted and group):
+        if not msg.restricted:                                 # requests for someone else's data are never kept
             self.store.add_message(msg.chat_id, msg.message_id, msg.sender_id, "user", msg.ts, msg.text, msg.reply_to)
         other = replied["sender_id"] if replied and replied["role"] == "user" and replied["sender_id"] != msg.sender_id else ""
         if group and msg.learn and self.s.learn_groups:
@@ -187,7 +187,10 @@ class Runtime:
             if self.batcher.discard(raw.chat_id, raw.message_id):
                 self.store.inbox_done(raw.chat_id, [raw.message_id])
         elif old and old["sender_id"] == raw.sender_id:
-            self.store.edit_message(raw.chat_id, raw.message_id, verdict.text)
+            if verdict.action is Action.RESTRICT:
+                self.store.delete_message(raw.chat_id, raw.message_id)
+            else:
+                self.store.edit_message(raw.chat_id, raw.message_id, verdict.text)
             pending = self.batcher.replace_text((raw.chat_id, raw.sender_id), raw.message_id, verdict.text)
             if pending:
                 pending.restricted, pending.notice = verdict.action is Action.RESTRICT, verdict.notice

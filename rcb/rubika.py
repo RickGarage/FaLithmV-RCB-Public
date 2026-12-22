@@ -18,6 +18,8 @@ from idk_rubika.storage import OffsetStore
 from idk_rubika.webhook import _Handler as WebhookRequestHandler
 from idk_rubika.webhook import build_routes
 
+from falithmv.files import private_dir
+
 from .ids import ChatKind, chat_kind
 from .runtime import DeliveryFailed, Incoming, Runtime
 
@@ -44,7 +46,7 @@ class _NoMessageStore:
 @contextmanager
 def _working_directory(path: Path):
     """IDKRubika creates its files relative to the current directory while it is constructed."""
-    path.mkdir(parents=True, exist_ok=True)
+    private_dir(path)
     before = os.getcwd()
     os.chdir(path)
     try:
@@ -61,7 +63,7 @@ class RubikaApp(Application):
             self.message_database = _NoMessageStore()
             for leftover in folder.glob("messages.db*"):
                 leftover.unlink()
-            self.offset_store = OffsetStore(str(folder / "offsets"))
+            self.offset_store = OffsetStore(str(private_dir(folder / "offsets")))
         if not self.bot_info.bot_id:
             raise InvalidToken("Rubika did not accept RUBIKA_TOKEN")
 

@@ -90,6 +90,12 @@ class Gateway:
                 found.append(sec.Finding("malicious_url", 0.7))
                 clean, touched = clean.replace(url, " "), True
                 notice = notice or "bad_url"
+        # an attack written in base64, hex, percent encoding, reversed ...: the encoded part is cut out
+        encoded = sec.detect_encoded(clean)
+        if encoded:
+            found += encoded
+            start, end = encoded[0].span
+            clean, touched, notice = f"{clean[:start]} {clean[end:]}", True, "injection"
         # instructions aimed at the bot
         inj = sec.detect_injection(clean)
         if inj and inj[0].category == "security_discussion":

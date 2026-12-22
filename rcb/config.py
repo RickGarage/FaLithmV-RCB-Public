@@ -79,7 +79,7 @@ class Settings:
     humor: float = 0.4
     emoji: float = 0.35
     warmth: float = 0.6
-    use_first_name: bool = True
+    use_first_name: bool = False              # profile names in groups; each person must agree as well
     seed: int = 0                             # 0 = random; anything else makes wording reproducible
 
     # memory

@@ -27,6 +27,10 @@ _WHEN = {"فردا", "امروز", "الان"}
 _AGAIN = re.compile(r"^(?:(?:نه|خب|اوکی|باشه|مرسی|ممنون|حالا)[،, ]+)?(?:(?:این|اون|همین)?(?:و|و قبلا|ش|شو)? ?(?:قبلا )?(?:دیدم|خوندم|شنیدم|بازی کردم|دیدمش|خوندمش|شنیدمش|بلدم|تکراریه|خوب نبود|دوست نداشتم)[،,. ]+)?"
                     r"(?:(?:یه|یک)? ?(?:دونه|چیز|مورد|تا) (?:دیگه|جدید)|یکی دیگه|دوباره|بازم|باز هم|یه بار دیگه|جدید)"
                     r"(?: هم)?(?: (?:بگو|بده|پیشنهاد بده|پیشنهاد کن|معرفی کن|تعریف کن|لطفا|داری|بلدی|میخوام|سراغ داری))*$")
+_HAD_IT = re.compile(r"^(?:اینو |اونو |این رو |اون رو |همشو |قبلا )*(?:دیدم|خوندم|شنیدم|بازی کردم|خوردم|گوش دادم|بلدم)(?:ش|شون)?(?: قبلا)?$|^(?:این |اون )?تکراری(?:ه| بود)$")
+_ONE_THAT = re.compile(r"^(?:خب |حالا |نه )?(?:یه|یک) (?:چیز|دونه|مورد|کم) (?!دیگه|جدید|بگو|میخوام|هست|شده|بهت|ازت)(?P<x>\S+(?: \S+)?)$")
+# «این بهتر بود» is an opinion about what was just said, not a question about an unknown «این»
+_COMMENT = re.compile(r"^(?:این|اون)(?: یکی| دیگه)?(?: خیلی| واقعا| چقدر)? \S+ ?(?:بود|نبود|ه)$")
 # an operation without a left side continues the last result: «ضربدر ۲ کن», «حالا نصفش کن»
 _OPERATE = re.compile(r"^(?:حالا |بعد |خب |بعدش )?(?:(?:اینو|اونو|همینو|جوابو|حاصلو|این رو) )?(?P<op>ضربدر|ضرب در|تقسیم بر|به علاوه|بعلاوه|منهای|به توان|[+\-*/×÷]) ?(?P<n>\d+(?:[.,]\d+)?)"
                       r"(?: (?:کن|بکن|کنی|چی|چند|چنده|چند میشه|میشه چند))*$")
@@ -47,6 +51,8 @@ class Focus:
     kind: str = ""          # knowledge | weather | ...
     source: str = ""        # domain of the page the answer came from
     again: str = ""         # a self-contained request that means «another one of these»
+    when: str = ""          # the day a forecast was about
+    mood: str = ""          # how the person said they feel, so that «نمی‌دونم» after bad news is not met with «جالبه»
 
     def as_dict(self):
         return asdict(self)
@@ -72,11 +78,19 @@ def _swap(text: str, rx: re.Pattern, repl: str) -> str:
 
 
 def resolve(text: str, focus: Focus) -> Resolution:
-    q = plain(text).strip(" ؟!.،,؛")
+    q = re.sub(r"[^\w\s؟!)»%]+$", "", plain(text)).strip(" ؟!.،,؛")            # a closing emoji changes nothing
     q = re.sub(r"^(?:راستی|خب|حالا|بعدش|یا) (?=\S+ )", "", q)
     mark = "؟" if "؟" in text else ""
     if _AGAIN.match(q):
         return Resolution(focus.again, True) if focus.again else Resolution(text, unresolved=True)
+    if focus.kind == "recommend" and focus.again:
+        if _HAD_IT.match(q):
+            return Resolution(focus.again, True)
+        m = _ONE_THAT.match(q)
+        if m:
+            return Resolution(focus.again.replace(" معرفی کن", f" {m.group('x')} معرفی کن"), True)
+    if _COMMENT.match(q) and "؟" not in text:
+        return Resolution(text)
     if focus.kind == "calc" and focus.value:
         m = _OPERATE.match(q)
         if m:

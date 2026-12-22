@@ -8,6 +8,11 @@ _FORGET = re.compile(r"(?:هر ?چی|همه چی|همه چیز|اطلاعات|چ
                      r"^(?:منو|من رو) (?:فراموش کن|از حافظه ?ت پاک کن)|^فراموشم کن")
 _FORGET_ONE = re.compile(r"^(?P<k>پروژه|اسم|شهر|شغل|علاقه)[^؟]{0,12}(?:رو |را )?(?:فراموش کن|پاک کن|حذف کن)$")
 _YES = re.compile(r"^(?:آره|اره|بله|بلی|پاک کن|مطمئنم|حتما|اوکی|باشه|yes)(?: (?:پاک کن|مطمئنم|دیگه))*$")
+_NAME = r"(?:اسمم|اسم من|اسم پروفایلم|نام من|نامم)"
+_NAME_NO = re.compile(rf"(?:گروه|گپ|جمع)[^؟]{{0,20}}{_NAME}[^؟]{{0,15}}(?:نگو|نیار|نبر|صدام? نکن|استفاده نکن)|"
+                      rf"{_NAME}[^؟]{{0,10}}(?:تو|توی|در)? ?(?:گروه|گپ|جمع)[^؟]{{0,12}}(?:نگو|نیار|نبر|استفاده نکن)")
+_NAME_OK = re.compile(rf"(?:گروه|گپ|جمع)[^؟]{{0,20}}{_NAME}[^؟]{{0,15}}(?:صدام? (?:کن|بزن)|بگو|بیار|استفاده کن)|"
+                      rf"{_NAME}[^؟]{{0,10}}(?:تو|توی|در)? ?(?:گروه|گپ|جمع)[^؟]{{0,12}}(?:بگو|بیار|استفاده کن|صدام? کن)")
 _KIND = {"پروژه": ("project",), "اسم": ("name",), "شهر": ("city",), "شغل": ("job",), "علاقه": ("like", "dislike")}
 
 
@@ -23,7 +28,7 @@ class UserMemory(BaseAlgorithm):
             return 0.0
         if ctx.chat.pending == "forget" and ctx.raw_is_segment:
             return 1.0
-        if _FORGET.search(ctx.plain) or _FORGET_ONE.match(ctx.plain):
+        if any(rx.search(ctx.plain) for rx in (_FORGET, _FORGET_ONE, _NAME_NO, _NAME_OK)):
             return 0.97
         ctx.extra["facts"] = extract_all(ctx.segment)
         return 0.9 if ctx.extra["facts"] else 0.0
@@ -44,6 +49,11 @@ class UserMemory(BaseAlgorithm):
         if m:
             n = sum(chat.memory.forget(k) for k in _KIND[m.group("k")])
             return Result(chat.say("forgotten_one") if n else chat.say("dont_remember"))
+        if _NAME_NO.search(ctx.plain):
+            chat.allow_name(False)
+            return Result(chat.say("name_groups_off"))
+        if _NAME_OK.search(ctx.plain):
+            return Result(chat.say("name_groups_on" if chat.allow_name(True) else "name_groups_disabled"))
         kept = []
         for kind, value, conf in ctx.extra["facts"]:
             state = chat.memory.remember(kind, value, "explicit" if kind == "note" else "statement", conf)
