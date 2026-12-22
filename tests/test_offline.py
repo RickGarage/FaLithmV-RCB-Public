@@ -104,7 +104,7 @@ class T(unittest.TestCase):
         cls.core = FaLithmV(Config(db_path=os.path.join(cls.tmp, "t.db")), web=FakeWeb())
 
     def test_00_loaded(self):
-        self.assertEqual(len(self.core), 8, self.core.load_errors)
+        self.assertEqual(len(self.core), 21, self.core.load_errors)
         self.assertEqual(self.core.algorithm(7).name, "web_research")
 
     def test_capital_with_greeting(self):

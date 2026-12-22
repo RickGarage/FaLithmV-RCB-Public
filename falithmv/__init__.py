@@ -1,7 +1,6 @@
 """FaLithmV - هسته‌ی Algorithm(n) برای زبان فارسی (فقط کتابخانه‌ی استاندارد پایتون)."""
 from .config import Config
 from .base import BaseAlgorithm, Result, Context
-from .core import FaLithmV
+from .core import FaLithmV, VERSION as __version__
 
-__version__ = "0.1.0"
-__all__ = ["FaLithmV", "BaseAlgorithm", "Result", "Context", "Config"]
+__all__ = ["FaLithmV", "BaseAlgorithm", "Result", "Context", "Config", "__version__"]

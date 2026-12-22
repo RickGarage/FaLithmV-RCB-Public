@@ -14,7 +14,7 @@ _FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 _MARKS = re.compile("[\u064B-\u065F\u0670\u0640]")
 _REPEAT = re.compile(rf"([{L}])\1{{2,}}")
 _TOKEN = re.compile(rf"[{L}{ZWNJ}]+|[A-Za-z]+|\d+(?:[.,]\d+)?|\s+|.", re.S)
-_WORD = re.compile(rf"[{L}{ZWNJ}]+|[A-Za-z]+|\d+")
+_WORD = re.compile(rf"[{L}{ZWNJ}]+|[A-Za-z][A-Za-z0-9]*|\d+")
 
 
 def normalize(text: str) -> str:
@@ -50,6 +50,10 @@ COLLOQUIAL = {
     "بدونم": "بدانم", "بدونی": "بدانی", "تهرون": "تهران",
     "اصفهون": "اصفهان", "ایرون": "ایران", "بارون": "باران",
     "میاد": "می‌آید", "نمیاد": "نمی‌آید",
+    "کجان": "کجا هستند", "چجوریه": "چطور است", "چجوری": "چطور",
+    "چیه؟": "چیست", "کدومه": "کدام است", "کدوم": "کدام", "چن": "چند", "چندتا": "چند تا", "چقد": "چقدر", "چقده": "چقدر است",
+    "شهره": "شهر است", "روزیه": "روزی است", "درجهس": "درجه است", "درجهست": "درجه است", "داره": "دارد", "دارن": "دارند",
+    "میشن": "می‌شوند", "هواش": "هوایش", "بهش": "به آن", "میزنن": "می‌زنند", "میدن": "می‌دهند", "توی": "در",
     "منو": "من را", "تورو": "تو را", "ازش": "از آن", "باهاش": "با آن",
 }
 _COL = {k.replace(ZWNJ, ""): v for k, v in COLLOQUIAL.items()}
@@ -61,6 +65,54 @@ def formalize(text: str) -> str:
         tok = m.group(0)
         out.append(_COL.get(tok.replace(ZWNJ, ""), tok))
     return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def plain(text: str) -> str:
+    """نسخه‌ی تطبیق: نرمال، بدون نیم‌فاصله، «می رم» و «می‌رم» هر دو «میرم»."""
+    t = normalize(text).replace(ZWNJ, "").lower()
+    return re.sub(rf"(?<![{L}])(ن?می) (?=[{L}])", r"\1", t)
+
+
+# واژه‌های راه‌انداز؛ غلطِ تایپیِ یک‌حرفی در همین‌ها اصلاح می‌شود، نه در کلِ متن
+TRIGGERS = ("پایتخت", "جمعیت", "مساحت", "ساعت", "تاریخ", "امروز", "معرفی", "پیشنهاد", "ضربدر", "تقسیم",
+            "کجاست", "فرانسه", "آلمان", "ایتالیا", "اسپانیا", "ترکیه", "روسیه", "برزیل", "انگلیس", "کانادا")
+_KNOWN = {"سعادت", "ساعته", "ساعتی", "معرف", "تقسیمات", "جمعیتی", "تاریخی", "امروزه", "روسی", "ترکی", "ساخت", "سابت", "اسپانیایی"}
+
+
+def _near(a: str, b: str) -> bool:
+    """فاصله‌ی ویرایشِ حداکثر یک (حذف، درج، جایگزینی یا جابه‌جاییِ دو حرفِ کنار هم)."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    i = 0
+    while i < min(len(a), len(b)) and a[i] == b[i]:
+        i += 1
+    return (a[i + 1:] == b[i:] or a[i:] == b[i + 1:] or a[i + 1:] == b[i + 1:]
+            or (a[i:i + 2] == b[i:i + 2][::-1] and a[i + 2:] == b[i + 2:]))
+
+
+def fix_typos(text: str, known=frozenset()) -> str:
+    """``known``: واژه‌هایی که درست‌اند هرچند به یک راه‌انداز شبیه باشند («سرعت» غلطِ «ساعت» نیست)."""
+    def fix(m):
+        w = m.group()
+        bare = w.replace(ZWNJ, "")
+        if len(bare) < 4 or bare in _KNOWN or bare in known or bare in TRIGGERS or bare in _COL or bare in _STOP_FLAT:
+            return w
+        # صرفِ درستِ همان واژه («ساعتت»، «جمعیتش») غلط نیست
+        if any(bare.startswith(t) for t in TRIGGERS):
+            return w
+        hits = [t for t in TRIGGERS if len(t) >= 4 and _near(bare, t)]
+        return hits[0] if len(hits) == 1 else w
+    return re.sub(rf"[{L}{ZWNJ}]+", fix, text)
+
+
+def attach_is(text: str, known) -> str:
+    """«شنبس»، «خستس»، «خوبس»: «سِ» محاوره‌ایِ «است» که به واژه چسبیده و «ه»ی آن را خورده است."""
+    text = re.sub(r"(?<!\S)س(?= ?چند)", "ساعت", text)           # the usual one-letter abbreviation
+
+    def fix(m):
+        w = m.group().replace(ZWNJ, "")
+        return w[:-1] + "ه" if w not in known and w not in _COL and w[:-1] + "ه" in known else m.group()
+    return re.sub(rf"(?<![{L}{ZWNJ}])[{L}{ZWNJ}]{{3,}}س(?![{L}{ZWNJ}])", fix, text)
 
 
 def flat(text: str) -> str:
@@ -190,15 +242,8 @@ def greeting_reply(g: str) -> str:
 
 
 def split_greeting(text: str):
+    """(سلام یا None، بقیه‌ی متن)"""
     m = _OPEN.match(text)
     if not m:
         return None, text
     return m.group(1), text[m.end():].strip()
-
-
-_SPLIT = re.compile(r"(?<=[؟!؛])\s*|(?<=\.)\s+|\n+|\s+(?:و\s+)?(?:همچنین|بعدش|ضمنا|ضمناً)\s+")
-
-
-def split_segments(text: str):
-    segs = [s.strip() for s in _SPLIT.split(text or "")]
-    return [s for s in segs if s and re.search(rf"[{L}A-Za-z0-9]", s)]

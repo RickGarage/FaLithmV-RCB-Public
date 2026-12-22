@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    name: Security regression, secrets, smoke benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: No credentials in the files or the history
+        run: .github/annotate.sh python .github/check_secrets.py
+      - name: Attacks, isolation and deletion must pass their gates
+        run: .github/annotate.sh python -m benchmarks.run security memory group
+      - name: Conversation smoke benchmark (offline, own texts)
+        run: .github/annotate.sh python -m benchmarks.chat dev --own --gates
+
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Syntax and imports
+        run: |
+          .github/annotate.sh python -W error::SyntaxWarning -m compileall -q -f falithmv algorithm rcb training benchmarks tests idk_rubika main.py
+          .github/annotate.sh python -c "import main, rcb.rubika, rcb.profiling, benchmarks.run, training.train_intent, training.train_attack, falithmv.plugins"
+      - name: Startup check
+        run: .github/annotate.sh python main.py --check
+      - name: Allow user namespaces (Ubuntu 24.04 blocks them; the plugin sandbox needs them)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Tests
+        env:
+          RCB_REQUIRE_SANDBOX: "1"
+        run: .github/annotate.sh python -m unittest discover -s tests -t . -v

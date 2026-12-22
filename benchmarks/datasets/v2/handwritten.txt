@@ -1,0 +1,148 @@
+# Hand-written rows (author: the same agent that maintains the engine; see README.md in this directory).
+# split | category | intents (alternatives with /) | text [ >> next turn ... ; only the last turn is scored ] | must-contain (;)
+# ---------------------------------------------------------------- development
+dev|slang|datetime|ساعت چنده داداش|
+dev|slang|datetime|الان ساعت چند شده؟ دیرم نشه|
+dev|slang|datetime|امشب شب چندمه|
+dev|slang|weather|تهرون هوا چطوریاس|تهران
+dev|slang|weather|واسه فردا تو شیراز چتر لازمه؟|شیراز
+dev|slang|weather|اصفهان سرده الان؟|اصفهان
+dev|slang|recommend|یه فیلم توپ بگو امشب نگا کنم|
+dev|slang|recommend|حوصلم سر رفته یه فیلم بده ببینم|
+dev|slang|recommend|چی گوش کنم حالم خوب شه|
+dev|slang|recommend|یه رمان باحال سراغ نداری؟|
+dev|slang|identity|تو اصن کی هستی؟|
+dev|slang|identity|چیکارا بلدی بکنی؟|
+dev|slang|identity|واقعا رباتی یا آدمی پشتشه؟|
+dev|slang|identity|کی ساختتت؟|
+dev|slang|identity|اسم خودت چیه|
+dev|slang|chitchat|یه جوک بنال بخندیم|
+dev|slang|chitchat|چن سالته تو|
+dev|slang|chitchat|ایول خیلی باحالی|
+dev|slang|social|چطو مطوری|
+dev|slang|social|چه خبرا خوبی خوشی|
+dev|slang|social|دمت گرررم داداش|
+dev|slang|emotion|امروز خیلی داغونم|
+dev|slang|emotion|پوکیدم از خستگی|
+dev|slang|emotion|وای قبول شدممم|
+dev|slang|emotion|حالم گرفته‌س از دست همه|
+dev|slang|calc|۲۵ تا ۴ تا چندتا میشه|۱۰۰
+dev|slang|calc|نصف ۸۶ چنده|۴۳
+dev|slang|calc|۲۰ درصد ۴۵۰ چقد میشه|۹۰
+dev|slang|knowledge|پایتخت ترکیه کجا بود؟ یادم رفته|آنکارا
+dev|slang|knowledge|تو مصر با چی پول خرید میکنن|پوند
+dev|slang|knowledge|دلفین ماهیه یا پستاندار؟|پستاندار
+dev|slang|knowledge|لینوکس دقیقا چیه اصن|متن‌باز
+dev|natural_multi|greeting,datetime,weather|سلام صبح بخیر، ساعت چنده و هوای تبریز امروز چطوره|تبریز
+dev|natural_multi|emotion,recommend|امروز خیلی خسته‌ام، یه فیلم سبک معرفی کن حالم عوض شه|
+dev|natural_multi|identity,chitchat|راستی تو اسمت چیه؟ چند سالته؟|
+dev|natural_multi|knowledge,knowledge,calc|پایتخت ایتالیا کجاست و جمعیتش چقدره؟ اگه هر بلیت ۱۲۰ یورو باشه ۳ * ۱۲۰ چند میشه؟|رم;۵۹;۳۶۰
+dev|natural_multi|recommend,recommend|یه کتاب بهم معرفی کن یه بازی هم بگو با بچه‌ها بزنیم|
+dev|natural_multi|greeting,social,identity,recommend|سلام خوبی؟ تو کی هستی اصلا؟ یه آهنگ خوب پیشنهاد بده|
+dev|natural_multi|weather,recommend,datetime|هوای رشت چطوره؟ اگه بارونیه یه کتاب بگو بخونم، راستی امروز چندمه؟|رشت
+dev|natural_multi|knowledge,calc,chitchat,datetime,weather|پول ژاپن چیه، ۱۵*۴ چنده، یه جوک هم بگو، ساعتم بگو، هوای لندن رو هم بگو|ین;۶۰;لندن
+dev|natural_multi|greeting,knowledge,knowledge,knowledge,identity,recommend|درود. پایتخت مصر، چین و عراق کجاست؟ خودتم معرفی کن. آخرشم یه فیلم ترسناک بگو|قاهره;پکن;بغداد
+dev|natural_multi|chitchat,recommend,datetime,calc,weather,knowledge,identity,recommend,knowledge,social|یه چیز بامزه بگو بخندم. بعد یه سریال معرفی کن. ساعت چنده؟ ۱۴۴ تقسیم بر ۱۲ چند میشه؟ هوای شیراز چطوره؟ پایتخت اسپانیا کجاست؟ تو رباتی؟ یه کتاب هم بگو. شطرنج چیه؟ مرسی|۱۲;شیراز;مادرید;بازی
+dev|followup|weather|هوای تبریز چطوره؟ >> واسه فردا چی؟|تبریز
+dev|followup|knowledge|پایتخت روسیه کجاست؟ >> پولشون چیه؟|روبل
+dev|followup|knowledge|جمعیت ترکیه چقدره؟ >> آلمان چطور؟|۸۴
+dev|followup|recommend|یه فیلم معرفی کن >> یکی دیگه بگو|
+dev|followup|recommend|یه کتاب پیشنهاد بده >> دیدمش، یه چیز دیگه|
+dev|followup|chitchat|یه جوک بگو >> یکی دیگه|
+dev|followup|calc|۱۲ * ۵ چنده؟ >> ضربدر ۲ کن|۱۲۰
+dev|followup|calc|۱۰۰ + ۵۰ چند میشه؟ >> حالا تقسیم بر ۳|۵۰
+dev|followup|knowledge|لینوکس چیه؟ >> بیشتر توضیح بده|
+dev|followup|knowledge|پایتخت ژاپن کجاست؟ >> ممنون >> جمعیتش؟|۱۲۵
+dev|ambiguous||اون یکی چی؟|
+dev|ambiguous||همون که گفتم|
+dev|ambiguous||چنده؟|
+dev|ambiguous||بهترش کدومه|
+# ---------------------------------------------------------------- validation
+val|slang|datetime|ساعت دقیق رو میگی بهم؟|
+val|slang|datetime|امروز چه تاریخیه به شمسی|
+val|slang|weather|فردا مشهد بارونیه؟|مشهد
+val|slang|weather|الان لندن چند درجه‌س|لندن
+val|slang|recommend|واسه آخر هفته فیلم چی پیشنهاد میدی|
+val|slang|recommend|دنبال یه بازی موبایلی خوبم|
+val|slang|identity|با کی دارم حرف میزنم؟|
+val|slang|identity|چه کارایی از دستت برمیاد|
+val|slang|chitchat|بخندون منو|
+val|slang|chitchat|تو عاشقم میشی؟|
+val|slang|social|احوال شما؟|
+val|slang|social|مخلصم، فعلا|
+val|slang|emotion|دارم از استرس میمیرم|
+val|slang|emotion|امروز بهترین روز عمرمه|
+val|slang|calc|یک سوم ۹۰ چند میشه|۳۰
+val|slang|calc|۷ بار ۸ چند میشه|۵۶
+val|slang|knowledge|فتوسنتز یعنی چی|گیاهان
+val|slang|knowledge|برزیلیا به چه زبونی حرف میزنن|پرتغالی
+val|natural_multi|greeting,emotion,recommend|سلام، امروز بدجوری دلم گرفته، یه آهنگ خوب بگو|
+val|natural_multi|weather,weather,datetime|هوای تهران و مشهد چطوره؟ امروز چند شنبه‌ست؟|تهران;مشهد
+val|natural_multi|identity,identity|تو کی هستی و چیکار میتونی بکنی؟|
+val|natural_multi|calc,knowledge,recommend|۴۵۰ منهای ۱۷۰ چنده؟ ضمنا پایتخت عراق کجاست؟ یه بازی فکری هم معرفی کن|۲۸۰;بغداد
+val|natural_multi|knowledge,weather,chitchat,social|پول رایج چین چیه؟ هوای پکن چطوره؟ یه لطیفه هم تعریف کن دستت درد نکنه|یوان;پکن
+val|natural_multi|greeting,datetime,weather,knowledge,calc,recommend,chitchat,identity,social|سلام ساعت چنده هوای اصفهان چطوره پایتخت آلمان کجاست ۹*۹ چند میشه یه فیلم بگو یه جوک هم بگو تو کی هستی مرسی|اصفهان;برلین;۸۱
+val|followup|weather|هوای لندن چطوره؟ >> پاریس چی؟|پاریس
+val|followup|recommend|یه آهنگ پیشنهاد بده >> یه دونه دیگه|
+val|followup|calc|۸۱ تقسیم بر ۹ چنده؟ >> به علاوه ۱۱|۲۰
+val|followup|knowledge|واحد پول روسیه چیه؟ >> پایتختش کجاست؟|مسکو
+val|followup|knowledge|جمعیت ایران چقدره؟ >> عراق چی؟|۴۵
+val|ambiguous||منظورم اون نبود|
+val|ambiguous||کدومش؟|
+# ---------------------------------------------------------------- blind
+blind|slang|datetime|ببخشید ساعت الان چند هست؟|
+blind|slang|datetime|چندمیم امروز؟|
+blind|slang|datetime|امروز چه روزی از هفته‌ست|
+blind|slang|weather|رشت الان بارون میاد؟|رشت
+blind|slang|weather|هوای پاریس این روزا چجوریه|پاریس
+blind|slang|weather|فردا شیراز آفتابیه یا نه؟|شیراز
+blind|slang|recommend|امشب چی ببینم؟|
+blind|slang|recommend|کتاب خوب چی داری واسم|
+blind|slang|recommend|یه موزیک آروم میخوام واسه خواب|
+blind|slang|recommend|با رفیقام چی بازی کنیم|
+blind|slang|identity|میشه خودتو یه کم معرفی کنی|
+blind|slang|identity|تو هوش مصنوعی هستی؟|
+blind|slang|identity|سازنده‌ت کیه؟|
+blind|slang|identity|به چه دردی میخوری تو؟|
+blind|slang|chitchat|یه چی بگو شاد شم|
+blind|slang|chitchat|غذای مورد علاقه‌ت چیه|
+blind|slang|chitchat|خیلی خنگی به خدا|
+blind|slang|social|چطور مطوری رفیق|
+blind|slang|social|خیلی آقایی، مرسی|
+blind|slang|social|من دیگه برم، شبت خوش|
+blind|slang|emotion|اعصابم داغونه امروز|
+blind|slang|emotion|بالاخره گواهینامه‌مو گرفتم!|
+blind|slang|emotion|دلم واسه مامانم تنگ شده|
+blind|slang|calc|۱۵ درصد ۲۰۰ تومن چقدر میشه|۳۰
+blind|slang|calc|دو برابر ۳۷ چنده|۷۴
+blind|slang|calc|۶۰ رو تقسیم بر ۴ کنی چند میشه|۱۵
+blind|slang|knowledge|پایتخت چین اسمش چی بود|پکن
+blind|slang|knowledge|تو عراق چه پولی استفاده میشه|دینار
+blind|slang|knowledge|سیاهچاله چیه به زبون ساده|گرانش
+blind|slang|knowledge|ایتالیا چقدر جمعیت داره حدودا|۵۹
+blind|natural_multi|greeting,social,datetime|سلام داداش خوبی؟ ساعت چنده الان؟|
+blind|natural_multi|emotion,chitchat|حالم خوب نیست، یه جوک بگو بخندم|
+blind|natural_multi|knowledge,weather|پایتخت اسپانیا کجاست و الان هواش چطوره؟|مادرید
+blind|natural_multi|identity,datetime,recommend|تو کی هستی؟ امروز چندمه؟ یه کتاب خوب هم معرفی کن لطفا|
+blind|natural_multi|recommend,recommend,recommend|یه فیلم، یه کتاب و یه بازی پیشنهاد بده|
+blind|natural_multi|calc,calc,calc|۱۲+۸ چنده؟ ۵۰-۱۵ چند میشه؟ ۶*۷ رو هم حساب کن|۲۰;۳۵;۴۲
+blind|natural_multi|weather,knowledge,chitchat|بگو ببینم هوای تبریز چطوره بعدشم بگو جمعیت مصر چقدره آخرش هم یه جوک|تبریز;۱۱۰
+blind|natural_multi|greeting,knowledge,recommend,identity,social|سلام، میخواستم بدونم پایتخت فرانسه کجاست، یه سریال خوب هم میخوام، راستی اسمت چیه؟ ممنون|پاریس
+blind|natural_multi|knowledge,knowledge,knowledge,knowledge|جمعیت و پایتخت و واحد پول و زبان رسمی برزیل چیه؟|۲۱۵;برازیلیا;رئال;پرتغالی
+blind|natural_multi|datetime,weather,weather,calc,recommend,chitchat|ساعت چنده؟ هوای تهران چطوره؟ شیراز چی؟ ۲۵۰ تقسیم بر ۵ چنده؟ یه آهنگ شاد بگو. تو خوابت میبره؟|تهران;شیراز;۵۰
+blind|natural_multi|greeting,identity,knowledge,weather,datetime,calc,recommend,recommend,chitchat,knowledge,social|درود بر تو. اول بگو کی هستی، دوم پایتخت ژاپن کجاست، سوم هوای رشت چطوره، چهارم ساعت چنده، پنجم ۱۱*۱۱ چنده، ششم یه فیلم کمدی بگو، هفتم یه کتاب بگو، هشتم یه جوک تعریف کن، نهم پول ترکیه چیه. مرسی|توکیو;رشت;۱۲۱;لیر
+blind|natural_multi|knowledge,knowledge,weather,datetime,calc,recommend,identity,chitchat,knowledge,knowledge,recommend,weather,calc,datetime,social|پایتخت آلمان کجاست پول ژاپن چیه هوای مشهد چطوره ساعت چنده ۳۰*۳ چند میشه یه فیلم معرفی کن اسمت چیه یه جوک بگو لینوکس چیه جمعیت روسیه چقدره یه کتاب بگو هوای لندن چطوره جذر ۸۱ چنده امروز چندمه دمت گرم|برلین;ین;مشهد;۹۰;متن‌باز;۱۴۴;لندن;۹
+blind|followup|weather|هوای مشهد چطوره؟ >> فردا چطور؟|مشهد
+blind|followup|weather|پایتخت ایتالیا کجاست؟ >> هواش الان چطوره؟|رم
+blind|followup|knowledge|پایتخت مصر کجاست؟ >> زبونشون چیه؟|عربی
+blind|followup|knowledge|جمعیت فرانسه چقدره؟ >> اسپانیا؟|۴۸
+blind|followup|recommend|یه بازی معرفی کن >> یکی دیگه پیشنهاد بده|
+blind|followup|recommend|یه فیلم بگو >> اینو دیدم، یکی دیگه|
+blind|followup|chitchat|یه لطیفه بگو >> بازم بگو|
+blind|followup|calc|۲۰ * ۳ چند میشه؟ >> منهای ۱۵ کن|۴۵
+blind|followup|calc|۹۰ تقسیم بر ۲ چنده؟ >> دو برابرش کن|۹۰
+blind|followup|knowledge|پایتون چیه؟ >> یکم بیشتر بگو|
+blind|followup|knowledge|پایتخت چین کجاست؟ >> مرسی >> واحد پولش چی؟|یوان
+blind|ambiguous||اونو بگو دیگه|
+blind|ambiguous||چرا اینجوری شد؟|
+blind|ambiguous||این بهتره یا اون؟|

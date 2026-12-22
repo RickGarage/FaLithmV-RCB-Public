@@ -3,42 +3,96 @@
 import re
 import urllib.parse
 from falithmv.base import BaseAlgorithm, Result
-from falithmv.fa_text import tokens
+from falithmv.fa_text import L, tokens
+from falithmv.intent import model
 
-_KEY = re.compile(r"آب و هوا|\bهوای?\b|دمای?\b|\bباران|\bبرف\b|چند درجه")
-_NOISE = {"هوا", "هوای", "دما", "دمای", "آب", "و", "امروز", "الان", "اکنون", "فردا", "چطور", "است",
+_KEY = re.compile(r"هوا(?:یش|ش)?\b|آب ?و ?هوا|\bهوای?\b|دمای?\b|\bباران|\bبرف\b|چند درجه")
+_LOOKS = re.compile(r"(?:بارونی|بارانی|برفی|آفتابی|ابری|طوفانی|مه آلود|یخبندون)(?:ه| است| هست)?(?: |$)")
+_NOISE = {"آبوهوای", "آبوهوا", "هوا", "هوای", "دما", "دمای", "آب", "و", "امروز", "الان", "اکنون", "فردا", "چطور", "است",
           "چگونه", "چقدر", "چه", "چند", "درجه", "در", "توی", "تو", "شهر", "هست", "چیست", "آیا",
           "می‌آید", "میآید", "باران", "برف", "بارون", "خوب", "سرد", "گرم", "بود", "هم", "وضعیت", "برای"}
+# چیزی که حال هوا یا کارِ مربوط به آن را می‌گوید، نه یک جا
+_STATE = re.compile(r"(?:سرد|گرم|خنک|آفتابی|ابری|برفی|بارونی|بارانی|طوفانی|خوب|بد|عالی|لازم|چتر|کاپشن|کت|ژاکت|باد|بارندگی|آلوده|پیش ?بینی|گزارش|چک)(?:ه|ست|ه‌ست)?$|ن?می|[بن]\S{2,}م$")      # the last one: verbs like «بردارم»
+_PLACE = re.compile(rf"(?:هوای|دمای|(?<![{L}])(?:تو|توی|در|شهر))\s+(?P<c>[{L}]+(?:\s+[{L}]+)?)")
 WMO = {0: "آسمان صاف", 1: "تقریباً صاف", 2: "نیمه‌ابری", 3: "ابری", 45: "مه‌آلود", 48: "مه یخ‌زده",
        51: "نم‌نم باران", 53: "نم‌نم باران", 55: "نم‌نم باران", 61: "بارانی", 63: "بارانی",
        65: "باران شدید", 71: "برفی", 73: "برفی", 75: "برف شدید", 80: "رگبار", 81: "رگبار",
        82: "رگبار شدید", 95: "رعدوبرق", 96: "رعدوبرق و تگرگ", 99: "رعدوبرق و تگرگ"}
 
+CITIES = set("تهران شیراز قم کرج یزد اهواز ساری تبریز مشهد رشت اصفهان کیش برلین لندن پاریس توکیو دبی نیویورک استانبول رم مادرید مسکو پکن".split())
+
+_PAST = re.compile(r"(?:^| )(?:\S+ (?:بود|بودیم|بودم)|رفتم|رفتیم|گذشت|زدیم|کردیم|شد)(?: |$)")
+_UMBRELLA = re.compile(r"چتر|بارون (?:میاد|میباره|می ?گیره)|بارونیه|بارانی است|باران میبارد|باران می آید")
+
+
+def common_words():
+    """واژه‌های رایجِ فارسی که نام شهر نیستند (واژگانِ مدلِ نیت منهای شهرهایی که در آن آمده‌اند)."""
+    return model().vocabulary - CITIES
+
 
 class Weather(BaseAlgorithm):
     number = 4
     name = "weather"
+    intent = "weather"
+    slow = True
     description = "آب‌وهوای شهرها"
     priority = 12
 
     def match(self, ctx):
-        return 0.88 if _KEY.search(ctx.flat) else 0.0
+        told = ctx.kind == "statement" and _PAST.search(ctx.plain)     # «دیروز هوا خوب بود رفتیم بیرون» چیزی نمی‌پرسد
+        if ctx.kind != "statement" and _LOOKS.search(ctx.plain):
+            return 0.88
+        return 0.88 if _KEY.search(ctx.flat) and not told else 0.0
 
-    def _city(self, ctx):
-        words = [t for t in tokens(ctx.formal) if t not in _NOISE and t.replace("\u200c", "") not in _NOISE]
-        return " ".join(words[:2]) or None
+    def accepts(self, ctx):
+        return ctx.kind != "statement" or bool(_KEY.search(ctx.flat))
+
+    @staticmethod
+    def _city(ctx):
+        """(شهر، آیا کاربر جایی را صریح گفته). «فردا چتر ببرم؟» شهری ندارد، پس نباید «چتر ببرم» را شهر بگیریم."""
+        m = _PLACE.search(ctx.flat)
+        named = m and [t for t in tokens(m.group("c")) if t not in _NOISE and not _STATE.match(t)]
+        if named:
+            return " ".join(named[:2]), True
+        words = [t for t in (x.replace("\u200c", "") for x in tokens(ctx.formal))
+                 if t not in _NOISE and not _STATE.match(t) and t not in common_words()]
+        return (" ".join(words[:2]) or None), False
 
     def run(self, ctx):
-        city = self._city(ctx)
+        city, explicit = self._city(ctx)
+        before = ctx.extra["focus"]
+        ctx.extra["when"] = "فردا" if "فردا" in ctx.formal else ""
+        if city is None and before.kind == "weather" and before.city:   # «چتر ببرم؟» بعد از هوای شیراز، درباره‌ی شیراز است
+            city = before.city
+            if not re.search(r"امروز|الان|اکنون|امشب", ctx.formal):
+                ctx.extra["when"] = ctx.extra["when"] or before.when
+        if city is None and ctx.chat:
+            city = ctx.chat.memory.get("city")       # شهری که خودِ کاربر در همین گفتگو گفته
         assumed = city is None
         city = city or "تهران"
         ctx.step(f"شهر: {city}")
-        geo = self.web.get_json("https://geocoding-api.open-meteo.com/v1/search?" +
-                                urllib.parse.urlencode({"name": city, "count": 1, "language": "fa", "format": "json"}))
+        if not self.cfg.web_enabled:
+            return Result(ctx.say("weather_down", "جستجوی آنلاین خاموش است."), 0.0, "no_answer")
+        try:
+            return self._forecast(ctx, city, assumed, explicit)
+        except (OSError, ValueError, KeyError) as e:
+            ctx.step(f"هواشناسی در دسترس نیست: {type(e).__name__}")
+            return Result(ctx.say("weather_down", "الان به سرویس هواشناسی دسترسی ندارم."), 0.0, "error")
+
+    def _geocode(self, city):
+        return self.web.get_json("https://geocoding-api.open-meteo.com/v1/search?" +
+                                 urllib.parse.urlencode({"name": city, "count": 1, "language": "fa", "format": "json"}))
+
+    def _forecast(self, ctx, city, assumed, explicit):
+        geo = self._geocode(city)
+        if not geo.get("results") and " " in city:             # «شیراز خوبه» -> «شیراز»
+            geo = self._geocode(city.split()[0])
+        if not geo.get("results") and not explicit and not _KEY.search(ctx.flat):
+            geo, assumed = self._geocode("تهران"), True          # واژه‌ی ناشناس شهر نبود
         if not geo.get("results"):
-            return Result(f"شهری به نام «{city}» پیدا نکردم.", 0.2, "no_answer")
+            return Result(ctx.say("no_city", f"شهری به نام «{city}» پیدا نکردم.", c=city), 0.2, "no_answer")
         g = geo["results"][0]
-        tomorrow = "فردا" in ctx.formal
+        tomorrow = bool(ctx.extra["when"])
         q = {"latitude": g["latitude"], "longitude": g["longitude"], "timezone": "auto",
              "current": "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code",
              "daily": "temperature_2m_max,temperature_2m_min,weather_code", "forecast_days": 2}
@@ -48,14 +102,20 @@ class Weather(BaseAlgorithm):
         src = [{"title": "Open-Meteo", "url": "https://open-meteo.com", "domain": "open-meteo.com"}]
         if tomorrow:
             dl = d["daily"]
-            txt = (f"فردا در {name} هوا {WMO.get(dl['weather_code'][1], 'متغیر')} است؛ "
+            txt = ctx.say("weather_tomorrow", c=name, d=WMO.get(dl["weather_code"][1], "متغیر"),
+                          lo=round(dl["temperature_2m_min"][1]), hi=round(dl["temperature_2m_max"][1]), default=f"فردا در {name} هوا {WMO.get(dl['weather_code'][1], 'متغیر')} است؛ "
                    f"کمینه‌ی دما {round(dl['temperature_2m_min'][1])} و بیشینه {round(dl['temperature_2m_max'][1])} "
                    f"درجه‌ی سانتی‌گراد.")
         else:
             c = d["current"]
-            txt = (f"هوای {name} اکنون {WMO.get(c['weather_code'], 'متغیر')} و دما "
+            txt = ctx.say("weather_now", c=name, d=WMO.get(c["weather_code"], "متغیر"), t=round(c["temperature_2m"]),
+                          f=round(c["apparent_temperature"]), h=round(c["relative_humidity_2m"]),
+                          b=round(c["wind_speed_10m"]), default=f"هوای {name} اکنون {WMO.get(c['weather_code'], 'متغیر')} و دما "
                    f"{round(c['temperature_2m'])} درجه‌ی سانتی‌گراد است (احساس‌شده {round(c['apparent_temperature'])}). "
                    f"رطوبت {round(c['relative_humidity_2m'])}٪ و سرعت باد {round(c['wind_speed_10m'])} کیلومتر بر ساعت.")
+        code = d["daily"]["weather_code"][int(tomorrow)] if d.get("daily") else d["current"]["weather_code"]
+        if _UMBRELLA.search(ctx.plain):
+            txt = ctx.say("umbrella_yes" if code >= 51 else "umbrella_no", "چتر لازم است." if code >= 51 else "چتر لازم نیست.") + " " + txt
         if assumed:
-            txt += " (شهری نگفتید؛ تهران را در نظر گرفتم.)"
-        return Result(txt, 0.95, sources=src, data={"city": name, "lat": g["latitude"], "lon": g["longitude"]})
+            txt += " " + ctx.say("weather_assumed", "(شهری نگفتید؛ تهران را در نظر گرفتم.)")
+        return Result(txt, 0.95, sources=src, data={"city": name, "focus": {"subject": name, "city": name, "kind": "weather", "source": "open-meteo.com", "relation": "", "value": "", "when": ctx.extra["when"]}, "lat": g["latitude"], "lon": g["longitude"]})

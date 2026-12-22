@@ -2,17 +2,21 @@
 """Algorithm(2): سلام تنها، احوال‌پرسی، تشکر، خداحافظی"""
 import re
 from falithmv.base import BaseAlgorithm, Result
+from falithmv.fa_text import flat, greeting_reply
 
-_HOW = re.compile(r"^(?:خوبی|خوبین|خوبید|چطوری|چطورید|احوالت|چه\s*خبر|تو\s*چطوری"
+_HOW = re.compile(r"^(?:خوبی|خوبین|خوبید|چطوری|چطورید|احوالت|چه\s*خبر|چخبر|سلامتی|خسته نباشی|چه کار(?:ا|ها)? میکنی|چهکار(?:ا|ها)? میکنی|چیکار(?:ا|ها)? میکنی|تو\s*چطوری"
                   r"|حالت\s*(?:چطور|خوب)\w*|حال\s*(?:و\s*احوال|تو|شما|تون|کارت|من)\b)")
 _THANKS = re.compile(r"^(?:خیلی\s*)?(?:ممنون|مرسی|سپاس|تشکر|دمت\s*گرم|مچکر|دستت\s*درد\s*نکنه)")
-_BYE = re.compile(r"^(?:خداحافظ|خدانگهدار|بای|فعلا|بدرود|خدافظ)")
+_BYE = re.compile(r"^(?:خداحافظ|خدانگهدار|بای|فعلا|بدرود|خدافظ|شبت? ?بخیر|شب خوش)")
+_NEWS = re.compile(r"^(?:چه\s*خبر|چخبر|سلامتی|چه ?کار|چیکار)")
+_NIGHT = re.compile(r"^شب")
 _PUNCT = re.compile(r"[؟?!.،,؛;…]+")
 
 
 class Social(BaseAlgorithm):
     number = 2
     name = "social"
+    intent = "social"
     description = "سلام، احوال‌پرسی، تشکر، خداحافظی"
     priority = 20
 
@@ -22,18 +26,33 @@ class Social(BaseAlgorithm):
         t = _PUNCT.sub(" ", ctx.flat).strip()
         return 0.9 if (_HOW.search(t) or _THANKS.search(t) or _BYE.search(t)) else 0.0
 
+    def accepts(self, ctx):
+        return True
+
+    def _what(self, ctx, t):
+        """thanks | bye | night | greet | news | how"""
+        for what, rx in (("thanks", _THANKS), ("bye", _BYE), ("news", _NEWS), ("how", _HOW)):
+            if rx.search(t):
+                return "night" if what == "bye" and _NIGHT.search(t) else what
+        return ctx.facet("social")
+
     def run(self, ctx):
+        name = ctx.chat.first_name() if ctx.chat else None
         if ctx.greeting_only:
             g = ctx.greeting or ""
-            from falithmv.fa_text import greeting_reply, flat
             base = greeting_reply(g)
             if flat(g).startswith("شب"):
-                return Result(base, data={"greeting_included": True})
-            return Result(f"{base} من FaLithmV هستم؛ چه کمکی از من برمی‌آید؟",
+                return Result(ctx.say("good_night", base, name=name), data={"greeting_included": True})
+            return Result(ctx.say("greet", f"{base} من FaLithmV هستم؛ چه کمکی از من برمی‌آید؟", name=name),
                           data={"greeting_included": True})
         t = _PUNCT.sub(" ", ctx.flat).strip()
-        if _THANKS.search(t):
-            return Result("خواهش می‌کنم!", data={"optional": True})
-        if _BYE.search(t):
-            return Result("خدانگهدار! موفق باشید.", data={"optional": True})
-        return Result("ممنونم، خوبم! شما چطورید؟ هر چه می‌خواهید بپرسید.")
+        what = self._what(ctx, t)
+        if what == "greet":
+            return Result(ctx.say("greet", greeting_reply(ctx.plain), name=name), data={"greeting_included": True, "key": "greet"})
+        if what == "thanks":
+            return Result(ctx.say("thanks", "خواهش می‌کنم!", name=name), data={"optional": True, "key": "thanks"})
+        if what in ("bye", "night"):
+            return Result(ctx.say("good_night" if what == "night" else "bye", "خدانگهدار! موفق باشید.", name=name),
+                          data={"optional": not ctx.chat, "key": "bye"})
+        key = "whats_up" if what == "news" else "how_are_you"
+        return Result(ctx.say(key, "ممنونم، خوبم! شما چطورید؟ هر چه می‌خواهید بپرسید.", name=name))

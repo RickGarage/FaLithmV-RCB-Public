@@ -10,6 +10,8 @@ _PAT = re.compile(r"^(?:(?:درباره(?: ی)?|در مورد)\s+(?P<a>.+?)\s+(?
 class Learner(BaseAlgorithm):
     number = 8
     name = "learner"
+    intent = "learn"
+    slow = True
     description = "مطالعه‌ی یک موضوع و ذخیره‌ی دانسته‌ها"
     priority = 18
 
@@ -25,8 +27,8 @@ class Learner(BaseAlgorithm):
         self.researcher.gather(ctx, topic)
         stats = self.db.stats()
         if ctx.pages_read == 0:
-            return Result(f"نتوانستم درباره‌ی «{topic}» صفحه‌ای بخوانم (اینترنت یا موتور جستجو در دسترس نبود).",
+            return Result(ctx.say("learn_failed", f"نتوانستم درباره‌ی «{topic}» صفحه‌ای بخوانم (اینترنت یا موتور جستجو در دسترس نبود).", s=topic),
                           0.1, "no_answer", data={"web_errors": list(getattr(self.web, "errors", []))[-5:]})
-        return Result(f"درباره‌ی «{topic}» {ctx.pages_read} صفحه خواندم و {ctx.saved} تکه‌ی تازه ذخیره کردم "
-                      f"(روی هم {stats['chunks']} تکه در حافظه دارم).",
+        return Result(ctx.say("learned", s=topic, p=ctx.pages_read, k=ctx.saved, default=f"درباره‌ی «{topic}» {ctx.pages_read} صفحه خواندم و {ctx.saved} تکه‌ی تازه ذخیره کردم "
+                      f"(روی هم {stats['chunks']} تکه در حافظه دارم)."),
                       data={"topic": topic, "pages": ctx.pages_read, "saved": ctx.saved})

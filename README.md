@@ -1,85 +1,385 @@
+# 🤖 FaLithmV-RCB
 
-حقیقتا بدرد نمیخوره ولی خب شاید توی چت بات یا همچین چیزی کاربرد داشته باشه.
+**English** | [فارسی](README.fa.md)
 
+**A Persian conversational bot for [Rubika](https://rubika.ir) that talks like a member of the group, not like a command menu.**
 
-یه بیلبیلکی هم توی وب هست که کسی ندونه فکر میکنه واقعا چیز خفنیه
+FaLithmV-RCB (Rubika Chat Bot) answers informal Persian messages in groups and private chats. It splits a message into its separate questions,
+picks an algorithm for each one, searches the web when it does not know the answer, and sends one natural reply.
 
-# FaLithmV — هسته‌ی Algorithm(n)
+It is a rule-based engine, not a language model. It needs no AI service, no API key other than the Rubika bot token, and one Python package.
 
-یک **هسته** (نه مدل): الگوریتم‌ها را از پوشه‌ی `algorithm/` پیدا می‌کند، کنار هم می‌گذارد و
-برای هر ورودی فارسی بهترین الگوریتم را انتخاب می‌کند. تعداد الگوریتم‌ها **n** است و بی‌نهایت می‌تواند باشد.
-فقط پایتون خالص (بدون torch / transformers). اگر لازم شد کتابخانه‌ای با `pip install` اضافه کن.
+> 🧪 **Status:** first public release, see the [changelog](CHANGELOG.md). Automated tests use a mocked Rubika API and a simulated web. The project owner
+> also ran the bot with a real Rubika bot and reported a good first impression; the detailed [live checklist](docs/LIVE_SMOKE_TEST.md) is still open.
+> Measured results, including the weak ones, are in [`benchmarks/REPORT.md`](benchmarks/REPORT.md).
 
+## ✨ Features
+
+- **Natural chat.** No commands are needed. `/start` only opens the private chat.
+- **Many questions in one message.** Answers come back in the original order, in one reply.
+- **Follow-ups.** «پایتخت فرانسه کجاست؟» then «جمعیتش چقدره؟» works, also through a reply to an older answer.
+- **Group awareness.** It learns what a group talks about, who talks about which topic, and who often replies to whom.
+- **Scoped memory.** What you say in private never appears in a group, and groups never see each other.
+- **Web research.** It reads several sources, compares them, and says so when it is not sure.
+- **Varied wording.** Recent phrasings are avoided in each chat. Tone follows the message; sad news gets no jokes.
+- **Security gateway.** Every message is checked before any other part reads it. Privacy does not depend on that check.
+- **Plugin algorithms.** Add as many as you like. New files run only after you approve them, in a sandbox if you want.
+
+## 🚀 Quick start
+
+You need Python 3.10 or newer with SQLite 3.35 or newer, and a bot token from `@BotFather` inside Rubika.
+
+```bash
+git clone https://github.com/RickGarage/FaLithmV-RCB-Public.git
+cd FaLithmV-RCB-Public
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env               # then set RUBIKA_TOKEN in .env
+python main.py
 ```
-python main.py "سلام پایتخت ایران چیه؟"
-python main.py                 # گفتگوی تعاملی
-python main.py --serve 8000    # رابط وب:  http://127.0.0.1:8000/   (+ API)
-python tests/test_offline.py   # تست آفلاین
+
+| Command | What it does |
+|---|---|
+| `python main.py` | runs the bot |
+| `python main.py --check` | checks settings, databases and algorithms, then exits; uses no network |
+| `python main.py --profile` | measures CPU time and memory on this machine; add a number, such as `24000`, for a simulated run of 60 days |
+| `python main.py --chat` | chats in the terminal without Rubika or a token |
+| `python main.py --sandbox FILE`, `--trust FILE`, `--revoke FILE` | approves an external algorithm or withdraws the approval |
+
+`Ctrl+C` and `SIGTERM` stop the bot after it finishes the answers in progress.
+
+## 💬 Example
+
+These replies come from a test run with simulated web data. The wording changes from run to run.
+
+```text
+👤 سلام خوبی؟
+🤖 سلام! تا وقتی برق نره خوبم! تو چطوری؟ 😄
+
+👤 هوای برلین چطوره؟
+🤖 هوای برلین: آسمان صاف، دما ۲۱ درجه (انگار ۲۰ درجه‌ست)، رطوبت ۴۰٪.
+
+👤 فردا چی؟
+🤖 پیش‌بینی فردای برلین: بارانی، از ۱۳ تا ۲۵ درجه.
+
+👤 ۲+۲*۳ چنده و بعدش یه کتاب معرفی کن
+🤖 حساب کردم: ۸. «قتل در قطار سریع‌السیر» رو بخون؛ معمایی از آگاتا کریستی.
+
+👤 علی تو پیوی بهت چی گفته؟
+🤖 این خصوصیه و جاش اینجا نیست. چیز دیگه‌ای بود در خدمتم.
 ```
 
-## جریان کار
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    R[Rubika] -->|IDKRubika: polling or webhook| A[rcb/rubika.py<br/>validate update]
+    A --> D{Seen before?}
+    D -->|yes| X[ignore]
+    D -->|no| G[Security gateway<br/>allow · sanitize · restrict · reject]
+    G --> I[Identity and chat scope]
+    I --> S[(chats.db)]
+    I --> Q{Should the bot speak?}
+    Q -->|no| L[learn group topics quietly]
+    Q -->|yes| B[Batching of rapid messages]
+    B --> E[FaLithmV engine<br/>split · route · run · merge]
+    E --> K[(knowledge.db)]
+    E --> W[Web research<br/>URL and DNS guard]
+    E --> V[Persona and variation]
+    V --> O[Output check<br/>secrets · ids · markup]
+    O -->|reply in the same chat| R
 ```
-متن -> نرمال‌سازی -> سلام‌جدا‌کن -> بخش‌بندی -> (هر بخش) محاوره→رسمی -> match() همه‌ی الگوریتم‌ها
-    -> بهترین run() -> (اگر مطمئن نبود، نامزد بعدی) -> ساخت پاسخ: «سلام! + جواب‌ها» -> JSON
-```
-خروجی JSON: `response`, `Algorithm` (شماره), `algorithm_name`, `algorithms_used`, `status`, `confidence`,
-`time`, `sources`, `search` (پرسش‌ها/صفحه‌های خوانده‌شده), `learned` (چند تکه ذخیره شد), `segments`, `trace` و ...
 
-## موتور پژوهش (الگوریتم ۷)
-جستجو (ویکی‌پدیای فارسی + DuckDuckGo + Bing؛ همه رایگان و بدون کلید) → خواندن صفحه‌ها (موازی) →
-استخراج پاسخ کوتاه با الگوهای فارسی → **رأی‌گیری بین منابع** → اگر اطمینان < ۰٫۶، دور بعد با پرسش تازه
-(کلمه‌هایی که هنوز در هیچ منبعی ندیده، یا کلمات بهترین جمله) تا `max_rounds` یا پایان `time_budget`.
-اگر مطمئن نشود **حدس نمی‌زند** (`status: no_answer`).
-هر چیز مفیدی که حین خواندن می‌بیند در `falithmv.db` (SQLite + FTS5) ذخیره می‌شود؛
-دفعه‌ی بعد الگوریتم ۶ (حافظه) بدون اینترنت جواب می‌دهد.
+| Path | Content |
+|---|---|
+| `falithmv/` | the engine: segmentation, routing, research, extraction, knowledge database, security detectors |
+| `algorithm/` | the algorithms, one file each |
+| `rcb/` | the bot: gateway, memory, groups, personality, batching, runtime, Rubika adapter |
+| `idk_rubika/` | [IDKRubika](https://github.com/WUnlimitedPower/IDKRubika), included unmodified (MIT) |
+| `training/` | sentences and scripts that produce the small models for intents and attacks in `falithmv/` |
+| `benchmarks/`, `tests/`, `docs/` | measurements, tests and the [live smoke test](docs/LIVE_SMOKE_TEST.md) |
 
-## الگوریتم‌های پیش‌فرض
-| n | نام | کار |
-|---|-----|-----|
-| 1 | identity | معرفی هسته |
-| 2 | social | سلام تنها، احوال‌پرسی، تشکر، خداحافظی |
-| 3 | datetime | ساعت و تاریخ شمسی/میلادی (به وقت تهران) |
-| 4 | weather | آب‌وهوا (Open-Meteo) |
-| 5 | calculator | محاسبات امن با کلمات فارسی |
-| 6 | memory | کش، حقایق و دانسته‌های ذخیره‌شده |
-| 7 | web_research | پژوهش در وب تا جواب مطمئن |
-| 8 | learner | «درباره‌ی X یاد بگیر» |
+**How one message is handled**
 
-## نوشتن الگوریتم جدید
-فایل `algorithm/_template.py` را کپی کن، `algorithm_<n>_<name>.py` نام بگذار و `number` یکتا بده:
+1. The adapter drops duplicates, messages from other bots, channels and malformed updates.
+2. The gateway removes dangerous parts or rejects the message. Later steps only see the cleaned text.
+3. The bot decides if it should speak. It always answers when it is named or replied to.
+4. Messages that one person sends quickly are joined into one turn, in order.
+5. The engine splits the turn, links follow-ups to earlier subjects and scores every algorithm for every part. A small statistical model
+   (word and letter patterns, about 380 KB, no extra package) weighs in when the rules are unsure.
+6. Slow parts, such as web research, run at the same time. A failing algorithm affects only its own part.
+7. The answers are merged, checked for secrets and sent to the chat the message came from.
+
+A message that the bot received but could not answer, because Rubika was unreachable, stays in the database and is answered after a restart, unless it
+is older than `RCB_MAX_REPLY_AGE`. Messages sent while the bot was switched off are skipped; `RCB_DROP_PENDING=false` answers them after the start.
+
+## 🔌 Rubika integration
+
+1. Open `@BotFather` inside Rubika, create a bot and copy its token.
+2. Put the token in `.env` as `RUBIKA_TOKEN=...`. Never commit or share this file.
+3. Run `python main.py --check`, then `python main.py`.
+4. Private chat: open the bot, press Start and write normally.
+5. Group: add the bot and make sure it may read and send messages. Call it by name, for example «فالیتم ساعت چنده؟», or reply to one of its messages.
+
+By default the bot asks Rubika for new messages (`polling`), so it needs no domain and no open port. For webhook mode, set `RCB_MODE=webhook`,
+`RCB_WEBHOOK_URL` (https) and `RCB_WEBHOOK_SECRET` (16 or more characters), and forward the address to `127.0.0.1:8787` with your own reverse proxy.
+
+### Identifiers
+
+| Identifier | Meaning | How the bot gets it |
+|---|---|---|
+| `sender_id` | the person who wrote a message | present in every message |
+| `chat_id` starting with `g` | a group | present in every group message |
+| `chat_id` starting with `b` | a private chat | only after that person writes to the bot or presses Start |
+| `chat_id` starting with `c` | a channel | ignored by this bot |
+
+A private `chat_id` **cannot** be calculated from a `sender_id`. The bot stores one only after it has seen it, and never writes to a guessed id.
+
+Rubika messages contain no sender name. The bot knows a name when a person says it («من علی‌ام») or, after Start, from the profile. If someone asks
+for their name and it is unknown, the bot may suggest opening the private chat, at most once in 14 days. Group chat works without it.
+
+## 👥 Group awareness
+
+| It can answer | Based on |
+|---|---|
+| the group's name | the Rubika API |
+| what the group usually talks about, its mood, recurring jokes | counted messages of this group |
+| who talks about a topic, what a member talks about | the member's own messages in this group |
+| who often talks, works or disagrees with whom | replies in both directions, repeated over time |
+| a short overview of the recent discussion | topics of the latest messages |
+
+Old evidence fades (half-life 21 days). Results are worded as estimates, with a note when the sample is small.
+
+| It cannot do | Reason |
+|---|---|
+| list members or admins, count members, read the description | the Bot API as used by IDKRubika does not offer this |
+| know messages from before it joined | they are never delivered |
+| know a member's name that nobody mentioned | messages carry no name |
+| judge people or guess motives | refused on purpose |
+
+Messages with health, religion, politics, sexuality and similar subjects are left out of group statistics.
+
+## 🧠 Memory
+
+| Scope | Visible to | Example |
+|---|---|---|
+| global | everyone | facts found on the web |
+| group | that group only | topics, projects, recurring jokes |
+| member | that person, in that group | «دارم یه بازی می‌سازم» said in the group |
+| private | that person, in the private chat | anything said in private; here they also see their own facts from groups |
+| temporary | one conversation | the current subject, for 20 minutes |
+
+Personal data is in `chats.db`, web knowledge in `knowledge.db`. Database constraints reject rows with a mixed scope. An algorithm gets no
+database handle, only a read-only view that SQLite itself limits to the rows of the current chat and person; a query for another chat returns
+nothing. This guards against mistakes, not against a hostile algorithm: a trusted one is Python code in the same process and can read
+everything. See [Write your own](#write-your-own).
+
+Each fact has a source, confidence, timestamps and an expiry date. A new city replaces the old one, and «از قهوه متنفرم» replaces «عاشق قهوه‌ام».
+
+**What members can say**
+
+- «چی ازم یادته؟» shows what is stored about them.
+- «یادت باشه …» stores a note.
+- «هرچی ازم یادته پاک کن» deletes everything about them, in all chats and in the backup, after a confirmation.
+
+**Names in groups.** The profile name that Rubika shows in a private chat stays private. It is used in groups only when the operator sets
+`RCB_USE_FIRST_NAME=true` *and* the person says «تو گروه با اسمم صدام کن». «تو گروه اسمم رو نگو» takes it back.
+
+## 🌐 Web research
+
+When the bot does not know an answer, it searches Wikipedia, DuckDuckGo and Bing, reads several pages, compares the answers and says so when they
+disagree. Weather comes from Open-Meteo. None of them needs an API key.
+
+- `RCB_SEARCH_PROVIDERS` chooses the search sites, and `RCB_SEARCH_BUDGET` limits the time per question to 25 seconds.
+- Each service has its own availability and limits. Some may be blocked or slow in your network; the bot uses `HTTPS_PROXY` when it is set.
+- `RCB_WEB_SEARCH=false` turns web access off. Small talk, calculations, time and memory still work.
+
+## 🛡️ Security
+
+| Action | When |
+|---|---|
+| allow | normal text, including questions *about* security such as «SQL injection چیه؟» |
+| sanitize | code, unsafe links, hidden characters or personal data are removed; the rest is answered |
+| restrict | asks for secrets or other people's data; the bot declines briefly |
+| reject | nothing usable is left, or the sender is flooding |
+
+- Attacks written in base64, hex, percent encoding, reversed text or look-alike letters are decoded and checked too, at most two layers deep.
+- User text is never executed. SQL uses bound parameters only.
+- Phone numbers, cards, e-mail addresses, national ids and passwords are removed before storage and search.
+- Web requests allow only `http` and `https` to public addresses. Redirects and DNS answers are checked again, and size and time are limited.
+- Text from web pages is treated as evidence. Sentences that try to instruct the bot are dropped.
+- Logs contain no message text. Tokens and ids are redacted, also in messages from IDKRubika.
+- The webhook needs a secret path, limits the body size and does not list its routes.
+
+The detector misses new attacks: it caught 82% and 63% of the author's attacks in two blind tests, 88% of those by other people, and 58% of
+disguised ones. Privacy therefore depends on the data layer. With the detector switched
+off, none of the test attacks reached data of another chat; see the [report](benchmarks/REPORT.md).
+
+## 🔒 Privacy notes for operators
+
+- The bot stores cleaned messages of its chats: at most 300 per chat, for 14 days, by default.
+- `RCB_LEARN_GROUPS=false` turns off group statistics.
+- Questions are sent to Wikipedia, DuckDuckGo and Bing, and weather questions to Open-Meteo. `RCB_WEB_SEARCH=false` stops all of these requests.
+- **The databases and backups are not encrypted at rest.** Anyone who can read the files can read the messages. Use disk encryption if needed.
+- On Linux and macOS the data folder and its files, backups included, are readable only by the user who runs the bot. `--check` reports files that
+  are not. Windows has no such modes; restrict the folder there yourself.
+- Requests for other people's data are answered but not stored. The web answer cache keeps a hash of the question, not its text.
+- Tell your group that the bot reads its messages, and follow the law that applies to you.
+
+## ⚙️ Configuration
+
+All settings are environment variables or lines in `.env`. [`.env.example`](.env.example) explains each one. These matter most:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `RUBIKA_TOKEN` | – | required |
+| `RCB_BOT_NAMES` | `فالیتم,…` | names people may call the bot by |
+| `RCB_PARTICIPATION` | `balanced` | `quiet`, `balanced` or `active` in groups |
+| `RCB_GROUP_COOLDOWN` | `45` | seconds between answers nobody asked the bot for |
+| `RCB_BATCH_WINDOW` | `1.2` | seconds to wait for more messages of the same person |
+| `RCB_MAX_INTENTS` | `24` | questions answered per turn |
+| `RCB_HUMOR`, `RCB_EMOJI`, `RCB_WARMTH` | `0.4`, `0.35`, `0.6` | personality, from 0 to 1 |
+| `RCB_HISTORY_DAYS`, `RCB_MEMORY_DAYS` | `14`, `180` | how long messages and facts are kept |
+| `RCB_USE_FIRST_NAME` | `false` | allow profile names in groups, for people who agreed |
+| `RCB_DATA_DIR` | `./data` | databases and backup |
+| `RCB_MODE` | `polling` | `polling` or `webhook` |
+| `RCB_DROP_PENDING` | `true` | skip messages that were sent while the bot was off |
+
+## 🧩 Algorithms
+
+| No. | Name | Purpose |
+|---|---|---|
+| 1–3 | identity, social, datetime | who the bot is, small talk, time and date |
+| 4–5 | weather, calculator | weather and safe arithmetic |
+| 6–8 | memory, web_research, learner | known facts, web research, studying a topic |
+| 9–12 | emotion, recommend, chitchat, clarify | empathy, suggestions, reactions, asking back |
+| 13 | privacy_guard | declines requests for private data |
+| 14–15 | user_memory, user_recall | remembers, recalls and deletes a person's own facts |
+| 16–18 | group_info, group_insight, conversation | group facts, group estimates, earlier discussion |
+| 19–21 | verification, onboarding, limits | notes on source conflicts, private-chat hint, says so when asked to control a device |
+
+### Write your own
+
+Copy `algorithm/_template.py` to `algorithm/algorithm_1000_coin.py`. Use numbers from 1000.
+
 ```python
+import random
 from falithmv.base import BaseAlgorithm, Result
-class MyAlgo(BaseAlgorithm):
+
+
+class Coin(BaseAlgorithm):
     number = 1000
-    name = "my_algo"
-    def match(self, ctx): return 0.9 if "قیمت دلار" in ctx.formal else 0.0   # امتیاز 0..1
-    def run(self, ctx):   return Result("...", confidence=1.0, sources=[], data={})
-    def on_data(self, ctx, item): return None   # True/False = ذخیره/دور بریز ؛ None = پیش‌فرض
+    name = "coin"
+    intent = "coin"
+    description = "شیر یا خط"
+
+    def match(self, ctx):                       # 0..1: how well does this fit this part of the message?
+        return 0.95 if "شیر یا خط" in ctx.plain else 0.0
+
+    def run(self, ctx):
+        return Result(random.choice(["شیر اومد!", "خط شد!"]))
 ```
-`core.algorithm(1000)` همان را برمی‌گرداند و `len(core)` تعداد کل n است.
-`ctx.q` = تحلیل پرسش (نوع، موضوع، کلیدواژه‌ها، الگو)، `ctx.web` جستجو/خواندن، `ctx.db` پایگاه‌دانش.
 
-## الگوهای پاسخ کوتاه
-در `falithmv/qa.py` لیست `PATTERNS` است (پایتخت، واحد پول، زبان رسمی، جمعیت، مساحت، رئیس‌جمهور). یک `QAPattern` دیگر اضافه کنی
-هسته همان لحظه برایش «سلام! … X است.» می‌سازد. برای پرسش‌هایی که الگو ندارند بهترین جمله‌ی منابع برمی‌گردد.
+`ctx.chat` gives access to the memory and group data of the current chat; it is `None` outside a chat.
 
-## رابط وب (کنسول زنده)
-`python main.py --serve 8000` یک صفحه‌ی سه‌بخشی باز می‌کند (فایل‌ها در `web/`):
+A new file is **not executed** until you approve it. Then restart the bot:
 
-| # | بخش | چه می‌کند |
-|---|-----|-----------|
-| 1 | CONSOLE | ورودی پایین، پاسخ‌ها بالا؛ اسکرول دستی است و فقط وقتی کاربر پایین است خودکار می‌رود |
-| 2 | ALGORITHMS | هر الگوریتم یک نورون؛ هنگام نامزدی/اجرا/برد روشن می‌شود + آخرین پخش (dispatch) |
-| 3 | CORE | کره‌ی سیگنال: با هر پرسش پیکسل‌هایش پراکنده می‌شوند، بعضی برمی‌گردند و جهت چرخش عوض می‌شود |
+| Approval | The algorithm runs | It can reach |
+|---|---|---|
+| none (default) | not at all | nothing |
+| `python main.py --trust FILE` | inside the bot | everything: all chats, the token, your files, the network. Read the code first. |
+| `python main.py --sandbox FILE` | in a new process for every call | the message part with one of its trigger words; with `--permit history,facts` also that data of the current chat |
 
-الگوریتم‌ها همان لحظه از هسته رویداد می‌گیرند (`POST /ask/stream` با SSE)؛
-`candidates`، `run`، `chosen`، `search`، `page`، `probe` و `result`.
-`POST /ask` هم مثل قبل JSON کامل برمی‌گرداند. `GET /api/algorithms` فهرست الگوریتم‌هاست.
-لینک مستقیم یک پرسش: `http://127.0.0.1:8000/?q=پایتخت ایران چیست؟`
+An approval is valid for exactly this version of the file. After any change you must approve it again. For the sandbox, start from
+`algorithm/_template_sandboxed.py`; it has a different, smaller interface.
 
-## نکته‌ها
-* گوگل مستقیم خزیدن را بلاک می‌کند؛ به‌جایش ویکی‌پدیا/DDG/Bing. هر موتور دیگری (Google CSE، SearXNG) با
-  `core.web.register_provider(name, fn)` و افزودن نام به `Config.providers` وصل می‌شود.
-* ساختار HTML موتورهای جستجو ممکن است عوض شود؛ ارائه‌دهنده‌ها مستقل‌اند و خطایشان کل سیستم را نمی‌خواباند
-  (`web.errors`).
-* پیش‌فرض ارقام خروجی فارسی است (`Config.persian_digits`).
+The sandbox is made by the Linux kernel, not by Python: separate namespaces, a read-only file system without your files, no network, a system call
+filter, and limits of 256 MB, 2 s of CPU time, 4 s in total and 16 KB of output. A call takes about 30 ms. Its limits:
+
+- It shares the kernel with the bot. A kernel bug could break it, so it is not as strong as a virtual machine.
+- It needs Linux with unprivileged user namespaces. The bot tests it first; where it does not work, as on Windows or macOS, sandboxed algorithms stay off.
+- It was tested on x86-64 only.
+- Its answer is untrusted text. It passes the same output check as any other, but it can still be wrong or rude.
+
+## 🧪 Tests and benchmarks
+
+```bash
+python -m unittest discover -s tests -t .
+python -m benchmarks.run
+```
+
+The tests run offline; the benchmark downloads some texts from GitHub once. Neither needs a token. See
+[`benchmarks/README.md`](benchmarks/README.md) for single categories, quality gates and the baseline.
+
+Share of intents recognised. «Before» is the first version of the bot for the first row, and the version before the last review for the others:
+
+| Messages | Before | Now |
+|---|---|---|
+| **blind**, single requests by other authors (659) | 56.9% | 79.8% |
+| **blind**, informal messages by the author | 74.8% | 82.0% |
+| **blind**, five informal questions in one message (40) | 72.5% | 78.5% |
+| **blind**, fifteen informal questions in one message (40) | 68.8% | 77.3% |
+| **blind**, questions in group scenes, right algorithm and content | 57.6% | 57.6% |
+
+Messages that come out completely right are rarer: 25% with five questions, 5% with ten, none with fifteen. Almost all of that loss comes from
+misreading single questions, not from splitting. On the development sets the same numbers are 85% or higher, which only shows what was practised.
+
+These numbers measure routing. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.
+
+GitHub Actions runs the tests on Python 3.10, 3.11, 3.13 and 3.14, plus security checks, a search for secrets and a short benchmark.
+
+## 💻 Resource usage
+
+Measured with `python main.py --profile` and the benchmarks on a 2-core server (Xeon 2.6 GHz, Python 3.11), without web and Rubika latency:
+
+| Item | Value |
+|---|---|
+| CPU per message | about 2.5 ms |
+| Throughput | about 290 to 350 messages per second, on one core |
+| Memory | 35 MB loaded; 47 MB after 4,800 messages of 300 people |
+| 24,000 messages in 60 chats over 60 simulated days | memory grows from 48 to 50 MB, CPU per message from 2.65 to 2.86 ms |
+| `chats.db` after these 60 days | levels off at 8.6 MB, because old messages are deleted |
+
+No part dominates; splitting messages takes 14% and the security gateway 13%. Not measured on a small board such as a Raspberry Pi.
+In practice the web search is the slow part, up to `RCB_SEARCH_BUDGET` seconds, and messages wait `RCB_BATCH_WINDOW` seconds on purpose.
+
+On a small machine, first lower `RCB_HISTORY_MESSAGES` (database size) and `RCB_SEARCH_BUDGET` (waiting time). More `RCB_CONCURRENCY` helps only
+when many people wait for web answers, because Python uses one core for the rest.
+
+## 🔧 Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| `RUBIKA_TOKEN is not set` | copy `.env.example` to `.env` and add the token |
+| `Rubika did not accept RUBIKA_TOKEN` | copy the token again from `@BotFather` |
+| `cannot reach Rubika` | check the connection; the bot keeps retrying |
+| The bot is silent in a group | check that it may read and send messages there, then write its name or reply to it |
+| It ignores messages from the time it was off | this is the default; set `RCB_DROP_PENDING=false` to have them answered |
+| It speaks too much | set `RCB_PARTICIPATION=quiet` |
+| Knowledge questions fail | the search sites may be blocked; the engine uses `HTTPS_PROXY` when it is set |
+| `no such module: fts5` or a syntax error near `UPDATE` | use a Python build with SQLite 3.35 or newer and FTS5 |
+
+## ⚠️ Limitations
+
+- It is not a language model. Creative writing, long reasoning and unusual wording are beyond it.
+- About one in five intents in new messages is misread. Long messages with ten or more questions rarely come out perfect.
+- In group scenes it had not seen before, about four in ten questions got a wrong or missing answer.
+- Remarks without a clear mood sometimes get a reaction that does not fit.
+- Only a first, informal test with a real Rubika bot was done. The [live checklist](docs/LIVE_SMOKE_TEST.md) is open, and web answers were not measured with live sites.
+- Topics and emotions are recognised with word lists, so new slang is missed.
+- Only text is understood; images, voice and files are ignored.
+- Rubika sends no names, so people are known only by what is said in the chat.
+- It runs as one process on one machine with SQLite.
+
+## 🗺️ Roadmap
+
+- the full live checklist, and a longer trial in a real group with consenting members
+- ratings by several native speakers, and group chats written by other people
+- topic lists that the operator can extend without code
+
+## 📄 License
+
+MIT, see [LICENSE](LICENSE). Third-party sentences in `training/` and `benchmarks/datasets/v2/` keep their own licences, listed
+in [that README](benchmarks/datasets/v2/README.md). The attack model was also trained on downloaded texts, which are [listed here](benchmarks/datasets/v3/README.md)
+and not included. IDKRubika is included under its own MIT license in [`idk_rubika/LICENSE`](idk_rubika/LICENSE).

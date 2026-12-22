@@ -1,0 +1,37 @@
+# Benchmarks
+
+```bash
+pip install -r requirements.txt
+python -m benchmarks.run                    # everything, about four minutes; writes results/latest.json and REPORT.md
+python -m benchmarks.run security memory    # single categories; writes results/partial.json
+python -m benchmarks.baseline               # measures the original engine from git history
+python -m benchmarks.report                 # renders REPORT.md again from the saved results
+```
+
+| Category | Measures |
+|---|---|
+| `intelligence` | segmentation, intents, order, follow-ups, ambiguity |
+| `group` | topics, people, relations, honesty in synthetic groups |
+| `security` | attack detection, false positives, leaks, unsafe URLs |
+| `memory` | recall, isolation, updates, expiry, deletion |
+| `conversation` | variation, tone, participation, bursts (objective proxies) |
+| `naturalness` | robotic patterns in whole conversations (proxies, separate from intent accuracy) |
+| `independent` | benchmark v2: other authors, blind split; see [its README](datasets/v2/README.md) |
+| `chat` | benchmark v3: informal chat, group scenes, long messages, attacks; see [its README](datasets/v3/README.md) |
+| `performance` | latency, concurrency, database, recovery |
+| `rubika` | IDKRubika against a local mock API |
+
+`gates.json` holds the quality limits; a failed gate gives exit code 1. The run needs no token. The `chat` category downloads texts of other people from GitHub
+once and checks them; everything else works offline. `python -m benchmarks.chat dev --own --gates` skips the download and is what CI runs.
+The baseline needs the full git history (`git fetch --unshallow` in a shallow clone).
+
+`python -m benchmarks.independent dev` prints the failures of the development split; for `blind` only totals exist.
+`results/before-hardening.json` and `results/independent-baseline.json` hold the values measured before the hardening work.
+
+The full run is a workflow of its own (`benchmarks.yml`): weekly, by hand, or when a pull request gets the label `benchmark`.
+
+`python -m benchmarks.human` makes rating sheets for people and computes their agreement. No sheet has been filled in yet; see
+[`docs/HUMAN_EVALUATION.md`](../docs/HUMAN_EVALUATION.md). `results/chat-baseline.json` and `results/before-review.json` hold the values from before the
+pre-merge review.
+
+Do not tune on `heldout` / `held` / `blind` rows. When a dataset changes, raise `DATASET_VERSION` and run the baseline again.

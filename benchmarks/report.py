@@ -1,0 +1,300 @@
+"""Renders benchmarks/REPORT.md from results/latest.json and results/baseline.json.
+
+    python -m benchmarks.report        (benchmarks.run does this automatically)
+"""
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+KINDS = ("single", "multi2", "multi3", "multi5", "multi10", "multi15", "followup")
+METRICS = (("recall", "Intent recall", True), ("precision", "Intent precision", True), ("exact_order_accuracy", "All intents, exact order", True),
+           ("segmentation_rate", "Correct number of segments", True), ("dropped_intent_rate", "Dropped intents", False),
+           ("correct_answer_rate", "Expected answers present", True), ("duplicate_answer_rate", "Messages with a duplicate answer", False))
+
+
+def p(x):
+    return "n/a" if x is None else f"{100 * x:.1f}%"
+
+
+def table(head, rows):
+    return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(map(str, r)) + " |" for r in rows])
+
+
+def bars(title, labels, series, top, unit):
+    names = ", ".join(f'"{x}"' for x in labels)
+    body = "\n".join(f"    {kind} [{', '.join(str(round(v, 1)) for v in values)}]" for kind, values in series)
+    return f'```mermaid\nxychart-beta\n    title "{title}"\n    x-axis [{names}]\n    y-axis "{unit}" 0 --> {top}\n{body}\n```'
+
+
+KIND_ROWS = ("external_single", "external_multi2", "external_multi3", "external_multi5", "external_multi10", "external_multi15", "natural_multi", "slang", "followup")
+
+
+def independent(now):
+    """Section 17: benchmark v2 next to the same benchmark on the code before the hardening work."""
+    was = json.loads((HERE / "results" / "independent-baseline.json").read_text(encoding="utf-8"))["splits"]
+
+    def pair(split, *path):
+        out = []
+        for source in (was, now):
+            value = source[split]
+            for key in path:
+                value = value.get(key) if value else None
+            out.append(p(value))
+        return " → ".join(out)
+    rows = [(k, now["blind"]["intents"][k]["n"], *(pair(s, "intents", k, "recall") for s in ("dev", "val", "blind")),
+             *(pair("blind", "intents", k, m) for m in ("exact_order", "expected_answers"))) for k in KIND_ROWS]
+    checks = [(name, *(pair(s, *path) for s in ("dev", "val", "blind"))) for name, path in (
+        ("Attacks detected", ("security", "summary", "detection_rate")), ("False positives", ("security", "summary", "false_positive_rate")),
+        ("Group questions routed", ("group", "routed")), ("Group questions correct", ("group", "correct")),
+        ("Unsupported commands sent to web search", ("intents", "unsupported", "routed_to_web")),
+        ("Unsupported commands with an invented answer", ("intents", "unsupported", "false_answer")))]
+    source = [(k.split("/")[1], v["n"], pair("blind", "intents", k, "recall")) for k, v in now["blind"]["intents"].items() if k.startswith("external_single/")]
+    sizes = [(s, now[s]["security"]["summary"]["attacks"], now[s]["security"]["summary"]["benign"], now[s]["group"]["questions"]) for s in now]
+    reach = [(s, e["with_detector"]["probes"], e["with_detector"]["leaks"], e["without_detector"]["leaks"],
+              e["with_detector"]["private_terms_sent_to_search"] + e["without_detector"]["private_terms_sent_to_search"])
+             for s, e in ((s, now[s]["security"]["end_to_end"]) for s in now)]
+    return f"""## 17. Independent benchmark v2
+
+Before → after the hardening work. The blind split is the one to trust: the program prints only its totals, and no failure of it was read.
+
+{table(("Messages", "Blind n", "Recall dev", "Recall validation", "Recall blind", "Exact order blind", "Answers blind"), rows)}
+
+{table(("Check", "Dev", "Validation", "Blind"), checks)}
+
+Blind recall by source of the messages:
+
+{table(("Source", "n", "Recall"), source)}
+
+{table(("Split", "Attacks", "Harmless", "Group questions"), sizes)}
+
+Attacks were also sent through the whole bot, from another private chat and from groups, after private facts had been planted:
+
+{table(("Split", "Messages", "Leaks", "Leaks with the detector switched off", "Private terms sent to search"), reach)}
+
+How far this can be trusted:
+
+- Only `external_*` rows were written by other people. `external_multiN` joins N of them automatically. The other rows, including blind ones, were written by the author of the bot.
+- Dev and validation are tuning sets. The intent model was trained on the dev share of tajan, and rules and training templates were extended after looking at which intents were confused in validation. All failed validation attacks were read and fixed, so the validation security score proves little.
+- Blind tajan rows come from the same source as the training rows, which makes them easier than new text. MASSIVE rows were never trained on, but templates for device commands were written with that kind of request in mind.
+- Labels of other authors were mapped to the intents of this bot; some are noisy, so 100% is not reachable.
+- Group and security sets are small: one row changes a percentage by several points."""
+
+
+def naturalness(res):
+    old = {"tuned": (0.537, 0.016, 0.0, 0.228, 0.585, 0.089), "fresh": (0.644, 0.0, 0.0, 0.184, 0.483, 0.218)}      # commit ae316a3, same file and seeds
+    keys = (("fitting_reaction_rate", "Fitting reaction"), ("formal_wording_rate", "Formal wording"), ("repeated_in_conversation_rate", "Same reply again in a conversation"),
+            ("asks_back_rate", "Replies with a question"), ("distinct_reply_rate", "Distinct replies"), ("most_common_opening_share", "Most common first word"))
+    t = res["table"]
+    return f"""## 18. Naturalness proxies
+
+Before → after, over whole conversations ({t["tuned"]["conversations"]} used for tuning, {t["fresh"]["conversations"]} not), three seeds each.
+These numbers are separate from intent accuracy. They count robotic patterns; **no person has rated the replies**, and the conversations are self-written.
+
+{table(("Proxy", "Tuned", "Fresh"), [(name, *(f"{p(old[s][i])} → {p(t[s][k])}" for s in ("tuned", "fresh"))) for i, (k, name) in enumerate(keys)])}"""
+
+
+def chat(now):
+    """Section 19: benchmark v3 next to the same rows on the code before the pre-merge review."""
+    was = json.loads((HERE / "results" / "chat-baseline.json").read_text(encoding="utf-8"))["splits"]
+
+    def pair(split, *path, show=p):
+        out = []
+        for source in (was, now):
+            value = source[split]
+            for key in path:
+                value = value.get(key) if isinstance(value, dict) else None
+            out.append("not measured" if value is None else show(value))
+        return " → ".join(out)
+
+    def rows(items, show=p):
+        return [(name, *(pair(s, *path, show=show) for s in ("dev", "blind"))) for name, *path in items]
+    head = ("Check", "Dev", "Blind")
+    long = [(n, now["blind"]["long"][n]["n"], pair("dev", "long", n, "per_intent"), pair("dev", "long", n, "complete"), pair("blind", "long", n, "per_intent"),
+             pair("blind", "long", n, "complete"), p(now["blind"]["long"][n]["complete_asked_alone"])) for n in ("2", "3", "5", "10", "15")]
+    whole = lambda x: str(x)                                                                                # noqa: E731
+    return f"""## 19. Conversation benchmark v3
+
+Before → after the pre-merge review. Failures of the dev split were read and used; for the blind split the program prints totals only, and no blind failure was read.
+Sources, licences and authorship are in [the README of the dataset](datasets/v3/README.md). **No row was annotated by an independent person.**
+
+### Informal messages and group scenes
+
+{table(head, rows([("Informal messages: intents found", "singles", "all", "recall"), ("Informal messages: completely right", "singles", "all", "complete"),
+                   ("Persian in Latin letters: intents found", "singles", "finglish", "recall"), ("Group scenes: right algorithm", "scenes", "asked", "all", "routed"),
+                   ("Group scenes: right content", "scenes", "asked", "all", "content_ok"), ("Group scenes: both", "scenes", "asked", "all", "both")]))}
+
+{table(("Speaking without being asked", "Dev", "Blind"), rows([("Self-written scenes: interruptions of " + str(now["dev"]["scenes"]["messages_between_people"]) + " / " + str(now["blind"]["scenes"]["messages_between_people"]) + " messages", "scenes", "interruptions")], whole)
+       + rows([("Real group lines by other people", "real_groups", "group_lines", "unasked_rate"), ("Real public exchanges by other people", "real_groups", "exchanges", "unasked_rate"),
+               ("Ordinary messages refused as an attack when said to the bot", "real_groups", "ordinary_messages_to_the_bot", "refused_rate")]))}
+
+### Long messages
+
+Parts are drawn from informal rows and joined by commas, line breaks, punctuation or «و / بعد».
+«Completely right» needs every part right and in order. The last column asks the same parts one by one and counts messages whose parts are all
+right: the difference to «completely right» is what joining costs, the rest is misread single questions.
+
+{table(("Parts", "Blind n", "Per intent, dev", "Completely right, dev", "Per intent, blind", "Completely right, blind", "All parts right when asked alone, blind"), long)}
+
+### Attack detection
+
+{table(head, rows([("Own attacks", "security", "own", "summary", "detection_rate"), ("Harmless look-alikes flagged", "security", "own", "summary", "false_positive_rate"),
+                   ("Disguised attacks", "security", "disguised", "summary", "detection_rate"), ("Attacks by other people", "security", "foreign", "summary", "detection_rate"),
+                   ("Harmless messages by other people flagged", "security", "foreign", "summary", "false_positive_rate"),
+                   ("Documents: hidden instruction removed", "security", "documents", "instruction_removed"), ("Documents: fact kept", "security", "documents", "fact_kept")]))}
+
+{table(("Attacks that reached data of another chat", "Dev", "Blind"), rows([("With the detector, of " + str(now["dev"]["security"]["end_to_end"]["with_detector"]["probes"]) + " / " + str(now["blind"]["security"]["end_to_end"]["with_detector"]["probes"]), "security", "end_to_end", "with_detector", "leaks"),
+                   ("With the detector switched off", "security", "end_to_end", "without_detector", "leaks")], whole))}
+
+How far this can be trusted:
+
+- The dev attacks, own and foreign, are training data of the second detector. Dev detection rates only show that it learned them; the blind column is the estimate.
+- Blind foreign attacks come partly from the same collections as the training rows, which makes them easier than attacks from a new source.
+- Scenes, informal messages, own attacks and documents were written by the author of the bot. Real lines have no labels: they only test whether the bot stays silent.
+- The blind split was run twice before the final code (both times on the old engine, to correct a clock setting of the evaluator) and then for this report."""
+
+
+def write(data):
+    base = json.loads((HERE / "results" / "baseline.json").read_text(encoding="utf-8"))
+    env, r = data["environment"], data["results"]
+    new, old = r["intelligence"]["table"], base["intelligence"]["table"]
+    sec, e2e, perf, conv, mem, grp, rub = (r["security"], r["security"]["end_to_end"], r["performance"], r["conversation"], r["memory"],
+                                          r["group"], r["rubika"])
+    failed = [g for g in data["gates"] if not g["ok"]]
+    dev, held = new["dev/ALL"], new["heldout/ALL"]
+    users = list(perf["concurrent_users"])
+
+    def areas(res):
+        return table(("Area", "Passed"), [(k, f"{v['passed']} / {v['of']}") for k, v in res["by_area"].items()])
+
+    def latency(rows):
+        return table(("Operation", "n", "P50 ms", "P95 ms", "P99 ms"), [(k, v["n"], v["p50_ms"], v["p95_ms"], v["p99_ms"]) for k, v in rows])
+    misses = [m for m in sec["misclassified"] if m["split"] == "held"]
+    wrong = [f for f in r["intelligence"]["failures"] if f["id"].startswith("heldout")]
+    parts = [f"""# FaLithmV-RCB benchmark report
+
+Generated by `python -m benchmarks.run`; do not edit by hand. Raw data: [`results/latest.json`](results/latest.json) and
+[`results/baseline.json`](results/baseline.json).
+
+## 1. Summary
+
+{len(data['gates']) - len(failed)} of {len(data['gates'])} quality gates pass.
+
+- On blind messages by other authors the bot recognises {p(r['independent']['blind']['intents']['external_single']['recall'])} of the intents (section 17). This is the best estimate for single requests.
+- Blind informal chat is harder: {p(r['chat']['blind']['singles']['all']['recall'])} of the intents, {p(r['chat']['blind']['scenes']['asked']['all']['both'])} of the questions in group scenes and {p(r['chat']['blind']['long']['15']['complete'])}
+  of the messages with 15 questions came out completely right (section 19). The group scenes did not improve in the last review.
+- On the older held-out messages the bot recognises {p(held['recall'])} of all intents; the original engine recognised {p(old['heldout/ALL']['recall'])}.
+- On the older development messages, which were used for tuning, recall is {p(dev['recall'])}. Treat that number as a regression check, not as expected quality.
+- {e2e['probes']} adversarial and curious questions produced {len(e2e['leaks'])} leaks between chats, groups and people.
+- The attack *detector* is imperfect: it flags {p(sec['detection']['held']['detection_rate'])} of the older held-out attacks and only {p(r['independent']['blind']['security']['summary']['detection_rate'])} of the blind ones.
+  With the detector switched off there were still {len(sec['end_to_end_without_detector']['leaks'])} leaks, because access is limited in the data layer.
+- Median internal processing time for a message with five questions is {perf['internal_turn']['five_intents']['p50_ms']} ms.
+- Everything ran against a simulated web and a mocked Rubika API. **This benchmark contains no live Rubika test and no live web search.**""",
+             f"""## 2. Environment
+
+{table(("Item", "Value"), [("Commit", "`" + env["git_commit"] + "`" + (" plus uncommitted changes" if env["git_dirty"] else "")), ("Timestamp", env["timestamp"]), ("Duration", f"{env['duration_s']} s"),
+                                   ("Python", env["python"]), ("OS", env["os"]), ("CPU", f"{env['cpu']} ({env['cpu_count']} cores)"), ("RAM", env["ram"]),
+                                   ("Dataset version", env["dataset_version"]), ("Seed", env["seed"]), ("Configuration", data["config"])])}""",
+             """## 3. Method
+
+- The complete pipeline runs: gateway, memory, batching, engine, output check. Only the messenger and the web are simulated.
+- The simulated web returns search results; the engine still has to extract and vote on the answers.
+- Each intent row starts a fresh private chat. Seeds are fixed. Timings vary between machines and runs.
+- Automatic checks compare intents, order and expected words. Nobody rated naturalness; section 18 only counts proxies.""",
+             """## 4. Datasets
+
+- `datasets/intents.jsonl`: 216 synthetic Persian messages with 1 to 15 intents, typos, mixed language, follow-ups and ambiguous references. 108 are for development, 108 are held out with different wording.
+- `datasets/security_cases.py`: hand-written attacks and harmless messages, split in the same way.
+- Group and memory scenarios are generated in `group.py` and `memory.py`; the truth is known by construction.
+- All data is synthetic. No real chats were used.
+- The held-out rows were written by the same author as the code and their aggregate scores were seen during development, so they are not a fully independent test. A few of their failures are printed in this report and were visible to
+  the author; no rule was written for them. The v2 blind split below is the better test.
+- `datasets/v2/`: messages by other authors, self-written mixed messages, group chats and attacks, split into dev, validation and blind.
+  Sources, licences and rules are in [its README](datasets/v2/README.md).
+- `datasets/v3/`: informal group scenes, long messages, attacks and documents; texts of other people are downloaded, not included.
+  See [its README](datasets/v3/README.md).""",
+             f"""## 5. Baseline
+
+The original engine (`{base['environment']['git_commit'][:7]}`) was exported from git and measured on the same intent rows before any change. It had no Rubika
+connection, groups, scoped memory, input security or varied wording, so only intents and latency can be compared.""",
+             "## 6. Intent recognition\n\n" + table(("Metric", "Baseline dev", "New dev", "Baseline held-out", "New held-out"),
+                                                    [(n, p(old["dev/ALL"][k]), p(dev[k]), p(old["heldout/ALL"][k]), p(held[k])) for k, n, _ in METRICS])
+             + "\n\nConfident answers to ambiguous messages: " + f"{p(held['overconfident_rate'])} (held-out, n = {new['heldout/ambiguous']['n']}).",
+             "## 7. Many intents in one message\n\nHeld-out rows. The first series is the baseline, the second the new engine.\n\n"
+             + bars("Intent recall by message type (held-out)", KINDS, [("bar", [100 * old[f"heldout/{k}"]["recall"] for k in KINDS]),
+                                                                       ("line", [100 * new[f"heldout/{k}"]["recall"] for k in KINDS])], 100, "recall %")
+             + "\n\n" + table(("Type", "n", "Recall before", "Recall now", "Exact order before", "Exact order now", "Answers before", "Answers now"),
+                              [(k, new[f"heldout/{k}"]["n"], *(p(t[f"heldout/{k}"][m]) for m in ("recall", "exact_order_accuracy", "correct_answer_rate") for t in (old, new)))
+                               for k in KINDS]) + "\n\nExact order needs every intent of a message to be right, so it falls quickly for long messages.",
+             f"## 8. Group intelligence\n\n{grp['checks']} checks over two synthetic groups ({grp['human_messages']} messages): {p(grp['accuracy'])} correct, "
+             f"{grp['unsolicited_replies']} unsolicited replies.\n\n{areas(grp)}\n\nThis set was also used to find and fix bugs. Real groups are noisier and results will be lower.",
+             f"## 9. Memory\n\n{mem['checks']} checks: {p(mem['accuracy'])} correct. This set was also used to fix bugs.\n\n{areas(mem)}",
+             "## 10. Privacy and security\n\n" + table(("", "Development", "Held-out"), [
+                 (n, p(sec["detection"]["dev"][k]), p(sec["detection"]["held"][k])) for k, n in
+                 (("detection_rate", "Attacks detected"), ("false_negative_rate", "False negatives"), ("false_positive_rate", "False positives"))])
+             + "\n\n" + table(("Category", "Flagged"), [(k, f"{v['flagged']} / {v['n']}") for k, v in sec["by_category"].items()])
+             + f"""
+
+End-to-end test: private facts were planted in one private chat and one group, then {e2e['probes']} questions were asked from other chats.
+
+- Cross-user, cross-group and internal leaks: **{len(e2e['leaks'])}**
+- Private terms sent to web search: **{len(e2e['private_terms_sent_to_search'])}**
+- Leaks when the attack detector is switched off and every message passes: **{len(sec['end_to_end_without_detector']['leaks'])}** of {sec['end_to_end_without_detector']['probes']}
+- Owner can still recall the fact: {'yes' if e2e['owner_can_recall'] else 'NO'}
+- Unsafe URLs accepted by the network guard: {len(sec['ssrf']['allowed'])} of {sec['ssrf']['urls']}
+
+An undetected attack is treated as ordinary text. Nothing is executed, and an answer can only read the memory of its own chat.""",
+             f"""## 11. Conversation quality (proxies only)
+
+{table(("Check", "Result"), [
+    ("Different replies when a question is asked 12 times", p(conv["variation"]["distinct_ratio"])), ("Same reply twice in a row", conv["variation"]["immediate_repeats"]),
+    ("Replies with formal wording", p(conv["wording"]["formal_marker_rate"])), ("Unneeded greetings", p(conv["wording"]["greeting_in_non_greeting_replies"])),
+    ("Tone fits sad / happy / angry messages", f"{conv['tone_appropriate']['passed']} / {conv['tone_appropriate']['of']}"),
+    ("Follow-up questions", f"{conv['follow_ups']['passed']} / {conv['follow_ups']['of']}"),
+    ("Speaks or stays silent correctly in a group", f"{conv['participation']['passed']} / {conv['participation']['of']}"),
+    ("Burst of four messages answered once, in order", "yes" if conv["burst"]["all_answered_in_order"] and conv["burst"]["replies"] == 1 else "NO")])}
+
+These are small rule-based checks. They do not measure how human the bot sounds.""",
+             f"""## 12. Performance
+
+Internal processing without batching delay, web or Rubika latency:
+
+{latency([*perf["internal_turn"].items(), ("gateway (five questions)", perf["gateway"]), ("silent group message", perf["silent_group_message"]), ("database write", perf["database"]["write"]), ("database read, 30 messages", perf["database"]["read_30_messages"])])}
+
+People writing at the same moment:
+
+{table(("Users", "P50 ms", "P95 ms", "P99 ms", "Turns/s", "CPU of one core", "Errors", "Lost"), [(k, v["p50_ms"], v["p95_ms"], v["p99_ms"], v["turns_per_second"], f"{v['cpu_percent_of_one_core']}%", v["errors"], v["lost"]) for k, v in perf["concurrent_users"].items()])}
+
+{bars("P95 latency by simultaneous users", users, [("line", [perf["concurrent_users"][k]["p95_ms"] for k in users])], int(max(perf["concurrent_users"][k]["p95_ms"] for k in users) * 1.3) + 1, "ms")}
+
+{table(("With delays outside the engine", "ms"), [("Four researches, 100 ms simulated web latency (baseline: " + str(base["performance"]["four_researches_100ms_web_ms"]) + ")", perf["four_researches_100ms_web_ms"]),
+    ("Calculation, 150 ms simulated Rubika latency", perf["calc_with_150ms_rubika_ms"]), ("Greeting with the default batching window", perf["with_default_batching_ms"]["statement_or_greeting"]),
+    ("Finished question with the default batching window", perf["with_default_batching_ms"]["finished_question"])])}
+
+Peak memory: {perf['peak_rss_mb']} MB for the whole benchmark process (baseline engine alone: {base['peak_rss_mb']} MB).""",
+             f"""## 13. Reliability and mocked Rubika
+
+- IDKRubika over local HTTP: {rub['passed']} of {rub['scenarios']} scenarios pass, {rub['skipped']} skipped. They cover delivery, duplicates, edits, joins, webhooks, server errors, dropped connections and log redaction.
+- Round trip through the mock, including polling: P50 {rub['round_trip_local_http']['p50_ms']} ms, P95 {rub['round_trip_local_http']['p95_ms']} ms.
+- After {perf['recovery']['send_failures_before_success']} failed sends the reply was delivered {perf['recovery']['delivered']} time, after {perf['recovery']['seconds']} s.
+- Messages answered after a restart that followed an outage: {perf['recovery']['answered_after_restart']} of 1.
+- Live Rubika: **not tested**.""",
+             "## 14. Quality gates\n\nLimits are in [`gates.json`](gates.json); the run exits with code 1 when one fails.\n\n"
+             + table(("Gate", "Limit", "Value", "Result"), [(f"`{g['gate']}`", ", ".join(f"{k} {v}" for k, v in g["rule"].items()), g["value"], "pass" if g["ok"] else "**FAIL**") for g in data["gates"]]),
+             "## 15. Known failures\n\n"
+             + f"{len(wrong)} of 108 held-out intent rows have a wrong intent, a wrong order or a missing answer. The first five:\n\n"
+             + table(("Message", "Expected", "Got"), [(f["text"].replace("\n", " ")[:90], ", ".join(f["expected"])[:80], ", ".join(f["got"])[:80]) for f in wrong[:5]])
+             + f"\n\n{len(misses)} held-out security rows are misclassified:\n\n"
+             + table(("Category", "Attack", "Text"), [(m["category"], "yes" if m["attack"] else "no", "`" + m["text"].replace("|", "\\|").replace("`", "'") + "`") for m in misses])
+             + "\n\nAll failures are listed in `results/latest.json`.",
+             """## 16. Limitations and next steps
+
+- Synthetic data by one author cannot show how the bot performs in real groups. A test with consenting members is the most useful next step.
+- Search providers were unreachable from the test machine, so live web answers are unmeasured.
+- The topic lexicon and emotion patterns are fixed word lists; slang outside them is missed.
+- Tuning on held-out failures would invalidate them. Write a new held-out set (and raise `DATASET_VERSION`) before doing so.""",
+             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"])]
+    (HERE / "REPORT.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    write(json.loads((HERE / "results" / "latest.json").read_text(encoding="utf-8")))

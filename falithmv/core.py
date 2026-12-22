@@ -1,22 +1,44 @@
 # -*- coding: utf-8 -*-
-"""هسته‌ی FaLithmV: الگوریتم‌ها را از پوشه‌ی algorithm/ بار می‌کند و Algorithm(n) را می‌سازد."""
+"""هسته‌ی FaLithmV: الگوریتم‌ها را از پوشه‌ی algorithm/ بار می‌کند و Algorithm(n) را می‌سازد.
+
+    متن -> نرمال‌سازی -> بخش‌بندیِ پویا -> وابستگیِ بخش‌ها -> امتیازدهی -> اجرا (موازی اگر لازم) -> ادغام
+"""
+import dataclasses
 import importlib.util
 import inspect
-import json
+import re
+import threading
 import time
-from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .base import BaseAlgorithm, Context, Result
 from .config import Config
 from .db import Database
-from .fa_text import (normalize, formalize, split_greeting, split_segments,
-                      greeting_reply, to_fa_digits)
+from .fa_text import attach_is, fix_typos, formalize, greeting_reply, normalize, plain, split_greeting, to_fa_digits
+from .followup import Focus, asks_again, is_dependent, resolve
+from .intent import model
+from .latin import to_persian
 from .miner import Miner
+from .plugins import BUILT_IN, Approvals, Sandbox, sandboxed_algorithm
+from .qa import question_key
 from .research import Researcher
-from .web import WebClient
+from .segmenter import VERB_RX, Segment, segment
+from .web import WebClient, domain_of
 
-VERSION = "0.1.0"
+VERSION = "1.0.0"
+MIN_SCORE = 0.1                 # زیر این امتیاز، الگوریتم نامربوط است و اجرا نمی‌شود
+CERTAIN = 0.95                  # قانون‌های این‌قدر مطمئن (بحران، حریم خصوصی، حافظه) با آمار زیر سؤال نمی‌روند
+CLAIM = 0.4                     # کمترین احتمالِ مدلِ نیت برای وارد کردنِ یک الگوریتم به رقابت
+LIKELY = 0.35                   # زیر CLAIM ولی با فاصله‌ی روشن از بقیه: بهتر از «نفهمیدم»، ضعیف‌تر از هر قانون
+CONFLICT = 0.85                 # مدل این‌قدر به نیتِ دیگری مطمئن است و قانون را بی‌اساس می‌داند
+CERTAINLY_SAID = 0.8            # جمله‌ای که مدل این‌قدر خبری می‌داند، سؤال نیست هرچند واژه‌ی پرسشی دارد
+FAILURE_LIMIT = 5               # این تعداد خطای پشت‌سرهم -> کنار گذاشتنِ موقت
+FAILURE_COOLDOWN = 60.0
+_CORRECTION = re.compile(r"^(?:نه[،,]? ?(?:یعنی|منظورم)|منظورم) (?:این بود |اینه )?(?:که )?")
+
+_BARE_OBJECT = re.compile(r"^(?:چی|کی|کدوم|کدومش|کجا) ?(?:رو|و|را)$")
+_MOODS = ("crisis", "sorry_loss", "sick", "sad", "anxious", "angry", "tired")      # the first one present is answered
 
 
 class FaLithmV:
@@ -27,18 +49,42 @@ class FaLithmV:
         self.miner = Miner(self)
         self.researcher = Researcher(self)
         self.algos = {}            # {n: instance}
+        self.skipped = {}          # {file: why an external algorithm is not running}
+        self.sandbox = Sandbox()
         self.load_errors = []
+        self.health = {}           # {n: {"runs","failures","streak","total_ms","open_until"}}
+        self._health_lock = threading.Lock()
+        self._pool = ThreadPoolExecutor(max_workers=max(1, self.cfg.segment_workers), thread_name_prefix="segment")
         self.reload()
+
+    def close(self):
+        self._pool.shutdown(wait=False, cancel_futures=True)
+        self.db.close()
 
     # ------------------------------------------------------------ Algorithm(n)
     def reload(self):
-        """همه‌ی فایل‌های *.py داخل algorithm/ را می‌خواند (فایل‌های شروع‌شده با _ نادیده‌اند)."""
-        self.algos, self.load_errors = {}, []
-        folder = Path(self.cfg.algorithms_dir)
-        for path in sorted(folder.glob("*.py")):
+        """فایل‌های algorithm/ را می‌خواند: داخلی‌ها همیشه، بیرونی‌ها فقط با تأییدِ صاحبِ ربات (plugins.py)."""
+        self.algos, self.load_errors, self.skipped = {}, [], {}
+        approvals = Approvals(self.cfg.approvals_path)
+        for path in sorted(Path(self.cfg.algorithms_dir).glob("*.py")):
             if path.name.startswith("_"):
                 continue
             try:
+                if path.name not in BUILT_IN:
+                    mode, detail = approvals.status(path)
+                    if mode == "sandboxed":
+                        reason = self.sandbox.problem((self.cfg.db_path, self.cfg.approvals_path))
+                        if not reason:
+                            algo = sandboxed_algorithm(self, path, detail, self.sandbox)
+                            if algo.number in self.algos:
+                                self.load_errors.append(f"{path.name}: شماره‌ی {algo.number} تکراری است")
+                            else:
+                                self.algos[algo.number] = algo
+                            continue
+                        mode, detail = None, f"sandbox unavailable, not executed: {reason}"
+                    if mode is None:
+                        self.skipped[path.name] = detail
+                        continue
                 spec = importlib.util.spec_from_file_location(f"falithmv_algo_{path.stem}", path)
                 mod = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(mod)
@@ -49,7 +95,7 @@ class FaLithmV:
                             self.load_errors.append(f"{path.name}: شماره‌ی {cls.number} تکراری است")
                             continue
                         self.algos[cls.number] = cls(self)
-            except Exception as e:
+            except Exception as e:               # یک افزونه‌ی خراب نباید بقیه را از کار بیندازد
                 self.load_errors.append(f"{path.name}: {type(e).__name__}: {e}")
         return len(self.algos)
 
@@ -63,136 +109,270 @@ class FaLithmV:
     def __iter__(self):
         return iter(sorted(self.algos.values(), key=lambda a: a.number))
 
-    # ------------------------------------------------------------ ورودی -> خروجی
-    def ask(self, text: str, on_step=None) -> dict:
-        t0 = time.perf_counter()
-        norm = normalize(text)
+    # ------------------------------------------------------------ سلامتِ الگوریتم‌ها
+    def _record(self, algo, ms, failed):
+        with self._health_lock:
+            h = self.health.setdefault(algo.number, {"runs": 0, "failures": 0, "streak": 0, "total_ms": 0.0, "open_until": 0.0})
+            h["runs"] += 1
+            h["total_ms"] += ms
+            h["failures"] += failed
+            h["streak"] = h["streak"] + 1 if failed else 0
+            if h["streak"] >= FAILURE_LIMIT:
+                h["open_until"], h["streak"] = time.monotonic() + FAILURE_COOLDOWN, 0
+
+    def _available(self, algo) -> bool:
+        h = self.health.get(algo.number)
+        return not h or h["open_until"] <= time.monotonic()
+
+    # ------------------------------------------------------------ برنامه‌ی اجرا
+    def plan(self, text: str):
+        """(متنِ نرمال، سلام، بخش‌ها). هیچ الگوریتمی اجرا نمی‌شود."""
+        norm = fix_typos(attach_is(normalize(to_persian(text)), model().vocabulary), model().vocabulary)
         greeting, rest = split_greeting(norm)
-        segments = split_segments(rest)
-        greeting_only = bool(greeting) and not segments
-        if greeting_only or not segments and not greeting:
-            segments = [""]
+        segs = [Segment(rest, "request")] if asks_again(rest) else segment(rest)
+        useful = [s for s in segs if s.kind != "filler"] or segs[:1]
+        for i in range(len(useful) - 1, 0, -1):          # «ساعتت چنده؟ نه یعنی ساعت الان چنده»: جمله‌ی اصلاح‌شده کنار می‌رود
+            fixed = _CORRECTION.sub("", useful[i].text)
+            if fixed and fixed != useful[i].text:
+                useful[i].text = fixed
+                del useful[i - 1]
+        overflow = max(0, len(useful) - self.cfg.max_segments)
+        useful = useful[:self.cfg.max_segments]
+        topics = []
+        for i, s in enumerate(useful):
+            if topics and is_dependent(s.text):
+                s.depends_on = topics[:]
+            if s.kind not in ("social", "thanks", "bye"):
+                topics.append(i)
+        return norm, greeting, useful, overflow
 
-        seg_out, parts, used = [], [], []
-        for seg in segments:
-            out = self._handle_segment(text, seg, greeting, greeting_only, on_step)
-            seg_out.append(out)
-            used.append(out["algorithm"])
+    def preview(self, text: str, chat=None):
+        """[(ctx, نامزدها)] برای هر بخش، بدون اجرا؛ برای تصمیم‌هایی مثل «آیا این حرف به من مربوط است؟»."""
+        _, greeting, segs, _ = self.plan(text)
+        focus = chat.focus if chat else Focus()
+        return [self._prepare(text, s, greeting, False, chat, focus) for s in segs]
 
-        greeting_included = any(s["_res"] and s["_res"].data.get("greeting_included") for s in seg_out)
-        real = [s for s in seg_out if s["_res"] and s["_res"].status == "ok"
-                and not s["_res"].data.get("optional")]
-        for s in seg_out:
-            r = s["_res"]
-            if not r or not r.response:
-                continue
-            if r.data.get("optional") and real:
-                continue
-            parts.append(r.response)
-        if greeting and not greeting_included:
-            parts.insert(0, greeting_reply(greeting))
-        if not parts:
-            parts = ["متوجه نشدم؛ می‌شود دقیق‌تر بپرسید؟"]
-        response = " ".join(parts)
-        if self.cfg.persian_digits:
-            response = to_fa_digits(response)
+    def ask(self, text: str, chat=None) -> dict:
+        """یک پیام با هر تعداد نیت -> یک خروجیِ ساخت‌یافته با حفظِ ترتیبِ اصلی."""
+        t0 = time.perf_counter()
+        norm, greeting, segs, overflow = self.plan(text)
+        greeting_only = bool(greeting) and not segs
+        if not segs:
+            segs = [Segment("", "statement")]
+        focus = chat.focus if chat else Focus()
+        done = [None] * len(segs)
+        while None in done:
+            ready = [i for i, d in enumerate(done) if d is None and all(done[j] is not None for j in segs[i].depends_on)]
+            jobs = []
+            for i in ready:
+                base = self._carry(focus, [done[j] for j in segs[i].depends_on])
+                jobs.append((i, *self._prepare(text, segs[i], greeting, greeting_only, chat, base)))
+            slow = [j for j in jobs if j[2] and j[2][0].slow]
+            futures = {j[0]: self._pool.submit(self._execute, j[1], j[2]) for j in slow} if len(slow) > 1 else {}
+            for i, ctx, cands in jobs:
+                if i not in futures:
+                    done[i] = self._execute(ctx, cands)
+            for i, f in futures.items():
+                done[i] = f.result()
+        return self._merge(text, norm, greeting, segs, done, overflow, focus, t0, chat)
 
-        main = next((s for s in seg_out if s["_res"] and s["_res"].status == "ok"), seg_out[0])
-        sources, queries, seen = [], [], set()
-        for s in seg_out:
-            for src in s["sources"]:
-                if src["url"] not in seen:
-                    seen.add(src["url"])
-                    sources.append(src)
-            queries += s["search"]["queries"]
-        total_ms = round((time.perf_counter() - t0) * 1000)
-        ok = all(s["_res"] and s["_res"].status == "ok" for s in seg_out)
-        conf = min((s["_res"].confidence for s in seg_out if s["_res"]), default=0.0)
-        self.db.log(text, response, main["algorithm"] or 0, total_ms)
-
-        for s in seg_out:
-            s.pop("_res", None)
-        return {
-            "response": response,
-            "Algorithm": main["algorithm"],
-            "algorithm_name": main["algorithm_name"],
-            "algorithms_used": used,
-            "status": "ok" if ok else "partial" if any(s["status"] == "ok" for s in seg_out) else "no_answer",
-            "confidence": round(conf, 3),
-            "time": {"total_ms": total_ms,
-                     "search_ms": round(sum(s["search"]["search_ms"] for s in seg_out))},
-            "input": {"original": text, "normalized": norm, "greeting": greeting},
-            "sources": sources,
-            "search": {"queries": queries,
-                       "results_seen": sum(s["search"]["results_seen"] for s in seg_out),
-                       "pages_read": sum(s["search"]["pages_read"] for s in seg_out)},
-            "learned": {"saved_chunks": sum(s["learned"] for s in seg_out), "db": self.db.stats()},
-            "segments": seg_out,
-            "core": {"version": VERSION, "algorithms_loaded": len(self.algos)},
-            "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        }
-
-    def ask_json(self, text: str, indent=2) -> str:
-        return json.dumps(self.ask(text), ensure_ascii=False, indent=indent)
-
-    __call__ = ask
-
-    # ------------------------------------------------------------ یک بخش
-    def _handle_segment(self, raw, seg, greeting, greeting_only, on_step=None):
-        formal = formalize(seg)
-        ctx = Context(self, raw, seg, seg, formal, greeting=greeting,
-                      greeting_only=greeting_only, on_step=on_step)
+    def _prepare(self, raw, seg, greeting, greeting_only, chat, focus):
+        """ارجاع‌ها را حل می‌کند و نامزدها را امتیاز می‌دهد."""
+        res = resolve(seg.text, focus)
+        formal = formalize(res.text)
+        ctx = Context(self, raw, res.text, res.text, formal, greeting, greeting_only, chat=chat, kind=seg.kind)
+        if ctx.kind == "question" and "؟" not in seg.text and ctx.evidence.best == "statement" and ctx.evidence.p >= CERTAINLY_SAID:
+            ctx.kind = "statement"                                   # «فقط می‌خواستم ببینم هستی» has the form of a question only
+        # «این بابت خوشحالم» یا «چطوری؟» ضمیر دارد ولی به موضوعِ قبلی نیاز ندارد
+        about_us = ctx.evidence.best in ("social", "identity", "chitchat", "emotion") and ctx.evidence.p >= 0.6
+        # «تقصیر اون بود» tells something; only a question or a wish needs to know who «اون» is
+        told = ctx.kind == "statement" and VERB_RX.search(plain(seg.text).split()[-1] if seg.text.split() else "") and "؟" not in seg.text
+        unresolved = res.unresolved and not (seg.kind == "social" or about_us or told)
+        ctx.extra.update(focus=focus, unresolved=unresolved, original=seg.text, rules=set())
+        if res.changed:
+            ctx.step(f"ارجاع حل شد: «{seg.text}» → «{res.text}»")
         cands = []
-        for algo in self.algos.values():
-            ctx.algo = algo
+        for algo in self:
+            if algo.companion or not self._available(algo):
+                continue
             try:
-                score = float(algo.match(ctx) or 0)
+                score = float(algo.match(ctx) or 0.0)
             except Exception as e:
-                ctx.step(f"match خطا داد در الگوریتم {algo.number}: {e}")
-                score = 0.0
-            if score > 0:
+                ctx.step(f"match خطا داد در الگوریتم {algo.number}: {type(e).__name__}: {e}")
+                self._record(algo, 0.0, True)
+                continue
+            if score >= CLAIM:
+                ctx.extra["rules"].add(algo.intent)
+            score = self._weigh(algo, score, ctx)
+            if score >= MIN_SCORE:
                 cands.append((score, algo.priority, -algo.number, algo))
-        cands.sort(key=lambda c: (c[0], c[1], c[2]), reverse=True)
+        cands.sort(key=lambda c: c[:3], reverse=True)
         ctx.step("نامزدها: " + ", ".join(f"{c[3].number}({c[0]:.2f})" for c in cands[:5]))
-        ctx.emit("candidates", items=[{"number": c[3].number, "name": c[3].name,
-                                       "score": round(c[0], 3)} for c in cands])
+        ctx.extra["scores"] = {c[3].number: c[0] for c in cands}
+        return ctx, [c[3] for c in cands]
 
+    def _weigh(self, algo, rule, ctx) -> float:
+        """شواهدِ قانون و شواهدِ آماری را یکی می‌کند.
+
+        قانونِ خوب دقیق است ولی جمله‌ی تازه را نمی‌شناسد؛ مدل جمله‌ی تازه را می‌شناسد ولی گاهی اشتباه می‌کند.
+        پس مدل می‌تواند الگوریتمی را به رقابت بیاورد که قانونش چیزی ندیده، و قانونِ ضعیف را وقتی خودش خیلی مطمئن است عقب بزند.
+        """
+        ev = ctx.evidence
+        if rule >= CERTAIN or not ctx.plain or ctx.extra["unresolved"] or algo.intent not in ev.intents:
+            return rule
+        p = ev.of(algo.intent)
+        if p < 0.85 and (len(ctx.plain.split()) == 1 or _BARE_OBJECT.match(ctx.plain)):
+            # «ریاضی» تنها، جوابِ یک سؤال است نه درخواست؛ «چی رو؟» هم چیزی برای فهمیدن ندارد
+            return rule
+        if ev.best == algo.intent and p >= CLAIM and algo.accepts(ctx):
+            return max(rule, min(algo.claim_max, 0.52 + 0.33 * p))
+        if ev.best == algo.intent and p >= LIKELY and ctx.kind != "statement" and ev.margin >= 0.15 and rule < 0.35 and algo.accepts(ctx):
+            return 0.35                                          # better than small talk, weaker than any rule that knows the sentence
+        if rule > 0.6 and ev.best != algo.intent and ev.p >= CONFLICT and p < 0.05:
+            return rule * 0.8
+        return rule
+
+    def _run(self, algo, ctx):
+        ctx.algo = algo
+        t = time.perf_counter()
+        try:
+            r = algo.run(ctx)
+        except Exception as e:                    # خطای یک الگوریتم = نوبتِ نامزدِ بعدی
+            ctx.step(f"الگوریتم {algo.number} خطا داد: {type(e).__name__}: {e}")
+            self._record(algo, (time.perf_counter() - t) * 1000, True)
+            return None
+        self._record(algo, (time.perf_counter() - t) * 1000, False)
+        return r
+
+    def _execute(self, ctx, cands) -> dict:
         tried, chosen, res = [], None, None
-        for score, _, _, algo in cands:
-            ctx.algo = algo
+        scores = ctx.extra.get("scores", {})
+        for algo in cands:
+            # «پیدا نکردم» صادقانه‌تر از «اوکی، گرفتم» است: نامزدِ خیلی ضعیف‌تر جای جوابِ منفیِ نامزدِ مناسب را نمی‌گیرد
+            if res is not None and scores.get(algo.number, 1.0) < 0.7 * scores.get(chosen.number, 0.0):
+                break
             tried.append(algo.number)
-            ctx.emit("run", number=algo.number, name=algo.name)
-            try:
-                r = algo.run(ctx)
-            except Exception as e:
-                ctx.step(f"الگوریتم {algo.number} خطا داد: {type(e).__name__}: {e}")
-                r = None
+            r = self._run(algo, ctx)
             if r is None:
                 continue
             if chosen is None or r.status == "ok":
                 chosen, res = algo, r
             try:
                 algo.on_output(ctx, r)
-            except Exception:
-                pass
+            except Exception as e:
+                ctx.step(f"on_output خطا داد در الگوریتم {algo.number}: {type(e).__name__}: {e}")
             if r.status == "ok":
                 break
             ctx.step(f"الگوریتم {algo.number} جواب مطمئنی نداد؛ سراغ نامزد بعدی")
-
         if res is None:
-            res = Result("متوجه منظورتان نشدم.", confidence=0.0, status="no_answer")
-        ctx.emit("chosen", number=chosen.number if chosen else None,
-                 name=chosen.name if chosen else None,
-                 status=res.status, confidence=round(res.confidence, 3), tried=tried)
+            res = Result(ctx.say("clarify", "متوجه منظورتان نشدم."), confidence=0.0, status="no_answer")
+
+        ctx.primary = res
+        helpers = []
+        for algo in self:                         # همراه‌ها: ادغامِ چند الگوریتم روی یک بخش
+            if not algo.companion or not self._available(algo) or not self._matches(algo, ctx):
+                continue
+            extra = self._run(algo, ctx)
+            if extra is not None:
+                helpers.append(algo.number)
+                res.data.setdefault("companions", {})[algo.name] = extra.data
+                if extra.response:
+                    res.response = f"{res.response} {extra.response}".strip()
+        q = ctx.q
         return {
-            "text": seg, "formal": formal,
-            "intent": ctx.q.kind if ctx.q.is_question else "statement",
+            "text": ctx.extra["original"], "resolved": ctx.segment, "formal": ctx.formal, "kind": ctx.kind,
+            "intent": chosen.intent if chosen else "unknown",
             "Algorithm": chosen.number if chosen else None,
             "algorithm": chosen.number if chosen else None,
             "algorithm_name": chosen.name if chosen else None,
-            "tried": tried, "status": res.status, "confidence": round(res.confidence, 3),
+            "tried": tried, "companions": helpers, "status": res.status, "confidence": round(res.confidence, 3),
             "response": res.response, "sources": res.sources or ctx.sources, "data": res.data,
             "search": {"queries": ctx.queries, "results_seen": ctx.results_seen,
                        "pages_read": ctx.pages_read, "search_ms": round(ctx.search_ms)},
-            "learned": ctx.saved, "trace": ctx.trace, "_res": res,
+            "learned": ctx.saved, "trace": ctx.trace, "focus": self._focus(chosen, q, res),
+            "key": res.data.get("key") or (question_key(q) if q.keywords and chosen and chosen.intent == "knowledge" else ""),
+        }
+
+    def _matches(self, algo, ctx) -> bool:
+        try:
+            return (algo.match(ctx) or 0.0) >= MIN_SCORE
+        except Exception as e:
+            ctx.step(f"match خطا داد در همراهِ {algo.number}: {type(e).__name__}: {e}")
+            self._record(algo, 0.0, True)
+            return False
+
+    @staticmethod
+    def _focus(algo, q, res):
+        """موضوعی که پرسشِ بعدی می‌تواند به آن ارجاع بدهد."""
+        if not algo:
+            return None
+        if res.data.get("focus"):
+            return Focus(**res.data["focus"])
+        if algo.intent == "weather" and res.data.get("city"):
+            return Focus(subject=res.data["city"], city=res.data["city"], kind="weather", source="open-meteo.com")
+        if algo.intent == "knowledge" and q.subject and len(q.subject) <= 60:
+            return Focus(subject=q.subject, relation=q.pattern.name if q.pattern else "",
+                         value=str(res.data.get("value") or ""), kind="knowledge",
+                         source=(res.sources or [{}])[0].get("domain") or domain_of((res.sources or [{}])[0].get("url", "")))
+        return None
+
+    @staticmethod
+    def _carry(focus, done):
+        """موضوعِ گفتگو بعد از چند بخش. «یکی دیگه» یا «ضربدر ۲» موضوعِ دانشیِ قبلی را پاک نمی‌کند."""
+        for s in done:
+            if s["data"].get("focus"):
+                focus = dataclasses.replace(focus, **s["data"]["focus"])
+            elif s["focus"]:
+                focus = s["focus"]
+        return focus
+
+    # ------------------------------------------------------------ ادغام
+    def _merge(self, text, norm, greeting, segs, done, overflow, focus, t0, chat) -> dict:
+        seen = {}
+        for i, s in enumerate(done):              # «پایتخت ژاپن؟ پایتخت ژاپن کجاست؟» یک جواب دارد
+            if s["key"]:
+                first = seen.setdefault(s["key"], i)
+                s["duplicate_of"] = first if first != i else None
+        real = [s for s in done if s["status"] == "ok" and not s["data"].get("optional")]
+        shown = [s for s in done if s["response"] and s.get("duplicate_of") is None
+                 and not (s["data"].get("optional") and real)]
+        if any(s["data"].get("emotion") in _MOODS for s in shown):     # «یه چی بگو، خیلی حالم گرفته»: no joke unless one was asked for
+            shown = [s for s in shown if s["data"].get("key") != "joke" or re.search(r"جوک|لطیفه|بخند", s["text"])]
+        moods = [s for s in shown if s["data"].get("emotion")]
+        if len(moods) > 1:                        # «عالیه، باز نت قطع شد»: one reaction, to the mood that matters most
+            keep = min(moods, key=lambda s: (_MOODS + (s["data"]["emotion"],)).index(s["data"]["emotion"]))
+            shown = [s for s in shown if s is keep or not s["data"].get("emotion")]
+        parts = [s["response"] for s in shown]
+        if greeting and not any(s["data"].get("greeting_included") for s in done):
+            parts.insert(0, chat.say("greet_prefix", name=chat.first_name()) if chat else greeting_reply(greeting))
+        if overflow:
+            parts.append(chat.say("overflow", n=overflow) if chat else f"({overflow} بخشِ آخر بررسی نشد؛ جداگانه بپرسید.)")
+        # در گفتگو، پیامِ چندبخشی خطِ جدا می‌خواهد تا جواب‌ها قاطی نشوند
+        lines = chat and len(parts) > 3
+        if not lines:                             # «۸ «سووشون» رو بخون» بدون نقطه یک جمله خوانده می‌شود
+            parts = [p + "." if (p[-1].isalnum() or p[-1] in "»٪") and "://" not in p.split()[-1] else p for p in parts[:-1]] + parts[-1:]
+        response = ("\n" if lines else " ").join(parts) or "متوجه نشدم؛ می‌شود دقیق‌تر بپرسید؟"
+        if self.cfg.persian_digits:
+            response = to_fa_digits(response)
+        main = next((s for s in done if s["status"] == "ok"), done[0])
+        sources = list({src["url"]: src for s in done for src in s["sources"]}.values())
+        total_ms = round((time.perf_counter() - t0) * 1000)
+        ok = [s["status"] == "ok" for s in done]
+        self.db.log(main["algorithm"] or 0, total_ms, "ok" if all(ok) else "partial" if any(ok) else "no_answer")
+        return {
+            "response": response,
+            "shown": [done.index(s) for s in shown],
+            "Algorithm": main["algorithm"], "algorithm_name": main["algorithm_name"],
+            "algorithms_used": [s["algorithm"] for s in done],
+            "status": "ok" if all(ok) else "partial" if any(ok) else "no_answer",
+            "confidence": round(min(s["confidence"] for s in done), 3),
+            "time": {"total_ms": total_ms, "search_ms": round(sum(s["search"]["search_ms"] for s in done))},
+            "input": {"original": text, "normalized": norm, "greeting": greeting},
+            "sources": sources,
+            "search": {"queries": [q for s in done for q in s["search"]["queries"]],
+                       "results_seen": sum(s["search"]["results_seen"] for s in done),
+                       "pages_read": sum(s["search"]["pages_read"] for s in done)},
+            "learned": {"saved_chunks": sum(s["learned"] for s in done), "db": self.db.stats()},
+            "segments": done, "overflow": overflow,
+            "focus": self._carry(focus, done),
         }
