@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Syntax and imports
+        run: |
+          python -W error::SyntaxWarning -m compileall -q -f falithmv algorithm rcb training benchmarks tests idk_rubika main.py
+          python -c "import main, rcb.rubika, rcb.profiling, benchmarks.run, training.train_intent"
+      - name: Startup check
+        run: python main.py --check
+      - name: Tests
+        run: python -m unittest discover -s tests -t . -v
