@@ -112,7 +112,7 @@ async def scenes(split):
                     tags[key].update(n=1, routed=routed, content=right, both=routed and right)
                 if not (routed and right):
                     failures.append({"part": "scene", "text": t["text"], "expected": [t["intents"], t["must"]], "got": got, "reply": reply})
-                sim.clock.advance(seconds=100)
+                sim.clock.advance(seconds=20)
     return {"asked": {k: {"n": v["n"], "routed": ratio(v["routed"], v["n"]), "content_ok": ratio(v["content"], v["n"]), "both": ratio(v["both"], v["n"])} for k, v in sorted(tags.items())},
             "messages_between_people": c["silent"], "interruptions": c["interrupted"]}, failures
 

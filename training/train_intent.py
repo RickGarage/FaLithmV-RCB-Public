@@ -14,10 +14,13 @@ import json
 import math
 import random
 import re
+import zlib
 from pathlib import Path
 
-from falithmv.fa_text import plain, tokens
-from falithmv.intent import BUCKETS, MODEL_FILE, features
+from benchmarks.datasets.v3 import build as v3
+from falithmv import boundary
+from falithmv.fa_text import normalize, plain, tokens
+from falithmv.intent import BUCKETS, MODEL_FILE, evidence, features, model
 
 HERE = Path(__file__).resolve().parent
 DATASETS = HERE.parent / "benchmarks" / "datasets"
@@ -61,7 +64,7 @@ def forbidden():
         for r in map(json.loads, f.read_text(encoding="utf-8").splitlines()):
             if r["split"] != "dev":
                 out.add(plain(r["text"]).strip(" ؟!.،"))
-    return out
+    return out | {plain(r["text"]).strip(" ؟!.،") for r in v3.informal("blind")}
 
 
 def fetch(cache):
@@ -83,8 +86,10 @@ def corpus(rng):
         if line and not line.startswith("#"):
             lab, text = line.split("|", 1)
             seeds[lab].append(expand(text))
+    family = {}
     for lab, families in seeds.items():
-        for fam in families:
+        for n, fam in enumerate(families):
+            family.update(dict.fromkeys(fam, f"{lab}{n}"))
             for t in rng.sample(fam, min(len(fam), max(24, PER_LABEL // len(families)))):
                 by[lab][t] = 1.0
     for r in map(json.loads, (HERE / "tajan.jsonl").read_text(encoding="utf-8").splitlines()):
@@ -97,11 +102,11 @@ def corpus(rng):
             else:
                 data.append((t, lab, w * min(1.6, (400 / len(by[lab])) ** .5)))
     assert not blocked & {plain(t).strip(" ؟!.،") for t, _, _ in data}
-    return data, dropped
+    return data, dropped, family
 
 
-def train(data, rng):
-    labels = sorted({lab for _, lab, _ in data})
+def train(data, rng, labels=None):
+    labels = labels or sorted({lab for _, lab, _ in data})
     X = [(features(t), labels.index(lab), w) for t, lab, w in data]
     K = len(labels)
     W = [[0.0] * K for _ in range(BUCKETS)]
@@ -124,6 +129,52 @@ def train(data, rng):
     return labels, W
 
 
+def boundary_rows(data, rng, rounds=6000):
+    """Joined training sentences: a joint between two of them is a boundary, every other gap is not."""
+    joints = {"، ": 3, " و ": 3, " بعد ": 1.5, " ": 2, "، بعدش ": 1, "، راستی ": 1, " راستی ": .5}
+    by = collections.defaultdict(list)
+    for t, lab, _ in data:
+        by[lab].append(normalize(t).strip(" ؟!.،"))
+    labels, rows = sorted(by), []
+    for _ in range(rounds):
+        parts = [rng.choice(by[rng.choice(labels)]) for _ in range(rng.choice((1, 1, 2, 2, 3, 4)))]
+        start, text, cuts = 0, parts[0], []
+        for p in parts[1:]:
+            j = rng.choices(list(joints), list(joints.values()))[0]
+            cuts.append((len(text), len(text) + len(j)))
+            text += j + p
+        for a, b, joint in boundary.gaps(text):
+            true = any(x == a or y == b for x, y in cuts)
+            if true or joint != "_" or rng.random() < .35:
+                left, right = boundary._words(text[start:a]), boundary._words(text[b:])[:boundary.WINDOW]
+                if left and right:
+                    rows.append((boundary.words_around(left, joint, right), boundary.wishes(left, joint, right), true))
+            if true:
+                start = b
+    return rows
+
+
+def train_boundary(rows, rng, epochs=4):
+    W, G = [0.0] * boundary.BUCKETS, [1e-6] * boundary.BUCKETS
+    for _ in range(epochs):
+        rng.shuffle(rows)
+        for near, wish, true in rows:
+            for f in (near, near + wish):                    # the words must also be able to decide alone (HINT)
+                p = 1 / (1 + math.exp(-max(-30, min(30, sum(W[i] for i in f)))))
+                g = (p - (.98 if true else .02)) * (1 if true else 1.5)
+                for i in f:
+                    d = g + 1e-4 * W[i]
+                    G[i] += d * d
+                    W[i] -= .15 * d / math.sqrt(G[i])
+    print(len(rows), "gaps,", sum(r[2] for r in rows), "of them boundaries")
+    return W
+
+
+def quantized(values):
+    top = max(map(abs, values))
+    return top / 127, base64.b85encode(bytes(max(-127, min(127, round(x / top * 127))) & 0xFF for x in values)).decode()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch")
@@ -131,13 +182,25 @@ def main():
     if a.fetch:
         fetch(a.fetch)
     rng = random.Random(SEED)
-    data, dropped = corpus(rng)
+    data, dropped, family = corpus(rng)
     labels, W = train(data, rng)
-    top = max(abs(x) for row in W for x in row)
-    raw = bytes(max(-127, min(127, round(x / top * 127))) & 0xFF for row in W for x in row)
+    scale, weights = quantized([x for row in W for x in row])
     words = sorted({w for t, _, _ in data for w in tokens(plain(t)) if len(w) >= 4})
-    MODEL_FILE.write_text(json.dumps({"labels": labels, "buckets": BUCKETS, "scale": top / 127, "weights": base64.b85encode(raw).decode(),
-                                      "vocabulary": " ".join(words)}, ensure_ascii=False) + "\n", encoding="utf-8")
+    out = {"labels": labels, "buckets": BUCKETS, "scale": scale, "weights": weights, "vocabulary": " ".join(words)}
+    # The boundary model reads intent evidence. Taken from sentences the intent model was trained on, that evidence
+    # would look far more certain than it is for a new message, so each half is read by a model of the other half.
+    halves = [[], []]
+    for row in data:
+        halves[zlib.crc32(family.get(row[0], row[0]).encode("utf-8")) % 2].append(row)
+    rows = []
+    for known, new in (halves, halves[::-1]):
+        half = dict(zip(("scale", "weights"), quantized([x for row in train(known, rng, labels)[1] for x in row])))
+        MODEL_FILE.write_text(json.dumps({**out, **half}, ensure_ascii=False) + "\n", encoding="utf-8")
+        model.cache_clear()
+        evidence.cache_clear()
+        rows += boundary_rows(new, rng)
+    out["boundary_scale"], out["boundary"] = quantized(train_boundary(rows, rng))
+    MODEL_FILE.write_text(json.dumps(out, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(data), "sentences,", dropped, "dropped because an evaluation set has them;", collections.Counter(lab for _, lab, _ in data))
     print("size", MODEL_FILE.stat().st_size)
 

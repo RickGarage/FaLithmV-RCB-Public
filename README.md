@@ -24,7 +24,7 @@ It is a rule-based engine, not a language model. It needs no AI service, no API 
 
 ## 🚀 Quick start
 
-You need Python 3.9 or newer with SQLite 3.35 or newer, and a bot token from `@BotFather` inside Rubika.
+You need Python 3.10 or newer with SQLite 3.35 or newer, and a bot token from `@BotFather` inside Rubika.
 
 ```bash
 git clone https://github.com/RickGarage/FaLithmV-RCB-Public.git

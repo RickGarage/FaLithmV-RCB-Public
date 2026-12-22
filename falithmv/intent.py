@@ -40,6 +40,8 @@ class IntentModel:
         self.labels, self.scale = d["labels"], d["scale"]
         self.weights = array("b", base64.b85decode(d["weights"]))
         self.vocabulary = frozenset(d["vocabulary"].split())
+        step = d.get("boundary_scale", 0)               # see boundary.py; absent only while the model is being trained
+        self.boundary = [x * step for x in array("b", base64.b85decode(d.get("boundary", "")))]
 
     def predict(self, text: str) -> dict:
         """{label: probability}; labels are «intent» or «intent.facet»."""

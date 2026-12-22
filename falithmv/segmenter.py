@@ -11,6 +11,7 @@ import re
 from dataclasses import dataclass, field
 from typing import List
 
+from . import boundary
 from .fa_text import L, ZWNJ, plain
 from .intent import evidence
 
@@ -179,7 +180,9 @@ def segment(text: str) -> List[Segment]:
     for piece in pieces:
         for part in _CONNECT_RX.split(piece):
             for soft in _split_soft(part.strip()):
-                out += _split_plain_flow(soft)
+                for flow in _split_plain_flow(soft):
+                    # one subject shared by several questions is handled below and must arrive there in one piece
+                    out += [flow] if len(_distribute(flow)) > 1 else boundary.split(flow)
     segs = []
     for raw in out:
         raw = raw.strip(" ،,")
