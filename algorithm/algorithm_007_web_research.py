@@ -1,7 +1,12 @@
 # -*- coding: utf-8 -*-
 """Algorithm(7): پژوهش در وب — جستجو، خواندن، رأی‌گیری بین منابع، تکرار تا جواب مطمئن"""
+import re
 from falithmv.base import BaseAlgorithm, Result
+from falithmv.fa_text import L
 from falithmv.qa import question_key as _key, good_answer
+
+# فعلِ اول‌شخص یا ضمیرِ «من/ما»: گزاره‌ای درباره‌ی خودِ گوینده که نباید به موتور جستجو برود
+_SELF = re.compile(rf"(?<![{L}])(?:من|ما|منم|ماهم|خودم|خودمون)(?![{L}])|(?<![{L}])ن?می[{L}]+(?:م|یم)(?![{L}])|[{L}]{{2,}}(?:دم|تم|شتم|رم|مون)(?![{L}])")
 
 
 class WebResearch(BaseAlgorithm):
@@ -11,12 +16,17 @@ class WebResearch(BaseAlgorithm):
     slow = True
     description = "پاسخ به پرسش‌های دانشی با جستجو و خواندن وب"
     priority = 1
+    claim_max = 0.65              # پایین‌تر از حافظه: چیزی که می‌دانیم دوباره جستجو نمی‌شود
 
     def match(self, ctx):
         q = ctx.q
         if not q.keywords or ctx.extra.get("unresolved") or ctx.kind in ("social", "thanks", "bye", "filler"):
             return 0.0
         return 0.5 if q.is_question else 0.12
+
+    def accepts(self, ctx):
+        """«رود نیل» یا «قانون جاذبه نیوتن» پرسش است، حتی بی علامتِ سؤال؛ حرفِ کسی درباره‌ی خودش نه."""
+        return self.match(ctx) > 0 and len(ctx.plain.split()) <= 9 and ctx.evidence.p >= 0.6 and not _SELF.search(ctx.plain)
 
     def run(self, ctx):
         q = ctx.q

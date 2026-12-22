@@ -3,6 +3,7 @@
 
     متن -> نرمال‌سازی -> بخش‌بندیِ پویا -> وابستگیِ بخش‌ها -> امتیازدهی -> اجرا (موازی اگر لازم) -> ادغام
 """
+import dataclasses
 import importlib.util
 import inspect
 import re
@@ -15,7 +16,8 @@ from .base import BaseAlgorithm, Context, Result
 from .config import Config
 from .db import Database
 from .fa_text import fix_typos, formalize, greeting_reply, normalize, split_greeting, to_fa_digits
-from .followup import Focus, is_dependent, resolve
+from .followup import Focus, asks_again, is_dependent, resolve
+from .intent import model
 from .miner import Miner
 from .qa import question_key
 from .research import Researcher
@@ -24,6 +26,9 @@ from .web import WebClient, domain_of
 
 VERSION = "1.0.0"
 MIN_SCORE = 0.1                 # زیر این امتیاز، الگوریتم نامربوط است و اجرا نمی‌شود
+CERTAIN = 0.95                  # قانون‌های این‌قدر مطمئن (بحران، حریم خصوصی، حافظه) با آمار زیر سؤال نمی‌روند
+CLAIM = 0.4                     # کمترین احتمالِ مدلِ نیت برای وارد کردنِ یک الگوریتم به رقابت
+CONFLICT = 0.85                 # مدل این‌قدر به نیتِ دیگری مطمئن است و قانون را بی‌اساس می‌داند
 FAILURE_LIMIT = 5               # این تعداد خطای پشت‌سرهم -> کنار گذاشتنِ موقت
 FAILURE_COOLDOWN = 60.0
 _CORRECTION = re.compile(r"^(?:نه[،,]? ?(?:یعنی|منظورم)|منظورم) (?:این بود |اینه )?(?:که )?")
@@ -97,9 +102,9 @@ class FaLithmV:
     # ------------------------------------------------------------ برنامه‌ی اجرا
     def plan(self, text: str):
         """(متنِ نرمال، سلام، بخش‌ها). هیچ الگوریتمی اجرا نمی‌شود."""
-        norm = fix_typos(normalize(text))
+        norm = fix_typos(normalize(text), model().vocabulary)
         greeting, rest = split_greeting(norm)
-        segs = segment(rest)
+        segs = [Segment(rest, "request")] if asks_again(rest) else segment(rest)
         useful = [s for s in segs if s.kind != "filler"] or segs[:1]
         for i in range(len(useful) - 1, 0, -1):          # «ساعتت چنده؟ نه یعنی ساعت الان چنده»: جمله‌ی اصلاح‌شده کنار می‌رود
             fixed = _CORRECTION.sub("", useful[i].text)
@@ -108,12 +113,12 @@ class FaLithmV:
                 del useful[i - 1]
         overflow = max(0, len(useful) - self.cfg.max_segments)
         useful = useful[:self.cfg.max_segments]
-        last = None
+        topics = []
         for i, s in enumerate(useful):
-            if last is not None and is_dependent(s.text):
-                s.depends_on.append(last)
+            if topics and is_dependent(s.text):
+                s.depends_on = topics[:]
             if s.kind not in ("social", "thanks", "bye"):
-                last = i
+                topics.append(i)
         return norm, greeting, useful, overflow
 
     def preview(self, text: str, chat=None):
@@ -135,7 +140,7 @@ class FaLithmV:
             ready = [i for i, d in enumerate(done) if d is None and all(done[j] is not None for j in segs[i].depends_on)]
             jobs = []
             for i in ready:
-                base = next((done[j]["focus"] for j in segs[i].depends_on if done[j]["focus"]), focus)
+                base = self._carry(focus, [done[j] for j in segs[i].depends_on])
                 jobs.append((i, *self._prepare(text, segs[i], greeting, greeting_only, chat, base)))
             slow = [j for j in jobs if j[2] and j[2][0].slow]
             futures = {j[0]: self._pool.submit(self._execute, j[1], j[2]) for j in slow} if len(slow) > 1 else {}
@@ -151,7 +156,10 @@ class FaLithmV:
         res = resolve(seg.text, focus)
         formal = formalize(res.text)
         ctx = Context(self, raw, res.text, res.text, formal, greeting, greeting_only, chat=chat, kind=seg.kind)
-        ctx.extra.update(focus=focus, unresolved=res.unresolved, original=seg.text)
+        # «این بابت خوشحالم» یا «چطوری؟» ضمیر دارد ولی به موضوعِ قبلی نیاز ندارد
+        about_us = ctx.evidence.best in ("social", "identity", "chitchat", "emotion") and ctx.evidence.p >= 0.6
+        unresolved = res.unresolved and not (seg.kind == "social" or about_us)
+        ctx.extra.update(focus=focus, unresolved=unresolved, original=seg.text, rules=set())
         if res.changed:
             ctx.step(f"ارجاع حل شد: «{seg.text}» → «{res.text}»")
         cands = []
@@ -164,11 +172,31 @@ class FaLithmV:
                 ctx.step(f"match خطا داد در الگوریتم {algo.number}: {type(e).__name__}: {e}")
                 self._record(algo, 0.0, True)
                 continue
+            if score >= CLAIM:
+                ctx.extra["rules"].add(algo.intent)
+            score = self._weigh(algo, score, ctx)
             if score >= MIN_SCORE:
                 cands.append((score, algo.priority, -algo.number, algo))
         cands.sort(key=lambda c: c[:3], reverse=True)
         ctx.step("نامزدها: " + ", ".join(f"{c[3].number}({c[0]:.2f})" for c in cands[:5]))
+        ctx.extra["scores"] = {c[3].number: c[0] for c in cands}
         return ctx, [c[3] for c in cands]
+
+    def _weigh(self, algo, rule, ctx) -> float:
+        """شواهدِ قانون و شواهدِ آماری را یکی می‌کند.
+
+        قانونِ خوب دقیق است ولی جمله‌ی تازه را نمی‌شناسد؛ مدل جمله‌ی تازه را می‌شناسد ولی گاهی اشتباه می‌کند.
+        پس مدل می‌تواند الگوریتمی را به رقابت بیاورد که قانونش چیزی ندیده، و قانونِ ضعیف را وقتی خودش خیلی مطمئن است عقب بزند.
+        """
+        ev = ctx.evidence
+        if rule >= CERTAIN or not ctx.plain or ctx.extra["unresolved"] or algo.intent not in ev.intents:
+            return rule
+        p = ev.of(algo.intent)
+        if ev.best == algo.intent and p >= CLAIM and algo.accepts(ctx):
+            return max(rule, min(algo.claim_max, 0.52 + 0.33 * p))
+        if rule > 0.6 and ev.best != algo.intent and ev.p >= CONFLICT and p < 0.05:
+            return rule * 0.8
+        return rule
 
     def _run(self, algo, ctx):
         ctx.algo = algo
@@ -184,7 +212,11 @@ class FaLithmV:
 
     def _execute(self, ctx, cands) -> dict:
         tried, chosen, res = [], None, None
+        scores = ctx.extra.get("scores", {})
         for algo in cands:
+            # «پیدا نکردم» صادقانه‌تر از «اوکی، گرفتم» است: نامزدِ خیلی ضعیف‌تر جای جوابِ منفیِ نامزدِ مناسب را نمی‌گیرد
+            if res is not None and scores.get(algo.number, 1.0) < 0.7 * scores.get(chosen.number, 0.0):
+                break
             tried.append(algo.number)
             r = self._run(algo, ctx)
             if r is None:
@@ -240,6 +272,8 @@ class FaLithmV:
         """موضوعی که پرسشِ بعدی می‌تواند به آن ارجاع بدهد."""
         if not algo:
             return None
+        if res.data.get("focus"):
+            return Focus(**res.data["focus"])
         if algo.intent == "weather" and res.data.get("city"):
             return Focus(subject=res.data["city"], city=res.data["city"], kind="weather", source="open-meteo.com")
         if algo.intent == "knowledge" and q.subject and len(q.subject) <= 60:
@@ -247,6 +281,16 @@ class FaLithmV:
                          value=str(res.data.get("value") or ""), kind="knowledge",
                          source=(res.sources or [{}])[0].get("domain") or domain_of((res.sources or [{}])[0].get("url", "")))
         return None
+
+    @staticmethod
+    def _carry(focus, done):
+        """موضوعِ گفتگو بعد از چند بخش. «یکی دیگه» یا «ضربدر ۲» موضوعِ دانشیِ قبلی را پاک نمی‌کند."""
+        for s in done:
+            if s["data"].get("focus"):
+                focus = dataclasses.replace(focus, **s["data"]["focus"])
+            elif s["focus"]:
+                focus = s["focus"]
+        return focus
 
     # ------------------------------------------------------------ ادغام
     def _merge(self, text, norm, greeting, segs, done, overflow, focus, t0, chat) -> dict:
@@ -290,5 +334,5 @@ class FaLithmV:
                        "pages_read": sum(s["search"]["pages_read"] for s in done)},
             "learned": {"saved_chunks": sum(s["learned"] for s in done), "db": self.db.stats()},
             "segments": done, "overflow": overflow,
-            "focus": next((s["focus"] for s in reversed(done) if s["focus"]), focus),
+            "focus": self._carry(focus, done),
         }

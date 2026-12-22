@@ -243,7 +243,9 @@ class Runtime:
         who = ChatView(self.store, self.insight, self.voice, Principal(msg.chat_id, msg.sender_id, True), self.s, now=self.clock())
         out = []
         for ctx, cands in self.engine.preview(msg.text, who):
-            out.append((ctx.kind, cands[0].intent if cands else "", bool(ctx.q.pattern)))
+            intent = cands[0].intent if cands else ""
+            # nobody asked the bot: a statistical guess is not enough to interrupt people, a matching rule is
+            out.append((ctx.kind, intent if intent == "knowledge" or intent in ctx.extra["rules"] else "unsure", bool(ctx.q.pattern)))
         return out
 
     def _learn_quietly(self, msg, now):

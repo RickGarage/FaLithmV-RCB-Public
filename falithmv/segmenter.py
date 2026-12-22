@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import List
 
 from .fa_text import L, ZWNJ, plain
+from .intent import evidence
 
 _B, _E = rf"(?<![{L}\w])", rf"(?![{L}\w])"
 QUESTION_END = (r"کجاست|کجاس|کجان|چیه|چیست|چیا|کیه|کیست|کیا|چنده|چندمه|چندم|چقدره|چطوره|چجوریه|چطوریه|کدومه|چی بود|کی بود|"
@@ -52,6 +53,11 @@ _NOT_AN_ASK = _rx(r"^(?:بهم |به من |لطفا |میشه |اگه میشه )
 ATTR = r"پایتخت|جمعیت|مساحت|وسعت|واحد پول|زبان رسمی|زبان|رئیس ?جمهور"
 _PAIR_ATTR = _rx(rf"^(?P<pre>.*?)(?P<attrs>(?:{ATTR})(?:\s*(?:،|و)\s*(?:{ATTR}))+)\s+(?P<rest>\S.*)$")
 _PAIR_SUBJ = _rx(rf"^(?P<attr>{ATTR})\s+(?P<a>[{L}{ZWNJ}]+(?: [{L}{ZWNJ}]+)?)\s+و\s+(?P<b>[{L}{ZWNJ}]+(?: [{L}{ZWNJ}]+)?)\s+(?P<end>(?:{QUESTION_END}).*)$")
+_SHARED = rf"{ATTR}|هوای|آب و هوای|آبوهوای|دمای|قیمت|تاریخچه"
+# «پایتخت مصر، چین و عراق کجاست»: any number of subjects share the head and the ending
+_LIST_SUBJ = _rx(rf"^(?P<attr>{_SHARED})\s+(?P<items>[{L}{ZWNJ}]+(?: [{L}{ZWNJ}]+)?(?:\s*(?:،|\sو\s)\s*[{L}{ZWNJ}]+(?: [{L}{ZWNJ}]+)??)+)\s+(?P<end>(?:{QUESTION_END}|رو بگو|رو هم بگو|رو میگی).*)$")
+# «یه فیلم، یه کتاب و یه بازی پیشنهاد بده»: several objects share one verb
+_LIST_OBJ = _rx(rf"^(?P<items>(?:یه|یک) [{L}{ZWNJ} ]+?(?:\s*(?:،|\sو\s)\s*(?:یه|یک) [{L}{ZWNJ} ]+?)+)\s+(?:هم |برام |بهم )?(?P<end>{IMPERATIVE})(?P<tail>.*)$")
 _COMPOUND = ("بوسنی و هرزگوین", "ترینیداد و توباگو", "سنت کیتس و نویس", "آب و هوا")
 
 
@@ -88,6 +94,18 @@ def _stands_alone(text: str) -> bool:
             or bool(VERB_RX.search(p) and len(p.split()) >= 2))
 
 
+def _different_wants(left: str, right: str) -> bool:
+    """Two neighbours the intent model reads as two clearly different wishes: «احساس تنهایی و ساعت الان».
+
+    Punctuation-free grammar rules only know clauses with a verb; this covers noun phrases. Both sides need
+    more than one word (or be small talk), otherwise a name or a list item would become a segment.
+    """
+    a, b = evidence(left), evidence(right.split("،")[0])
+    return (a.best != b.best and min(a.p, b.p) >= 0.6 and "statement" not in (a.best, b.best)
+            and all(len(t.split()) > 1 or e.best in ("social", "emotion", "identity") for t, e in ((left, a), (right, b)))
+            and not _SUBORDINATE.match(plain(left)) and not _SUBORDINATE.match(plain(right)))
+
+
 def _strong(text: str) -> bool:
     return classify(plain(text).strip(" ؟!.،,؛")) in ("question", "request", "social", "thanks", "bye")
 
@@ -107,6 +125,8 @@ def _split_plain_flow(piece: str) -> List[str]:
         # «حساب کن ۲+۲ چنده» / «بگو پایتخت ... کجاست»: the verb introduces the question
         if re.match(rf"^(?:\S+ ){{0,1}}(?:{IMPERATIVE})$", pl) and classify(right) == "question" and len(pl.split()) <= 2:
             continue
+        if classify(left) == "social" and SOCIAL_RX.match(plain(right)) and len(right.split()) <= 3:
+            return [piece]                          # «چه خبرا خوبی خوشی» is one «how are you»
         # «چند میشه» may still be completed: «چی میشه اگه ...»
         if _SUBORDINATE.match(plain(right)):
             continue
@@ -123,7 +143,7 @@ def _split_soft(piece: str) -> List[str]:
         if not left.strip() or any(c in piece[max(0, m.start() - 9):m.end() + 9] for c in _COMPOUND):
             continue
         is_and = "،" not in m.group() and "," not in m.group()
-        if _stands_alone(left) and (_strong(right) or (not is_and and _stands_alone(right))):
+        if (_stands_alone(left) and (_strong(right) or (not is_and and _stands_alone(right)))) or _different_wants(left, right):
             return _split_soft(left) + _split_soft(right)
     # a bare noun list such as «پایتخت ژاپن، جمعیت برزیل، واحد پول روسیه»
     parts = [x.strip() for x in re.split(r"[،,]", piece) if x.strip()]
@@ -139,6 +159,12 @@ def _distribute(seg: str) -> List[str]:
     if m:
         attrs = [a.strip() for a in re.split(r"\s*(?:،|و)\s+", m.group("attrs")) if a.strip()]
         return [f"{a} {m.group('rest')}" for a in attrs]
+    for rx, form in ((_LIST_SUBJ, "{attr} {x} {end}"), (_LIST_OBJ, "{x} {end}")):
+        m = rx.match(seg)
+        if m:
+            items = [x.strip() for x in re.split(r"\s*،\s*(?:و\s+)?|\s+و\s+", m.group("items")) if x.strip()]
+            if len(items) > 1 and not any(QWORD_RX.search(plain(x)) or IMP_RX.search(plain(x)) for x in items):
+                return [form.format(x=x, **{k: v for k, v in m.groupdict().items() if k in ("attr", "end")}) for x in items]
     m = _PAIR_SUBJ.match(seg)
     if m and not QWORD_RX.search(plain(m.group("b"))):
         return [f"{m.group('attr')} {m.group(k)} {m.group('end')}" for k in ("a", "b")]

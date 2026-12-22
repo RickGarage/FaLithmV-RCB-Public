@@ -4,11 +4,15 @@ import random
 import re
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import plain
+from falithmv.intent import evidence
+from rcb.persona import detect_tone
 
 _ASK = re.compile(r"معرفی|پیشنهاد|چی (?:ببینم|بخونم|بازی کنم|گوش بدم|گوش کنم)|بگو ببینم|سراغ داری|بلدی|خوب چی|توصیه")
 _KINDS = [("film", r"فیلم|سریال|سینما|انیمه|movie|چی ببینم"), ("book", r"کتاب|رمان|چی بخونم|book"),
           ("game", r"بازی|گیم|game"), ("music", r"آهنگ|موسیقی|موزیک|آلبوم|music|چی گوش")]
 _KINDS = [(k, re.compile(p)) for k, p in _KINDS]
+_MOOD = [(re.compile(p), t) for p, t in ((r"خنده ?دار|کمدی|طنز|بامزه|شاد|بخندیم|بخندم", "خنده"), (r"آروم|آرام|خواب|ریلکس|سبک", "آروم"),
+                                        (r"رفیق|دوست(?:ام|ان|هام)|بچه ?ها|چند ?نفره|دورهمی", "چندنفره"), (r"ترسناک|وحشت", "ترسناک"), (r"کوتاه", "کوتاه"))]
 _FA = {"film": "فیلم", "book": "کتاب", "game": "بازی", "music": "موسیقی"}
 # (عنوان، دلیل کوتاه، برچسب‌ها)
 ITEMS = {
@@ -40,6 +44,21 @@ class Recommend(BaseAlgorithm):
     description = "پیشنهاد فیلم، کتاب، بازی و موسیقی"
     priority = 13
 
+    def accepts(self, ctx):
+        return True
+
+    @staticmethod
+    def _wanted(ctx, tags):
+        """برچسب‌هایی که خودِ جمله یا حالِ پیام می‌خواهد؛ اگر چیزی نگفته، سلیقه‌ای که خودِ کاربر گفته."""
+        named = [t for rx, t in _MOOD if rx.search(ctx.plain)]
+        named += [t for t in tags if len(t) > 2 and t in ctx.plain]
+        if named:
+            return named
+        if detect_tone(ctx.raw) in ("sad", "angry") or evidence(ctx.raw).facet("emotion") in ("sad", "tired") and evidence(ctx.raw).of("emotion") > .3:
+            return ["خنده", "آروم", "کمدی", "فانتزی"]          # کسی که خسته یا دلگیر است فیلمِ تلخ نمی‌خواهد
+        liked = " ".join(plain(m.value) for m in ctx.chat.memory.recall("like")) if ctx.chat else ""
+        return [t for t in tags if len(t) > 3 and t in liked]
+
     @staticmethod
     def _kind(ctx):
         return next((k for k, rx in _KINDS if rx.search(ctx.plain)), None)
@@ -48,14 +67,12 @@ class Recommend(BaseAlgorithm):
         return 0.91 if self._kind(ctx) and _ASK.search(ctx.plain) else 0.0
 
     def run(self, ctx):
-        kind = self._kind(ctx)
+        kind = self._kind(ctx) or "film"
         items = ITEMS[kind]
-        wanted = [t for _, _, tags in items for t in tags.split() if len(t) > 2 and t in ctx.plain and t not in plain(_FA[kind])]
-        if not wanted and ctx.chat:
-            liked = " ".join(plain(m.value) for m in ctx.chat.memory.recall("like"))
-            wanted = [t for _, _, tags in items for t in tags.split() if len(t) > 3 and t in liked]
+        own = plain(_FA[kind])
+        wanted = self._wanted(ctx, [t for _, _, tags in items for t in tags.split() if t not in own])
         pool = [i for i in items if any(t in i[2].split() for t in wanted)] or items
         i = ctx.chat.pick("rec_" + kind, [p[0] for p in pool]) if ctx.chat else random.randrange(len(pool))
         title, why, _ = pool[i]
         return Result(ctx.say("rec_" + kind, f"{_FA[kind]} «{title}» را پیشنهاد می‌کنم؛ {why}.", x=title, w=why), 0.8,
-                      data={"kind": kind, "title": title})
+                      data={"kind": kind, "title": title, "focus": {"kind": "recommend", "subject": title, "relation": "", "again": f"یه {_FA[kind]} معرفی کن"}})

@@ -37,7 +37,10 @@ class Emotion(BaseAlgorithm):
         key = self._key(ctx)
         return 0.99 if key == "crisis" else 0.8 if key else 0.0
 
+    def accepts(self, ctx):
+        return True
+
     def run(self, ctx):
-        key = self._key(ctx)
+        key = self._key(ctx) or ctx.facet("emotion")
         name = ctx.chat.first_name() if ctx.chat else None
         return Result(ctx.say(key, _DEFAULT[key], name=name), 0.8, data={"emotion": key, "key": "emotion:" + key})

@@ -380,7 +380,7 @@ class Startup(unittest.TestCase):
     def test_check(self):
         r = self.run_main("--check")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("algorithms: 20", r.stdout)
+        self.assertIn("algorithms: 21", r.stdout)
 
     def test_missing_token_and_bad_value(self):
         self.assertEqual(self.run_main(env={"RUBIKA_TOKEN": ""}).returncode, 2)

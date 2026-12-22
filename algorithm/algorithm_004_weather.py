@@ -3,16 +3,27 @@
 import re
 import urllib.parse
 from falithmv.base import BaseAlgorithm, Result
-from falithmv.fa_text import tokens
+from falithmv.fa_text import L, tokens
+from falithmv.intent import model
 
 _KEY = re.compile(r"هوا(?:یش|ش)?\b|آب ?و ?هوا|\bهوای?\b|دمای?\b|\bباران|\bبرف\b|چند درجه")
 _NOISE = {"آبوهوای", "آبوهوا", "هوا", "هوای", "دما", "دمای", "آب", "و", "امروز", "الان", "اکنون", "فردا", "چطور", "است",
           "چگونه", "چقدر", "چه", "چند", "درجه", "در", "توی", "تو", "شهر", "هست", "چیست", "آیا",
           "می‌آید", "میآید", "باران", "برف", "بارون", "خوب", "سرد", "گرم", "بود", "هم", "وضعیت", "برای"}
+# چیزی که حال هوا یا کارِ مربوط به آن را می‌گوید، نه یک جا
+_STATE = re.compile(r"(?:سرد|گرم|خنک|آفتابی|ابری|برفی|بارونی|بارانی|طوفانی|خوب|بد|عالی|لازم|چتر|کاپشن|کت|ژاکت|باد|بارندگی|آلوده|پیش ?بینی|گزارش|چک)(?:ه|ست|ه‌ست)?$|ن?می")
+_PLACE = re.compile(rf"(?:هوای|دمای|(?<![{L}])(?:تو|توی|در|شهر))\s+(?P<c>[{L}]+(?:\s+[{L}]+)?)")
 WMO = {0: "آسمان صاف", 1: "تقریباً صاف", 2: "نیمه‌ابری", 3: "ابری", 45: "مه‌آلود", 48: "مه یخ‌زده",
        51: "نم‌نم باران", 53: "نم‌نم باران", 55: "نم‌نم باران", 61: "بارانی", 63: "بارانی",
        65: "باران شدید", 71: "برفی", 73: "برفی", 75: "برف شدید", 80: "رگبار", 81: "رگبار",
        82: "رگبار شدید", 95: "رعدوبرق", 96: "رعدوبرق و تگرگ", 99: "رعدوبرق و تگرگ"}
+
+CITIES = set("تهران شیراز قم کرج یزد اهواز ساری تبریز مشهد رشت اصفهان کیش برلین لندن پاریس توکیو دبی نیویورک استانبول رم مادرید مسکو پکن".split())
+
+
+def common_words():
+    """واژه‌های رایجِ فارسی که نام شهر نیستند (واژگانِ مدلِ نیت منهای شهرهایی که در آن آمده‌اند)."""
+    return model().vocabulary - CITIES
 
 
 class Weather(BaseAlgorithm):
@@ -26,12 +37,22 @@ class Weather(BaseAlgorithm):
     def match(self, ctx):
         return 0.88 if _KEY.search(ctx.flat) else 0.0
 
-    def _city(self, ctx):
-        words = [t for t in tokens(ctx.formal) if t not in _NOISE and t.replace("\u200c", "") not in _NOISE]
-        return " ".join(words[:2]) or None
+    def accepts(self, ctx):
+        return ctx.kind != "statement" or bool(_KEY.search(ctx.flat))
+
+    @staticmethod
+    def _city(ctx):
+        """(شهر، آیا کاربر جایی را صریح گفته). «فردا چتر ببرم؟» شهری ندارد، پس نباید «چتر ببرم» را شهر بگیریم."""
+        m = _PLACE.search(ctx.flat)
+        named = m and [t for t in tokens(m.group("c")) if t not in _NOISE and not _STATE.match(t)]
+        if named:
+            return " ".join(named[:2]), True
+        words = [t for t in (x.replace("\u200c", "") for x in tokens(ctx.formal))
+                 if t not in _NOISE and not _STATE.match(t) and t not in common_words()]
+        return (" ".join(words[:2]) or None), False
 
     def run(self, ctx):
-        city = self._city(ctx)
+        city, explicit = self._city(ctx)
         if city is None and ctx.chat:
             city = ctx.chat.memory.get("city")       # شهری که خودِ کاربر در همین گفتگو گفته
         assumed = city is None
@@ -40,14 +61,21 @@ class Weather(BaseAlgorithm):
         if not self.cfg.web_enabled:
             return Result(ctx.say("weather_down", "جستجوی آنلاین خاموش است."), 0.0, "no_answer")
         try:
-            return self._forecast(ctx, city, assumed)
+            return self._forecast(ctx, city, assumed, explicit)
         except (OSError, ValueError, KeyError) as e:
             ctx.step(f"هواشناسی در دسترس نیست: {type(e).__name__}")
             return Result(ctx.say("weather_down", "الان به سرویس هواشناسی دسترسی ندارم."), 0.0, "error")
 
-    def _forecast(self, ctx, city, assumed):
-        geo = self.web.get_json("https://geocoding-api.open-meteo.com/v1/search?" +
-                                urllib.parse.urlencode({"name": city, "count": 1, "language": "fa", "format": "json"}))
+    def _geocode(self, city):
+        return self.web.get_json("https://geocoding-api.open-meteo.com/v1/search?" +
+                                 urllib.parse.urlencode({"name": city, "count": 1, "language": "fa", "format": "json"}))
+
+    def _forecast(self, ctx, city, assumed, explicit):
+        geo = self._geocode(city)
+        if not geo.get("results") and " " in city:             # «شیراز خوبه» -> «شیراز»
+            geo = self._geocode(city.split()[0])
+        if not geo.get("results") and not explicit and not _KEY.search(ctx.flat):
+            geo, assumed = self._geocode("تهران"), True          # واژه‌ی ناشناس شهر نبود
         if not geo.get("results"):
             return Result(ctx.say("no_city", f"شهری به نام «{city}» پیدا نکردم.", c=city), 0.2, "no_answer")
         g = geo["results"][0]

@@ -14,7 +14,7 @@ _FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 _MARKS = re.compile("[\u064B-\u065F\u0670\u0640]")
 _REPEAT = re.compile(rf"([{L}])\1{{2,}}")
 _TOKEN = re.compile(rf"[{L}{ZWNJ}]+|[A-Za-z]+|\d+(?:[.,]\d+)?|\s+|.", re.S)
-_WORD = re.compile(rf"[{L}{ZWNJ}]+|[A-Za-z]+|\d+")
+_WORD = re.compile(rf"[{L}{ZWNJ}]+|[A-Za-z][A-Za-z0-9]*|\d+")
 
 
 def normalize(text: str) -> str:
@@ -90,11 +90,12 @@ def _near(a: str, b: str) -> bool:
             or (a[i:i + 2] == b[i:i + 2][::-1] and a[i + 2:] == b[i + 2:]))
 
 
-def fix_typos(text: str) -> str:
+def fix_typos(text: str, known=frozenset()) -> str:
+    """``known``: واژه‌هایی که درست‌اند هرچند به یک راه‌انداز شبیه باشند («سرعت» غلطِ «ساعت» نیست)."""
     def fix(m):
         w = m.group()
         bare = w.replace(ZWNJ, "")
-        if len(bare) < 4 or bare in _KNOWN or bare in TRIGGERS or bare in _COL or bare in _STOP_FLAT:
+        if len(bare) < 4 or bare in _KNOWN or bare in known or bare in TRIGGERS or bare in _COL or bare in _STOP_FLAT:
             return w
         # صرفِ درستِ همان واژه («ساعتت»، «جمعیتش») غلط نیست
         if any(bare.startswith(t) for t in TRIGGERS):

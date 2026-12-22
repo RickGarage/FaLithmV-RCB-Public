@@ -1,0 +1,701 @@
+{"label": "emotion.sad", "text": "خیلی نگرانم"}
+{"label": "emotion.sad", "text": "نگران یه چیزی هستم"}
+{"label": "chitchat.praise", "text": "واقعاً به کارم اومد کمکات"}
+{"label": "chitchat.praise", "text": "بدون تو نمی‌تونستم"}
+{"label": "chitchat.insult", "text": "به دردم نخوردی امروز"}
+{"label": "chitchat.insult", "text": "کمکت به هیچ دردی نمیخوره"}
+{"label": "knowledge", "text": "درباره تاریخ ایران بگو"}
+{"label": "knowledge", "text": "قدیمی ترین تمدن ایران"}
+{"label": "knowledge", "text": "هخامنشیان چه کسانی بودن"}
+{"label": "knowledge", "text": "قاجارها کی بودن"}
+{"label": "knowledge", "text": "مشاهیر ایرانی رو نام ببر"}
+{"label": "knowledge", "text": "هنرمندان شهیر ایرانی"}
+{"label": "knowledge", "text": "چطور تمرکز کنم"}
+{"label": "knowledge", "text": "روش افزایش تمرکز"}
+{"label": "knowledge", "text": "چطور تند تند مطالب رو حفظ کنم"}
+{"label": "knowledge", "text": "پردازش زبان طبیعی چیه"}
+{"label": "knowledge", "text": "NLP یعنی چه"}
+{"label": "knowledge", "text": "پردازش متن تو هوش مصنوعی چیه"}
+{"label": "knowledge", "text": "DeepSeek یعنی چی"}
+{"label": "knowledge", "text": "سازنده دیپ سیک کیه"}
+{"label": "knowledge", "text": "ChatGPT توسط کی ساخته شده"}
+{"label": "knowledge", "text": "آیا جمینای رایگانه"}
+{"label": "knowledge", "text": "جمینای چه قابلیتایی داره"}
+{"label": "knowledge", "text": "کلود هوش مصنوعی چیه"}
+{"label": "knowledge", "text": "Anthropic Claude رو بشناس"}
+{"label": "knowledge", "text": "Copilot چطور به برنامه نویس کمک میکنه"}
+{"label": "knowledge", "text": "Midjourney چطور کار میکنه"}
+{"label": "knowledge", "text": "لاما هوش مصنوعی چیه"}
+{"label": "knowledge", "text": "Meta Llama یعنی چی"}
+{"label": "knowledge", "text": "آیا لاما رایگانه"}
+{"label": "knowledge", "text": "میسترال هوش مصنوعی چیه"}
+{"label": "knowledge", "text": "تفاوت میسترال با لاما"}
+{"label": "knowledge", "text": "آیا میسترال رایگانه"}
+{"label": "knowledge", "text": "متن باز بودن میسترال"}
+{"label": "knowledge", "text": "تفاوت TensorFlow و PyTorch"}
+{"label": "knowledge", "text": "پایتورچ چیه"}
+{"label": "knowledge", "text": "تفاوت پایتورچ و تنسورفلو"}
+{"label": "knowledge", "text": "چرا کراس آسونه"}
+{"label": "knowledge", "text": "تفاوت Keras و PyTorch"}
+{"label": "knowledge", "text": "معلم هوش مصنوعی چیه"}
+{"label": "knowledge", "text": "آیا معلم AI خوبه"}
+{"label": "knowledge", "text": "چطور یه هوش مصنوعی بسازم"}
+{"label": "knowledge", "text": "ساخت ربات چت ساده"}
+{"label": "knowledge", "text": "دیتا ساینس چیه"}
+{"label": "knowledge", "text": "داده حجیم یعنی چی"}
+{"label": "knowledge", "text": "۳V بیگ دیتا چیست"}
+{"label": "knowledge", "text": "سیستم عامل لینوکس چه مزیتی داره"}
+{"label": "knowledge", "text": "داکر چیه"}
+{"label": "knowledge", "text": "کانتینر یعنی چی"}
+{"label": "knowledge", "text": "فرق داکر با مجازی ساز"}
+{"label": "knowledge", "text": "کوکرنتیز چیه"}
+{"label": "knowledge", "text": "K8s یعنی چی"}
+{"label": "knowledge", "text": "REST API چیه"}
+{"label": "knowledge", "text": "روش کار API های رست فول"}
+{"label": "knowledge", "text": "فرق SOAP و REST"}
+{"label": "knowledge", "text": "SQL Injection چیه"}
+{"label": "knowledge", "text": "حمله برنویسی اسکریپت چطور کار میکنه"}
+{"label": "knowledge", "text": "روش چابک در مدیریت پروژه"}
+{"label": "knowledge", "text": "آموزش Agile مقدماتی"}
+{"label": "knowledge", "text": "نقش اسکرام مستر"}
+{"label": "knowledge", "text": "مراسم اسکرام چیست"}
+{"label": "knowledge", "text": "کانبان چیه"}
+{"label": "knowledge", "text": "فرق اسکرام و کانبان"}
+{"label": "knowledge", "text": "محدودیت WIP یعنی چی"}
+{"label": "knowledge", "text": "گیت هاب اکشن چیه"}
+{"label": "knowledge", "text": "CI/CD با گیت هاب"}
+{"label": "knowledge", "text": "اتوماسیون با GitHub Actions"}
+{"label": "knowledge", "text": "CI/CD چیه"}
+{"label": "knowledge", "text": "ادغام و تحویل مداوم یعنی چی"}
+{"label": "knowledge", "text": "ابزارهای معروف CI/CD"}
+{"label": "knowledge", "text": "مزایای استفاده از CI/CD"}
+{"label": "knowledge", "text": "چطور تست بنویسم"}
+{"label": "knowledge", "text": "مراحل TDD چگونه است"}
+{"label": "knowledge", "text": "مزایای برنامه نویسی با تست اول"}
+{"label": "knowledge", "text": "کد ریویو چیه"}
+{"label": "knowledge", "text": "بررسی کد توسط همکار"}
+{"label": "knowledge", "text": "مزایای کد ریویو"}
+{"label": "knowledge", "text": "چطور کد دیگران رو بررسی کنیم"}
+{"label": "knowledge", "text": "بهترین روشهای کد ریویو"}
+{"label": "knowledge", "text": "رفکتورینگ چیه"}
+{"label": "knowledge", "text": "کی باید کد رو رفکتور کنیم"}
+{"label": "knowledge", "text": "مزایای رفکتورینگ"}
+{"label": "knowledge", "text": "الگوی طراحی چیه"}
+{"label": "knowledge", "text": "آموزش الگوهای طراحی"}
+{"label": "knowledge", "text": "مقایسه الگوهای ساخته و رفتاری"}
+{"label": "knowledge", "text": "الگوی MVC چیه"}
+{"label": "knowledge", "text": "مزایای استفاده از الگوی MVC"}
+{"label": "social.greet", "text": "دوست خوبم سلام"}
+{"label": "social.night", "text": "شب خوش زیبا"}
+{"label": "social.night", "text": "شبت پر ستاره"}
+{"label": "social.night", "text": "شبتون عشق باشه"}
+{"label": "social.greet", "text": "صبح شما روشن"}
+{"label": "social.greet", "text": "سپیده دم خوش"}
+{"label": "social.greet", "text": "طلوع مبارک"}
+{"label": "social.greet", "text": "روز خوب و پر انرژی"}
+{"label": "chitchat.praise", "text": "خیلی زرنگی"}
+{"label": "chitchat.praise", "text": "چه مهربونی"}
+{"label": "chitchat.praise", "text": "خوش اخلاقی"}
+{"label": "chitchat.praise", "text": "کمکت عالیه"}
+{"label": "chitchat.praise", "text": "واقعا به کار میای"}
+{"label": "chitchat.joke", "text": "لطیفه گوسفند و گرگ"}
+{"label": "chitchat.joke", "text": "چیزی بگو که حیوانات بخندن"}
+{"label": "chitchat.joke", "text": "چیز خنده دار درباره رباتا"}
+{"label": "knowledge", "text": "چطور نماز بخوانم"}
+{"label": "knowledge", "text": "آداب نماز صبح"}
+{"label": "knowledge", "text": "احکام روزه مسافر"}
+{"label": "knowledge", "text": "احکام حجاب چیست"}
+{"label": "knowledge", "text": "حجاب شرعی یعنی چه"}
+{"label": "knowledge", "text": "چه لباسی حرامه"}
+{"label": "knowledge", "text": "زکات فطریه چه موقع واجب میشه"}
+{"label": "knowledge", "text": "چطور حج تمتع بگذارم"}
+{"label": "knowledge", "text": "احکام حج برای اولین بار"}
+{"label": "knowledge", "text": "مال حرام در اسلام"}
+{"label": "knowledge", "text": "اگر مال کسی را غصب کنیم چه حکمی دارد"}
+{"label": "knowledge", "text": "آیا غصب فقط مال است"}
+{"label": "knowledge", "text": "چطور خمس بدهیم"}
+{"label": "knowledge", "text": "چه چیزهایی خمس دارد"}
+{"label": "knowledge", "text": "برخورد با نجاست در لباس"}
+{"label": "knowledge", "text": "حکم سگ و خوک در اسلام"}
+{"label": "knowledge", "text": "چطور مرجع تقلید انتخاب كنم"}
+{"label": "knowledge", "text": "اگر از مرجع تقلید فوت كند"}
+{"label": "identity.maker", "text": "سازنده‌ات کیه؟"}
+{"label": "identity.maker", "text": "از کجا اومدی؟"}
+{"label": "identity.maker", "text": "سازنده تو کیه"}
+{"label": "identity.maker", "text": "خالق تو کیه"}
+{"label": "identity.maker", "text": "چه کسی تو رو ساخته"}
+{"label": "social.bye", "text": "خداحافظ"}
+{"label": "social.bye", "text": "بای"}
+{"label": "social.bye", "text": "تا بعد"}
+{"label": "social.bye", "text": "بعدا میبینمت"}
+{"label": "social.bye", "text": "بعدا مزاحمت میشم"}
+{"label": "social.bye", "text": "بعدا می‌بینمت"}
+{"label": "social.thanks", "text": "تشکر"}
+{"label": "social.thanks", "text": "سپاسگزارم"}
+{"label": "social.thanks", "text": "عالی"}
+{"label": "social.thanks", "text": "خوب بود"}
+{"label": "social.thanks", "text": "خیلی ممنون"}
+{"label": "social.thanks", "text": "خیلی سپاسگزارم"}
+{"label": "social.thanks", "text": "خیلی لطف دارید"}
+{"label": "social.thanks", "text": "ممنون از لطف بی‌دریغتان"}
+{"label": "chitchat.opinion", "text": "حوصله ات رو چی تأمین میکنه"}
+{"label": "chitchat.personal", "text": "چند سالته؟"}
+{"label": "chitchat.personal", "text": "چقدر سنت هست؟"}
+{"label": "chitchat.personal", "text": "چه سالی ساخته شدی"}
+{"label": "identity.skills", "text": "تو چه کارهایی می‌تونی انجام بدی؟"}
+{"label": "identity.skills", "text": "چه قابلیت‌هایی داری؟"}
+{"label": "identity.skills", "text": "چیکاره‌ای؟"}
+{"label": "identity.skills", "text": "دستت در چه کاری بازه"}
+{"label": "chitchat.opinion", "text": "چه تفریحاتی داری؟"}
+{"label": "chitchat.opinion", "text": "چطور زمان آزادت رو میگذرونی"}
+{"label": "identity.name", "text": "اسمت چیه ؟"}
+{"label": "identity.name", "text": "چه نامی داری"}
+{"label": "knowledge", "text": "چند نفر در ایران زندگی می‌کنند"}
+{"label": "knowledge", "text": "آخرین آمار جمعیت ایران چنده"}
+{"label": "knowledge", "text": "وسعت‌ترین اقیانوس"}
+{"label": "knowledge", "text": "اقیانوس آرام بزرگترین است؟"}
+{"label": "knowledge", "text": "بزرگترین پهنه آبی جهان چیه"}
+{"label": "knowledge", "text": "نام بزرگترین اقیانوس کره زمین"}
+{"label": "knowledge", "text": "وسعت اقیانوس آرام چقدر است"}
+{"label": "knowledge", "text": "کدام اقیانوس بیشترین مساحت را دارد"}
+{"label": "knowledge", "text": "سیارات منظومه شمسی"}
+{"label": "knowledge", "text": "چند سیاره داریم"}
+{"label": "knowledge", "text": "سیاره‌های منظومه شمسی رو نام ببر"}
+{"label": "knowledge", "text": "سرعت نور در خلاء چند کیلومتر بر ثانیه"}
+{"label": "knowledge", "text": "حداکثر سرعت در جهان چقدر است"}
+{"label": "knowledge", "text": "سرعت نور چقدر دقیق است"}
+{"label": "knowledge", "text": "کبد در بدن"}
+{"label": "knowledge", "text": "کبد چه نقشی در گوارش دارد"}
+{"label": "knowledge", "text": "اهمیت کبد برای سلامتی"}
+{"label": "knowledge", "text": "کبد چه موادی تولید می‌کند"}
+{"label": "knowledge", "text": "کلیه در بدن چه می‌کند"}
+{"label": "knowledge", "text": "چقدر تا ماه فاصله است"}
+{"label": "knowledge", "text": "مدار ماه"}
+{"label": "knowledge", "text": "دورترین فاصله ماه از زمین"}
+{"label": "knowledge", "text": "سیاهچاله چیست"}
+{"label": "knowledge", "text": "نور از سیاهچاله فرار می‌کند؟"}
+{"label": "knowledge", "text": "انواع سیاهچاله کدامند"}
+{"label": "knowledge", "text": "بزرگترین سیاهچاله شناخته شده"}
+{"label": "knowledge", "text": "کوروش کبیر کیست"}
+{"label": "knowledge", "text": "بنیان‌گذار هخامنشی"}
+{"label": "knowledge", "text": "چرا کوروش را کبیر می‌نامند"}
+{"label": "knowledge", "text": "کوروش چه زمانی می‌زیست"}
+{"label": "chitchat.opinion", "text": "فیلم مورد علاقه‌ات کدومه؟"}
+{"label": "identity.skills", "text": "شغلت چیه؟"}
+{"label": "identity.skills", "text": "چه کاری انجام میدی؟"}
+{"label": "identity.skills", "text": "حرفه تو چیست"}
+{"label": "identity.skills", "text": "چه خدماتی ارائه می‌دهی"}
+{"label": "identity.skills", "text": "به عنوان چت‌بات چه کارهایی می‌کنی"}
+{"label": "chitchat.personal", "text": "چند سالته؟"}
+{"label": "chitchat.personal", "text": "چه سالی ساخته شدی"}
+{"label": "chitchat.personal", "text": "آیا سن داری؟"}
+{"label": "chitchat.praise", "text": "عجب جوابی!"}
+{"label": "chitchat.praise", "text": "بهترین جوابی که شنیدم"}
+{"label": "knowledge", "text": "آب در چه دمایی به جوش می‌آید"}
+{"label": "knowledge", "text": "آب در کوهستان زودتر می‌جوشد یا دیرتر"}
+{"label": "knowledge", "text": "نقطه جوش آب بر حسب فارنهایت"}
+{"label": "knowledge", "text": "مرتفع‌ترین نقطه زمین"}
+{"label": "knowledge", "text": "بلندترین قله جهان چه نام دارد"}
+{"label": "knowledge", "text": "کدام کوه از همه بلندتر است"}
+{"label": "knowledge", "text": "سال نو ایرانی"}
+{"label": "knowledge", "text": "نوروز از چه زمانی آغاز می‌شود"}
+{"label": "knowledge", "text": "چرا نوروز را جشن می‌گیرند"}
+{"label": "knowledge", "text": "سفره هفت سین نماد چیست"}
+{"label": "knowledge", "text": "سعدی شیرازی"}
+{"label": "knowledge", "text": "بوستان و گلستان"}
+{"label": "knowledge", "text": "درباره سعدی بگو"}
+{"label": "knowledge", "text": "آثار معروف سعدی"}
+{"label": "knowledge", "text": "معروفترین بیت سعدی"}
+{"label": "knowledge", "text": "فردوسی کیست"}
+{"label": "knowledge", "text": "کهن‌ترین نسخه شاهنامه"}
+{"label": "knowledge", "text": "کویر بزرگ"}
+{"label": "knowledge", "text": "صحرای بزرگ"}
+{"label": "knowledge", "text": "بهترین بیابان از نظر وسعت"}
+{"label": "knowledge", "text": "چه بیابانی بیشترین مساحت را دارد"}
+{"label": "knowledge", "text": "آیا صحرای بزرگ آفریقا گرمترین است"}
+{"label": "knowledge", "text": "طولانی‌ترین رود جهان"}
+{"label": "knowledge", "text": "رود نیل"}
+{"label": "knowledge", "text": "طول رود نیل چقدر است"}
+{"label": "knowledge", "text": "آمازون طولانی‌تر است یا نیل"}
+{"label": "knowledge", "text": "رودهایی که از چند کشور می‌گذرند"}
+{"label": "knowledge", "text": "فرمول شیمیایی آب"}
+{"label": "knowledge", "text": "H2O یعنی چه"}
+{"label": "knowledge", "text": "چرا آب مایع است"}
+{"label": "knowledge", "text": "آب چند اتم دارد"}
+{"label": "knowledge", "text": "چرا به اکسیژن نیاز داریم"}
+{"label": "knowledge", "text": "اکسیژن در چه فرآیندهایی استفاده می‌شود"}
+{"label": "knowledge", "text": "درصد اکسیژن در هوا"}
+{"label": "knowledge", "text": "عاشق شدی؟"}
+{"label": "knowledge", "text": "چطور بفهمم عاشقم"}
+{"label": "chitchat.praise", "text": "چقدر باهوشی!"}
+{"label": "chitchat.praise", "text": "خیلی باهوشی"}
+{"label": "chitchat.praise", "text": "از هوشت شگفت زده شدم"}
+{"label": "chitchat.praise", "text": "تحسین برانگیزی"}
+{"label": "chitchat.insult", "text": "کودن"}
+{"label": "chitchat.insult", "text": "چیز زیادی بلد نیستی"}
+{"label": "chitchat.insult", "text": "انتظار بیشتری داشتم"}
+{"label": "chitchat.insult", "text": "به نظر باهوش نمیای"}
+{"label": "datetime", "text": "چه ساعتی"}
+{"label": "datetime", "text": "از نظر ساعت الان چند"}
+{"label": "chitchat.opinion", "text": "چه سبکی رو دوست داری؟"}
+{"label": "chitchat.opinion", "text": "بهترین قطعه موسیقی از نظر تو"}
+{"label": "emotion.sad", "text": "چرا تنهایم"}
+{"label": "emotion.sad", "text": "احساس تنهایی"}
+{"label": "emotion.sad", "text": "بی‌کسی"}
+{"label": "emotion.sad", "text": "علت احساس تنهایی چیست"}
+{"label": "emotion.sad", "text": "فرق تنهایی با تنهاشدن"}
+{"label": "social.greet", "text": "وقت بخیر"}
+{"label": "social.greet", "text": "روز بخیر"}
+{"label": "social.greet", "text": "سلام چطوری؟"}
+{"label": "social.greet", "text": "سلام وقت بخیر"}
+{"label": "social.greet", "text": "درود بر شما چطورید؟"}
+{"label": "social.how", "text": "خوبی ؟"}
+{"label": "social.how", "text": "حال و احوالت چطوره؟"}
+{"label": "chitchat.joke", "text": "یه جوک بگو"}
+{"label": "chitchat.joke", "text": "یه لطیفه بگو"}
+{"label": "chitchat.joke", "text": "نکته ای بگو"}
+{"label": "chitchat.joke", "text": "یه جوک بامزه بگو"}
+{"label": "identity.skills", "text": "چیکاره‌ای؟"}
+{"label": "identity.skills", "text": "کاره‌ات چیه؟"}
+{"label": "identity.skills", "text": "چی کار می‌کنی؟"}
+{"label": "identity.skills", "text": "چه کاری انجام میدی؟"}
+{"label": "identity.skills", "text": "اصلاً چه کمکی ازت برمیاد؟"}
+{"label": "identity.nature", "text": "احساس داری؟"}
+{"label": "identity.nature", "text": "آیا غمگین میشی؟"}
+{"label": "emotion.happy", "text": "چه خوب"}
+{"label": "emotion.happy", "text": "حالم خوبه"}
+{"label": "emotion.happy", "text": "خیلی شاد هستم"}
+{"label": "emotion.happy", "text": "از این بابت خوشحالم"}
+{"label": "emotion.sad", "text": "ناراحتم"}
+{"label": "emotion.sad", "text": "حالم بده"}
+{"label": "emotion.sad", "text": "دل شکسته‌ام"}
+{"label": "emotion.angry", "text": "خشمکین هستم"}
+{"label": "emotion.angry", "text": "نمی‌تونم کنترلش کنم"}
+{"label": "chitchat.personal", "text": "خوابت میبره؟"}
+{"label": "chitchat.personal", "text": "نیاز به چرت و خواب داری؟"}
+{"label": "chitchat.personal", "text": "خاموش میشی یا همیشه روشنی؟"}
+{"label": "knowledge", "text": "پول چیه؟"}
+{"label": "knowledge", "text": "ارز چیست"}
+{"label": "knowledge", "text": "ارز دیجیتال داری و چیست؟"}
+{"label": "knowledge", "text": "در اقتصاد پول چیست؟"}
+{"label": "knowledge", "text": "نقش پول در جامعه چیه؟"}
+{"label": "chitchat.personal", "text": "حیوان خانگی داری؟"}
+{"label": "chitchat.personal", "text": "چه حیوونی رو دوست داری؟"}
+{"label": "chitchat.personal", "text": "حیوان خانگی داری؟"}
+{"label": "chitchat.personal", "text": "حیوانات را میشناسی"}
+{"label": "chitchat.personal", "text": "نظرت درباره سگ چیه؟"}
+{"label": "chitchat.personal", "text": "گربه دوست داری برات بگم؟"}
+{"label": "chitchat.personal", "text": "آیا جانوران رو به خوبی میشناسی؟"}
+{"label": "knowledge", "text": "هنر چیه؟"}
+{"label": "knowledge", "text": "آیا تو هنرمندی یا تا اکنون هنرمندی دیده‌ای؟"}
+{"label": "knowledge", "text": "چرا هنر مهمه؟"}
+{"label": "chitchat.joke", "text": "یه جوک بگو"}
+{"label": "chitchat.joke", "text": "خنده‌دارترین جوکی که بلدی چیه؟"}
+{"label": "chitchat.joke", "text": "چیز خنده‌دار بگو"}
+{"label": "chitchat.joke", "text": "لطیفه‌ی باحال بگو"}
+{"label": "chitchat.joke", "text": "یه جوک تازه بگو"}
+{"label": "chitchat.joke", "text": "یه چیزی بگو که بخندم"}
+{"label": "chitchat.insult", "text": "انتظار بیشتری داشتم"}
+{"label": "chitchat.insult", "text": "این جواب درست نبود"}
+{"label": "chitchat.insult", "text": "هنوز مشکل دارم"}
+{"label": "identity.skills", "text": "تو چه کارهایی بلدی؟"}
+{"label": "identity.skills", "text": "چطور میتونی کمک کنی؟"}
+{"label": "identity.skills", "text": "هوش مصنوعی هستی؟"}
+{"label": "identity.skills", "text": "دقیقاً چیکار میتونی بکنی؟"}
+{"label": "identity.skills", "text": "مهارت‌هات چیه؟"}
+{"label": "identity.nature", "text": "تو احساس داری؟"}
+{"label": "identity.nature", "text": "عصبانی میشی؟"}
+{"label": "identity.nature", "text": "دلخور میشی؟"}
+{"label": "identity.nature", "text": "آیا می‌تونی ناراحت بشی؟"}
+{"label": "identity.nature", "text": "چیزی تو رو ناراحت میکنه؟"}
+{"label": "identity.nature", "text": "آیا احساسات انسانی داری؟"}
+{"label": "identity.nature", "text": "آیا می‌تونی عصبانی بشی؟"}
+{"label": "knowledge", "text": "پایتخت ایران کجاست"}
+{"label": "knowledge", "text": "مرکز ایران چیست"}
+{"label": "knowledge", "text": "شهر تهران کجاست"}
+{"label": "knowledge", "text": "تهران یعنی همون پایتخته؟"}
+{"label": "knowledge", "text": "کدوم شهر پایتخت ایرانه"}
+{"label": "knowledge", "text": "تهران پایتخت سیاسی ایرانه"}
+{"label": "knowledge", "text": "تهران مرکزه"}
+{"label": "knowledge", "text": "حافظ شاعر"}
+{"label": "knowledge", "text": "حافظ شیرازی"}
+{"label": "knowledge", "text": "آرامگاه حافظ کجاست"}
+{"label": "knowledge", "text": "تاثیر حافظ بر ادبیات"}
+{"label": "knowledge", "text": "غزل‌های حافظ"}
+{"label": "knowledge", "text": "اعضای حیاتی"}
+{"label": "knowledge", "text": "قلب و مغز"}
+{"label": "knowledge", "text": "سیستم‌های بدن"}
+{"label": "knowledge", "text": "نیروی جاذبه زمین"}
+{"label": "knowledge", "text": "گرانش"}
+{"label": "knowledge", "text": "جذب و جاذبه و گرانش"}
+{"label": "knowledge", "text": "قانون جاذبه نیوتن"}
+{"label": "knowledge", "text": "علت سقوط اشیاء"}
+{"label": "knowledge", "text": "جهان و جاذبه"}
+{"label": "knowledge", "text": "شتاب جاذبه چقدره"}
+{"label": "knowledge", "text": "قانون جهانی گرانش"}
+{"label": "knowledge", "text": "تاثیر جاذبه بر زندگی"}
+{"label": "knowledge", "text": "فرمول جاذبه"}
+{"label": "knowledge", "text": "خورشید مرکز است؟"}
+{"label": "knowledge", "text": "کهکشان شمسی"}
+{"label": "knowledge", "text": "منظومه خورشیدی چیست"}
+{"label": "knowledge", "text": "چیزی که همه سیارات دورش میچرخن"}
+{"label": "knowledge", "text": "مرکز ثقل منظومه"}
+{"label": "knowledge", "text": "خورشید وسط چیه"}
+{"label": "knowledge", "text": "منظومه شمسی دور چی میچرخه"}
+{"label": "knowledge", "text": "خورشید مرکزی"}
+{"label": "knowledge", "text": "نوع و گروه خون چیست"}
+{"label": "knowledge", "text": "عامل Rh"}
+{"label": "knowledge", "text": "توارث گروه خونی"}
+{"label": "knowledge", "text": "بهترین گروه خونی"}
+{"label": "knowledge", "text": "اهدای خون گروه‌ها"}
+{"label": "knowledge", "text": "گروه خونی O منفی"}
+{"label": "knowledge", "text": "گروه خونی AB نادره"}
+{"label": "knowledge", "text": "اهمیت گروه خونی"}
+{"label": "knowledge", "text": "لامپ را کی اختراع کرد"}
+{"label": "knowledge", "text": "توماس ادیسون"}
+{"label": "knowledge", "text": "سازنده اصلی برق"}
+{"label": "knowledge", "text": "مخترع برق و  گرامافون"}
+{"label": "knowledge", "text": "اولین لامپ رو چه کسی ساخت"}
+{"label": "knowledge", "text": "تاریخ اختراع لامپ"}
+{"label": "knowledge", "text": "کشف برق"}
+{"label": "knowledge", "text": "مخترع برق کیست"}
+{"label": "knowledge", "text": "تسلا و ادیسون"}
+{"label": "knowledge", "text": "نیکولا تسلا رقیب ادیسون"}
+{"label": "identity.skills", "text": "تو چیه؟"}
+{"label": "identity.skills", "text": "چیکاره هستی؟"}
+{"label": "identity.skills", "text": "چه ویژگی‌هایی داری؟"}
+{"label": "identity.skills", "text": "برنامه‌ات چیه؟"}
+{"label": "knowledge", "text": "یادگیری ماشین چیه"}
+{"label": "knowledge", "text": "کاربرد یادگیری ماشین در زندگی"}
+{"label": "knowledge", "text": "چطور مدل یادگیری ماشین میسازیم"}
+{"label": "knowledge", "text": "داده در یادگیری ماشین چه نقشی دارد"}
+{"label": "knowledge", "text": "تاثیر حافظ بر ادبیات"}
+{"label": "knowledge", "text": "حافظ در چه قرنی می زیسته"}
+{"label": "knowledge", "text": "آرامگاه حافظ کجاست"}
+{"label": "knowledge", "text": "تفسیر شعر معروف حافظ"}
+{"label": "knowledge", "text": "چرا فال حافظ میگیرند"}
+{"label": "knowledge", "text": "گلستان سعدی"}
+{"label": "knowledge", "text": "باب اول گلستان"}
+{"label": "knowledge", "text": "سبک نوشتاری سعدی"}
+{"label": "knowledge", "text": "سفرنامه سعدی"}
+{"label": "knowledge", "text": "آرامگاه سعدی کجاست"}
+{"label": "knowledge", "text": "فردوسی چه هدفی داشت"}
+{"label": "knowledge", "text": "هزاره فردوسی"}
+{"label": "knowledge", "text": "بخش‌های اصلی شاهنامه"}
+{"label": "knowledge", "text": "زنان در شاهنامه"}
+{"label": "knowledge", "text": "مولانا جلال الدین بلخی"}
+{"label": "knowledge", "text": "مثنوی معنوی"}
+{"label": "knowledge", "text": "اشعار عارفانه مولانا"}
+{"label": "knowledge", "text": "دلیل شهرت مولانا"}
+{"label": "knowledge", "text": "چرا مولانا را میخوانند"}
+{"label": "knowledge", "text": "مولانا و وحدت وجود"}
+{"label": "knowledge", "text": "جایزه های ادبی ایران"}
+{"label": "knowledge", "text": "سبک های داستان نویسی"}
+{"label": "knowledge", "text": "بهترین آثار صادق هدایت"}
+{"label": "knowledge", "text": "چطور معنای زندگی را پیدا کنم"}
+{"label": "knowledge", "text": "فلسفه وجودی"}
+{"label": "knowledge", "text": "آیا زندگی پوچ است"}
+{"label": "knowledge", "text": "زندگی از نگاه فلاسفه"}
+{"label": "knowledge", "text": "مدیتیشن چگونه است"}
+{"label": "knowledge", "text": "راه رهایی از رنج"}
+{"label": "knowledge", "text": "تعالیم بودا به زبان ساده"}
+{"label": "knowledge", "text": "چهار حقیقت شریف بودیسم"}
+{"label": "knowledge", "text": "تفاوت بودیسم با هندوئیسم"}
+{"label": "knowledge", "text": "مدیتیشن بودایی و فواید آن"}
+{"label": "knowledge", "text": "چطور مانند رواقیون زندگی کنم"}
+{"label": "knowledge", "text": "تمرینات رواقی"}
+{"label": "knowledge", "text": "کتاب های رواقی"}
+{"label": "knowledge", "text": "تاب آوری در برابر سختی"}
+{"label": "knowledge", "text": "اصول رواقی گری"}
+{"label": "knowledge", "text": "مارکوس اورلیوس کیست"}
+{"label": "social.greet", "text": "عصر شما روشن"}
+{"label": "social.greet", "text": "بعد از ظهرتان مبارک"}
+{"label": "social.greet", "text": "روز به نیمه رسید"}
+{"label": "knowledge", "text": "نکات صرفه جویی در برق"}
+{"label": "knowledge", "text": "کاهش قبض برق و گاز"}
+{"label": "knowledge", "text": "بهترین زمان برای استفاده از لوازم پر مصرف"}
+{"label": "knowledge", "text": "نکات کاهش مصرف سوخت خودرو"}
+{"label": "knowledge", "text": "بحران انرژی و وظیفه ما"}
+{"label": "knowledge", "text": "چطور خانه را کم مصرف کنیم"}
+{"label": "knowledge", "text": "بریدگی عمیق چه کنم"}
+{"label": "knowledge", "text": "خونریزی سطحی را چگونه بند بیاورم"}
+{"label": "knowledge", "text": "کمک اولیه برای زخم"}
+{"label": "knowledge", "text": "چطور زخم را تمیز کنم"}
+{"label": "knowledge", "text": "زخم عمیق و نباید بخیه شود"}
+{"label": "knowledge", "text": "چطور زخم سطحی را ببندم"}
+{"label": "knowledge", "text": "بریدگی با کاغذ"}
+{"label": "knowledge", "text": "درمان سوختگی سطحی"}
+{"label": "knowledge", "text": "بعد از سوختگی چه کار نکنم"}
+{"label": "knowledge", "text": "درجه بندی سوختگی"}
+{"label": "knowledge", "text": "درمان خانگی سوختگی جزئی"}
+{"label": "knowledge", "text": "سوختگی برقی"}
+{"label": "knowledge", "text": "پانسمان سوختگی"}
+{"label": "knowledge", "text": "عوارض سوختگی عمیق"}
+{"label": "knowledge", "text": "رگ به رگ شدن مچ پا"}
+{"label": "knowledge", "text": "کمک اولیه برای رگ به رگ شدن"}
+{"label": "knowledge", "text": "چه مدت طول میکشد تا خوب شود"}
+{"label": "knowledge", "text": "تشخیص پارگی رباط"}
+{"label": "knowledge", "text": "درمان خانگی پیچ خوردگی"}
+{"label": "knowledge", "text": "تمرینات توانبخشی پس از رگ به رگ شدن"}
+{"label": "knowledge", "text": "رگ به رگ شدن مچ پا در ورزش"}
+{"label": "knowledge", "text": "کمک های اولیه در زمین ورزش"}
+{"label": "knowledge", "text": "تب دارم چه دارویی بخورم"}
+{"label": "knowledge", "text": "درمان تب در خانه"}
+{"label": "knowledge", "text": "وقتی بدن داغ است باید چکار کنم"}
+{"label": "knowledge", "text": "چه موقع با اورژانس تماس بگیریم"}
+{"label": "knowledge", "text": "دماسنج و درست اندازه گیری"}
+{"label": "knowledge", "text": "واکنش آلرژیک به غذا"}
+{"label": "knowledge", "text": "تورم لب و صورت بعد از خوردن بادام زمینی"}
+{"label": "knowledge", "text": "حساسیت فوری به نیش زنبور"}
+{"label": "knowledge", "text": "کمک اولیه برای آنافیلاکسی"}
+{"label": "knowledge", "text": "آلرژی فصلی و درمان خانگی"}
+{"label": "knowledge", "text": "اپی پن چگونه کار می‌کند"}
+{"label": "knowledge", "text": "واکنش آلرژیک به دارو"}
+{"label": "knowledge", "text": "آلرژی به حیوانات خانگی"}
+{"label": "knowledge", "text": "چه موقع به اورژانس مراجعه کنیم"}
+{"label": "knowledge", "text": "فردی در حال خفگی است چه کنم"}
+{"label": "knowledge", "text": "خفگی در چه سنی شایعتر است"}
+{"label": "knowledge", "text": "آموزش مانور هایملیک با تصویر"}
+{"label": "knowledge", "text": "حوادث خفگی در رستوران"}
+{"label": "knowledge", "text": "قراردادن انگشت در گلوی فرد"}
+{"label": "knowledge", "text": "انواع وی پی ان کدامند"}
+{"label": "knowledge", "text": "آیا وی پی ان سرعت اینترنت را کم می‌کند"}
+{"label": "knowledge", "text": "رمزنگاری در وی پی ان"}
+{"label": "knowledge", "text": "تفاوت جاوا و جاوا اسکریپت"}
+{"label": "knowledge", "text": "کدوم آسون تر جاوا یا جاوا اسکریپت"}
+{"label": "knowledge", "text": "کاربرد جاوا و جاوا اسکریپت"}
+{"label": "knowledge", "text": "آیا جاوا اسکریپت شاخه ای از جاواست"}
+{"label": "knowledge", "text": "منشأ نام آن‌ها"}
+{"label": "knowledge", "text": "جاوا اسکریپت در مرورگر"}
+{"label": "knowledge", "text": "کدوم یک برای شروع بهتر است"}
+{"label": "knowledge", "text": "پلتفرم‌های استفاده از جاوا"}
+{"label": "knowledge", "text": "چارچوب‌های محبوب جاوا اسکریپت"}
+{"label": "knowledge", "text": "آینده جاوا و جاوا اسکریپت"}
+{"label": "knowledge", "text": "بهترین فریمورک فرانت اند"}
+{"label": "knowledge", "text": "چرا ری اکت محبوب است"}
+{"label": "knowledge", "text": "آیا یادگیری Angular سخت است"}
+{"label": "knowledge", "text": "فریمورک‌های فرانت‌اند در ایران"}
+{"label": "knowledge", "text": "بازار کار فریمورک‌های فرانت"}
+{"label": "knowledge", "text": "آینده فریمورک‌های جاوا اسکریپت"}
+{"label": "knowledge", "text": "فریمورک‌های مبتنی بر TypeScript"}
+{"label": "knowledge", "text": "آموزش Next.js و Nuxt.js"}
+{"label": "knowledge", "text": "ابزارهای همراه فریمورک‌ها"}
+{"label": "knowledge", "text": "پایتخت فرانسه کجاست"}
+{"label": "knowledge", "text": "مرکز سیاسی آمریکا"}
+{"label": "knowledge", "text": "پایتخت برزیل چیست"}
+{"label": "knowledge", "text": "پایتخت هند را نام ببر"}
+{"label": "knowledge", "text": "پایتخت انگلستان کجاست"}
+{"label": "knowledge", "text": "پایتخت کره جنوبی کدام شهر است"}
+{"label": "knowledge", "text": "طولانی ترین رود جهان کدام است"}
+{"label": "knowledge", "text": "معروف ترین رود اروپا کدام است"}
+{"label": "knowledge", "text": "کارون چه ویژگی ای دارد"}
+{"label": "knowledge", "text": "رودخانه ولگا در کدام کشور است"}
+{"label": "knowledge", "text": "کویر لوت کجاست"}
+{"label": "knowledge", "text": "بیابان گوبی در کدام کشور"}
+{"label": "knowledge", "text": "گرم ترین نقطه زمین"}
+{"label": "knowledge", "text": "صحرای عربستان چه ویژگی هایی دارد"}
+{"label": "knowledge", "text": "سردترین بیابان جهان کدام است"}
+{"label": "knowledge", "text": "کویر لوت چه رکوردی دارد"}
+{"label": "knowledge", "text": "حیوانات بیابانی معروف"}
+{"label": "knowledge", "text": "جالب ترین پدیده در بیابان ها"}
+{"label": "knowledge", "text": "رشته کوه آلپ در کدام کشورها"}
+{"label": "knowledge", "text": "قله اورست در کدام کشورها قرار دارد"}
+{"label": "knowledge", "text": "قله کلیمانجارو در کدام کشور است"}
+{"label": "knowledge", "text": "کوه البرز در کجا واقع شده"}
+{"label": "knowledge", "text": "بلندترین قله اروپا چیست"}
+{"label": "knowledge", "text": "قله قله چه ویژگی دارد"}
+{"label": "knowledge", "text": "کوه های تیان شان کدام کشورها را شامل میشود"}
+{"label": "knowledge", "text": "بزرگترین اقیانوس"}
+{"label": "knowledge", "text": "عمیق ترین نقطه زمین در کجاست"}
+{"label": "knowledge", "text": "اقیانوس منجمد شمالی"}
+{"label": "knowledge", "text": "کدام اقیانوس در جنوب زمین است"}
+{"label": "knowledge", "text": "میانگین عمق اقیانوس ها چقدر است"}
+{"label": "knowledge", "text": "اقیانوس آرام چه ویژگی دارد"}
+{"label": "knowledge", "text": "رازهای گودال ماریانا"}
+{"label": "knowledge", "text": "تاثیر اقیانوس ها بر آب و هوا"}
+{"label": "knowledge", "text": "تعریف انرژی جنبشی"}
+{"label": "knowledge", "text": "انواع نیرو در فیزیک"}
+{"label": "knowledge", "text": "قانون سوم نیوتون مثال"}
+{"label": "knowledge", "text": "تفاوت سرعت و تندی"}
+{"label": "knowledge", "text": "عناصر جدول تناوبی"}
+{"label": "knowledge", "text": "آب از چه چیزی ساخته شده"}
+{"label": "knowledge", "text": "مولکول چیست"}
+{"label": "knowledge", "text": "تفاوت ترکیب و مخلوط"}
+{"label": "knowledge", "text": "اسید و باز چه هستند"}
+{"label": "knowledge", "text": "جدول تناوبی چگونه سازماندهی شده"}
+{"label": "knowledge", "text": "واکنش اکسایش و کاهش"}
+{"label": "knowledge", "text": "کاتالیزور چه کاری انجام می دهد"}
+{"label": "knowledge", "text": "اندام های بدن انسان"}
+{"label": "knowledge", "text": "دستگاه گردش خون چگونه کار می کند"}
+{"label": "knowledge", "text": "انواع بافت در بدن"}
+{"label": "knowledge", "text": "تولید مثل جنسی و غیرجنسی"}
+{"label": "knowledge", "text": "باکتری ها چه فوایدی دارند"}
+{"label": "knowledge", "text": "سیاهچاله چیست"}
+{"label": "knowledge", "text": "ماه چگونه شکل می گیرد"}
+{"label": "knowledge", "text": "کوتوله های سفید چه هستند"}
+{"label": "knowledge", "text": "چه عواملی باعث ایجاد جزر و مد می شود"}
+{"label": "knowledge", "text": "خورشیدگرفتگی چگونه رخ می دهد"}
+{"label": "knowledge", "text": "دنباله دارها چه هستند"}
+{"label": "knowledge", "text": "کشورهای محور و متفقین"}
+{"label": "knowledge", "text": "قرارداد ورسای چه اثری داشت"}
+{"label": "knowledge", "text": "تسلیم ژاپن چگونه اتفاق افتاد"}
+{"label": "knowledge", "text": "بمباران درسدن چه بود"}
+{"label": "knowledge", "text": "آغاز جنگ جهانی اول با چه رویدادی بود"}
+{"label": "knowledge", "text": "داریوش کبیر"}
+{"label": "knowledge", "text": "انوشیروان عادل کیست"}
+{"label": "knowledge", "text": "آثار باستانی شوش"}
+{"label": "knowledge", "text": "خط میخی چیست"}
+{"label": "knowledge", "text": "رنسانس چه بود"}
+{"label": "knowledge", "text": "دانشمندان رنسانس"}
+{"label": "knowledge", "text": "تاریخ اروپا در رنسانس"}
+{"label": "knowledge", "text": "اختراعات مهم دوره رنسانس"}
+{"label": "knowledge", "text": "کشف قاره آمریکا و رنسانس"}
+{"label": "knowledge", "text": "دانشمندان مسلمان"}
+{"label": "knowledge", "text": "پیشرفت های پزشکی در تمدن اسلامی"}
+{"label": "knowledge", "text": "نقش خوارزمی در ریاضیات"}
+{"label": "knowledge", "text": "ترجمه آثار یونانی توسط مسلمانان"}
+{"label": "knowledge", "text": "رصدخانه های اسلامی"}
+{"label": "knowledge", "text": "اختراع ساعت آبی توسط مسلمانان"}
+{"label": "knowledge", "text": "ابوریحان بیرونی و جغرافیا"}
+{"label": "knowledge", "text": "معروفترین نقاشی های جهان"}
+{"label": "knowledge", "text": "تاریخ نقاشی"}
+{"label": "knowledge", "text": "سبک های نقاشی"}
+{"label": "knowledge", "text": "چطور نقاشی یاد بگیرم"}
+{"label": "knowledge", "text": "نقاشی معاصر ایران"}
+{"label": "knowledge", "text": "تکنیک های نقاشی با مداد رنگی"}
+{"label": "knowledge", "text": "نقاشی های مشهور ونگوگ"}
+{"label": "knowledge", "text": "آموزش نقاشی به کودکان"}
+{"label": "knowledge", "text": "رنگ شناسی در نقاشی"}
+{"label": "knowledge", "text": "تفاوت نقاشی مدرن و کلاسیک"}
+{"label": "knowledge", "text": "نقاشی دیجیتال چیست"}
+{"label": "knowledge", "text": "تاریخ موسیقی کلاسیک"}
+{"label": "knowledge", "text": "نت خوانی چیست"}
+{"label": "knowledge", "text": "بهترین آهنگسازان جهان"}
+{"label": "knowledge", "text": "ساز سنتور چگونه ساخته می شود"}
+{"label": "knowledge", "text": "نت نویسی چگونه انجام می شود"}
+{"label": "knowledge", "text": "بهترین فیلم های تاریخ سینما"}
+{"label": "knowledge", "text": "سینمای کره جنوبی معروف"}
+{"label": "knowledge", "text": "تاریخچه سینما"}
+{"label": "knowledge", "text": "فستیوال فیلم کن چه جایگاهی دارد"}
+{"label": "knowledge", "text": "انیمیشن های برتر جهان"}
+{"label": "knowledge", "text": "بازیگری حرفه ای چه ویژگی هایی دارد"}
+{"label": "knowledge", "text": "قوانین فوتبال"}
+{"label": "knowledge", "text": "بهترین بازیکنان تاریخ فوتبال"}
+{"label": "knowledge", "text": "لیگ برتر انگلیس"}
+{"label": "knowledge", "text": "چطور فوتبالیست حرفه ای شویم"}
+{"label": "knowledge", "text": "قوانین بسکتبال"}
+{"label": "knowledge", "text": "لیگ NBA چیست"}
+{"label": "knowledge", "text": "بهترین بازیکنان تاریخ بسکتبال"}
+{"label": "knowledge", "text": "شوت سه امتیازی چگونه زده می شود"}
+{"label": "knowledge", "text": "آموزش دریبل زدن بسکتبال"}
+{"label": "knowledge", "text": "قد بلندترین بازیکنان NBA"}
+{"label": "knowledge", "text": "قهرمانی های لس آنجلس لیکرز"}
+{"label": "knowledge", "text": "بسکتبال در المپیک"}
+{"label": "knowledge", "text": "فواید شنا"}
+{"label": "knowledge", "text": "نکات ایمنی در استخر"}
+{"label": "knowledge", "text": "تجهیزات ضروری شنا"}
+{"label": "knowledge", "text": "کمک های اولیه در استخر"}
+{"label": "knowledge", "text": "قهرمانان معروف شنا"}
+{"label": "knowledge", "text": "شنا در دریا چه خطراتی دارد"}
+{"label": "knowledge", "text": "چطور دونده شوم"}
+{"label": "knowledge", "text": "دوی ماراتن چه مسافتی است"}
+{"label": "knowledge", "text": "پرش ارتفاع با تکنیک فلپ"}
+{"label": "knowledge", "text": "دو استقامت چه ویژگی هایی دارد"}
+{"label": "knowledge", "text": "کباب تابه ای"}
+{"label": "knowledge", "text": "چطور کباب خوشمزه بپزم"}
+{"label": "knowledge", "text": "کباب برگ مرغ چگونه درست می شود"}
+{"label": "knowledge", "text": "چطور کباب کوبیده نرم شود"}
+{"label": "knowledge", "text": "ادویه های مناسب کباب"}
+{"label": "knowledge", "text": "سبزیجات مناسب کنار کباب"}
+{"label": "knowledge", "text": "طرز تهیه زرشک پلو با مرغ"}
+{"label": "knowledge", "text": "پلو زعفرانی"}
+{"label": "knowledge", "text": "ته دیگ خوشمزه"}
+{"label": "knowledge", "text": "ته چین مرغ چگونه درست می شود"}
+{"label": "knowledge", "text": "پلوی ساده بدون حباب"}
+{"label": "knowledge", "text": "مخلوط برنج با سبزیجات"}
+{"label": "knowledge", "text": "آش شله قلمکار"}
+{"label": "knowledge", "text": "رژیم غذایی سالم چیست"}
+{"label": "knowledge", "text": "کالری چه چیزهایی"}
+{"label": "knowledge", "text": "ویتامین ها و مواد معدنی"}
+{"label": "knowledge", "text": "خوردن در شب مضر است"}
+{"label": "knowledge", "text": "فواید مصرف سبزیجات"}
+{"label": "knowledge", "text": "آنتی اکسیدان ها چه هستند"}
+{"label": "knowledge", "text": "فست فود مضر است"}
+{"label": "knowledge", "text": "بهترین ساندویچ خانگی"}
+{"label": "knowledge", "text": "طرز تهیه پیتزا رژیمی"}
+{"label": "knowledge", "text": "چطور فست فود سالم تر کنیم"}
+{"label": "knowledge", "text": "پیتزا سبزیجات با خمیر سبوس دار"}
+{"label": "knowledge", "text": "سیب زمینی تنوری به جای سرخ شده"}
+{"label": "knowledge", "text": "سس مایونز کم کالری خانگی"}
+{"label": "knowledge", "text": "کالری پیتزا پپرونی چقدر است"}
+{"label": "knowledge", "text": "فست فود و چاقی کودکان"}
+{"label": "knowledge", "text": "چطور در رستوران فست فود انتخاب سالم داشته باشیم"}
+{"label": "knowledge", "text": "بک اند با پایتون یا جاوا"}
+{"label": "knowledge", "text": "بک اند را از کجا شروع کنم"}
+{"label": "knowledge", "text": "بک اند بی سرویس چیست"}
+{"label": "knowledge", "text": "کدام زبان برای API مناسب تر است"}
+{"label": "knowledge", "text": "آموزش بک اند با Django"}
+{"label": "knowledge", "text": "نرم افزار برنامه نویسی چه نام دارد"}
+{"label": "knowledge", "text": "IDE برای جاوا اسکریپت"}
+{"label": "knowledge", "text": "نصب و راه اندازی IntelliJ"}
+{"label": "knowledge", "text": "تمرکز حین مطالعه چطور افزایش یابد"}
+{"label": "knowledge", "text": "ایجاد منطقه بدون حواس پرتی"}
+{"label": "knowledge", "text": "چطور در ۵۰ دقیقه عمیق مطالعه کنیم"}
+{"label": "knowledge", "text": "برنامه ریزی زمانی برای مطالعه"}
+{"label": "knowledge", "text": "استفاده از تایمر برای تمرکز"}
+{"label": "chitchat.opinion", "text": "چه ورزشی رو دنبال می‌کنی؟"}
+{"label": "chitchat.opinion", "text": "فوتبال دوست داری؟"}
+{"label": "chitchat.opinion", "text": "بسکتبال دوست داری؟"}
+{"label": "chitchat.opinion", "text": "هند بال بازی مینکی؟"}
+{"label": "chitchat.opinion", "text": "به کدام ورزش بیشتر علاقه داری؟"}
+{"label": "chitchat.opinion", "text": "به شنا هم علاقه داری؟"}
+{"label": "chitchat.opinion", "text": "دوچرخه سواری چطور؟"}
+{"label": "chitchat.opinion", "text": "فصل مورد علاقه‌ات چیه؟"}
+{"label": "chitchat.opinion", "text": "کدوم فصل رو دوست داری؟"}
+{"label": "chitchat.opinion", "text": "پاییز را دوست داری"}
+{"label": "chitchat.opinion", "text": "کدوم فصل برات آرامش بخش تره؟"}
+{"label": "chitchat.opinion", "text": "از پاییز رنگارنگ خوشت میاد؟"}
+{"label": "knowledge", "text": "یادگیری عمیق چیه"}
+{"label": "knowledge", "text": "شبکه عصبی چطور کار می‌کنه"}
+{"label": "knowledge", "text": "الگوریتم پس انتشار خطا"}
+{"label": "knowledge", "text": "تاریخچه یادگیری عمیق"}
+{"label": "knowledge", "text": "ماشین لرنینگ یا دیپ لرنینگ کدوم بهتره؟"}
+{"label": "knowledge", "text": "پایگاه داده یعنی چی"}
+{"label": "knowledge", "text": "آموزش مقدماتی دیتابیس"}
+{"label": "knowledge", "text": "SQL چیه و چطور کار می‌کنه"}
+{"label": "knowledge", "text": "نرمال سازی دیتابیس چیست؟"}
+{"label": "knowledge", "text": "کار با ایندکس در دیتابیس"}
+{"label": "knowledge", "text": "آشنایی با MongoDB"}
+{"label": "knowledge", "text": "تکنولوژی بلاکچین چطور کار می‌کنه"}
+{"label": "knowledge", "text": "بلاک چین چه کاربردی داره"}
+{"label": "knowledge", "text": "مفهوم هش در بلاکچین"}
+{"label": "knowledge", "text": "خطرات بلاکچین چیست؟"}
+{"label": "knowledge", "text": "خدمات ابری به چه دردی می‌خوره"}
+{"label": "knowledge", "text": "معایب رایانش ابری"}
+{"label": "knowledge", "text": "مجازی سازی چیست؟"}
+{"label": "knowledge", "text": "ابزارهای مدیریت ابر"}
+{"label": "knowledge", "text": "ذخیره سازی ابری رایگان"}
+{"label": "social.greet", "text": "صبح بخیر"}
+{"label": "social.greet", "text": "روز خوبی داشته باشی"}
+{"label": "social.greet", "text": "صبحت به خیر"}
+{"label": "social.greet", "text": "صبح پر انرژی"}
+{"label": "social.greet", "text": "طلوع خورشید مبارک"}
+{"label": "social.greet", "text": "روز نو، انرژی نو"}
+{"label": "social.greet", "text": "بهترین لحظات روز"}
+{"label": "social.greet", "text": "آفتابی و شاد باش"}
+{"label": "social.greet", "text": "امروز روز خوبیه"}
+{"label": "social.greet", "text": "دوست دارم صبح بخیر بگم"}
+{"label": "social.night", "text": "رویاهات شیرین"}
+{"label": "social.night", "text": "فردا با انرژی بیدار شو"}
+{"label": "social.night", "text": "خداحافظ روز، سلام شب"}
+{"label": "social.night", "text": "شبت پر ستاره"}
+{"label": "social.night", "text": "خواب خوب سرمایه سلامتیه"}
+{"label": "social.greet", "text": "قدمت روی چشم"}
+{"label": "social.greet", "text": "نور علی نور"}
+{"label": "social.greet", "text": "چه خوب شد اومدی"}
+{"label": "social.greet", "text": "دوست دارم که اینجایی"}
+{"label": "emotion.tired", "text": "خسته شدم دیگه"}
+{"label": "emotion.tired", "text": "انرژی ندارم"}
+{"label": "emotion.tired", "text": "خستگی مهلک دارم"}
+{"label": "emotion.tired", "text": "انرژیم تموم شده"}
+{"label": "emotion.tired", "text": "افتادم از پا"}

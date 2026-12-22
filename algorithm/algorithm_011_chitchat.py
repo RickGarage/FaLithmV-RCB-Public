@@ -2,6 +2,7 @@
 """Algorithm(11): گپ معمولی — جوک، نظر، تعریف، انتقاد، حرف‌های خبری؛ تکیه‌گاه نهاییِ جمله‌هایی که پرسش نیستند"""
 import re
 from falithmv.base import BaseAlgorithm, Result
+from falithmv.core import CLAIM
 
 _RULES = [
     ("wrong", r"(?:اشتباه|غلط|چرت)(?: داری)? ?(?:گفتی|میگی|بود جوابت|جواب دادی)|جوابت (?:اشتباه|غلط)|اینکه (?:غلط|اشتباه)|^(?:غلطه|اشتباهه|نه اشتباهه|درست نیست)$"),
@@ -39,8 +40,13 @@ class Chitchat(BaseAlgorithm):
         # جمله‌ی خبری را در وب جستجو نمی‌کنیم؛ حرفِ آدم‌ها پرسش نیست
         return 0.3 if ctx.kind == "statement" and not ctx.q.pattern else 0.0
 
+    def accepts(self, ctx):
+        return True
+
     def run(self, ctx):
-        key = self._key(ctx) or "react"
+        key = self._key(ctx) or (ctx.facet("chitchat") if ctx.evidence.best == "chitchat" and ctx.evidence.p >= CLAIM else "react")
         data = {"key": key, "optional": key in ("react", "called", "ask_away")}
+        if key == "joke":
+            data["focus"] = {"again": "یه جوک بگو"}
         name = ctx.chat.first_name() if ctx.chat else None
         return Result(ctx.say(key, _DEFAULT[key], name=name), 0.6 if key != "react" else 0.4, data=data)

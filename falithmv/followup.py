@@ -12,7 +12,7 @@ from .segmenter import ATTR
 
 RELATION_FA = {"capital": "پایتخت", "currency": "واحد پول", "language": "زبان رسمی", "population": "جمعیت",
                "area": "مساحت", "president": "رئیس جمهور"}
-_TOPIC = rf"{ATTR}|هوا|آب و هوا|آبوهوا|هوای|دما|تاریخچه|قیمت|تاریخ"
+_TOPIC = rf"{ATTR}|پول|زبون|هوا|آب و هوا|آبوهوا|هوای|دما|تاریخچه|قیمت|تاریخ"
 _SUFFIX = re.compile(rf"(?<![{L}])(?P<t>{_TOPIC})(?:ی)?{ZWNJ}?(?:شون|اش|ش)(?![{L}])")
 _THERE = re.compile(rf"(?<![{L}])(?:تو |توی |در )?(?:اونجا|آنجا|همونجا|همانجا|اون شهر|آن شهر|این شهر|اونجاها)(?![{L}])")
 _THAT = re.compile(rf"(?<![{L}])(?:اون کشور|آن کشور|این کشور|همون کشور)(?![{L}])")
@@ -23,6 +23,15 @@ _NOT_ENTITY = {"هوا", "حال", "حالت", "خودت", "تو", "من", "ما
                "یعنی", "مثلا", "خب", "نظرت", "اسمت", "اینجا", "اینا", "اونا", "نه", "آره", "چرا", "چی", "یکی", "مدلی", "هوای",
                "کدوم", "کدومش", "کدومشون", "اون یکی", "این یکی", "چه خبر"}
 _WHEN = {"فردا", "امروز", "الان"}
+# «یکی دیگه»، «بازم بگو»، «اینو دیدم، یه چیز دیگه» -> the same request once more
+_AGAIN = re.compile(r"^(?:(?:نه|خب|اوکی|باشه|مرسی|ممنون|حالا)[،, ]+)?(?:(?:این|اون|همین)?(?:و|و قبلا|ش|شو)? ?(?:قبلا )?(?:دیدم|خوندم|شنیدم|بازی کردم|دیدمش|خوندمش|شنیدمش|بلدم|تکراریه|خوب نبود|دوست نداشتم)[،,. ]+)?"
+                    r"(?:(?:یه|یک)? ?(?:دونه|چیز|مورد|تا) (?:دیگه|جدید)|یکی دیگه|دوباره|بازم|باز هم|یه بار دیگه|جدید)"
+                    r"(?: هم)?(?: (?:بگو|بده|پیشنهاد بده|پیشنهاد کن|معرفی کن|تعریف کن|لطفا|داری|بلدی|میخوام|سراغ داری))*$")
+# an operation without a left side continues the last result: «ضربدر ۲ کن», «حالا نصفش کن»
+_OPERATE = re.compile(r"^(?:حالا |بعد |خب |بعدش )?(?:(?:اینو|اونو|همینو|جوابو|حاصلو|این رو) )?(?P<op>ضربدر|ضرب در|تقسیم بر|به علاوه|بعلاوه|منهای|به توان|[+\-*/×÷]) ?(?P<n>\d+(?:[.,]\d+)?)"
+                      r"(?: (?:کن|بکن|کنی|چی|چند|چنده|چند میشه|میشه چند))*$")
+_SCALE = re.compile(r"^(?:حالا |بعد |خب )?(?P<op>نصف|دو برابر|سه برابر|جذر)(?:ش|شو|ش رو)? ?(?:رو )?(?:کن|بکن|بگیر|چنده|چند میشه|چی)*$")
+_LEAD_PREP = re.compile(r"^(?:و |پس |حالا )?(?:برای|واسه|تو|توی|در) (?=\S+ (?:چی|چطوره?)$)")
 _DEPENDENT = re.compile(rf"(?<![{L}])(?:این|اینو|اون|اونو|اینا|اونا|اون یکی|کدومش|کدومشون|همین|همون)(?![{L}])")
 _WHAT_IS_IT = re.compile(r"^(?:این|اون|اینا|همین)(?: دیگه)? (?P<end>چیه|چیست|یعنی چی|کیه|کجاست|چی هست)$")
 _BARE = re.compile(r"^(?:چرا|کجاست|کجاس|چیه|چی|کیه|کی|چطور|چطوری|چجوری|چنده|چقدره|یعنی چی|واقعا|کدوم|کدومه|کدومش بهتره|چیکار کنم)$")
@@ -37,6 +46,7 @@ class Focus:
     city: str = ""
     kind: str = ""          # knowledge | weather | ...
     source: str = ""        # domain of the page the answer came from
+    again: str = ""         # a self-contained request that means «another one of these»
 
     def as_dict(self):
         return asdict(self)
@@ -65,6 +75,17 @@ def resolve(text: str, focus: Focus) -> Resolution:
     q = plain(text).strip(" ؟!.،,؛")
     q = re.sub(r"^(?:راستی|خب|حالا|بعدش|یا) (?=\S+ )", "", q)
     mark = "؟" if "؟" in text else ""
+    if _AGAIN.match(q):
+        return Resolution(focus.again, True) if focus.again else Resolution(text, unresolved=True)
+    if focus.kind == "calc" and focus.value:
+        m = _OPERATE.match(q)
+        if m:
+            return Resolution(f"{focus.value} {m.group('op')} {m.group('n')} چند میشه؟", True)
+        m = _SCALE.match(q)
+        if m:
+            return Resolution(f"{m.group('op')} {focus.value} چند میشه؟", True)
+    if _LEAD_PREP.match(q):                       # «واسه فردا چی؟» is «فردا چی؟»
+        q = _LEAD_PREP.sub("", q)
 
     m = _SUFFIX.search(q)
     # «مشهد هواش چطوره»: the owner is named in the same sentence
@@ -73,7 +94,7 @@ def resolve(text: str, focus: Focus) -> Resolution:
         weather = m.group("t") in ("هوا", "هوای", "آب و هوا", "آبوهوا", "دما")
         owner = focus.place if weather else focus.subject or focus.city
         if owner:
-            topic = "هوای" if weather else m.group("t")
+            topic = "هوای" if weather else {"پول": "واحد پول", "زبان": "زبان رسمی", "زبون": "زبان رسمی"}.get(m.group("t"), m.group("t"))
             return Resolution(q[:m.start()] + f"{topic} {owner}" + q[m.end():] + mark, True)
         return Resolution(text, unresolved=True)
     if _THERE.search(q):
@@ -96,7 +117,7 @@ def resolve(text: str, focus: Focus) -> Resolution:
         x = m.group("x").strip()
         if x in _WHEN and focus.kind == "weather" and focus.city:
             return Resolution(f"هوای {focus.city} {x} چطوره{mark}", True)
-        asks_state = bool(re.search(r"چه? ?طوره?$", q))
+        asks_state = bool(re.search(r"چه? ?طوره$", q))
         if not (set(x.split()) & (_NOT_ENTITY | _WHEN)) and not _DEPENDENT.search(x) and not (asks_state and focus.kind != "weather"):
             if focus.kind == "weather" and focus.city:
                 return Resolution(f"هوای {x} چطوره{mark}", True)
@@ -110,6 +131,11 @@ def resolve(text: str, focus: Focus) -> Resolution:
     return Resolution(text)
 
 
+def asks_again(text: str) -> bool:
+    return bool(_AGAIN.match(plain(text).strip(" ؟!.،,؛")))
+
+
 def is_dependent(text: str) -> bool:
     """Does this segment only make sense together with an earlier one?"""
-    return resolve(text, Focus()).unresolved or resolve(text, Focus("x", "capital", "y", "z", "knowledge")).changed
+    return (resolve(text, Focus()).unresolved or resolve(text, Focus("x", "capital", "y", "z", "knowledge", again="x")).changed
+            or resolve(text, Focus(kind="calc", value="1")).changed)

@@ -26,6 +26,16 @@ class Social(BaseAlgorithm):
         t = _PUNCT.sub(" ", ctx.flat).strip()
         return 0.9 if (_HOW.search(t) or _THANKS.search(t) or _BYE.search(t)) else 0.0
 
+    def accepts(self, ctx):
+        return True
+
+    def _what(self, ctx, t):
+        """thanks | bye | night | greet | news | how"""
+        for what, rx in (("thanks", _THANKS), ("bye", _BYE), ("news", _NEWS), ("how", _HOW)):
+            if rx.search(t):
+                return "night" if what == "bye" and _NIGHT.search(t) else what
+        return ctx.facet("social")
+
     def run(self, ctx):
         name = ctx.chat.first_name() if ctx.chat else None
         if ctx.greeting_only:
@@ -36,10 +46,13 @@ class Social(BaseAlgorithm):
             return Result(ctx.say("greet", f"{base} من FaLithmV هستم؛ چه کمکی از من برمی‌آید؟", name=name),
                           data={"greeting_included": True})
         t = _PUNCT.sub(" ", ctx.flat).strip()
-        if _THANKS.search(t):
+        what = self._what(ctx, t)
+        if what == "greet":
+            return Result(ctx.say("greet", greeting_reply(ctx.plain), name=name), data={"greeting_included": True, "key": "greet"})
+        if what == "thanks":
             return Result(ctx.say("thanks", "خواهش می‌کنم!", name=name), data={"optional": True, "key": "thanks"})
-        if _BYE.search(t):
-            return Result(ctx.say("good_night" if _NIGHT.search(t) else "bye", "خدانگهدار! موفق باشید.", name=name),
+        if what in ("bye", "night"):
+            return Result(ctx.say("good_night" if what == "night" else "bye", "خدانگهدار! موفق باشید.", name=name),
                           data={"optional": not ctx.chat, "key": "bye"})
-        key = "whats_up" if _NEWS.search(t) else "how_are_you"
+        key = "whats_up" if what == "news" else "how_are_you"
         return Result(ctx.say(key, "ممنونم، خوبم! شما چطورید؟ هر چه می‌خواهید بپرسید.", name=name))

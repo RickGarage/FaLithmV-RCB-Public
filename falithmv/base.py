@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from .fa_text import flat, plain
+from .intent import Evidence, evidence
 from .qa import analyze_question, Question
 
 
@@ -54,6 +55,7 @@ class Context:
         self.search_ms = 0.0
         self.extra = {}
         self._q: Optional[Question] = None
+        self._evidence: Optional[Evidence] = None
         self._t0 = time.perf_counter()
 
     @property
@@ -61,6 +63,17 @@ class Context:
         if self._q is None:
             self._q = analyze_question(self.formal)
         return self._q
+
+    @property
+    def evidence(self) -> Evidence:
+        """شواهدِ آماریِ مدلِ نیت برای همین بخش (قانون‌ها جداگانه امتیاز می‌دهند)."""
+        if self._evidence is None:
+            self._evidence = evidence(self.segment)
+        return self._evidence
+
+    def facet(self, intent: str) -> str:
+        """محتمل‌ترین زیرشاخه‌ی یک نیت؛ مثلاً «sad» برای emotion."""
+        return self.evidence.facet(intent)
 
     @property
     def raw_is_segment(self) -> bool:
@@ -89,8 +102,11 @@ class BaseAlgorithm:
         slow      : شبکه یا کارِ طولانی دارد؛ هسته چنین بخش‌هایی را موازی اجرا می‌کند
         companion : به‌جای رقابت، کنارِ الگوریتمِ برنده اجرا می‌شود (ctx.primary پاسخِ اوست)
 
+        claim_max : سقفِ امتیازی که مدلِ نیت، بدون هیچ قانونی، می‌تواند به الگوریتم بدهد
+
     چرخه‌ی عمر:
-        match(ctx)            -> امتیاز 0..1 (چقدر مناسب این ورودی هستم؟)
+        match(ctx)            -> امتیاز 0..1 (شواهدِ قانون‌ها: چقدر مناسب این ورودی هستم؟)
+        accepts(ctx)          -> اگر فقط مدلِ نیت این بخش را از آنِ من بداند، می‌توانم جوابش را بدهم؟
         run(ctx)              -> Result   (ورودی -> خروجی)
         on_data(ctx, item)    -> وقتی هسته داده‌ی تازه‌ای حین جستجو دید؛
                                   True=ذخیره کن، False=دور بریز، None=تصمیم پیش‌فرض هسته
@@ -103,6 +119,7 @@ class BaseAlgorithm:
     priority: int = 0
     slow: bool = False
     companion: bool = False
+    claim_max: float = 0.85
 
     def __init__(self, core):
         self.core = core
@@ -111,6 +128,9 @@ class BaseAlgorithm:
 
     def match(self, ctx: Context) -> float:
         return 0.0
+
+    def accepts(self, ctx: Context) -> bool:
+        return False
 
     def run(self, ctx: Context) -> Optional[Result]:
         raise NotImplementedError
