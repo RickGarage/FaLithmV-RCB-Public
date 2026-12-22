@@ -20,7 +20,7 @@ It is a rule-based engine, not a language model. It needs no AI service, no API 
 - **Web research.** It reads several sources, compares them, and says so when it is not sure.
 - **Varied wording.** Recent phrasings are avoided in each chat. Tone follows the message; sad news gets no jokes.
 - **Security gateway.** Every message is checked before any other part reads it. Privacy does not depend on that check.
-- **Plugin algorithms.** Drop a file into `algorithm/`; there is no limit on their number.
+- **Plugin algorithms.** Add as many as you like. New files run only after you approve them, in a sandbox if you want.
 
 ## 🚀 Quick start
 
@@ -40,8 +40,9 @@ python main.py
 |---|---|
 | `python main.py` | runs the bot |
 | `python main.py --check` | checks settings, databases and algorithms, then exits; uses no network |
-| `python main.py --profile` | measures CPU time, memory and database growth on this machine; uses no network |
+| `python main.py --profile` | measures CPU time and memory on this machine; add a number, such as `24000`, for a simulated run of 60 days |
 | `python main.py --chat` | chats in the terminal without Rubika or a token |
+| `python main.py --sandbox FILE`, `--trust FILE`, `--revoke FILE` | approves an external algorithm or withdraws the approval |
 
 `Ctrl+C` and `SIGTERM` stop the bot after it finishes the answers in progress.
 
@@ -93,7 +94,7 @@ flowchart TD
 | `algorithm/` | the algorithms, one file each |
 | `rcb/` | the bot: gateway, memory, groups, personality, batching, runtime, Rubika adapter |
 | `idk_rubika/` | [IDKRubika](https://github.com/WUnlimitedPower/IDKRubika), included unmodified (MIT) |
-| `training/` | sentences and script that produce the small intent model `falithmv/intent_model.json` |
+| `training/` | sentences and scripts that produce the small models for intents and attacks in `falithmv/` |
 | `benchmarks/`, `tests/`, `docs/` | measurements, tests and the [live smoke test](docs/LIVE_SMOKE_TEST.md) |
 
 **How one message is handled**
@@ -103,7 +104,7 @@ flowchart TD
 3. The bot decides if it should speak. It always answers when it is named or replied to.
 4. Messages that one person sends quickly are joined into one turn, in order.
 5. The engine splits the turn, links follow-ups to earlier subjects and scores every algorithm for every part. A small statistical model
-   (word and letter patterns, about 275 KB, no extra package) weighs in when the rules are unsure.
+   (word and letter patterns, about 380 KB, no extra package) weighs in when the rules are unsure.
 6. Slow parts, such as web research, run at the same time. A failing algorithm affects only its own part.
 7. The answers are merged, checked for secrets and sent to the chat the message came from.
 
@@ -157,7 +158,8 @@ Messages with health, religion, politics, sexuality and similar subjects are lef
 
 Personal data is in `chats.db`, web knowledge in `knowledge.db`. Database constraints reject rows with a mixed scope. An algorithm gets no
 database handle, only a read-only view that SQLite itself limits to the rows of the current chat and person; a query for another chat returns
-nothing. This guards against mistakes, not against a hostile plugin: algorithms are Python code in the same process, so install only ones you trust.
+nothing. This guards against mistakes, not against a hostile algorithm: a trusted one is Python code in the same process and can read
+everything. See [Write your own](#write-your-own).
 
 Each fact has a source, confidence, timestamps and an expiry date. A new city replaces the old one, and «از قهوه متنفرم» replaces «عاشق قهوه‌ام».
 
@@ -187,8 +189,9 @@ Each fact has a source, confidence, timestamps and an expiry date. A new city re
 - Logs contain no message text. Tokens and ids are redacted, also in messages from IDKRubika.
 - The webhook needs a secret path, limits the body size and does not list its routes.
 
-The detector misses many new attacks: it caught 59% in the blind test. Privacy therefore depends on the data layer. With the detector switched
-off, none of the test attacks reached data of another chat; see the [report](benchmarks/REPORT.md#17-independent-benchmark-v2).
+The detector misses new attacks: it caught 82% and 63% of the author's attacks in two blind tests, 88% of those by other people, and 58% of
+disguised ones. Privacy therefore depends on the data layer. With the detector switched
+off, none of the test attacks reached data of another chat; see the [report](benchmarks/REPORT.md).
 
 ## 🔒 Privacy notes for operators
 
@@ -257,7 +260,26 @@ class Coin(BaseAlgorithm):
         return Result(random.choice(["شیر اومد!", "خط شد!"]))
 ```
 
-Restart the bot to load it. `ctx.chat` gives access to the memory and group data of the current chat; it is `None` outside a chat.
+`ctx.chat` gives access to the memory and group data of the current chat; it is `None` outside a chat.
+
+A new file is **not executed** until you approve it. Then restart the bot:
+
+| Approval | The algorithm runs | It can reach |
+|---|---|---|
+| none (default) | not at all | nothing |
+| `python main.py --trust FILE` | inside the bot | everything: all chats, the token, your files, the network. Read the code first. |
+| `python main.py --sandbox FILE` | in a new process for every call | the message part with one of its trigger words; with `--permit history,facts` also that data of the current chat |
+
+An approval is valid for exactly this version of the file. After any change you must approve it again. For the sandbox, start from
+`algorithm/_template_sandboxed.py`; it has a different, smaller interface.
+
+The sandbox is made by the Linux kernel, not by Python: separate namespaces, a read-only file system without your files, no network, a system call
+filter, and limits of 256 MB, 2 s of CPU time, 4 s in total and 16 KB of output. A call takes about 30 ms. Its limits:
+
+- It shares the kernel with the bot. A kernel bug could break it, so it is not as strong as a virtual machine.
+- It needs Linux with unprivileged user namespaces. The bot tests it first; where it does not work, as on Windows or macOS, sandboxed algorithms stay off.
+- It was tested on x86-64 only.
+- Its answer is untrusted text. It passes the same output check as any other, but it can still be wrong or rude.
 
 ## 🧪 Tests and benchmarks
 
@@ -266,18 +288,24 @@ python -m unittest discover -s tests -t .
 python -m benchmarks.run
 ```
 
-Both run offline and need no token. See [`benchmarks/README.md`](benchmarks/README.md) for single categories, quality gates and the baseline.
+The tests run offline; the benchmark downloads some texts from GitHub once. Neither needs a token. See [`benchmarks/README.md`](benchmarks/README.md) for single categories, quality gates and the baseline.
 
-Share of intents recognised, before and after the last round of work:
+Share of intents recognised. «Before» is the first version of the bot for the first row, and the version before the last review for the others:
 
 | Messages | Before | Now |
 |---|---|---|
-| **blind**, single messages by other authors (659) | 56.9% | 79.7% |
-| **blind**, ten of these joined into one message (14) | 37.1% | 72.9% |
-| older held-out messages by the author (108) | 89.2% | 98.1% |
+| **blind**, single requests by other authors (659) | 56.9% | 79.8% |
+| **blind**, informal messages by the author | 74.8% | 82.0% |
+| **blind**, five informal questions in one message (40) | 72.5% | 78.5% |
+| **blind**, fifteen informal questions in one message (40) | 68.8% | 77.3% |
+| **blind**, questions in group scenes, right algorithm and content | 57.6% | 57.6% |
 
-The first two rows are the better estimate for real chats. None of the blind messages with ten or more joined questions came out completely right.
-How natural the replies sound is only measured by proxies; nobody has rated them.
+Messages that come out completely right are rarer: 25% with five questions, 5% with ten, none with fifteen. Almost all of that loss comes from
+misreading single questions, not from splitting. On the development sets the same numbers are 85% or higher, which only shows what was practised.
+
+These numbers measure routing. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.
+
+GitHub Actions runs the tests on Python 3.10, 3.11, 3.13 and 3.14, plus security checks, a search for secrets and a short benchmark.
 
 ## 💻 Resource usage
 
@@ -286,11 +314,12 @@ Measured with `python main.py --profile` and the benchmarks on a 2-core server (
 | Item | Value |
 |---|---|
 | CPU per message | about 2.5 ms |
-| Throughput | about 350 messages per second, on one core |
-| Memory | 32 MB loaded; 54 MB after 3,000 messages of 300 people, 65 MB after 24,000 |
-| `chats.db` | about 1 MB per 1,000 incoming messages, until the retention limits apply |
+| Throughput | about 290 to 350 messages per second, on one core |
+| Memory | 35 MB loaded; 47 MB after 4,800 messages of 300 people |
+| 24,000 messages in 60 chats over 60 simulated days | memory grows from 48 to 50 MB, CPU per message from 2.65 to 2.86 ms |
+| `chats.db` after these 60 days | levels off at 8.6 MB, because old messages are deleted |
 
-No single algorithm dominates; the largest part is the security gateway with 16%. In practice the web search is the slow part, up to
+No part dominates; splitting messages takes 14% and the security gateway 13%. Not measured on a small board such as a Raspberry Pi. In practice the web search is the slow part, up to
 `RCB_SEARCH_BUDGET` seconds, and messages wait `RCB_BATCH_WINDOW` seconds on purpose.
 
 On a small machine, first lower `RCB_HISTORY_MESSAGES` (database size) and `RCB_SEARCH_BUDGET` (waiting time). More `RCB_CONCURRENCY` helps only
@@ -311,7 +340,8 @@ when many people wait for web answers, because Python uses one core for the rest
 ## ⚠️ Limitations
 
 - It is not a language model. Creative writing, long reasoning and unusual wording are beyond it.
-- About one in five intents in messages by other authors is misread. Long messages with ten or more questions rarely come out perfect.
+- About one in five intents in new messages is misread. Long messages with ten or more questions rarely come out perfect.
+- In group scenes it had not seen before, about four in ten questions got a wrong or missing answer.
 - Remarks without a clear mood sometimes get a reaction that does not fit.
 - It has never been run against live Rubika or live search sites; see the [smoke test](docs/LIVE_SMOKE_TEST.md).
 - Topics and emotions are recognised with word lists, so new slang is missed.
@@ -322,10 +352,11 @@ when many people wait for web answers, because Python uses one core for the rest
 ## 🗺️ Roadmap
 
 - a trial in a real group with consenting members
-- attacks and group chats written by other people
+- ratings by several native speakers, and group chats written by other people
 - topic lists that the operator can extend without code
 
 ## 📄 License
 
 MIT, see [LICENSE](LICENSE). Third-party sentences in `training/` and `benchmarks/datasets/v2/` keep their own licences, listed
-in [that README](benchmarks/datasets/v2/README.md). IDKRubika is included under its own MIT license in [`idk_rubika/LICENSE`](idk_rubika/LICENSE).
+in [that README](benchmarks/datasets/v2/README.md). The attack model was also trained on downloaded texts, which are [listed here](benchmarks/datasets/v3/README.md)
+and not included. IDKRubika is included under its own MIT license in [`idk_rubika/LICENSE`](idk_rubika/LICENSE).

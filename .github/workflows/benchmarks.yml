@@ -3,6 +3,8 @@ name: Benchmarks
 # Long runs with texts of other people (downloaded, checksum-verified). Separate from CI: they take minutes, not seconds.
 on:
   workflow_dispatch:
+  pull_request:
+    types: [labeled]
   schedule:
     - cron: "17 3 * * 1"
 
@@ -12,6 +14,7 @@ permissions:
 jobs:
   full:
     name: Full benchmark and long run
+    if: github.event_name != 'pull_request' || github.event.label.name == 'benchmark'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
