@@ -36,6 +36,7 @@ class RubikaTest(unittest.IsolatedAsyncioTestCase):
         self.logs = io.StringIO()
         self.redact = setup_logging("DEBUG", False, (TOKEN, "s3cret-webhook-path"), self.logs)
         self.settings = Settings(token=TOKEN, api_base=self.api.base_url, data_dir=self.dir.name, batch_window=0.02, poll_interval=0.02,
+                                 drop_pending=False,        # the tests queue messages before the bot starts
                                  seed=7, webhook_secret="s3cret-webhook-path", engine=Config(db_path=":memory:"))
 
     def tearDown(self):
@@ -101,6 +102,21 @@ class RubikaTest(unittest.IsolatedAsyncioTestCase):
         await asyncio.sleep(0.1)
         await self.stop()
         self.assertEqual(len(self.api.sent), 1)
+
+    async def test_messages_sent_while_offline_are_skipped_by_default(self):
+        self.assertTrue(Settings().drop_pending)
+        self.settings.drop_pending = Settings().drop_pending
+        for i in range(3):
+            self.api.say(G, ALI, "فالیتم پایتخت ژاپن کجاست؟", f"old{i}")
+        await self.start()
+        end = time.time() + 6
+        while "started polling" not in self.logs.getvalue() and time.time() < end:
+            await asyncio.sleep(0.01)
+        self.api.say(G, ALI, "فالیتم پایتخت مصر کجاست؟", "new")
+        await self.sent(1)
+        await asyncio.sleep(0.1)
+        await self.stop()
+        self.assertEqual([m["reply_to_message_id"] for m in self.api.sent], ["new"])
 
     async def test_redelivered_update_is_answered_once(self):
         for _ in range(3):

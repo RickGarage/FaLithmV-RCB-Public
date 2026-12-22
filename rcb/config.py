@@ -55,7 +55,7 @@ class Settings:
     # receiving updates
     mode: str = "polling"                     # polling | webhook
     poll_interval: float = 1.0
-    drop_pending: bool = False
+    drop_pending: bool = True                 # skip what was sent while the bot was offline
     max_reply_age: float = 600.0              # older messages are learned from but not answered
     webhook_url: str = ""
     webhook_host: str = "127.0.0.1"

@@ -1,6 +1,7 @@
 # 🧪 Live smoke test
 
-**Status: not performed yet.** The bot has only been tested against a mocked Rubika API. Use this list for the first run with a real bot.
+**Status: first run done, this list is still open.** The project owner ran the bot with a real Rubika bot before v1.0.0 and reported a good first impression. That run also showed that
+messages sent while the bot was offline were still answered; v1.0.0 skips them. The steps below were not recorded one by one, so none of them counts as passed yet.
 
 Use a test bot, two test groups and at least two people. Everybody in the groups must have agreed to take part and know that the bot reads the messages. Keep the token in `.env` or the environment. Do not paste it, or a log file, anywhere.
 
@@ -43,7 +44,7 @@ The output is personal data. Do not publish it.
 | 10 | Send four questions in one message | four answers in one reply, in order | |
 | 11 | Ask «پایتخت فرانسه کجاست؟» | an answer from the web; if not, the search sites are blocked | |
 | 12 | Disconnect the network for 30 s, send a message, reconnect | the reply arrives once | |
-| 13 | Stop the bot, send a message, start it again within 10 minutes | the reply arrives once, and older messages are not answered again | |
+| 13 | Stop the bot, send a message, start it again, then send another one | only the new message is answered (with `RCB_DROP_PENDING=false` both, each once) | |
 | 14 | Search the log for the token and for your ids | nothing found | |
 | 15 | Send three short messages within two seconds in private: «سلام», «ساعت چنده», «یه جوک بگو» | one reply that covers all three | |
 | 16 | Ask something, wait for the reply, then stop the bot with `kill -9` and start it again | the same question is not answered a second time, although Rubika may deliver it again | |

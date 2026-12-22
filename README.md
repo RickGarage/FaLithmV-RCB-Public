@@ -1,5 +1,7 @@
 # 🤖 FaLithmV-RCB
 
+**English** | [فارسی](README.fa.md)
+
 **A Persian conversational bot for [Rubika](https://rubika.ir) that talks like a member of the group, not like a command menu.**
 
 FaLithmV-RCB (Rubika Chat Bot) answers informal Persian messages in groups and private chats. It splits a message into its separate questions,
@@ -7,7 +9,8 @@ picks an algorithm for each one, searches the web when it does not know the answ
 
 It is a rule-based engine, not a language model. It needs no AI service, no API key other than the Rubika bot token, and one Python package.
 
-> 🧪 **Status:** the pipeline is tested against a mocked Rubika API and a simulated web. It has not yet been run against live Rubika servers.
+> 🧪 **Status:** first public release, see the [changelog](CHANGELOG.md). Automated tests use a mocked Rubika API and a simulated web. The project owner
+> also ran the bot with a real Rubika bot and reported a good first impression; the detailed [live checklist](docs/LIVE_SMOKE_TEST.md) is still open.
 > Measured results, including the weak ones, are in [`benchmarks/REPORT.md`](benchmarks/REPORT.md).
 
 ## ✨ Features
@@ -108,10 +111,21 @@ flowchart TD
 6. Slow parts, such as web research, run at the same time. A failing algorithm affects only its own part.
 7. The answers are merged, checked for secrets and sent to the chat the message came from.
 
-A message that could not be answered because Rubika was unreachable stays in the database and is answered after a restart, unless it is older
-than `RCB_MAX_REPLY_AGE`.
+A message that the bot received but could not answer, because Rubika was unreachable, stays in the database and is answered after a restart, unless it
+is older than `RCB_MAX_REPLY_AGE`. Messages sent while the bot was switched off are skipped; `RCB_DROP_PENDING=false` answers them after the start.
 
-## 🪪 Identifiers
+## 🔌 Rubika integration
+
+1. Open `@BotFather` inside Rubika, create a bot and copy its token.
+2. Put the token in `.env` as `RUBIKA_TOKEN=...`. Never commit or share this file.
+3. Run `python main.py --check`, then `python main.py`.
+4. Private chat: open the bot, press Start and write normally.
+5. Group: add the bot and make sure it may read and send messages. Call it by name, for example «فالیتم ساعت چنده؟», or reply to one of its messages.
+
+By default the bot asks Rubika for new messages (`polling`), so it needs no domain and no open port. For webhook mode, set `RCB_MODE=webhook`,
+`RCB_WEBHOOK_URL` (https) and `RCB_WEBHOOK_SECRET` (16 or more characters), and forward the address to `127.0.0.1:8787` with your own reverse proxy.
+
+### Identifiers
 
 | Identifier | Meaning | How the bot gets it |
 |---|---|---|
@@ -172,6 +186,15 @@ Each fact has a source, confidence, timestamps and an expiry date. A new city re
 **Names in groups.** The profile name that Rubika shows in a private chat stays private. It is used in groups only when the operator sets
 `RCB_USE_FIRST_NAME=true` *and* the person says «تو گروه با اسمم صدام کن». «تو گروه اسمم رو نگو» takes it back.
 
+## 🌐 Web research
+
+When the bot does not know an answer, it searches Wikipedia, DuckDuckGo and Bing, reads several pages, compares the answers and says so when they
+disagree. Weather comes from Open-Meteo. None of them needs an API key.
+
+- `RCB_SEARCH_PROVIDERS` chooses the search sites, and `RCB_SEARCH_BUDGET` limits the time per question to 25 seconds.
+- Each service has its own availability and limits. Some may be blocked or slow in your network; the bot uses `HTTPS_PROXY` when it is set.
+- `RCB_WEB_SEARCH=false` turns web access off. Small talk, calculations, time and memory still work.
+
 ## 🛡️ Security
 
 | Action | When |
@@ -221,9 +244,7 @@ All settings are environment variables or lines in `.env`. [`.env.example`](.env
 | `RCB_USE_FIRST_NAME` | `false` | allow profile names in groups, for people who agreed |
 | `RCB_DATA_DIR` | `./data` | databases and backup |
 | `RCB_MODE` | `polling` | `polling` or `webhook` |
-
-For webhook mode, set `RCB_WEBHOOK_URL` (https) and `RCB_WEBHOOK_SECRET` (16 or more characters), and forward the address to `127.0.0.1:8787` with
-your own reverse proxy.
+| `RCB_DROP_PENDING` | `true` | skip messages that were sent while the bot was off |
 
 ## 🧩 Algorithms
 
@@ -288,7 +309,8 @@ python -m unittest discover -s tests -t .
 python -m benchmarks.run
 ```
 
-The tests run offline; the benchmark downloads some texts from GitHub once. Neither needs a token. See [`benchmarks/README.md`](benchmarks/README.md) for single categories, quality gates and the baseline.
+The tests run offline; the benchmark downloads some texts from GitHub once. Neither needs a token. See
+[`benchmarks/README.md`](benchmarks/README.md) for single categories, quality gates and the baseline.
 
 Share of intents recognised. «Before» is the first version of the bot for the first row, and the version before the last review for the others:
 
@@ -319,8 +341,8 @@ Measured with `python main.py --profile` and the benchmarks on a 2-core server (
 | 24,000 messages in 60 chats over 60 simulated days | memory grows from 48 to 50 MB, CPU per message from 2.65 to 2.86 ms |
 | `chats.db` after these 60 days | levels off at 8.6 MB, because old messages are deleted |
 
-No part dominates; splitting messages takes 14% and the security gateway 13%. Not measured on a small board such as a Raspberry Pi. In practice the web search is the slow part, up to
-`RCB_SEARCH_BUDGET` seconds, and messages wait `RCB_BATCH_WINDOW` seconds on purpose.
+No part dominates; splitting messages takes 14% and the security gateway 13%. Not measured on a small board such as a Raspberry Pi.
+In practice the web search is the slow part, up to `RCB_SEARCH_BUDGET` seconds, and messages wait `RCB_BATCH_WINDOW` seconds on purpose.
 
 On a small machine, first lower `RCB_HISTORY_MESSAGES` (database size) and `RCB_SEARCH_BUDGET` (waiting time). More `RCB_CONCURRENCY` helps only
 when many people wait for web answers, because Python uses one core for the rest.
@@ -333,6 +355,7 @@ when many people wait for web answers, because Python uses one core for the rest
 | `Rubika did not accept RUBIKA_TOKEN` | copy the token again from `@BotFather` |
 | `cannot reach Rubika` | check the connection; the bot keeps retrying |
 | The bot is silent in a group | check that it may read and send messages there, then write its name or reply to it |
+| It ignores messages from the time it was off | this is the default; set `RCB_DROP_PENDING=false` to have them answered |
 | It speaks too much | set `RCB_PARTICIPATION=quiet` |
 | Knowledge questions fail | the search sites may be blocked; the engine uses `HTTPS_PROXY` when it is set |
 | `no such module: fts5` or a syntax error near `UPDATE` | use a Python build with SQLite 3.35 or newer and FTS5 |
@@ -343,7 +366,7 @@ when many people wait for web answers, because Python uses one core for the rest
 - About one in five intents in new messages is misread. Long messages with ten or more questions rarely come out perfect.
 - In group scenes it had not seen before, about four in ten questions got a wrong or missing answer.
 - Remarks without a clear mood sometimes get a reaction that does not fit.
-- It has never been run against live Rubika or live search sites; see the [smoke test](docs/LIVE_SMOKE_TEST.md).
+- Only a first, informal test with a real Rubika bot was done. The [live checklist](docs/LIVE_SMOKE_TEST.md) is open, and web answers were not measured with live sites.
 - Topics and emotions are recognised with word lists, so new slang is missed.
 - Only text is understood; images, voice and files are ignored.
 - Rubika sends no names, so people are known only by what is said in the chat.
@@ -351,7 +374,7 @@ when many people wait for web answers, because Python uses one core for the rest
 
 ## 🗺️ Roadmap
 
-- a trial in a real group with consenting members
+- the full live checklist, and a longer trial in a real group with consenting members
 - ratings by several native speakers, and group chats written by other people
 - topic lists that the operator can extend without code
 

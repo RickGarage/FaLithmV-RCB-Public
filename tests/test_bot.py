@@ -410,7 +410,8 @@ class Startup(unittest.TestCase):
         api = FakeRubika()
         api.say(G, ALI, "فالیتم ۲+۲ چنده؟", "1")
         with tempfile.TemporaryDirectory() as d:
-            env = {**os.environ, "RUBIKA_TOKEN": TOKEN, "RUBIKA_API_BASE": api.base_url, "RCB_DATA_DIR": d, "RCB_POLL_INTERVAL": "0.2"}
+            env = {**os.environ, "RUBIKA_TOKEN": TOKEN, "RUBIKA_API_BASE": api.base_url, "RCB_DATA_DIR": d, "RCB_POLL_INTERVAL": "0.2",
+                   "RCB_DROP_PENDING": "false"}                    # the message waits before the bot starts
             p = subprocess.Popen([sys.executable, "main.py"], cwd=ROOT, env=env, stderr=subprocess.PIPE, text=True)
             end = time.time() + 20
             while not api.sent and time.time() < end and p.poll() is None:

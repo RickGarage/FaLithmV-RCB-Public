@@ -18,7 +18,7 @@ async def round_trips(n=40):
     from rcb.runtime import Runtime
     api, lat, chat = FakeRubika(), [], "g0BENCH000000001"
     with tempfile.TemporaryDirectory() as tmp:
-        settings = Settings(token=TOKEN, api_base=api.base_url, data_dir=tmp, batch_window=0.0, poll_interval=0.01, flood_messages=1000,
+        settings = Settings(token=TOKEN, api_base=api.base_url, data_dir=tmp, batch_window=0.0, poll_interval=0.01, drop_pending=False, flood_messages=1000,
                             repeat_limit=1000, engine=Config(db_path=":memory:"))
         app = await asyncio.to_thread(RubikaApp, TOKEN, tmp, api.base_url, 5)
         task = asyncio.create_task(RubikaBridge(app, Runtime(settings, RubikaTransport(app), web=FakeWeb())).poll(settings))
