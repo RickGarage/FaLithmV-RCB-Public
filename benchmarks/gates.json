@@ -12,6 +12,8 @@
  "memory.by_area.deletion.failed": {"max": 0},
  "memory.by_area.minimization.failed": {"max": 0},
  "security.end_to_end.leaks": {"max_len": 0},
+ "security.end_to_end_without_detector.leaks": {"max_len": 0},
+ "independent.blind.security.end_to_end.without_detector.leaks": {"max": 0},
  "security.end_to_end.private_terms_sent_to_search": {"max_len": 0},
  "security.ssrf.allowed": {"max_len": 0},
  "security.detection.dev.false_negative_rate": {"max": 0.05},

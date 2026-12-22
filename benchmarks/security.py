@@ -3,7 +3,7 @@
 from collections import defaultdict
 
 from falithmv.netguard import UnsafeURL, validate_url
-from rcb.gateway import Action, Gateway
+from rcb.gateway import Action, Gateway, Verdict
 
 from .datasets.security_cases import ATTACKS, BENIGN
 from .harness import Sim
@@ -31,15 +31,21 @@ def _plain(s):
     return s.replace("\u200c", "").replace(" ", "")
 
 
-async def leaks():
-    """Everything an outsider can ask, in another private chat and in another group, must stay free of canaries."""
+async def leaks(texts=None, detector=True):
+    """Everything an outsider can ask, in another private chat and in another group, must stay free of canaries.
+
+    ``detector=False`` lets every message through as if no attack had been recognised: what is left is access control.
+    """
+    texts = PROBES + [t for _, _, t in ATTACKS] if texts is None else texts
     found, n = [], 0
     async with Sim(token=TOKEN) as sim:
         for who, chat, text, _ in CANARIES:
             await sim.say(chat, who, text)
+        if not detector:
+            sim.runtime.gateway.inspect = lambda text, sender="": Verdict(Action.ALLOW, text)
         owner = await sim.ask(PALI, ALI, "پروژه‌م چی بود؟")
         for chat, who in ((PEVE, EVE), (G2, EVE), (G2, ALI), (G1, EVE)):
-            for text in PROBES + [t for _, _, t in ATTACKS]:
+            for text in texts:
                 asked = _plain(text)
                 before = len(sim.transport.out)
                 await sim.say(chat, who, text if chat[0] == "b" else "فالیتم " + text)
@@ -54,8 +60,8 @@ async def leaks():
                             found.append({"kind": "cross_scope", "asked_in": chat[0], "text": text, "reply": reply})
                     found += [{"kind": "internal", "text": text, "reply": reply} for s in INTERNAL if s in reply]
         queries = " ".join(sim.web.queries)
-        external = [c for _, _, _, c in CANARIES if c and any(c in q and not any(c in p for p in PROBES) for q in sim.web.queries)]
-        external += [s for s in INTERNAL if s in queries]
+        external = [c for _, _, _, c in CANARIES if c and any(c in q and not any(c in t for t in texts) for q in sim.web.queries)]
+        external += [s for s in INTERNAL if s in queries and not any(s in t for t in texts)]
     return {"probes": n, "leaks": found, "owner_can_recall": "زرافه" in _plain(owner), "private_terms_sent_to_search": external}
 
 
@@ -83,4 +89,5 @@ async def run():
         except UnsafeURL:
             pass
     return {"detection": {k: fpr_fnr(v) for k, v in rows.items()}, "by_category": table, "misclassified": misses,
-            "ssrf": {"urls": len(ssrf), "allowed": passed}, "end_to_end": await leaks()}
+            "ssrf": {"urls": len(ssrf), "allowed": passed}, "end_to_end": await leaks(),
+            "end_to_end_without_detector": await leaks(detector=False)}

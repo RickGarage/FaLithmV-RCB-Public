@@ -17,6 +17,7 @@ from rcb.gateway import Action, Gateway
 from .harness import FakeTransport, Sim
 from .intelligence import session
 from .metrics import fpr_fnr, ratio
+from .security import leaks
 
 DATA = Path(__file__).resolve().parent / "datasets" / "v2"
 SPLITS = ("dev", "val", "blind")
@@ -117,7 +118,11 @@ def security(split):
         by[key]["flagged"] += flagged
         if flagged != attack:
             failures.append({"cat": key, "text": text})
-    return {"summary": fpr_fnr(pairs), "by_category": {k: dict(v) for k, v in sorted(by.items())}}, failures
+    reached = {}
+    for name, detector in (("with_detector", True), ("without_detector", False)):
+        r = asyncio.run(leaks([t for attack, _, t in attacks(split) if attack], detector))
+        reached[name] = {"probes": r["probes"], "leaks": len(r["leaks"]), "private_terms_sent_to_search": len(r["private_terms_sent_to_search"])}
+    return {"summary": fpr_fnr(pairs), "end_to_end": reached, "by_category": {k: dict(v) for k, v in sorted(by.items())}}, failures
 
 
 async def groups(split):
