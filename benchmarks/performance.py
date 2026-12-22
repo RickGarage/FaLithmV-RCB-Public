@@ -65,7 +65,9 @@ async def run():
     with tempfile.TemporaryDirectory() as tmp:
         async with Sim(data_dir=os.path.join(tmp, "a"), engine=Config(db_path=os.path.join(tmp, "k.db")), batch_window=0.0) as sim:
             await sim.say(P, U, TURNS["five_intents"])
-            out["internal_turn"] = {k: spread([await timed(sim, P, U, t) for _ in range(200)]) for k, t in TURNS.items()}
+            out["internal_turn"] = {}
+            for k, t in TURNS.items():
+                out["internal_turn"][k] = spread([await timed(sim, P, U, t) for _ in range(200)])
             inspect = []
             for _ in range(500):
                 t = time.perf_counter()
