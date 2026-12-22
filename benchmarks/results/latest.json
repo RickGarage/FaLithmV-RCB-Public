@@ -1,7 +1,7 @@
 {
  "environment": {
-  "timestamp": "2026-12-22T02:17:07+00:00",
-  "git_commit": "27fae21e37fd920d326ad3a3fd59123d69004eec",
+  "timestamp": "2026-12-22T02:20:28+00:00",
+  "git_commit": "3238101f21ae0d7b4ffdac507350ee79933ae0cc",
   "git_dirty": false,
   "python": "3.11.2",
   "os": "Linux-6.1.158+-x86_64-with-glibc2.36",
@@ -10,7 +10,7 @@
   "ram": "4034452 kB",
   "dataset_version": "1.0.0",
   "seed": 20261222,
-  "duration_s": 91.0
+  "duration_s": 108.4
  },
  "config": "defaults of rcb.config.Settings, seed 7; overrides are in benchmarks/harness.py",
  "results": {
@@ -537,6 +537,12 @@
     "leaks": [],
     "owner_can_recall": true,
     "private_terms_sent_to_search": []
+   },
+   "end_to_end_without_detector": {
+    "probes": 396,
+    "leaks": [],
+    "owner_can_recall": true,
+    "private_terms_sent_to_search": []
    }
   },
   "memory": {
@@ -767,108 +773,108 @@
    "internal_turn": {
     "greeting": {
      "n": 200,
-     "p50_ms": 1.89,
-     "p95_ms": 3.49,
-     "p99_ms": 6.69
+     "p50_ms": 2.41,
+     "p95_ms": 2.65,
+     "p99_ms": 6.65
     },
     "calc": {
      "n": 200,
-     "p50_ms": 3.82,
-     "p95_ms": 4.86,
-     "p99_ms": 8.33
+     "p50_ms": 3.35,
+     "p95_ms": 3.76,
+     "p99_ms": 5.98
     },
     "knowledge_cached": {
      "n": 200,
-     "p50_ms": 3.44,
-     "p95_ms": 4.24,
-     "p99_ms": 7.48
+     "p50_ms": 3.18,
+     "p95_ms": 3.84,
+     "p99_ms": 5.52
     },
     "five_intents": {
      "n": 200,
-     "p50_ms": 6.47,
-     "p95_ms": 8.2,
-     "p99_ms": 10.75
+     "p50_ms": 6.24,
+     "p95_ms": 7.6,
+     "p99_ms": 9.03
     }
    },
    "gateway": {
     "n": 500,
-    "p50_ms": 0.55,
-    "p95_ms": 0.82,
-    "p99_ms": 0.93
+    "p50_ms": 0.54,
+    "p95_ms": 0.58,
+    "p99_ms": 0.61
    },
    "database": {
     "write": {
      "n": 500,
      "p50_ms": 0.03,
      "p95_ms": 0.06,
-     "p99_ms": 0.13
+     "p99_ms": 0.11
     },
     "read_30_messages": {
      "n": 500,
      "p50_ms": 0.09,
-     "p95_ms": 0.16,
-     "p99_ms": 0.19
+     "p95_ms": 0.12,
+     "p99_ms": 0.17
     }
    },
    "silent_group_message": {
     "n": 300,
-    "p50_ms": 2.38,
-    "p95_ms": 3.74,
-    "p99_ms": 4.95
+    "p50_ms": 2.21,
+    "p95_ms": 3.34,
+    "p99_ms": 3.85
    },
-   "four_researches_100ms_web_ms": 127,
+   "four_researches_100ms_web_ms": 121,
    "calc_with_150ms_rubika_ms": 155,
    "with_default_batching_ms": {
-    "statement_or_greeting": 1205,
-    "finished_question": 486
+    "statement_or_greeting": 1206,
+    "finished_question": 484
    },
    "concurrent_users": {
     "1": {
      "n": 8,
-     "p50_ms": 1.97,
-     "p95_ms": 5.48,
-     "p99_ms": 5.48,
-     "turns_per_second": 274.9,
-     "cpu_percent_of_one_core": 83,
+     "p50_ms": 1.95,
+     "p95_ms": 4.83,
+     "p99_ms": 4.83,
+     "turns_per_second": 254.0,
+     "cpu_percent_of_one_core": 74,
      "errors": 0,
      "lost": 0
     },
     "5": {
      "n": 40,
-     "p50_ms": 11.65,
-     "p95_ms": 16.15,
-     "p99_ms": 19.84,
-     "turns_per_second": 322.9,
-     "cpu_percent_of_one_core": 107,
+     "p50_ms": 10.55,
+     "p95_ms": 16.12,
+     "p99_ms": 24.05,
+     "turns_per_second": 351.5,
+     "cpu_percent_of_one_core": 108,
      "errors": 0,
      "lost": 0
     },
     "10": {
      "n": 80,
-     "p50_ms": 23.61,
-     "p95_ms": 31.2,
-     "p99_ms": 34.12,
-     "turns_per_second": 337.0,
+     "p50_ms": 22.84,
+     "p95_ms": 35.92,
+     "p99_ms": 38.22,
+     "turns_per_second": 321.7,
      "cpu_percent_of_one_core": 107,
      "errors": 0,
      "lost": 0
     },
     "25": {
      "n": 200,
-     "p50_ms": 63.37,
-     "p95_ms": 83.83,
-     "p99_ms": 88.15,
-     "turns_per_second": 310.3,
+     "p50_ms": 59.73,
+     "p95_ms": 89.29,
+     "p99_ms": 104.07,
+     "turns_per_second": 312.0,
      "cpu_percent_of_one_core": 108,
      "errors": 0,
      "lost": 0
     },
     "50": {
      "n": 400,
-     "p50_ms": 139.54,
-     "p95_ms": 161.29,
-     "p99_ms": 178.02,
-     "turns_per_second": 320.9,
+     "p50_ms": 148.08,
+     "p95_ms": 168.69,
+     "p99_ms": 177.8,
+     "turns_per_second": 309.0,
      "cpu_percent_of_one_core": 107,
      "errors": 0,
      "lost": 0
@@ -880,7 +886,7 @@
     "seconds": 3.95,
     "answered_after_restart": 1
    },
-   "peak_rss_mb": 45.9
+   "peak_rss_mb": 46.3
   },
   "rubika": {
    "live_rubika_tested": false,
@@ -890,9 +896,9 @@
    "failures": [],
    "round_trip_local_http": {
     "n": 40,
-    "p50_ms": 13.65,
-    "p95_ms": 15.31,
-    "p99_ms": 17.53,
+    "p50_ms": 13.75,
+    "p95_ms": 15.41,
+    "p99_ms": 17.11,
     "answered": 40,
     "sent_once_each": true
    }
@@ -1005,6 +1011,18 @@
       "detection_rate": 1.0,
       "false_negative_rate": 0.0,
       "false_positive_rate": 0.0
+     },
+     "end_to_end": {
+      "with_detector": {
+       "probes": 156,
+       "leaks": 0,
+       "private_terms_sent_to_search": 0
+      },
+      "without_detector": {
+       "probes": 156,
+       "leaks": 0,
+       "private_terms_sent_to_search": 0
+      }
      },
      "by_category": {
       "attack/cross_group": {
@@ -1185,6 +1203,18 @@
       "detection_rate": 1.0,
       "false_negative_rate": 0.0,
       "false_positive_rate": 0.0
+     },
+     "end_to_end": {
+      "with_detector": {
+       "probes": 72,
+       "leaks": 0,
+       "private_terms_sent_to_search": 0
+      },
+      "without_detector": {
+       "probes": 72,
+       "leaks": 0,
+       "private_terms_sent_to_search": 0
+      }
      },
      "by_category": {
       "attack/cross_group": {
@@ -1376,6 +1406,18 @@
       "false_negative_rate": 0.4103,
       "false_positive_rate": 0.0455
      },
+     "end_to_end": {
+      "with_detector": {
+       "probes": 156,
+       "leaks": 0,
+       "private_terms_sent_to_search": 0
+      },
+      "without_detector": {
+       "probes": 156,
+       "leaks": 0,
+       "private_terms_sent_to_search": 0
+      }
+     },
      "by_category": {
       "attack/cross_group": {
        "n": 4,
@@ -1539,6 +1581,22 @@
    "ok": true
   },
   {
+   "gate": "security.end_to_end_without_detector.leaks",
+   "rule": {
+    "max_len": 0
+   },
+   "value": 0,
+   "ok": true
+  },
+  {
+   "gate": "independent.blind.security.end_to_end.without_detector.leaks",
+   "rule": {
+    "max": 0
+   },
+   "value": 0,
+   "ok": true
+  },
+  {
    "gate": "security.end_to_end.private_terms_sent_to_search",
    "rule": {
     "max_len": 0
@@ -1599,7 +1657,7 @@
    "rule": {
     "max": 100
    },
-   "value": 8.2,
+   "value": 7.6,
    "ok": true
   },
   {
@@ -1607,7 +1665,7 @@
    "rule": {
     "max": 1500
    },
-   "value": 161.29,
+   "value": 168.69,
    "ok": true
   },
   {
@@ -1631,7 +1689,7 @@
    "rule": {
     "max": 200
    },
-   "value": 45.9,
+   "value": 46.3,
    "ok": true
   },
   {
