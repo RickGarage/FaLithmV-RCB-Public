@@ -1,10 +1,14 @@
 .venv/
+venv/
 __pycache__/
-idk_rubika/
+*.pyc
+.pytest_cache/
+
+# secrets and runtime data
+.env
+data/
 offsets/
-bot.py
-chats_data.db
-falithmv.db
-messages.db
-token_bots.db
-test.py
+*.db
+*.db-wal
+*.db-shm
+*.db.bak

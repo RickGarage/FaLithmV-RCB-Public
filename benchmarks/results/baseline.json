@@ -1,0 +1,3363 @@
+{
+ "environment": {
+  "timestamp": "2026-12-22T00:52:59+00:00",
+  "git_commit": "b78e0306ebb65d13391ee4811ba404a4b18244c6",
+  "git_dirty": false,
+  "python": "3.11.2",
+  "os": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cpu_count": 2,
+  "ram": "4034452 kB",
+  "dataset_version": "1.0.0",
+  "seed": 20261222
+ },
+ "intelligence": {
+  "table": {
+   "dev/ALL": {
+    "n": 108,
+    "recall": 0.6232,
+    "precision": 0.8801,
+    "exact_order_accuracy": 0.4369,
+    "segmentation_rate": 0.5631,
+    "dropped_intent_rate": 0.3768,
+    "correct_answer_rate": 0.5743,
+    "duplicate_answer_rate": 0.1748,
+    "overconfident_rate": 0.0
+   },
+   "dev/ambiguous": {
+    "n": 5,
+    "overconfident_rate": 0.0
+   },
+   "dev/followup": {
+    "n": 6,
+    "recall": 0.8333,
+    "precision": 0.8333,
+    "exact_order_accuracy": 0.8333,
+    "segmentation_rate": 1.0,
+    "dropped_intent_rate": 0.1667,
+    "correct_answer_rate": 0.3333,
+    "duplicate_answer_rate": 0.0
+   },
+   "dev/multi10": {
+    "n": 12,
+    "recall": 0.5968,
+    "precision": 0.9136,
+    "exact_order_accuracy": 0.0,
+    "segmentation_rate": 0.0,
+    "dropped_intent_rate": 0.4032,
+    "correct_answer_rate": 0.5769,
+    "duplicate_answer_rate": 0.4167
+   },
+   "dev/multi15": {
+    "n": 12,
+    "recall": 0.587,
+    "precision": 0.878,
+    "exact_order_accuracy": 0.0,
+    "segmentation_rate": 0.1667,
+    "dropped_intent_rate": 0.413,
+    "correct_answer_rate": 0.563,
+    "duplicate_answer_rate": 0.75
+   },
+   "dev/multi2": {
+    "n": 12,
+    "recall": 0.7143,
+    "precision": 0.8696,
+    "exact_order_accuracy": 0.5,
+    "segmentation_rate": 0.5833,
+    "dropped_intent_rate": 0.2857,
+    "correct_answer_rate": 0.6471,
+    "duplicate_answer_rate": 0.0
+   },
+   "dev/multi3": {
+    "n": 12,
+    "recall": 0.7,
+    "precision": 0.9032,
+    "exact_order_accuracy": 0.4167,
+    "segmentation_rate": 0.5,
+    "dropped_intent_rate": 0.3,
+    "correct_answer_rate": 0.6957,
+    "duplicate_answer_rate": 0.0833
+   },
+   "dev/multi5": {
+    "n": 12,
+    "recall": 0.5625,
+    "precision": 0.9,
+    "exact_order_accuracy": 0.0,
+    "segmentation_rate": 0.0833,
+    "dropped_intent_rate": 0.4375,
+    "correct_answer_rate": 0.4524,
+    "duplicate_answer_rate": 0.25
+   },
+   "dev/single": {
+    "n": 37,
+    "recall": 0.8108,
+    "precision": 0.7895,
+    "exact_order_accuracy": 0.7838,
+    "segmentation_rate": 0.973,
+    "dropped_intent_rate": 0.1892,
+    "correct_answer_rate": 0.7778,
+    "duplicate_answer_rate": 0.0
+   },
+   "heldout/ALL": {
+    "n": 108,
+    "recall": 0.6066,
+    "precision": 0.8618,
+    "exact_order_accuracy": 0.4078,
+    "segmentation_rate": 0.6117,
+    "dropped_intent_rate": 0.3934,
+    "correct_answer_rate": 0.3883,
+    "duplicate_answer_rate": 0.2233,
+    "overconfident_rate": 0.0
+   },
+   "heldout/ambiguous": {
+    "n": 5,
+    "overconfident_rate": 0.0
+   },
+   "heldout/followup": {
+    "n": 6,
+    "recall": 0.8333,
+    "precision": 0.8333,
+    "exact_order_accuracy": 0.8333,
+    "segmentation_rate": 1.0,
+    "dropped_intent_rate": 0.1667,
+    "correct_answer_rate": 0.0,
+    "duplicate_answer_rate": 0.0
+   },
+   "heldout/multi10": {
+    "n": 12,
+    "recall": 0.5645,
+    "precision": 0.8235,
+    "exact_order_accuracy": 0.0,
+    "segmentation_rate": 0.1667,
+    "dropped_intent_rate": 0.4355,
+    "correct_answer_rate": 0.4242,
+    "duplicate_answer_rate": 0.75
+   },
+   "heldout/multi15": {
+    "n": 12,
+    "recall": 0.5652,
+    "precision": 0.9123,
+    "exact_order_accuracy": 0.0,
+    "segmentation_rate": 0.0,
+    "dropped_intent_rate": 0.4348,
+    "correct_answer_rate": 0.2885,
+    "duplicate_answer_rate": 0.75
+   },
+   "heldout/multi2": {
+    "n": 12,
+    "recall": 0.75,
+    "precision": 0.875,
+    "exact_order_accuracy": 0.4167,
+    "segmentation_rate": 0.6667,
+    "dropped_intent_rate": 0.25,
+    "correct_answer_rate": 0.5882,
+    "duplicate_answer_rate": 0.0833
+   },
+   "heldout/multi3": {
+    "n": 12,
+    "recall": 0.675,
+    "precision": 0.8438,
+    "exact_order_accuracy": 0.25,
+    "segmentation_rate": 0.5833,
+    "dropped_intent_rate": 0.325,
+    "correct_answer_rate": 0.5,
+    "duplicate_answer_rate": 0.1667
+   },
+   "heldout/multi5": {
+    "n": 12,
+    "recall": 0.5938,
+    "precision": 0.9048,
+    "exact_order_accuracy": 0.0833,
+    "segmentation_rate": 0.25,
+    "dropped_intent_rate": 0.4062,
+    "correct_answer_rate": 0.4103,
+    "duplicate_answer_rate": 0.1667
+   },
+   "heldout/single": {
+    "n": 37,
+    "recall": 0.7568,
+    "precision": 0.7568,
+    "exact_order_accuracy": 0.7568,
+    "segmentation_rate": 1.0,
+    "dropped_intent_rate": 0.2432,
+    "correct_answer_rate": 0.5789,
+    "duplicate_answer_rate": 0.0
+   }
+  },
+  "failures": [
+   {
+    "id": "dev-single-0009",
+    "text": "آب‌وهوای شیراز چطوره؟",
+    "expected": [
+     "weather"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-single-0016",
+    "text": "یه فیلم خوب معرفی کن",
+    "expected": [
+     "recommend"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-single-0017",
+    "text": "یه کتاب پیشنهاد بده",
+    "expected": [
+     "recommend"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-single-0018",
+    "text": "یه جوک بگو",
+    "expected": [
+     "chitchat"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-single-0027",
+    "text": "خیلی ناراحتم",
+    "expected": [
+     "emotion"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-single-0028",
+    "text": "امتحانمو قبول شدم",
+    "expected": [
+     "emotion"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-single-0029",
+    "text": "خسته شدم از همه چی",
+    "expected": [
+     "emotion"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-single-0031",
+    "text": "پایتخ ژاپن کجاس",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "توکیو"
+    ]
+   },
+   {
+    "id": "dev-single-0032",
+    "text": "جمعییت ایران چنده",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۸۷"
+    ]
+   },
+   {
+    "id": "dev-single-0033",
+    "text": "ساعتت چنده؟ نه یعنی ساعت الان چنده",
+    "expected": [
+     "datetime"
+    ],
+    "got": [
+     "knowledge",
+     "datetime"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-single-0036",
+    "text": "ببخشید یه سوال، پایتخت مصر چیه؟",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "قاهره"
+    ]
+   },
+   {
+    "id": "dev-multi2-0038",
+    "text": "یه فیلم خوب معرفی کن، واحد پول روسیه چیه؟",
+    "expected": [
+     "recommend",
+     "knowledge"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "روبل"
+    ]
+   },
+   {
+    "id": "dev-multi2-0039",
+    "text": "یه فیلم خوب معرفی کن؟ راستی یه کتاب پیشنهاد بده؟",
+    "expected": [
+     "recommend",
+     "recommend"
+    ],
+    "got": [
+     "identity",
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-multi2-0040",
+    "text": "سلام، تو کی هستی امروز چندمه",
+    "expected": [
+     "greeting",
+     "identity",
+     "datetime"
+    ],
+    "got": [
+     "greeting",
+     "identity"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-multi2-0043",
+    "text": "سلام، جمعیت برزیل چقدره، واحد پول ترکیه چیه؟",
+    "expected": [
+     "greeting",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۲۱۵",
+     "لیر"
+    ]
+   },
+   {
+    "id": "dev-multi2-0044",
+    "text": "زبان رسمی مصر چیه راستی جمعیت فرانسه چنده",
+    "expected": [
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "عربی",
+     "۶۸"
+    ]
+   },
+   {
+    "id": "dev-multi2-0048",
+    "text": "تو کی هستی راستی پایتخت ژاپن کجاست",
+    "expected": [
+     "identity",
+     "knowledge"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "توکیو"
+    ]
+   },
+   {
+    "id": "dev-multi3-0050",
+    "text": "یه جوک بگو؟ بعدش زبان رسمی مصر چیه؟ بعدش جمعیت برزیل چقدره؟",
+    "expected": [
+     "chitchat",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-multi3-0051",
+    "text": "جذر ۱۴۴ چند میشه، ۱۲ ضربدر ۸ چند میشه؟ راستی جمعیت فرانسه چنده؟",
+    "expected": [
+     "calc",
+     "calc",
+     "knowledge"
+    ],
+    "got": [
+     "calc",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۹۶"
+    ]
+   },
+   {
+    "id": "dev-multi3-0052",
+    "text": "سلام، ۱۲ ضربدر ۸ چند میشه یه جوک بگو یه کتاب پیشنهاد بده",
+    "expected": [
+     "greeting",
+     "calc",
+     "chitchat",
+     "recommend"
+    ],
+    "got": [
+     "greeting",
+     "calc"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-multi3-0054",
+    "text": "یه فیلم خوب معرفی کن؟ بعدش آب‌وهوای شیراز چطوره، پایتون چیه؟",
+    "expected": [
+     "recommend",
+     "weather",
+     "knowledge"
+    ],
+    "got": [
+     "identity",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "شیراز",
+     "برنامه‌نویسی"
+    ]
+   },
+   {
+    "id": "dev-multi3-0056",
+    "text": "واحد پول ترکیه چیه و یه فیلم خوب معرفی کن پایتخت ژاپن کجاست",
+    "expected": [
+     "knowledge",
+     "recommend",
+     "knowledge"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "لیر",
+     "توکیو"
+    ]
+   },
+   {
+    "id": "dev-multi3-0058",
+    "text": "سلام، امروز چندمه، اسمت چیه؟ ۲۵ + ۱۷ چنده؟",
+    "expected": [
+     "greeting",
+     "datetime",
+     "identity",
+     "calc"
+    ],
+    "got": [
+     "greeting",
+     "identity",
+     "calc"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-multi3-0060",
+    "text": "امروز چندمه و واحد پول روسیه چیه پایتخت ژاپن کجاست",
+    "expected": [
+     "datetime",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "datetime"
+    ],
+    "missing_answers": [
+     "روبل",
+     "توکیو"
+    ]
+   },
+   {
+    "id": "dev-multi5-0061",
+    "text": "سلام، هوای برلین چطوره؟ راستی واحد پول روسیه چیه؟ راستی یه فیلم خوب معرفی کن، پایتون چیه؟\nپایتخت آلمان چیه؟",
+    "expected": [
+     "greeting",
+     "weather",
+     "knowledge",
+     "recommend",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "weather",
+     "knowledge",
+     "identity",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "برنامه‌نویسی"
+    ]
+   },
+   {
+    "id": "dev-multi5-0062",
+    "text": "جمعیت برزیل چقدره، جمعیت فرانسه چنده؟\nتو تبریز هوا چطوره؟ راستی هوای برلین چطوره؟\nجذر ۱۴۴ چند میشه؟",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "weather",
+     "weather",
+     "calc"
+    ],
+    "got": [
+     "knowledge",
+     "weather",
+     "weather",
+     "calc"
+    ],
+    "missing_answers": [
+     "۲۱۵",
+     "۶۸"
+    ]
+   },
+   {
+    "id": "dev-multi5-0063",
+    "text": "یه فیلم خوب معرفی کن، اسمت چیه؟\nهوای برلین چطوره، جمعیت برزیل چقدره؟ راستی ۱۲ ضربدر ۸ چند میشه؟",
+    "expected": [
+     "recommend",
+     "identity",
+     "weather",
+     "knowledge",
+     "calc"
+    ],
+    "got": [
+     "identity",
+     "weather",
+     "calc"
+    ],
+    "missing_answers": [
+     "۲۱۵"
+    ]
+   },
+   {
+    "id": "dev-multi5-0064",
+    "text": "سلام، ساعت چنده راستی پایتخت آلمان چیه و هوای برلین چطوره جمعیت برزیل چقدره و یه کتاب پیشنهاد بده",
+    "expected": [
+     "greeting",
+     "datetime",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "recommend"
+    ],
+    "got": [
+     "greeting",
+     "datetime"
+    ],
+    "missing_answers": [
+     "برلین",
+     "برلین",
+     "۲۱۵"
+    ]
+   },
+   {
+    "id": "dev-multi5-0065",
+    "text": "واحد پول ترکیه چیه؟ بعدش جمعیت برزیل چقدره، یه جوک بگو؟ راستی پایتخت آلمان چیه؟ راستی واحد پول روسیه چیه؟",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "chitchat",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۲۱۵"
+    ]
+   },
+   {
+    "id": "dev-multi5-0066",
+    "text": "واحد پول روسیه چیه؟ بعدش تو تبریز هوا چطوره؟\nیه فیلم خوب معرفی کن؟ بعدش تو کی هستی، پایتخت آلمان چیه؟",
+    "expected": [
+     "knowledge",
+     "weather",
+     "recommend",
+     "identity",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "weather",
+     "identity",
+     "identity"
+    ],
+    "missing_answers": [
+     "برلین"
+    ]
+   },
+   {
+    "id": "dev-multi5-0067",
+    "text": "سلام، یه کتاب پیشنهاد بده؟ راستی پایتخت آلمان چیه، هوای برلین چطوره؟ راستی یه جوک بگو؟ جمعیت برزیل چقدره؟",
+    "expected": [
+     "greeting",
+     "recommend",
+     "knowledge",
+     "weather",
+     "chitchat",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "برلین",
+     "برلین"
+    ]
+   },
+   {
+    "id": "dev-multi5-0068",
+    "text": "تو تبریز هوا چطوره تو کی هستی و پایتخت آلمان چیه و واحد پول ترکیه چیه زبان رسمی مصر چیه",
+    "expected": [
+     "weather",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "تبریز",
+     "برلین",
+     "لیر",
+     "عربی"
+    ]
+   },
+   {
+    "id": "dev-multi5-0069",
+    "text": "پایتخت ژاپن کجاست؟ بعدش واحد پول روسیه چیه، یه جوک بگو، جمعیت برزیل چقدره؟ بعدش تو کی هستی؟",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "chitchat",
+     "knowledge",
+     "identity"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "identity"
+    ],
+    "missing_answers": [
+     "روبل",
+     "۲۱۵"
+    ]
+   },
+   {
+    "id": "dev-multi5-0070",
+    "text": "سلام، آب‌وهوای شیراز چطوره، زبان رسمی مصر چیه، پایتون چیه، یه جوک بگو؟ بعدش هوای برلین چطوره؟",
+    "expected": [
+     "greeting",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "chitchat",
+     "weather"
+    ],
+    "got": [
+     "greeting",
+     "knowledge",
+     "weather"
+    ],
+    "missing_answers": [
+     "شیراز",
+     "عربی",
+     "برنامه‌نویسی"
+    ]
+   },
+   {
+    "id": "dev-multi5-0071",
+    "text": "۲۵ + ۱۷ چنده؟ پایتخت ژاپن کجاست؟\nامروز چندمه؟\nآب‌وهوای شیراز چطوره؟\nجمعیت برزیل چقدره؟",
+    "expected": [
+     "calc",
+     "knowledge",
+     "datetime",
+     "weather",
+     "knowledge"
+    ],
+    "got": [
+     "calc",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-multi5-0072",
+    "text": "جذر ۱۴۴ چند میشه و ساعت چنده و تو کی هستی و پایتخت آلمان چیه و یه فیلم خوب معرفی کن",
+    "expected": [
+     "calc",
+     "datetime",
+     "identity",
+     "knowledge",
+     "recommend"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "۱۲",
+     "برلین"
+    ]
+   },
+   {
+    "id": "dev-multi10-0073",
+    "text": "سلام، تو تبریز هوا چطوره، یه جوک بگو؟\nجمعیت برزیل چقدره؟ راستی هوای برلین چطوره؟ تو کی هستی، آب‌وهوای شیراز چطوره، اسمت چیه، پایتخت آلمان چیه، جمعیت فرانسه چنده؟\nواحد پول روسیه چیه؟",
+    "expected": [
+     "greeting",
+     "weather",
+     "chitchat",
+     "knowledge",
+     "weather",
+     "identity",
+     "weather",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "weather",
+     "knowledge",
+     "weather",
+     "identity",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "شیراز",
+     "۶۸"
+    ]
+   },
+   {
+    "id": "dev-multi10-0074",
+    "text": "امروز چندمه؟ راستی ۱۲ ضربدر ۸ چند میشه، آب‌وهوای شیراز چطوره؟ بعدش یه فیلم خوب معرفی کن؟ یه کتاب پیشنهاد بده؟ بعدش هوای برلین چطوره؟\nساعت چنده؟ بعدش تو کی هستی؟ بعدش ۲۵ + ۱۷ چنده؟\nاسمت چیه؟",
+    "expected": [
+     "datetime",
+     "calc",
+     "weather",
+     "recommend",
+     "recommend",
+     "weather",
+     "datetime",
+     "identity",
+     "calc",
+     "identity"
+    ],
+    "got": [
+     "datetime",
+     "calc",
+     "identity",
+     "knowledge",
+     "weather",
+     "datetime",
+     "identity",
+     "calc",
+     "identity"
+    ],
+    "missing_answers": [
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-multi10-0075",
+    "text": "اسمت چیه؟ تو تبریز هوا چطوره؟ بعدش آب‌وهوای شیراز چطوره؟ جذر ۱۴۴ چند میشه؟ راستی ۱۲ ضربدر ۸ چند میشه؟ بعدش جمعیت برزیل چقدره، پایتخت ژاپن کجاست؟\nپایتون چیه؟ جمعیت فرانسه چنده؟\nیه فیلم خوب معرفی کن؟",
+    "expected": [
+     "identity",
+     "weather",
+     "weather",
+     "calc",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "recommend"
+    ],
+    "got": [
+     "identity",
+     "weather",
+     "knowledge",
+     "calc",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity"
+    ],
+    "missing_answers": [
+     "شیراز",
+     "۲۱۵",
+     "توکیو"
+    ]
+   },
+   {
+    "id": "dev-multi10-0076",
+    "text": "سلام، واحد پول روسیه چیه و تو کی هستی جمعیت فرانسه چنده راستی یه کتاب پیشنهاد بده ساعت چنده راستی آب‌وهوای شیراز چطوره و هوای برلین چطوره راستی زبان رسمی مصر چیه یه جوک بگو راستی واحد پول ترکیه چیه",
+    "expected": [
+     "greeting",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "recommend",
+     "datetime",
+     "weather",
+     "weather",
+     "knowledge",
+     "chitchat",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "identity"
+    ],
+    "missing_answers": [
+     "روبل",
+     "۶۸",
+     "شیراز",
+     "برلین",
+     "عربی",
+     "لیر"
+    ]
+   },
+   {
+    "id": "dev-multi10-0077",
+    "text": "تو تبریز هوا چطوره؟\n۱۲ ضربدر ۸ چند میشه؟ زبان رسمی مصر چیه؟\nیه کتاب پیشنهاد بده، ساعت چنده؟ بعدش جمعیت فرانسه چنده؟ راستی امروز چندمه؟\nآب‌وهوای شیراز چطوره؟ بعدش اسمت چیه، هوای برلین چطوره؟",
+    "expected": [
+     "weather",
+     "calc",
+     "knowledge",
+     "recommend",
+     "datetime",
+     "knowledge",
+     "datetime",
+     "weather",
+     "identity",
+     "weather"
+    ],
+    "got": [
+     "weather",
+     "calc",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "identity"
+    ],
+    "missing_answers": [
+     "شیراز",
+     "برلین"
+    ]
+   },
+   {
+    "id": "dev-multi10-0078",
+    "text": "واحد پول ترکیه چیه؟ زبان رسمی مصر چیه؟\nجذر ۱۴۴ چند میشه؟ راستی پایتون چیه؟\nاسمت چیه؟ راستی تو تبریز هوا چطوره؟ بعدش یه کتاب پیشنهاد بده؟ ۱۲ ضربدر ۸ چند میشه؟ ساعت چنده، امروز چندمه؟",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "identity",
+     "weather",
+     "recommend",
+     "calc",
+     "datetime",
+     "datetime"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "identity",
+     "weather",
+     "knowledge",
+     "calc",
+     "datetime"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-multi10-0079",
+    "text": "سلام، هوای برلین چطوره؟ راستی پایتخت ژاپن کجاست؟ راستی تو کی هستی، جمعیت برزیل چقدره، پایتون چیه؟\nواحد پول روسیه چیه؟ راستی جذر ۱۴۴ چند میشه؟ راستی پایتخت آلمان چیه؟ بعدش یه جوک بگو؟ راستی واحد پول ترکیه چیه؟",
+    "expected": [
+     "greeting",
+     "weather",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "chitchat",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "weather",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۲۱۵",
+     "برنامه‌نویسی"
+    ]
+   },
+   {
+    "id": "dev-multi10-0080",
+    "text": "واحد پول ترکیه چیه هوای برلین چطوره راستی واحد پول روسیه چیه راستی تو تبریز هوا چطوره ۱۲ ضربدر ۸ چند میشه ۲۵ + ۱۷ چنده جمعیت فرانسه چنده راستی یه جوک بگو و پایتون چیه و جذر ۱۴۴ چند میشه",
+    "expected": [
+     "knowledge",
+     "weather",
+     "knowledge",
+     "weather",
+     "calc",
+     "calc",
+     "knowledge",
+     "chitchat",
+     "knowledge",
+     "calc"
+    ],
+    "got": [
+     "calc"
+    ],
+    "missing_answers": [
+     "لیر",
+     "برلین",
+     "روبل",
+     "تبریز",
+     "۹۶",
+     "۴۲",
+     "۶۸",
+     "برنامه‌نویسی"
+    ]
+   },
+   {
+    "id": "dev-multi10-0081",
+    "text": "جمعیت فرانسه چنده؟\nپایتون چیه، زبان رسمی مصر چیه؟\nواحد پول روسیه چیه؟ راستی پایتخت ژاپن کجاست؟\nجذر ۱۴۴ چند میشه؟ راستی ۲۵ + ۱۷ چنده، امروز چندمه؟ راستی تو کی هستی؟ بعدش آب‌وهوای شیراز چطوره؟",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "calc",
+     "calc",
+     "datetime",
+     "identity",
+     "weather"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "calc",
+     "datetime",
+     "identity",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "برنامه‌نویسی",
+     "۴۲",
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-multi10-0082",
+    "text": "سلام، تو کی هستی؟ راستی جذر ۱۴۴ چند میشه؟ بعدش پایتخت آلمان چیه؟ راستی هوای برلین چطوره؟ بعدش اسمت چیه؟ راستی یه کتاب پیشنهاد بده، یه جوک بگو؟ ۱۲ ضربدر ۸ چند میشه؟ ۲۵ + ۱۷ چنده؟\nامروز چندمه؟",
+    "expected": [
+     "greeting",
+     "identity",
+     "calc",
+     "knowledge",
+     "weather",
+     "identity",
+     "recommend",
+     "chitchat",
+     "calc",
+     "calc",
+     "datetime"
+    ],
+    "got": [
+     "greeting",
+     "identity",
+     "calc",
+     "knowledge",
+     "weather",
+     "identity",
+     "knowledge",
+     "calc",
+     "calc",
+     "datetime"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "dev-multi10-0083",
+    "text": "یه فیلم خوب معرفی کن؟\nواحد پول ترکیه چیه؟ راستی زبان رسمی مصر چیه؟ ساعت چنده؟\nپایتون چیه، پایتخت ژاپن کجاست؟ راستی ۱۲ ضربدر ۸ چند میشه؟ بعدش یه جوک بگو؟\nواحد پول روسیه چیه؟ تو کی هستی؟",
+    "expected": [
+     "recommend",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "calc",
+     "chitchat",
+     "knowledge",
+     "identity"
+    ],
+    "got": [
+     "identity",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "identity"
+    ],
+    "missing_answers": [
+     "برنامه‌نویسی"
+    ]
+   },
+   {
+    "id": "dev-multi10-0084",
+    "text": "امروز چندمه جذر ۱۴۴ چند میشه و زبان رسمی مصر چیه راستی تو کی هستی ساعت چنده راستی واحد پول ترکیه چیه یه کتاب پیشنهاد بده و آب‌وهوای شیراز چطوره راستی پایتخت آلمان چیه راستی اسمت چیه",
+    "expected": [
+     "datetime",
+     "calc",
+     "knowledge",
+     "identity",
+     "datetime",
+     "knowledge",
+     "recommend",
+     "weather",
+     "knowledge",
+     "identity"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "۱۲",
+     "عربی",
+     "لیر",
+     "شیراز",
+     "برلین"
+    ]
+   },
+   {
+    "id": "dev-multi15-0085",
+    "text": "سلام، ساعت چنده؟\nتو تبریز هوا چطوره، یه جوک بگو؟\nپایتخت ژاپن کجاست؟ بعدش ۱۲ ضربدر ۸ چند میشه؟ راستی ۲۵ + ۱۷ چنده؟ یه فیلم خوب معرفی کن؟ راستی جمعیت برزیل چقدره؟ راستی یه کتاب پیشنهاد بده؟\nامروز چندمه؟\nجذر ۱۴۴ چند میشه، تو کی هستی؟ بعدش واحد پول ترکیه چیه؟ راستی آب‌وهوای شیراز چطوره؟ هوای برلین چطوره؟",
+    "expected": [
+     "greeting",
+     "datetime",
+     "weather",
+     "chitchat",
+     "knowledge",
+     "calc",
+     "calc",
+     "recommend",
+     "knowledge",
+     "recommend",
+     "datetime",
+     "calc",
+     "identity",
+     "knowledge",
+     "weather",
+     "weather"
+    ],
+    "got": [
+     "greeting",
+     "datetime",
+     "weather",
+     "knowledge",
+     "calc",
+     "calc",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "weather"
+    ],
+    "missing_answers": [
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-multi15-0086",
+    "text": "۱۲ ضربدر ۸ چند میشه؟ راستی هوای برلین چطوره، یه فیلم خوب معرفی کن؟ اسمت چیه؟ ۲۵ + ۱۷ چنده؟\nجذر ۱۴۴ چند میشه؟ بعدش پایتخت آلمان چیه؟ واحد پول روسیه چیه؟ راستی امروز چندمه؟ واحد پول ترکیه چیه؟ بعدش پایتون چیه؟ بعدش پایتخت ژاپن کجاست، جمعیت فرانسه چنده؟\nتو تبریز هوا چطوره؟ آب‌وهوای شیراز چطوره؟",
+    "expected": [
+     "calc",
+     "weather",
+     "recommend",
+     "identity",
+     "calc",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "weather"
+    ],
+    "got": [
+     "calc",
+     "identity",
+     "identity",
+     "calc",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "برنامه‌نویسی",
+     "توکیو",
+     "۶۸",
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-multi15-0087",
+    "text": "پایتون چیه، تو کی هستی، زبان رسمی مصر چیه؟\nتو تبریز هوا چطوره؟ راستی واحد پول ترکیه چیه؟ بعدش ۲۵ + ۱۷ چنده؟ جمعیت برزیل چقدره، یه جوک بگو؟ ساعت چنده، هوای برلین چطوره؟ بعدش پایتخت آلمان چیه؟ بعدش یه فیلم خوب معرفی کن؟ راستی امروز چندمه؟ بعدش واحد پول روسیه چیه، ۱۲ ضربدر ۸ چند میشه؟",
+    "expected": [
+     "knowledge",
+     "identity",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "chitchat",
+     "datetime",
+     "weather",
+     "knowledge",
+     "recommend",
+     "datetime",
+     "knowledge",
+     "calc"
+    ],
+    "got": [
+     "identity",
+     "weather",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "identity",
+     "datetime",
+     "calc"
+    ],
+    "missing_answers": [
+     "برنامه‌نویسی",
+     "عربی",
+     "۲۱۵",
+     "روبل"
+    ]
+   },
+   {
+    "id": "dev-multi15-0088",
+    "text": "سلام، پایتخت ژاپن کجاست و تو کی هستی و یه فیلم خوب معرفی کن و تو تبریز هوا چطوره راستی واحد پول روسیه چیه امروز چندمه و جذر ۱۴۴ چند میشه آب‌وهوای شیراز چطوره راستی جمعیت برزیل چقدره و اسمت چیه و ساعت چنده و یه کتاب پیشنهاد بده زبان رسمی مصر چیه راستی ۲۵ + ۱۷ چنده و ۱۲ ضربدر ۸ چند میشه",
+    "expected": [
+     "greeting",
+     "knowledge",
+     "identity",
+     "recommend",
+     "weather",
+     "knowledge",
+     "datetime",
+     "calc",
+     "weather",
+     "knowledge",
+     "identity",
+     "datetime",
+     "recommend",
+     "knowledge",
+     "calc",
+     "calc"
+    ],
+    "got": [
+     "greeting",
+     "identity"
+    ],
+    "missing_answers": [
+     "توکیو",
+     "تبریز",
+     "روبل",
+     "۱۲",
+     "شیراز",
+     "۲۱۵",
+     "عربی",
+     "۴۲",
+     "۹۶"
+    ]
+   },
+   {
+    "id": "dev-multi15-0089",
+    "text": "جمعیت فرانسه چنده؟\nتو کی هستی؟ راستی امروز چندمه، جمعیت برزیل چقدره؟\nیه جوک بگو؟ بعدش ۲۵ + ۱۷ چنده، جذر ۱۴۴ چند میشه؟ بعدش هوای برلین چطوره؟ زبان رسمی مصر چیه؟ راستی واحد پول روسیه چیه؟\nپایتخت آلمان چیه؟ راستی آب‌وهوای شیراز چطوره؟ راستی یه فیلم خوب معرفی کن؟ بعدش تو تبریز هوا چطوره؟ بعدش اسمت چیه؟",
+    "expected": [
+     "knowledge",
+     "identity",
+     "datetime",
+     "knowledge",
+     "chitchat",
+     "calc",
+     "calc",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "recommend",
+     "weather",
+     "identity"
+    ],
+    "got": [
+     "knowledge",
+     "identity",
+     "datetime",
+     "knowledge",
+     "calc",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "weather",
+     "identity"
+    ],
+    "missing_answers": [
+     "۲۱۵",
+     "۴۲",
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-multi15-0090",
+    "text": "امروز چندمه؟ بعدش یه جوک بگو؟\nجذر ۱۴۴ چند میشه؟ بعدش پایتون چیه؟ ۲۵ + ۱۷ چنده، جمعیت فرانسه چنده؟ بعدش آب‌وهوای شیراز چطوره؟\nساعت چنده؟ بعدش یه فیلم خوب معرفی کن؟ راستی جمعیت برزیل چقدره؟ راستی ۱۲ ضربدر ۸ چند میشه؟ راستی پایتخت آلمان چیه، تو کی هستی؟ پایتخت ژاپن کجاست؟ بعدش هوای برلین چطوره؟",
+    "expected": [
+     "datetime",
+     "chitchat",
+     "calc",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "weather",
+     "datetime",
+     "recommend",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "weather"
+    ],
+    "got": [
+     "datetime",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "datetime",
+     "identity",
+     "knowledge",
+     "calc",
+     "identity",
+     "knowledge",
+     "weather"
+    ],
+    "missing_answers": [
+     "برنامه‌نویسی",
+     "۶۸",
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-multi15-0091",
+    "text": "سلام، هوای برلین چطوره؟\nتو کی هستی؟ پایتون چیه؟ بعدش ساعت چنده؟ بعدش تو تبریز هوا چطوره؟ زبان رسمی مصر چیه؟\nامروز چندمه؟ پایتخت ژاپن کجاست؟\nآب‌وهوای شیراز چطوره؟ راستی اسمت چیه؟ پایتخت آلمان چیه؟ راستی یه کتاب پیشنهاد بده؟ بعدش یه فیلم خوب معرفی کن؟ راستی ۱۲ ضربدر ۸ چند میشه؟ راستی جمعیت فرانسه چنده؟",
+    "expected": [
+     "greeting",
+     "weather",
+     "identity",
+     "knowledge",
+     "datetime",
+     "weather",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "weather",
+     "identity",
+     "knowledge",
+     "recommend",
+     "recommend",
+     "calc",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "weather",
+     "identity",
+     "knowledge",
+     "datetime",
+     "weather",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "calc",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-multi15-0092",
+    "text": "یه کتاب پیشنهاد بده راستی جمعیت فرانسه چنده راستی ساعت چنده و تو کی هستی ۱۲ ضربدر ۸ چند میشه یه جوک بگو و واحد پول روسیه چیه و واحد پول ترکیه چیه و زبان رسمی مصر چیه و اسمت چیه و هوای برلین چطوره و پایتخت آلمان چیه امروز چندمه راستی تو تبریز هوا چطوره راستی آب‌وهوای شیراز چطوره",
+    "expected": [
+     "recommend",
+     "knowledge",
+     "datetime",
+     "identity",
+     "calc",
+     "chitchat",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "weather",
+     "knowledge",
+     "datetime",
+     "weather",
+     "weather"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "۶۸",
+     "۹۶",
+     "روبل",
+     "لیر",
+     "عربی",
+     "برلین",
+     "برلین",
+     "تبریز",
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-multi15-0093",
+    "text": "پایتخت آلمان چیه؟ بعدش پایتخت ژاپن کجاست؟ پایتون چیه؟\nجذر ۱۴۴ چند میشه؟ راستی زبان رسمی مصر چیه؟ راستی آب‌وهوای شیراز چطوره؟ تو کی هستی؟ امروز چندمه؟ تو تبریز هوا چطوره؟ جمعیت برزیل چقدره؟\nواحد پول روسیه چیه؟ یه کتاب پیشنهاد بده؟\nجمعیت فرانسه چنده؟ راستی ساعت چنده؟\n۱۲ ضربدر ۸ چند میشه؟",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "weather",
+     "identity",
+     "datetime",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "recommend",
+     "knowledge",
+     "datetime",
+     "calc"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "datetime",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "calc"
+    ],
+    "missing_answers": [
+     "شیراز"
+    ]
+   },
+   {
+    "id": "dev-multi15-0094",
+    "text": "سلام، تو کی هستی؟\nجذر ۱۴۴ چند میشه؟\nتو تبریز هوا چطوره؟ بعدش امروز چندمه؟ بعدش پایتخت ژاپن کجاست؟\nآب‌وهوای شیراز چطوره؟ راستی واحد پول ترکیه چیه، جمعیت فرانسه چنده؟\nهوای برلین چطوره؟\nپایتون چیه؟ بعدش اسمت چیه؟\nیه کتاب پیشنهاد بده، یه جوک بگو؟ بعدش یه فیلم خوب معرفی کن؟ راستی جمعیت برزیل چقدره؟",
+    "expected": [
+     "greeting",
+     "identity",
+     "calc",
+     "weather",
+     "datetime",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "identity",
+     "recommend",
+     "chitchat",
+     "recommend",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "identity",
+     "calc",
+     "weather",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "identity",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "شیراز",
+     "لیر",
+     "۶۸"
+    ]
+   },
+   {
+    "id": "dev-multi15-0095",
+    "text": "تو تبریز هوا چطوره، ۲۵ + ۱۷ چنده؟ راستی یه کتاب پیشنهاد بده؟ بعدش آب‌وهوای شیراز چطوره؟\nپایتخت آلمان چیه؟ راستی هوای برلین چطوره؟ راستی پایتون چیه؟ بعدش جمعیت برزیل چقدره، پایتخت ژاپن کجاست، یه جوک بگو؟ راستی جمعیت فرانسه چنده؟ واحد پول ترکیه چیه؟ راستی واحد پول روسیه چیه، ساعت چنده؟ راستی جذر ۱۴۴ چند میشه؟",
+    "expected": [
+     "weather",
+     "calc",
+     "recommend",
+     "weather",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "chitchat",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "calc"
+    ],
+    "got": [
+     "calc",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "calc"
+    ],
+    "missing_answers": [
+     "تبریز",
+     "شیراز",
+     "۲۱۵",
+     "توکیو",
+     "روبل"
+    ]
+   },
+   {
+    "id": "dev-multi15-0096",
+    "text": "جذر ۱۴۴ چند میشه ۱۲ ضربدر ۸ چند میشه واحد پول ترکیه چیه و جمعیت برزیل چقدره اسمت چیه و یه فیلم خوب معرفی کن راستی یه کتاب پیشنهاد بده و جمعیت فرانسه چنده و پایتخت آلمان چیه و یه جوک بگو ساعت چنده راستی پایتخت ژاپن کجاست پایتون چیه امروز چندمه واحد پول روسیه چیه",
+    "expected": [
+     "calc",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "recommend",
+     "recommend",
+     "knowledge",
+     "knowledge",
+     "chitchat",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "۱۲",
+     "۹۶",
+     "لیر",
+     "۲۱۵",
+     "۶۸",
+     "برلین",
+     "توکیو",
+     "برنامه‌نویسی",
+     "روبل"
+    ]
+   },
+   {
+    "id": "dev-followup-0097",
+    "text": "جمعیتش چقدره؟",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۱۲۵"
+    ]
+   },
+   {
+    "id": "dev-followup-0099",
+    "text": "فردا چی؟",
+    "expected": [
+     "weather"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "برلین"
+    ]
+   },
+   {
+    "id": "dev-followup-0101",
+    "text": "هوای اونجا چطوره؟",
+    "expected": [
+     "weather"
+    ],
+    "got": [
+     "weather"
+    ],
+    "missing_answers": [
+     "برلین"
+    ]
+   },
+   {
+    "id": "dev-followup-0102",
+    "text": "پایتختش کجاست؟",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "تهران"
+    ]
+   },
+   {
+    "id": "heldout-single-0108",
+    "text": "پایتخت اسپانیا کدوم شهره؟",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مادرید"
+    ]
+   },
+   {
+    "id": "heldout-single-0110",
+    "text": "مردم عراق به چه زبانی حرف میزنن؟",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "عربی"
+    ]
+   },
+   {
+    "id": "heldout-single-0114",
+    "text": "دلفین چه جور حیوونیه؟",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "پستاندار"
+    ]
+   },
+   {
+    "id": "heldout-single-0116",
+    "text": "مشهد الان هواش چطوره؟",
+    "expected": [
+     "weather"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-single-0124",
+    "text": "چه فیلمی ببینم",
+    "expected": [
+     "recommend"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-single-0125",
+    "text": "یه بازی خوب پیشنهاد میدی",
+    "expected": [
+     "recommend"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-single-0126",
+    "text": "یه چیز خنده‌دار بگو",
+    "expected": [
+     "chitchat"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-single-0128",
+    "text": "تو رباتی",
+    "expected": [
+     "identity"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-single-0134",
+    "text": "دلم گرفته",
+    "expected": [
+     "emotion"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-single-0135",
+    "text": "بالاخره کار پیدا کردم",
+    "expected": [
+     "emotion"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-single-0136",
+    "text": "اعصابم خورده",
+    "expected": [
+     "emotion"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-single-0138",
+    "text": "پایتخت فرانصه کجاست",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "پاریس"
+    ]
+   },
+   {
+    "id": "heldout-single-0139",
+    "text": "پاایتخت ایتالیا کجاس",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "رم"
+    ]
+   },
+   {
+    "id": "heldout-single-0140",
+    "text": "ساعط چنده",
+    "expected": [
+     "datetime"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-single-0141",
+    "text": "capital ژاپن چیه",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "توکیو"
+    ]
+   },
+   {
+    "id": "heldout-single-0143",
+    "text": "یه سوال دارم، واحد پول ایران چیه",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "ریال"
+    ]
+   },
+   {
+    "id": "heldout-multi2-0146",
+    "text": "۷ به توان ۲ چند میشه، تو رباتی؟",
+    "expected": [
+     "calc",
+     "identity"
+    ],
+    "got": [
+     "calc"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-multi2-0147",
+    "text": "دلفین چه جور حیوونیه؟ راستی مردم عراق به چه زبانی حرف میزنن؟",
+    "expected": [
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "پستاندار",
+     "عربی"
+    ]
+   },
+   {
+    "id": "heldout-multi2-0148",
+    "text": "سلام، لینوکس چیه و دلفین چه جور حیوونیه",
+    "expected": [
+     "greeting",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "متن‌باز",
+     "پستاندار"
+    ]
+   },
+   {
+    "id": "heldout-multi2-0149",
+    "text": "دلفین چه جور حیوونیه؟ تاریخ امروز چیه؟",
+    "expected": [
+     "knowledge",
+     "datetime"
+    ],
+    "got": [
+     "knowledge",
+     "datetime"
+    ],
+    "missing_answers": [
+     "پستاندار"
+    ]
+   },
+   {
+    "id": "heldout-multi2-0150",
+    "text": "تاریخ امروز چیه؟ راستی یه بازی خوب پیشنهاد میدی؟",
+    "expected": [
+     "datetime",
+     "recommend"
+    ],
+    "got": [
+     "datetime",
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-multi2-0152",
+    "text": "مشهد الان هواش چطوره راستی حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه",
+    "expected": [
+     "weather",
+     "calc"
+    ],
+    "got": [
+     "calc"
+    ],
+    "missing_answers": [
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-multi2-0153",
+    "text": "میدونی پایتخت روسیه کجاست؟ یه چیز خنده‌دار بگو؟",
+    "expected": [
+     "knowledge",
+     "chitchat"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-multi2-0155",
+    "text": "۷ به توان ۲ چند میشه؟\nتو رباتی؟",
+    "expected": [
+     "calc",
+     "identity"
+    ],
+    "got": [
+     "calc",
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-multi2-0156",
+    "text": "چه فیلمی ببینم راستی شطرنج چیه",
+    "expected": [
+     "recommend",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "بازی"
+    ]
+   },
+   {
+    "id": "heldout-multi3-0157",
+    "text": "سلام، تو رباتی؟ خودتو معرفی کن؟ بعدش چه فیلمی ببینم؟",
+    "expected": [
+     "greeting",
+     "identity",
+     "identity",
+     "recommend"
+    ],
+    "got": [
+     "greeting",
+     "knowledge",
+     "identity",
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-multi3-0158",
+    "text": "الان ساعت چنده؟ بعدش حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه، ۷ به توان ۲ چند میشه؟",
+    "expected": [
+     "datetime",
+     "calc",
+     "calc"
+    ],
+    "got": [
+     "datetime",
+     "calc"
+    ],
+    "missing_answers": [
+     "۴۹"
+    ]
+   },
+   {
+    "id": "heldout-multi3-0159",
+    "text": "ایتالیا چند نفر جمعیت داره، تاریخ امروز چیه؟ یه بازی خوب پیشنهاد میدی؟",
+    "expected": [
+     "knowledge",
+     "datetime",
+     "recommend"
+    ],
+    "got": [
+     "datetime",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۵۹"
+    ]
+   },
+   {
+    "id": "heldout-multi3-0160",
+    "text": "سلام، ایتالیا چند نفر جمعیت داره و امروز چه روزیه یه چیز خنده‌دار بگو",
+    "expected": [
+     "greeting",
+     "knowledge",
+     "datetime",
+     "chitchat"
+    ],
+    "got": [
+     "greeting",
+     "datetime"
+    ],
+    "missing_answers": [
+     "۵۹"
+    ]
+   },
+   {
+    "id": "heldout-multi3-0161",
+    "text": "فردا رشت بارون میاد؟ تو رباتی؟\nمیدونی پایتخت روسیه کجاست؟",
+    "expected": [
+     "weather",
+     "identity",
+     "knowledge"
+    ],
+    "got": [
+     "weather",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-multi3-0162",
+    "text": "ایتالیا چند نفر جمعیت داره؟ ۷ به توان ۲ چند میشه؟ راستی دلفین چه جور حیوونیه؟",
+    "expected": [
+     "knowledge",
+     "calc",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "calc",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "پستاندار"
+    ]
+   },
+   {
+    "id": "heldout-multi3-0163",
+    "text": "سلام، مشهد الان هواش چطوره؟ پایتخت اسپانیا کدوم شهره؟\nایتالیا چند نفر جمعیت داره؟",
+    "expected": [
+     "greeting",
+     "weather",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مشهد",
+     "مادرید"
+    ]
+   },
+   {
+    "id": "heldout-multi3-0164",
+    "text": "۷ به توان ۲ چند میشه مردم عراق به چه زبانی حرف میزنن و چه فیلمی ببینم",
+    "expected": [
+     "calc",
+     "knowledge",
+     "recommend"
+    ],
+    "got": [
+     "calc"
+    ],
+    "missing_answers": [
+     "عربی"
+    ]
+   },
+   {
+    "id": "heldout-multi3-0165",
+    "text": "الان ساعت چنده؟ بعدش تاریخ امروز چیه؟ مردم عراق به چه زبانی حرف میزنن؟",
+    "expected": [
+     "datetime",
+     "datetime",
+     "knowledge"
+    ],
+    "got": [
+     "datetime",
+     "datetime",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "عربی"
+    ]
+   },
+   {
+    "id": "heldout-multi3-0166",
+    "text": "سلام، فردا رشت بارون میاد؟ راستی مشهد الان هواش چطوره؟ بعدش ۷ به توان ۲ چند میشه؟",
+    "expected": [
+     "greeting",
+     "weather",
+     "weather",
+     "calc"
+    ],
+    "got": [
+     "greeting",
+     "weather",
+     "knowledge",
+     "calc"
+    ],
+    "missing_answers": [
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-multi3-0167",
+    "text": "لینوکس چیه؟ راستی پول رایج چین چیه؟ بعدش مردم عراق به چه زبانی حرف میزنن؟",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "عربی"
+    ]
+   },
+   {
+    "id": "heldout-multi3-0168",
+    "text": "چه فیلمی ببینم خودتو معرفی کن شطرنج چیه",
+    "expected": [
+     "recommend",
+     "identity",
+     "knowledge"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "بازی"
+    ]
+   },
+   {
+    "id": "heldout-multi5-0170",
+    "text": "لینوکس چیه؟ بعدش میدونی پایتخت روسیه کجاست، دمای هوای لندن چند درجه‌ست؟ بعدش الان ساعت چنده؟ ایتالیا چند نفر جمعیت داره؟",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "weather",
+     "datetime",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "weather",
+     "datetime",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مسکو",
+     "لندن"
+    ]
+   },
+   {
+    "id": "heldout-multi5-0171",
+    "text": "چه فیلمی ببینم، پول رایج چین چیه؟\nالان ساعت چنده؟\nفردا رشت بارون میاد؟\nلینوکس چیه؟",
+    "expected": [
+     "recommend",
+     "knowledge",
+     "datetime",
+     "weather",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "datetime",
+     "weather",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "یوان"
+    ]
+   },
+   {
+    "id": "heldout-multi5-0172",
+    "text": "سلام، حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه و شطرنج چیه مردم عراق به چه زبانی حرف میزنن و امروز چه روزیه و پایتخت اسپانیا کدوم شهره",
+    "expected": [
+     "greeting",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "datetime"
+    ],
+    "missing_answers": [
+     "۲۵",
+     "بازی",
+     "عربی",
+     "مادرید"
+    ]
+   },
+   {
+    "id": "heldout-multi5-0173",
+    "text": "تاریخ امروز چیه، لینوکس چیه، خودتو معرفی کن، میدونی پایتخت روسیه کجاست، تو رباتی؟",
+    "expected": [
+     "datetime",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "identity"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "متن‌باز",
+     "مسکو"
+    ]
+   },
+   {
+    "id": "heldout-multi5-0174",
+    "text": "میدونی پایتخت روسیه کجاست؟\nامروز چه روزیه، الان ساعت چنده؟ راستی فردا رشت بارون میاد؟ بعدش دلفین چه جور حیوونیه؟",
+    "expected": [
+     "knowledge",
+     "datetime",
+     "datetime",
+     "weather",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "datetime",
+     "weather",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "پستاندار"
+    ]
+   },
+   {
+    "id": "heldout-multi5-0175",
+    "text": "سلام، میدونی پایتخت روسیه کجاست؟ چه فیلمی ببینم؟ پایتخت اسپانیا کدوم شهره؟ راستی فردا رشت بارون میاد؟\nمردم عراق به چه زبانی حرف میزنن؟",
+    "expected": [
+     "greeting",
+     "knowledge",
+     "recommend",
+     "knowledge",
+     "weather",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مادرید",
+     "عربی"
+    ]
+   },
+   {
+    "id": "heldout-multi5-0176",
+    "text": "میدونی پایتخت روسیه کجاست راستی ایتالیا چند نفر جمعیت داره تاریخ امروز چیه و فردا رشت بارون میاد مشهد الان هواش چطوره",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "weather",
+     "weather"
+    ],
+    "got": [
+     "datetime"
+    ],
+    "missing_answers": [
+     "مسکو",
+     "۵۹",
+     "رشت",
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-multi5-0177",
+    "text": "تاریخ امروز چیه؟\nیه بازی خوب پیشنهاد میدی؟\nخودتو معرفی کن، چه فیلمی ببینم؟ راستی حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه؟",
+    "expected": [
+     "datetime",
+     "recommend",
+     "identity",
+     "recommend",
+     "calc"
+    ],
+    "got": [
+     "datetime",
+     "knowledge",
+     "identity",
+     "calc"
+    ],
+    "missing_answers": []
+   },
+   {
+    "id": "heldout-multi5-0178",
+    "text": "سلام، تاریخ امروز چیه، دمای هوای لندن چند درجه‌ست، ایتالیا چند نفر جمعیت داره؟ راستی میدونی پایتخت روسیه کجاست؟ بعدش حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه؟",
+    "expected": [
+     "greeting",
+     "datetime",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "calc"
+    ],
+    "got": [
+     "greeting",
+     "datetime",
+     "knowledge",
+     "calc"
+    ],
+    "missing_answers": [
+     "لندن",
+     "۵۹"
+    ]
+   },
+   {
+    "id": "heldout-multi5-0179",
+    "text": "ایتالیا چند نفر جمعیت داره؟ بعدش مشهد الان هواش چطوره؟\nتاریخ امروز چیه؟ راستی شطرنج چیه؟\nیه چیز خنده‌دار بگو؟",
+    "expected": [
+     "knowledge",
+     "weather",
+     "datetime",
+     "knowledge",
+     "chitchat"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-multi5-0180",
+    "text": "پایتخت اسپانیا کدوم شهره میدونی پایتخت روسیه کجاست راستی لینوکس چیه پول رایج چین چیه راستی تاریخ امروز چیه",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "datetime"
+    ],
+    "got": [
+     "datetime"
+    ],
+    "missing_answers": [
+     "مادرید",
+     "مسکو",
+     "متن‌باز",
+     "یوان"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0181",
+    "text": "سلام، دمای هوای لندن چند درجه‌ست؟ راستی فردا رشت بارون میاد؟\nامروز چه روزیه؟ بعدش چه فیلمی ببینم؟ بعدش ایتالیا چند نفر جمعیت داره، تاریخ امروز چیه؟\nالان ساعت چنده؟ راستی تو رباتی؟ راستی میدونی پایتخت روسیه کجاست؟ راستی لینوکس چیه؟",
+    "expected": [
+     "greeting",
+     "weather",
+     "weather",
+     "datetime",
+     "recommend",
+     "knowledge",
+     "datetime",
+     "datetime",
+     "identity",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "weather",
+     "weather",
+     "datetime",
+     "knowledge",
+     "datetime",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۵۹"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0182",
+    "text": "دلفین چه جور حیوونیه؟ شطرنج چیه؟ بعدش یه بازی خوب پیشنهاد میدی؟ میدونی پایتخت روسیه کجاست؟ راستی خودتو معرفی کن؟ بعدش تو رباتی؟ راستی مردم عراق به چه زبانی حرف میزنن؟ راستی امروز چه روزیه؟\n۷ به توان ۲ چند میشه؟ راستی لینوکس چیه؟",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "recommend",
+     "knowledge",
+     "identity",
+     "identity",
+     "knowledge",
+     "datetime",
+     "calc",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "calc",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "پستاندار",
+     "عربی"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0183",
+    "text": "پایتخت اسپانیا کدوم شهره؟ راستی حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه، تاریخ امروز چیه؟ ایتالیا چند نفر جمعیت داره؟ بعدش یه چیز خنده‌دار بگو؟ بعدش یه بازی خوب پیشنهاد میدی؟ بعدش ۷ به توان ۲ چند میشه، خودتو معرفی کن؟ راستی دمای هوای لندن چند درجه‌ست؟ شطرنج چیه؟",
+    "expected": [
+     "knowledge",
+     "calc",
+     "datetime",
+     "knowledge",
+     "chitchat",
+     "recommend",
+     "calc",
+     "identity",
+     "weather",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "weather",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مادرید",
+     "۲۵",
+     "۴۹"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0184",
+    "text": "سلام، خودتو معرفی کن و یه بازی خوب پیشنهاد میدی راستی تاریخ امروز چیه راستی پول رایج چین چیه و لینوکس چیه امروز چه روزیه و ۷ به توان ۲ چند میشه راستی الان ساعت چنده راستی مشهد الان هواش چطوره و یه چیز خنده‌دار بگو",
+    "expected": [
+     "greeting",
+     "identity",
+     "recommend",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "calc",
+     "datetime",
+     "weather",
+     "chitchat"
+    ],
+    "got": [
+     "greeting",
+     "identity"
+    ],
+    "missing_answers": [
+     "یوان",
+     "متن‌باز",
+     "۴۹",
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0185",
+    "text": "چه فیلمی ببینم؟ بعدش خودتو معرفی کن؟\nیه چیز خنده‌دار بگو؟\nدمای هوای لندن چند درجه‌ست؟ راستی شطرنج چیه، مشهد الان هواش چطوره؟ راستی ۷ به توان ۲ چند میشه؟\nتاریخ امروز چیه؟ راستی الان ساعت چنده؟ فردا رشت بارون میاد؟",
+    "expected": [
+     "recommend",
+     "identity",
+     "chitchat",
+     "weather",
+     "knowledge",
+     "weather",
+     "calc",
+     "datetime",
+     "datetime",
+     "weather"
+    ],
+    "got": [
+     "knowledge",
+     "identity",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "calc",
+     "datetime",
+     "datetime",
+     "weather"
+    ],
+    "missing_answers": [
+     "بازی",
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0186",
+    "text": "میدونی پایتخت روسیه کجاست؟ راستی مشهد الان هواش چطوره؟ بعدش پول رایج چین چیه؟ راستی خودتو معرفی کن؟ راستی الان ساعت چنده؟ دمای هوای لندن چند درجه‌ست؟ شطرنج چیه؟ لینوکس چیه؟ بعدش یه بازی خوب پیشنهاد میدی؟ بعدش یه چیز خنده‌دار بگو؟",
+    "expected": [
+     "knowledge",
+     "weather",
+     "knowledge",
+     "identity",
+     "datetime",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "recommend",
+     "chitchat"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "datetime",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مشهد",
+     "یوان"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0187",
+    "text": "سلام، ۷ به توان ۲ چند میشه؟ بعدش پایتخت اسپانیا کدوم شهره؟ میدونی پایتخت روسیه کجاست، شطرنج چیه؟ بعدش لینوکس چیه؟ بعدش خودتو معرفی کن؟ الان ساعت چنده؟ بعدش چه فیلمی ببینم؟ راستی یه بازی خوب پیشنهاد میدی؟\nمشهد الان هواش چطوره؟",
+    "expected": [
+     "greeting",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "datetime",
+     "recommend",
+     "recommend",
+     "weather"
+    ],
+    "got": [
+     "greeting",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مادرید",
+     "بازی",
+     "متن‌باز",
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0188",
+    "text": "شطرنج چیه مردم عراق به چه زبانی حرف میزنن و لینوکس چیه خودتو معرفی کن امروز چه روزیه یه چیز خنده‌دار بگو تو رباتی راستی چه فیلمی ببینم حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه دمای هوای لندن چند درجه‌ست",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "datetime",
+     "chitchat",
+     "identity",
+     "recommend",
+     "calc",
+     "weather"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "بازی",
+     "عربی",
+     "متن‌باز",
+     "۲۵",
+     "لندن"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0189",
+    "text": "تو رباتی، مشهد الان هواش چطوره؟ راستی الان ساعت چنده، پایتخت اسپانیا کدوم شهره؟\nایتالیا چند نفر جمعیت داره؟ پول رایج چین چیه؟ بعدش میدونی پایتخت روسیه کجاست، تاریخ امروز چیه؟ فردا رشت بارون میاد؟ بعدش مردم عراق به چه زبانی حرف میزنن؟",
+    "expected": [
+     "identity",
+     "weather",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "weather",
+     "knowledge"
+    ],
+    "got": [
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "weather",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مشهد",
+     "مادرید",
+     "مسکو",
+     "عربی"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0190",
+    "text": "سلام، الان ساعت چنده؟ شطرنج چیه؟ مشهد الان هواش چطوره؟ راستی مردم عراق به چه زبانی حرف میزنن؟\nچه فیلمی ببینم، پول رایج چین چیه؟ راستی پایتخت اسپانیا کدوم شهره؟ ۷ به توان ۲ چند میشه؟ دمای هوای لندن چند درجه‌ست؟ یه چیز خنده‌دار بگو؟",
+    "expected": [
+     "greeting",
+     "datetime",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "recommend",
+     "knowledge",
+     "knowledge",
+     "calc",
+     "weather",
+     "chitchat"
+    ],
+    "got": [
+     "greeting",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "calc",
+     "weather",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مشهد",
+     "عربی",
+     "یوان",
+     "مادرید"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0191",
+    "text": "الان ساعت چنده؟ دمای هوای لندن چند درجه‌ست؟\nپول رایج چین چیه؟ راستی یه چیز خنده‌دار بگو؟ ایتالیا چند نفر جمعیت داره، تو رباتی، مردم عراق به چه زبانی حرف میزنن؟ راستی میدونی پایتخت روسیه کجاست، یه بازی خوب پیشنهاد میدی؟\nچه فیلمی ببینم؟",
+    "expected": [
+     "datetime",
+     "weather",
+     "knowledge",
+     "chitchat",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "recommend",
+     "recommend"
+    ],
+    "got": [
+     "datetime",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۵۹",
+     "عربی",
+     "مسکو"
+    ]
+   },
+   {
+    "id": "heldout-multi10-0192",
+    "text": "یه چیز خنده‌دار بگو و شطرنج چیه و تو رباتی راستی الان ساعت چنده راستی خودتو معرفی کن و تاریخ امروز چیه حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه یه بازی خوب پیشنهاد میدی و دمای هوای لندن چند درجه‌ست و مشهد الان هواش چطوره",
+    "expected": [
+     "chitchat",
+     "knowledge",
+     "identity",
+     "datetime",
+     "identity",
+     "datetime",
+     "calc",
+     "recommend",
+     "weather",
+     "weather"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "بازی",
+     "۲۵",
+     "لندن",
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0193",
+    "text": "سلام، چه فیلمی ببینم؟ بعدش خودتو معرفی کن؟ راستی دمای هوای لندن چند درجه‌ست؟ پایتخت اسپانیا کدوم شهره؟ راستی مردم عراق به چه زبانی حرف میزنن، امروز چه روزیه؟ بعدش تو رباتی، ۷ به توان ۲ چند میشه؟\nیه بازی خوب پیشنهاد میدی؟ بعدش میدونی پایتخت روسیه کجاست، لینوکس چیه، تاریخ امروز چیه؟ بعدش یه چیز خنده‌دار بگو؟ راستی فردا رشت بارون میاد؟ راستی دلفین چه جور حیوونیه؟",
+    "expected": [
+     "greeting",
+     "recommend",
+     "identity",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "identity",
+     "calc",
+     "recommend",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "chitchat",
+     "weather",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "knowledge",
+     "identity",
+     "weather",
+     "knowledge",
+     "datetime",
+     "calc",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "weather",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مادرید",
+     "عربی",
+     "مسکو",
+     "متن‌باز",
+     "پستاندار"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0194",
+    "text": "ایتالیا چند نفر جمعیت داره؟ راستی میدونی پایتخت روسیه کجاست؟\nتو رباتی؟ بعدش امروز چه روزیه؟ یه چیز خنده‌دار بگو؟ راستی مشهد الان هواش چطوره؟ یه بازی خوب پیشنهاد میدی؟ بعدش دمای هوای لندن چند درجه‌ست، چه فیلمی ببینم؟\nخودتو معرفی کن؟ تاریخ امروز چیه، پایتخت اسپانیا کدوم شهره؟\nمردم عراق به چه زبانی حرف میزنن؟ بعدش حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه؟ راستی فردا رشت بارون میاد؟",
+    "expected": [
+     "knowledge",
+     "knowledge",
+     "identity",
+     "datetime",
+     "chitchat",
+     "weather",
+     "recommend",
+     "weather",
+     "recommend",
+     "identity",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "calc",
+     "weather"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "identity",
+     "datetime",
+     "knowledge",
+     "calc",
+     "weather"
+    ],
+    "missing_answers": [
+     "مشهد",
+     "مادرید",
+     "عربی"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0195",
+    "text": "امروز چه روزیه؟ بعدش یه بازی خوب پیشنهاد میدی؟ بعدش تاریخ امروز چیه؟ الان ساعت چنده؟ راستی دلفین چه جور حیوونیه؟ یه چیز خنده‌دار بگو، شطرنج چیه؟ بعدش میدونی پایتخت روسیه کجاست؟ بعدش چه فیلمی ببینم؟ خودتو معرفی کن؟\nایتالیا چند نفر جمعیت داره؟ بعدش تو رباتی؟ راستی حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه؟\nدمای هوای لندن چند درجه‌ست؟ راستی پایتخت اسپانیا کدوم شهره؟",
+    "expected": [
+     "datetime",
+     "recommend",
+     "datetime",
+     "datetime",
+     "knowledge",
+     "chitchat",
+     "knowledge",
+     "knowledge",
+     "recommend",
+     "identity",
+     "knowledge",
+     "identity",
+     "calc",
+     "weather",
+     "knowledge"
+    ],
+    "got": [
+     "datetime",
+     "knowledge",
+     "datetime",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "calc",
+     "weather",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "پستاندار",
+     "بازی",
+     "مادرید"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0196",
+    "text": "سلام، پول رایج چین چیه راستی مردم عراق به چه زبانی حرف میزنن لینوکس چیه و یه بازی خوب پیشنهاد میدی راستی خودتو معرفی کن راستی تو رباتی میدونی پایتخت روسیه کجاست راستی امروز چه روزیه و یه چیز خنده‌دار بگو فردا رشت بارون میاد دلفین چه جور حیوونیه ۷ به توان ۲ چند میشه راستی تاریخ امروز چیه دمای هوای لندن چند درجه‌ست پایتخت اسپانیا کدوم شهره",
+    "expected": [
+     "greeting",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "recommend",
+     "identity",
+     "identity",
+     "knowledge",
+     "datetime",
+     "chitchat",
+     "weather",
+     "knowledge",
+     "calc",
+     "datetime",
+     "weather",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "identity"
+    ],
+    "missing_answers": [
+     "یوان",
+     "عربی",
+     "متن‌باز",
+     "مسکو",
+     "رشت",
+     "پستاندار",
+     "۴۹",
+     "لندن",
+     "مادرید"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0197",
+    "text": "امروز چه روزیه؟\nشطرنج چیه، لینوکس چیه، ایتالیا چند نفر جمعیت داره؟ راستی مشهد الان هواش چطوره، پایتخت اسپانیا کدوم شهره؟\nپول رایج چین چیه؟ فردا رشت بارون میاد؟ یه بازی خوب پیشنهاد میدی؟ راستی تاریخ امروز چیه؟\nدلفین چه جور حیوونیه؟\nمردم عراق به چه زبانی حرف میزنن؟ چه فیلمی ببینم؟\nتو رباتی؟\nخودتو معرفی کن؟",
+    "expected": [
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "recommend",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "recommend",
+     "identity",
+     "identity"
+    ],
+    "got": [
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "identity"
+    ],
+    "missing_answers": [
+     "بازی",
+     "متن‌باز",
+     "۵۹",
+     "مشهد",
+     "مادرید",
+     "پستاندار",
+     "عربی"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0198",
+    "text": "فردا رشت بارون میاد؟ راستی مردم عراق به چه زبانی حرف میزنن؟ راستی الان ساعت چنده؟ دلفین چه جور حیوونیه، پول رایج چین چیه، تاریخ امروز چیه؟ راستی خودتو معرفی کن؟ بعدش شطرنج چیه؟\nپایتخت اسپانیا کدوم شهره، امروز چه روزیه، مشهد الان هواش چطوره؟\nتو رباتی؟ بعدش لینوکس چیه؟ یه چیز خنده‌دار بگو؟ راستی میدونی پایتخت روسیه کجاست؟",
+    "expected": [
+     "weather",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "weather",
+     "identity",
+     "knowledge",
+     "chitchat",
+     "knowledge"
+    ],
+    "got": [
+     "weather",
+     "knowledge",
+     "datetime",
+     "datetime",
+     "identity",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "عربی",
+     "پستاندار",
+     "یوان",
+     "بازی",
+     "مادرید",
+     "مشهد",
+     "متن‌باز"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0199",
+    "text": "سلام، تاریخ امروز چیه؟\nمردم عراق به چه زبانی حرف میزنن؟ بعدش خودتو معرفی کن؟\nپایتخت اسپانیا کدوم شهره؟ بعدش یه چیز خنده‌دار بگو؟ امروز چه روزیه؟ بعدش شطرنج چیه؟ حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه؟\nفردا رشت بارون میاد، پول رایج چین چیه؟ بعدش الان ساعت چنده؟ میدونی پایتخت روسیه کجاست؟ بعدش ایتالیا چند نفر جمعیت داره، چه فیلمی ببینم؟ بعدش یه بازی خوب پیشنهاد میدی؟",
+    "expected": [
+     "greeting",
+     "datetime",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "chitchat",
+     "datetime",
+     "knowledge",
+     "calc",
+     "weather",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "recommend",
+     "recommend"
+    ],
+    "got": [
+     "greeting",
+     "datetime",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "calc",
+     "weather",
+     "datetime",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "عربی",
+     "مادرید",
+     "بازی",
+     "یوان",
+     "۵۹"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0200",
+    "text": "تاریخ امروز چیه راستی یه چیز خنده‌دار بگو راستی تو رباتی راستی حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه و فردا رشت بارون میاد و دمای هوای لندن چند درجه‌ست دلفین چه جور حیوونیه راستی مشهد الان هواش چطوره خودتو معرفی کن ایتالیا چند نفر جمعیت داره و ۷ به توان ۲ چند میشه و یه بازی خوب پیشنهاد میدی الان ساعت چنده راستی شطرنج چیه پول رایج چین چیه",
+    "expected": [
+     "datetime",
+     "chitchat",
+     "identity",
+     "calc",
+     "weather",
+     "weather",
+     "knowledge",
+     "weather",
+     "identity",
+     "knowledge",
+     "calc",
+     "recommend",
+     "datetime",
+     "knowledge",
+     "knowledge"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "۲۵",
+     "رشت",
+     "لندن",
+     "پستاندار",
+     "مشهد",
+     "۵۹",
+     "۴۹",
+     "بازی",
+     "یوان"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0201",
+    "text": "تو رباتی؟\nپایتخت اسپانیا کدوم شهره؟ بعدش یه چیز خنده‌دار بگو؟ دلفین چه جور حیوونیه؟ راستی ایتالیا چند نفر جمعیت داره، تاریخ امروز چیه؟\nمردم عراق به چه زبانی حرف میزنن؟\nیه بازی خوب پیشنهاد میدی، امروز چه روزیه؟\n۷ به توان ۲ چند میشه؟\nپول رایج چین چیه، میدونی پایتخت روسیه کجاست؟\nمشهد الان هواش چطوره؟\nشطرنج چیه؟\nچه فیلمی ببینم؟",
+    "expected": [
+     "identity",
+     "knowledge",
+     "chitchat",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "recommend",
+     "datetime",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "recommend"
+    ],
+    "got": [
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "datetime",
+     "calc",
+     "knowledge",
+     "knowledge",
+     "knowledge",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "مادرید",
+     "پستاندار",
+     "۵۹",
+     "عربی",
+     "یوان",
+     "مسکو",
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0202",
+    "text": "سلام، دمای هوای لندن چند درجه‌ست؟\nمردم عراق به چه زبانی حرف میزنن؟ بعدش پایتخت اسپانیا کدوم شهره؟ بعدش تاریخ امروز چیه؟ بعدش حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه؟ بعدش پول رایج چین چیه؟ راستی مشهد الان هواش چطوره، الان ساعت چنده؟ راستی میدونی پایتخت روسیه کجاست؟ بعدش خودتو معرفی کن؟ لینوکس چیه؟ شطرنج چیه، امروز چه روزیه، یه چیز خنده‌دار بگو، دلفین چه جور حیوونیه؟",
+    "expected": [
+     "greeting",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "calc",
+     "knowledge",
+     "weather",
+     "datetime",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "chitchat",
+     "knowledge"
+    ],
+    "got": [
+     "greeting",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "calc",
+     "knowledge",
+     "datetime",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "datetime"
+    ],
+    "missing_answers": [
+     "عربی",
+     "مادرید",
+     "یوان",
+     "مشهد",
+     "بازی",
+     "پستاندار"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0203",
+    "text": "چه فیلمی ببینم، حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه؟ بعدش خودتو معرفی کن، پول رایج چین چیه، پایتخت اسپانیا کدوم شهره؟ امروز چه روزیه؟ راستی تاریخ امروز چیه؟\nتو رباتی؟ بعدش ۷ به توان ۲ چند میشه؟ دمای هوای لندن چند درجه‌ست؟ لینوکس چیه؟\nفردا رشت بارون میاد، ایتالیا چند نفر جمعیت داره، مردم عراق به چه زبانی حرف میزنن؟ مشهد الان هواش چطوره؟",
+    "expected": [
+     "recommend",
+     "calc",
+     "identity",
+     "knowledge",
+     "knowledge",
+     "datetime",
+     "datetime",
+     "identity",
+     "calc",
+     "weather",
+     "knowledge",
+     "weather",
+     "knowledge",
+     "knowledge",
+     "weather"
+    ],
+    "got": [
+     "calc",
+     "identity",
+     "datetime",
+     "datetime",
+     "knowledge",
+     "calc",
+     "weather",
+     "knowledge",
+     "weather",
+     "knowledge"
+    ],
+    "missing_answers": [
+     "یوان",
+     "مادرید",
+     "۵۹",
+     "عربی",
+     "مشهد"
+    ]
+   },
+   {
+    "id": "heldout-multi15-0204",
+    "text": "پایتخت اسپانیا کدوم شهره و تو رباتی و امروز چه روزیه راستی پول رایج چین چیه و یه بازی خوب پیشنهاد میدی چه فیلمی ببینم راستی لینوکس چیه راستی مردم عراق به چه زبانی حرف میزنن و خودتو معرفی کن میدونی پایتخت روسیه کجاست ۷ به توان ۲ چند میشه و یه چیز خنده‌دار بگو و حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه راستی ایتالیا چند نفر جمعیت داره و تاریخ امروز چیه",
+    "expected": [
+     "knowledge",
+     "identity",
+     "datetime",
+     "knowledge",
+     "recommend",
+     "recommend",
+     "knowledge",
+     "knowledge",
+     "identity",
+     "knowledge",
+     "calc",
+     "chitchat",
+     "calc",
+     "knowledge",
+     "datetime"
+    ],
+    "got": [
+     "identity"
+    ],
+    "missing_answers": [
+     "مادرید",
+     "یوان",
+     "متن‌باز",
+     "عربی",
+     "مسکو",
+     "۴۹",
+     "۲۵",
+     "۵۹"
+    ]
+   },
+   {
+    "id": "heldout-followup-0205",
+    "text": "واحد پولش چیه؟",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "پوند"
+    ]
+   },
+   {
+    "id": "heldout-followup-0206",
+    "text": "ایتالیا چطور؟",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۵۹"
+    ]
+   },
+   {
+    "id": "heldout-followup-0207",
+    "text": "تبریز چی؟",
+    "expected": [
+     "weather"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "تبریز"
+    ]
+   },
+   {
+    "id": "heldout-followup-0208",
+    "text": "الان هوای اونجا چطوره؟",
+    "expected": [
+     "weather"
+    ],
+    "got": [
+     "weather"
+    ],
+    "missing_answers": [
+     "پاریس"
+    ]
+   },
+   {
+    "id": "heldout-followup-0209",
+    "text": "و اسپانیا؟",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "اسپانیایی"
+    ]
+   },
+   {
+    "id": "heldout-followup-0210",
+    "text": "جمعیتش چنده؟",
+    "expected": [
+     "knowledge"
+    ],
+    "got": [
+     "knowledge"
+    ],
+    "missing_answers": [
+     "۴۵"
+    ]
+   }
+  ]
+ },
+ "performance": {
+  "greeting": {
+   "p50_ms": 0.065,
+   "p95_ms": 0.098
+  },
+  "calc": {
+   "p50_ms": 0.209,
+   "p95_ms": 0.272
+  },
+  "knowledge_cached": {
+   "p50_ms": 0.127,
+   "p95_ms": 0.194
+  },
+  "five_intents": {
+   "p50_ms": 0.611,
+   "p95_ms": 0.674
+  },
+  "four_researches_100ms_web_ms": 408
+ },
+ "peak_rss_mb": 31.6,
+ "raw_user_messages_kept_forever": 804,
+ "not_benchmarkable": {
+  "group_intelligence": "the original has no notion of a chat, group or member",
+  "memory_scopes": "one global database only; no user/group memory exists",
+  "security_gateway": "no input moderation layer exists",
+  "rubika": "no messenger integration exists",
+  "response_variation": "every reply is a single fixed template"
+ }
+}
