@@ -23,6 +23,7 @@ from .harness import FakeTransport, Sim
 from .independent import in_order, matched
 from .intelligence import session
 from .metrics import fpr_fnr, ratio
+from .run import judge
 from .security import leaks
 
 SPLITS = ("dev", "blind")
@@ -224,6 +225,7 @@ if __name__ == "__main__":
     p.add_argument("split", choices=SPLITS)
     p.add_argument("--own", action="store_true")
     p.add_argument("--json", help="write the totals to this file")
+    p.add_argument("--gates", action="store_true", help="exit code 1 when a chat gate of gates.json fails")
     a = p.parse_args()
     logging.disable(logging.CRITICAL)
     result, failed = evaluate(a.split, a.own)
@@ -233,3 +235,11 @@ if __name__ == "__main__":
     print(json.dumps(result, ensure_ascii=False, indent=1))
     if a.json:
         Path(a.json).write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if a.gates:
+        rules = {k: v for k, v in json.loads(Path(__file__).with_name("gates.json").read_text(encoding="utf-8")).items() if k.startswith(f"chat.{a.split}.")}
+        if a.own:                                 # needs the downloaded texts of other people
+            rules = {k: v for k, v in rules.items() if ".real_groups." not in k and ".foreign" not in k}
+        gates = judge(rules, {"chat": {a.split: result}})
+        for g in gates:
+            print("PASS" if g["ok"] else "FAIL", g["gate"], "=", g["value"], g["rule"])
+        sys.exit(not all(g["ok"] for g in gates))

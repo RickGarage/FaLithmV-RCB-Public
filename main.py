@@ -5,6 +5,9 @@
     python main.py --check    validate configuration, databases and algorithms, then exit (no network)
     python main.py --profile  measure CPU time and memory on this machine
     python main.py --chat     talk to the same pipeline in the terminal, without Rubika
+    python main.py --sandbox FILE [--permit history,facts]   approve an external algorithm for the isolated process
+    python main.py --trust FILE                              approve one you have read; it runs with the bot's own rights
+    python main.py --revoke FILE                             withdraw an approval
 """
 import argparse
 import asyncio
@@ -54,6 +57,9 @@ async def check(settings, redact) -> int:
     runtime = Runtime(settings, ConsoleTransport(), redact=redact)
     errors = runtime.engine.load_errors
     print(f"algorithms: {len(runtime.engine)}  databases: ok  mode: {settings.mode}  token: {'set' if settings.token else 'MISSING'}")
+    for name, why in runtime.engine.skipped.items():
+        print(f"external algorithm {name}: {why}")
+    print("plugin sandbox:", runtime.engine.sandbox.problem((settings.db_path,)) or "works on this machine")
     for e in errors:
         print("algorithm error:", e)
     open_files = exposed(settings.data_dir)
@@ -61,6 +67,27 @@ async def check(settings, redact) -> int:
     print("note: the databases are not encrypted at rest; use disk encryption if others have access to the machine")
     await runtime.stop()
     return 1 if errors else 0
+
+
+def approve(settings, args) -> int:
+    from falithmv.plugins import PERMISSIONS, Approvals, PluginError
+    approvals = Approvals(settings.engine.approvals_path)
+    try:
+        if args.revoke:
+            approvals.revoke(args.revoke)
+            print("approval withdrawn; restart the bot")
+            return 0
+        permissions = [p.strip() for p in args.permit.split(",") if p.strip()]
+        approvals.approve(args.trust or args.sandbox, "trusted" if args.trust else "sandboxed", permissions)
+    except (PluginError, OSError, SyntaxError) as e:
+        print(f"not approved: {e}", file=sys.stderr)
+        return 2
+    if args.trust:
+        print("approved. This file runs inside the bot: it can read every chat, the token and your files. Only trust code you have read.")
+    else:
+        print("approved for the sandbox. It sees each message that contains one of its triggers" + "".join(f"; {PERMISSIONS[p]}" for p in permissions) + ".")
+    print("The approval covers exactly this version of the file. Copy it to algorithm/ if it is not there yet, then restart the bot.")
+    return 0
 
 
 def connect(settings):
@@ -88,7 +115,13 @@ def main() -> int:
     mode.add_argument("--check", action="store_true", help="validate the installation and exit")
     mode.add_argument("--chat", action="store_true", help="chat in the terminal without Rubika")
     mode.add_argument("--profile", action="store_true", help="measure CPU time and memory on this machine and exit (no network)")
+    for name, text in (("--sandbox", "approve an external algorithm; it runs in an isolated process"),
+                       ("--trust", "approve an external algorithm you have read; it can do everything the bot can"), ("--revoke", "withdraw an approval")):
+        mode.add_argument(name, metavar="FILE", help=text)
+    ap.add_argument("--permit", default="", help="with --sandbox: comma-separated extra data the algorithm may see (history, facts)")
     args = ap.parse_args()
+    if args.permit and not args.sandbox:
+        ap.error("--permit only applies to --sandbox")
     os.umask(0o077)                                           # every file the bot creates belongs to its user alone
     load_dotenv()
     try:
@@ -98,6 +131,8 @@ def main() -> int:
     except ValueError as e:                                   # ConfigError or an unknown log level
         print(f"configuration error: {e}", file=sys.stderr)
         return 2
+    if args.trust or args.sandbox or args.revoke:
+        return approve(settings, args)
     if args.check:
         return asyncio.run(check(settings, redact))
     if args.profile:

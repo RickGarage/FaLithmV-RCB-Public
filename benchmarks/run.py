@@ -22,7 +22,7 @@ from .env import environment
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
-CATEGORIES = ("intelligence", "group", "security", "memory", "conversation", "naturalness", "performance", "rubika", "independent")
+CATEGORIES = ("intelligence", "group", "security", "memory", "conversation", "naturalness", "performance", "rubika", "independent", "chat")
 
 
 def lookup(data, path):

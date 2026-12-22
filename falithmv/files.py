@@ -34,3 +34,11 @@ def exposed(folder) -> list:
     if not POSIX or not Path(folder).exists():
         return []
     return sorted(str(p.relative_to(folder)) for p in Path(folder).rglob("*") if p.is_file() and p.stat().st_mode & (stat.S_IRWXG | stat.S_IRWXO))
+
+
+def write_private(path, text: str):
+    """Replaces a small owner-only file in one step; a crash leaves the old or the new content, never half of it."""
+    path = Path(path)
+    temporary = private_file(path.with_name(path.name + ".new"))
+    temporary.write_text(text, encoding="utf-8")
+    os.replace(temporary, path)

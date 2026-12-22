@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 class Config:
     db_path: str = str(ROOT / "data" / "knowledge.db")
     algorithms_dir: str = str(ROOT / "algorithm")
+    approvals_path: str = str(ROOT / "data" / "plugins.json")      # which external algorithms may run, see plugins.py
 
     # --- پردازش پیام ---
     max_segments: int = 24             # سقفِ منابع، نه سقفِ منطقی؛ مازاد به کاربر گفته می‌شود

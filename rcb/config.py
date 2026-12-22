@@ -147,7 +147,7 @@ class Settings:
             flood_messages=_env("RCB_FLOOD_MESSAGES", d.flood_messages, int, 2, 1000),
             flood_seconds=_env("RCB_FLOOD_SECONDS", d.flood_seconds, float, 1, 600),
             engine=EngineConfig(
-                db_path=str(data / "knowledge.db"),
+                db_path=str(data / "knowledge.db"), approvals_path=str(data / "plugins.json"),
                 max_segments=_env("RCB_MAX_INTENTS", e.max_segments, int, 1, 100),
                 web_enabled=_env("RCB_WEB_SEARCH", e.web_enabled, bool), providers=providers,
                 time_budget=_env("RCB_SEARCH_BUDGET", e.time_budget, float, 5, 120),

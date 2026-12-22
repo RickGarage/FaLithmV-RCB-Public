@@ -20,6 +20,7 @@ from .followup import Focus, asks_again, is_dependent, resolve
 from .intent import model
 from .latin import to_persian
 from .miner import Miner
+from .plugins import BUILT_IN, Approvals, Sandbox, sandboxed_algorithm
 from .qa import question_key
 from .research import Researcher
 from .segmenter import Segment, segment
@@ -46,6 +47,8 @@ class FaLithmV:
         self.miner = Miner(self)
         self.researcher = Researcher(self)
         self.algos = {}            # {n: instance}
+        self.skipped = {}          # {file: why an external algorithm is not running}
+        self.sandbox = Sandbox()
         self.load_errors = []
         self.health = {}           # {n: {"runs","failures","streak","total_ms","open_until"}}
         self._health_lock = threading.Lock()
@@ -58,12 +61,28 @@ class FaLithmV:
 
     # ------------------------------------------------------------ Algorithm(n)
     def reload(self):
-        """همه‌ی فایل‌های *.py داخل algorithm/ را می‌خواند (فایل‌های شروع‌شده با _ نادیده‌اند)."""
-        self.algos, self.load_errors = {}, []
+        """فایل‌های algorithm/ را می‌خواند: داخلی‌ها همیشه، بیرونی‌ها فقط با تأییدِ صاحبِ ربات (plugins.py)."""
+        self.algos, self.load_errors, self.skipped = {}, [], {}
+        approvals = Approvals(self.cfg.approvals_path)
         for path in sorted(Path(self.cfg.algorithms_dir).glob("*.py")):
             if path.name.startswith("_"):
                 continue
             try:
+                if path.name not in BUILT_IN:
+                    mode, detail = approvals.status(path)
+                    if mode == "sandboxed":
+                        reason = self.sandbox.problem((self.cfg.db_path, self.cfg.approvals_path))
+                        if not reason:
+                            algo = sandboxed_algorithm(self, path, detail, self.sandbox)
+                            if algo.number in self.algos:
+                                self.load_errors.append(f"{path.name}: شماره‌ی {algo.number} تکراری است")
+                            else:
+                                self.algos[algo.number] = algo
+                            continue
+                        mode, detail = None, f"sandbox unavailable, not executed: {reason}"
+                    if mode is None:
+                        self.skipped[path.name] = detail
+                        continue
                 spec = importlib.util.spec_from_file_location(f"falithmv_algo_{path.stem}", path)
                 mod = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(mod)

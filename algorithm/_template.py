@@ -2,6 +2,8 @@
 """
 قالب یک الگوریتم تازه. این فایل با _ شروع می‌شود پس بار نمی‌شود.
 کپی‌اش کن، اسمش را algorithm_<n>_<name>.py بگذار و number را یکتا انتخاب کن (۱۰۰۰ به بعد برای کاربران).
+فایلِ بیرونی بدونِ تأیید اجرا نمی‌شود:  python main.py --trust algorithm/algorithm_1000_x.py
+این نوع داخلِ خودِ ربات اجرا می‌شود و به همه‌چیز دسترسی دارد. برای کدِ دیگران _template_sandboxed.py را ببین.
 """
 from falithmv.base import BaseAlgorithm, Result
 
