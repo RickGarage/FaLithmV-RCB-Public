@@ -11,7 +11,7 @@ GMONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژو
            "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
 WEEKDAYS = ["دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه", "یکشنبه"]
 
-_TIME = re.compile(r"ساعت\b.*\bچند\b|چه ساعتی|ساعت (الان|اکنون)")
+_TIME = re.compile(r"ساعت(?:ت|ش)?\b.*\bچند\b|چه ساعتی|ساعت (الان|اکنون)")
 _DATE = re.compile(r"تاریخ (شمسی |میلادی )?(امروز|الان|اکنون)|امروز (چندم|چه روزی|چه تاریخی|چند شنبه)|"
                    r"(چه روزی|چندم|چند شنبه) (است|هست)")
 
@@ -41,6 +41,7 @@ def to_jalali(gy, gm, gd):
 class DateTimeAlgo(BaseAlgorithm):
     number = 3
     name = "datetime"
+    intent = "datetime"
     description = "ساعت و تاریخ امروز"
     priority = 15
 
@@ -55,9 +56,10 @@ class DateTimeAlgo(BaseAlgorithm):
         want_time, want_date = bool(_TIME.search(t)), bool(_DATE.search(t))
         parts = []
         if want_date:
-            parts.append(f"امروز {WEEKDAYS[now.weekday()]} {jd} {MONTHS[jm - 1]} {jy} شمسی "
-                         f"({now.day} {GMONTHS[now.month - 1]} {now.year} میلادی) است.")
+            parts.append(ctx.say("date", w=WEEKDAYS[now.weekday()], j=f"{jd} {MONTHS[jm - 1]} {jy}",
+                                 g=f"{now.day} {GMONTHS[now.month - 1]} {now.year}", default=f"امروز {WEEKDAYS[now.weekday()]} {jd} {MONTHS[jm - 1]} {jy} شمسی "
+                         f"({now.day} {GMONTHS[now.month - 1]} {now.year} میلادی) است."))
         if want_time:
-            parts.append(f"ساعت اکنون {now:%H:%M} به وقت تهران است.")
-        return Result(" ".join(parts), data={"iso": now.isoformat(timespec="seconds"),
+            parts.append(ctx.say("time", f"ساعت اکنون {now:%H:%M} به وقت تهران است.", t=f"{now:%H:%M}"))
+        return Result(" ".join(parts), data={"key": f"clock:{want_time}:{want_date}", "iso": now.isoformat(timespec="seconds"),
                                               "jalali": [jy, jm, jd]})

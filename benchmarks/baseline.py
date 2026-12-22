@@ -33,7 +33,8 @@ def child(engine_dir):
         def ask(text):
             r = core.ask(text)
             segs = [INTENT.get(s["algorithm_name"], s["algorithm_name"]) for s in r["segments"] if s["text"]]
-            return {"response": r["response"], "claims": [s["status"] == "ok" for s in r["segments"] if s["text"]],
+            return {"response": r["response"], "answers": [s["response"] for s in r["segments"] if s["text"]],
+                    "claims": [s["status"] == "ok" for s in r["segments"] if s["text"]],
                     "intents": (["greeting"] if r["input"]["greeting"] else []) + segs}
         return ask
     res = evaluate(load(), session)

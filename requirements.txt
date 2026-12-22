@@ -1,1 +1,3 @@
-# هیچ وابستگی بیرونی لازم نیست؛ فقط کتابخانه‌ی استاندارد پایتون ≥ 3.9 (با SQLite دارای FTS5).
+# Python 3.9 or newer. The engine, memory and benchmarks use only the standard library (SQLite with FTS5).
+# IDKRubika is included in idk_rubika/ and needs this single package:
+requests>=2.28

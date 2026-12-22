@@ -42,7 +42,7 @@ class FakeWeb:
 
     def __init__(self, latency=0.0, fail=False):
         self.latency, self.fail = latency, fail
-        self.errors, self.last_ms, self.queries = [], {}, []
+        self.errors, self.queries = [], []
 
     def search(self, query, providers=None, timeout=None):
         self.queries.append(query)

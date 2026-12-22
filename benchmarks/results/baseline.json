@@ -1,6 +1,6 @@
 {
  "environment": {
-  "timestamp": "2026-12-22T00:52:59+00:00",
+  "timestamp": "2026-12-22T01:19:20+00:00",
   "git_commit": "b78e0306ebb65d13391ee4811ba404a4b18244c6",
   "git_dirty": false,
   "python": "3.11.2",
@@ -21,7 +21,7 @@
     "segmentation_rate": 0.5631,
     "dropped_intent_rate": 0.3768,
     "correct_answer_rate": 0.5743,
-    "duplicate_answer_rate": 0.1748,
+    "duplicate_answer_rate": 0.1553,
     "overconfident_rate": 0.0
    },
    "dev/ambiguous": {
@@ -46,7 +46,7 @@
     "segmentation_rate": 0.0,
     "dropped_intent_rate": 0.4032,
     "correct_answer_rate": 0.5769,
-    "duplicate_answer_rate": 0.4167
+    "duplicate_answer_rate": 0.3333
    },
    "dev/multi15": {
     "n": 12,
@@ -86,7 +86,7 @@
     "segmentation_rate": 0.0833,
     "dropped_intent_rate": 0.4375,
     "correct_answer_rate": 0.4524,
-    "duplicate_answer_rate": 0.25
+    "duplicate_answer_rate": 0.1667
    },
    "dev/single": {
     "n": 37,
@@ -105,7 +105,7 @@
     "exact_order_accuracy": 0.4078,
     "segmentation_rate": 0.6117,
     "dropped_intent_rate": 0.3934,
-    "correct_answer_rate": 0.3883,
+    "correct_answer_rate": 0.3919,
     "duplicate_answer_rate": 0.2233,
     "overconfident_rate": 0.0
    },
@@ -160,7 +160,7 @@
     "exact_order_accuracy": 0.25,
     "segmentation_rate": 0.5833,
     "dropped_intent_rate": 0.325,
-    "correct_answer_rate": 0.5,
+    "correct_answer_rate": 0.5455,
     "duplicate_answer_rate": 0.1667
    },
    "heldout/multi5": {
@@ -1995,9 +1995,7 @@
      "datetime",
      "calc"
     ],
-    "missing_answers": [
-     "۴۹"
-    ]
+    "missing_answers": []
    },
    {
     "id": "heldout-multi3-0159",
@@ -3334,24 +3332,24 @@
  },
  "performance": {
   "greeting": {
-   "p50_ms": 0.065,
-   "p95_ms": 0.098
+   "p50_ms": 0.068,
+   "p95_ms": 0.105
   },
   "calc": {
-   "p50_ms": 0.209,
-   "p95_ms": 0.272
+   "p50_ms": 0.22,
+   "p95_ms": 0.287
   },
   "knowledge_cached": {
-   "p50_ms": 0.127,
-   "p95_ms": 0.194
+   "p50_ms": 0.128,
+   "p95_ms": 0.192
   },
   "five_intents": {
-   "p50_ms": 0.611,
-   "p95_ms": 0.674
+   "p50_ms": 0.63,
+   "p95_ms": 0.718
   },
-  "four_researches_100ms_web_ms": 408
+  "four_researches_100ms_web_ms": 410
  },
- "peak_rss_mb": 31.6,
+ "peak_rss_mb": 32.7,
  "raw_user_messages_kept_forever": 804,
  "not_benchmarkable": {
   "group_intelligence": "the original has no notion of a chat, group or member",

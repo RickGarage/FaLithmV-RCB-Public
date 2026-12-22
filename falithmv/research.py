@@ -6,8 +6,11 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Optional
 
+from .security import clean_untrusted
 from .fa_text import (split_sentences, clean_sentence, tokset, stem, tokens,
                       persian_ratio, is_listy, has_claim, ZWNJ)
+from .followup import RELATION_FA
+from .qa import analyze_question
 from .web import domain_of
 
 
@@ -32,6 +35,7 @@ class Answer:
     support: int = 0
     relation: str = ""
     subject: str = ""
+    rival: str = ""           # پاسخِ متفاوتی که منبعِ هم‌وزنِ دیگری داده
 
 
 def relevance(q, sent: str, title: str = "") -> float:
@@ -60,6 +64,13 @@ def trust(e: Evidence) -> float:
     else:
         t = 1.0
     return t * (0.85 if e.origin == "snippet" else 1.0)
+
+
+def independent(evs) -> int:
+    """تعداد منابعِ واقعاً مستقل: چند دامنه که متنِ یکسان را بازنشر کرده‌اند یک منبع‌اند."""
+    domains = {e.domain or e.url for e in evs}
+    texts = {re.sub(r"\W+", "", e.text) for e in evs}
+    return min(len(domains), len(texts))
 
 
 def tense_factor(s: str) -> float:
@@ -119,7 +130,7 @@ class Researcher:
             serious = [c for c in cands.values() if c["w"] >= 0.25 * best["w"]]
             total = sum(c["w"] for c in serious)
             share = best["w"] / total if total else 0
-            support = len({e.domain or e.url for e in best["ev"]})
+            support = independent(best["ev"])
             rivals = [c for c in serious if c is not best and c["w"] >= 0.6 * best["w"]]
             conf = 0.30 + 0.25 * min(support, 2) + 0.20 * share
             conf *= min(1.0, 0.5 + best["rel"])
@@ -130,7 +141,7 @@ class Researcher:
             return Answer(text=q.pattern.render(q.subject, best["val"]), confidence=round(conf, 3),
                           kind="pattern", value=best["val"], support=support,
                           sources=self._sources(best["ev"]), relation=q.pattern.name,
-                          subject=q.subject)
+                          subject=q.subject, rival=max(rivals, key=lambda c: c["w"])["val"] if rivals else "")
 
         # --- حالت عمومی: بهترین جمله(ها)
         pool = [e for e in ranked if e.rel >= 0.4 and persian_ratio(e.text) > 0.6 and has_claim(e.text)]
@@ -144,9 +155,10 @@ class Researcher:
         pool.sort(key=lambda e: -e.w)
         top = pool[0]
         ts = tokset(top.text)
-        support = len({e.domain or e.url for e in pool[1:]
+        support = independent([e for e in pool[1:]
                        if (e.domain or e.url) != (top.domain or top.url)
-                       and len(ts & tokset(e.text)) / max(1, len(ts | tokset(e.text))) >= 0.3})
+                       and re.sub(r"\W+", "", e.text) != re.sub(r"\W+", "", top.text)
+                       and len(ts & tokset(e.text)) / max(1, len(ts | tokset(e.text))) >= 0.3])
         conf = 0.15 + 0.65 * top.rel + 0.10 * min(support, 2)
         if top.w - top.rel > 0.1:
             conf += 0.05
@@ -160,6 +172,20 @@ class Researcher:
         used = [top] + ([second] if second else [])
         return Answer(text=shorten(text), confidence=round(min(conf, 0.95), 3), kind="sentence",
                       support=support, sources=self._sources(used), subject=q.subject)
+
+    @staticmethod
+    def phrase(ctx, text, data) -> str:
+        """جواب را با لحنِ گفتگو می‌گوید؛ خودِ واقعیت همان می‌ماند. بیرون از گفتگو متنِ رسمی."""
+        if not ctx.chat:
+            return text
+        q = ctx.q
+        value = re.sub(r"^(?:حدود|تقریباً|تقریبا)\s+", "", str(data.get("value") or ""))
+        if data.get("kind") == "pattern" and value and q.pattern and q.pattern.name in RELATION_FA:
+            key = "fact_number" if q.pattern.name in ("population", "area") else "fact"
+            return ctx.say(key, r=RELATION_FA[q.pattern.name], s=q.subject, v=value)
+        if ctx.chat.brief:
+            text = split_sentences(text)[0]
+        return ctx.say("sentence", x=text)
 
     @staticmethod
     def _sources(evs, n=5):
@@ -176,6 +202,7 @@ class Researcher:
     def _ingest(self, ctx, algo, url, title, domain, paragraphs, origin):
         """متن را تکه می‌کند، داده‌ی مفید را ذخیره می‌کند و جمله‌ها را به‌عنوان شاهد برمی‌گرداند."""
         evidence = []
+        paragraphs = clean_untrusted(paragraphs)   # مرزِ دوم: ارائه‌دهنده‌ی افزوده‌شده هم از اینجا رد می‌شود
         with ctx.db.bulk():                     # یک تراکنش برای همه‌ی تکه‌های این صفحه
             doc_id = ctx.db.add_document(url, title, domain)
             n = 0
@@ -238,13 +265,14 @@ class Researcher:
 
     def _probe(self, ctx, best):
         ctx.step("اطمینان فعلی: " + (f"{best.confidence}" if best else "هنوز شاهدی نیست"))
-        ctx.emit("probe", confidence=round(best.confidence, 3) if best else 0.0,
-                 text=best.text if best else None, kind=best.kind if best else None)
 
     def run(self, ctx, q):
         algo, cfg = ctx.algo, self.cfg
         evidence, seen_urls, best = [], set(), None
         queries = self._queries(q)
+        if not cfg.web_enabled:
+            ctx.step("جستجوی وب در تنظیمات خاموش است")
+            return None
         rounds = 0
         wiki_done = False                      # در هر پژوهش فقط یک مقاله‌ی ویکی بخوان
         while rounds < cfg.max_rounds and ctx.time_left() > 4.0:
@@ -265,8 +293,6 @@ class Researcher:
             hits = self.web.search(query, providers=names)
             ctx.search_ms += (time.perf_counter() - t) * 1000
             ctx.results_seen += len(hits)
-            ctx.emit("search", query=query, round=rounds, results=len(hits),
-                     providers=dict(getattr(self.web, "last_ms", {}) or {}))
             if not hits:
                 ctx.step("هیچ نتیجه‌ای برنگشت")
                 continue
@@ -329,8 +355,6 @@ class Researcher:
                     evidence += self._ingest(ctx, algo, page["url"], page["title"], page["domain"],
                                              page["paragraphs"], "page")
                     ctx.step(f"خواندم: {page['domain']} ({len(page['paragraphs'])} پاراگراف)")
-                    ctx.emit("page", domain=page["domain"], title=page["title"],
-                             paragraphs=len(page["paragraphs"]))
 
             before = best
             best = self.evaluate(q, evidence)
@@ -353,7 +377,8 @@ class Researcher:
 
     def gather(self, ctx, topic: str, rounds: int = 2):
         """فقط یاد می‌گیرد (برای الگوریتم learner): جستجو، خواندن، ذخیره."""
-        from .qa import analyze_question
+        if not self.cfg.web_enabled:
+            return
         q = analyze_question(topic)
         queries = [q.search_text() or topic, f"{q.subject or topic} ویکی‌پدیا"]
         for query in queries[:rounds]:

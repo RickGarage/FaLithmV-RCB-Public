@@ -12,3 +12,4 @@ offsets/
 *.db-wal
 *.db-shm
 *.db.bak
+benchmarks/results/partial.json

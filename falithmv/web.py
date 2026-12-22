@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""جستجو و خواندن وب فقط با کتابخانه‌ی استاندارد (urllib). ارائه‌دهنده‌ها قابل افزودن‌اند."""
+"""جستجو و خواندن وب فقط با کتابخانه‌ی استاندارد (urllib). ارائه‌دهنده‌ها قابل افزودن‌اند.
+
+مرز امنیتی: هر نشانی (و هر ریدایرکت) از netguard رد می‌شود، اتصال فقط به همان IPِ بررسی‌شده
+برقرار می‌شود، پرسش‌ها پیش از خروج پاک‌سازی و متنِ صفحه‌ها «داده‌ی نامطمئن» حساب می‌شوند.
+"""
 import base64
 import html as htmllib
 import http.client
@@ -12,8 +16,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
+from collections import OrderedDict, deque
 from concurrent.futures import ThreadPoolExecutor, wait
 from html.parser import HTMLParser
+
+from .netguard import UnsafeURL, resolve_public, validate_url
+from .security import clean_untrusted, scrub_query
 
 MAX_BYTES = 1_500_000
 SKIP_DOMAINS = ("youtube.com", "youtu.be", "aparat.com", "instagram.com", "twitter.com",
@@ -84,55 +92,39 @@ def extract_page(html_text: str):
     try:
         p.feed(html_text)
         p.close()
-    except Exception:
-        pass
+    except (ValueError, AssertionError):
+        p._flush()                          # HTML خراب: هر چه تا اینجا خوانده شد کافی است
     return re.sub(r"\s+", " ", p.title).strip(), p.paras
 
 
-# ---------------------------------------------------------------- DNS
-_DNS = {}                                 # (میزبان، پورت) -> (انقضا، [(ip, خانواده), ...])
-_DNS_LOCK = threading.Lock()
-DNS_TTL = 600
+# ---------------------------------------------------------------- اتصالِ محافظت‌شده
 WARM_HOSTS = ("fa.wikipedia.org", "html.duckduckgo.com", "www.bing.com")
 
 
-def resolve(host: str, port: int = 443):
-    """آدرس‌های میزبان با کش. DNS بینگ روی این شبکه ~۱۵ ثانیه طول می‌کشد
-    (گولِ IPv6/AAAA را می‌خورد)؛ بدون کش، هر جستجو ۱۵ ثانیه معطلش می‌ماند."""
-    key = (host, port)
-    with _DNS_LOCK:
-        hit = _DNS.get(key)
-    if hit and hit[0] > time.time():
-        return hit[1]
-    infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM, proto=socket.IPPROTO_TCP)
-    seen, addrs = set(), []
-    for fam, _t, _p, _c, sa in infos:
-        if sa[0] not in seen:
-            seen.add(sa[0])
-            addrs.append((sa[0], fam))
-    addrs.sort(key=lambda a: a[1] != socket.AF_INET)      # IPv4 اول (IPv6ِ این شبکه قطع است)
-    with _DNS_LOCK:
-        _DNS[key] = (time.time() + DNS_TTL, addrs)
-    return addrs
+def _connect(conn):
+    """به IPِ بررسی‌شده وصل می‌شود؛ DNS بین بررسی و اتصال نمی‌تواند عوض شود (DNS rebinding)."""
+    err = None
+    for ip in resolve_public(conn.host, conn.port):
+        try:
+            return socket.create_connection((ip, conn.port), conn.timeout, conn.source_address)
+        except OSError as e:
+            err = e
+    raise err or OSError(f"cannot connect to {conn.host}")
+
+
+class _HTTPConnection(http.client.HTTPConnection):
+    def connect(self):
+        self.sock = _connect(self)
 
 
 class _HTTPSConnection(http.client.HTTPSConnection):
-    """اتصالِ HTTPS با DNSِ کش‌شده و ترجیح IPv4."""
-
     def connect(self):
-        if getattr(self, "_tunnel_host", None):
-            return super().connect()
-        port = self.port or 443
-        err = None
-        for ip, _fam in resolve(self.host, port):
-            try:
-                sock = socket.create_connection((ip, port), self.timeout, self.source_address)
-                break
-            except OSError as e:
-                err = e
-        else:
-            raise err or OSError(f"cannot connect to {self.host}:{port}")
-        self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
+        self.sock = self._context.wrap_socket(_connect(self), server_hostname=self.host)
+
+
+class _HTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(_HTTPConnection, req)
 
 
 class _HTTPSHandler(urllib.request.HTTPSHandler):
@@ -140,11 +132,34 @@ class _HTTPSHandler(urllib.request.HTTPSHandler):
         return self.do_open(_HTTPSConnection, req)
 
 
+class _SafeRedirect(urllib.request.HTTPRedirectHandler):
+    max_redirections = 4
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        validate_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _build_opener(use_proxy: bool):
+    """فقط http/https؛ هندلرهای ftp و file و data عمداً ساخته نمی‌شوند."""
+    opener = urllib.request.OpenerDirector()
+    handlers = [urllib.request.UnknownHandler(), urllib.request.HTTPDefaultErrorHandler(), _SafeRedirect(),
+                urllib.request.HTTPErrorProcessor()]
+    if use_proxy and urllib.request.getproxies():
+        # پروکسی را خودِ مدیر سامانه تعیین کرده؛ مقصد همچنان با validate_url بررسی می‌شود
+        handlers += [urllib.request.ProxyHandler(), urllib.request.HTTPHandler(), urllib.request.HTTPSHandler()]
+    else:
+        handlers += [_HTTPHandler(), _HTTPSHandler()]
+    for h in handlers:
+        opener.add_handler(h)
+    return opener
+
+
 class WebClient:
     def __init__(self, cfg):
         self.cfg = cfg
-        self.errors = []
-        self._cache = {}
+        self.errors = deque(maxlen=50)
+        self._cache = OrderedDict()
         self._wiki_page = {}                    # عنوان مقاله -> (انقضا، صفحه)
         self._wiki_search = {}                  # پرسش -> (انقضا، نتایج)
         self._wiki_lock = threading.Lock()      # درخواست‌های موازی به ویکی 429 می‌دهند
@@ -152,18 +167,18 @@ class WebClient:
         self._cache_lock = threading.Lock()
         self._pools = {}                        # هر ارائه‌دهنده صفِ خودش را دارد
         self._pool_lock = threading.Lock()      # تا بینگِ کند الگوی دیگری را معطل نکند
-        self.last_ms = {}                       # زمانِ آخرین فراخوانی هر ارائه‌دهنده (بنچمارک)
         self.providers = {"wikipedia": self._wikipedia, "duckduckgo": self._ddg, "bing": self._bing}
-        self._opener = urllib.request.build_opener(_HTTPSHandler())
+        self._opener = _build_opener(cfg.use_proxy)
         # پیش‌گرمی DNS در پس‌زمینه تا اولین پرسش معطلِ ۱۵ ثانیه DNS بینگ نشود
-        threading.Thread(target=self._warm, daemon=True, name="web-dns").start()
+        if cfg.web_enabled:
+            threading.Thread(target=self._warm, daemon=True, name="web-dns").start()
 
     def _warm(self):
         for host in WARM_HOSTS:
             try:
-                resolve(host, 443)
-            except Exception:
-                pass
+                resolve_public(host, 443)
+            except (OSError, UnsafeURL):
+                pass                        # فقط پیش‌گرمی است؛ خطای واقعی هنگام جستجو ثبت می‌شود
 
     def _pool_for(self, name):
         with self._pool_lock:
@@ -191,24 +206,32 @@ class WebClient:
                     if e.code not in (429, 503):
                         raise
                     last = e
-            time.sleep(0.5 * (2 ** i))
+            if i < 2:
+                time.sleep(0.5 * (2 ** i))
         raise last
 
     def get(self, url, timeout=None, accept="text/html,application/xhtml+xml", ua=None):
         req = urllib.request.Request(url, headers={
             "User-Agent": ua or self.cfg.user_agent, "Accept": accept,
             "Accept-Language": "fa,fa-IR;q=0.9,en;q=0.4", "Accept-Encoding": "gzip, deflate"})
-        with self._opener.open(req, timeout=timeout or self.cfg.http_timeout) as r:
-            raw = r.read(MAX_BYTES)
+        validate_url(url)
+        limit = timeout or self.cfg.http_timeout
+        with self._opener.open(req, timeout=limit) as r:
             enc = (r.headers.get("Content-Encoding") or "").lower()
             charset = r.headers.get_content_charset()
-        try:
+            raw, end = b"", time.monotonic() + 3 * limit      # سرورِ قطره‌چکان نباید رشته را گروگان بگیرد
+            while len(raw) < MAX_BYTES and time.monotonic() < end:
+                part = r.read1(min(65536, MAX_BYTES - len(raw)))
+                if not part:
+                    break
+                raw += part
+        try:                                                  # سقفِ خروجی: جلوی zip bomb
             if "gzip" in enc:
-                raw = zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(raw)
+                raw = zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(raw, 2 * MAX_BYTES)
             elif "deflate" in enc:
-                raw = zlib.decompress(raw)
-        except Exception:
-            pass
+                raw = zlib.decompressobj().decompress(raw, 2 * MAX_BYTES)
+        except zlib.error as e:
+            self.errors.append(f"decompress {domain_of(url)}: {e}")
         return raw, charset
 
     def get_text(self, url, **kw):
@@ -228,15 +251,15 @@ class WebClient:
     def search(self, query, providers=None, timeout=None):
         """جستجو با مهلت: ارائه‌دهنده‌ای که تا timeout نرسیده کنار گذاشته می‌شود
         (معمولاً بینگِ کند) و نتایجِ رسیده همان لحظه برمی‌گردند."""
+        query = scrub_query(query)               # داده‌ی شخصی و محموله هرگز از سامانه بیرون نمی‌رود
         names = [n for n in (providers or self.cfg.providers) if n in self.providers]
-        if not names:
+        if not names or not query:
             return []
         key = (query, tuple(names))
         now = time.time()
         with self._cache_lock:
             hit = self._search_cache.get(key)
         if hit and hit[0] > now:
-            self.last_ms = {n: 0.0 for n in names}
             return [dict(h) for h in hit[1]]
 
         snap = {n: None for n in names}          # زمانِ واقعی هر ارائه‌دهنده (بنچمارک)
@@ -247,6 +270,7 @@ class WebClient:
                 hits = self.providers[name](query) or []
                 for h in hits:
                     h["provider"] = name
+                    h["snippet"] = "\n".join(clean_untrusted((h.get("snippet") or "").split("\n")))
             except Exception as e:  # شبکه / بلاک / تغییر ساختار صفحه
                 self.errors.append(f"{name}: {type(e).__name__}: {e}")
                 hits = []
@@ -267,7 +291,6 @@ class WebClient:
             still = [f for f in futs.values() if not f.done()]
             if still:
                 wait(still, timeout=limit)
-        self.last_ms = snap
         # نتیجه‌ی نهایی (حتی اگر دیر برسد) بعداً در کش می‌نشیند
         for f in futs.values():
             f.add_done_callback(lambda _f, key=key, futs=futs: self._remember(key, futs))
@@ -331,7 +354,7 @@ class WebClient:
                 continue
             paras = [x for x in p["extract"][:60000].split("\n") if x.strip() and not x.startswith("=")]
             page = {"url": p.get("fullurl", ""), "title": p.get("title", ""),
-                    "domain": "fa.wikipedia.org", "paragraphs": paras}
+                    "domain": "fa.wikipedia.org", "paragraphs": clean_untrusted(paras)}
             if len(self._wiki_page) > 300:
                 self._wiki_page.clear()
             self._wiki_page[key] = (now + WIKI_TTL, page)
@@ -395,6 +418,10 @@ class WebClient:
     # ------------------------------------------------------------ خواندن صفحه
     def fetchable(self, url: str) -> bool:
         d = domain_of(url)
+        try:
+            validate_url(url, resolve=False)
+        except UnsafeURL:
+            return False
         return (url.startswith("http") and not any(d.endswith(s) for s in SKIP_DOMAINS)
                 and not url.lower().split("?")[0].endswith(SKIP_EXT))
 
@@ -403,9 +430,12 @@ class WebClient:
             return self._cache[url]
         try:
             title, paras = extract_page(self.get_text(url))
-            res = {"url": url, "title": title, "domain": domain_of(url), "paragraphs": paras}
+            res = {"url": url, "title": title, "domain": domain_of(url),
+                   "paragraphs": clean_untrusted(paras)}
         except Exception as e:
             self.errors.append(f"fetch {domain_of(url)}: {type(e).__name__}: {e}")
             res = None
         self._cache[url] = res
+        while len(self._cache) > 200:
+            self._cache.popitem(last=False)
         return res

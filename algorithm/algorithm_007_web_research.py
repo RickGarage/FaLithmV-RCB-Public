@@ -7,12 +7,14 @@ from falithmv.qa import question_key as _key, good_answer
 class WebResearch(BaseAlgorithm):
     number = 7
     name = "web_research"
+    intent = "knowledge"
+    slow = True
     description = "پاسخ به پرسش‌های دانشی با جستجو و خواندن وب"
     priority = 1
 
     def match(self, ctx):
         q = ctx.q
-        if not q.keywords:
+        if not q.keywords or ctx.extra.get("unresolved") or ctx.kind in ("social", "thanks", "bye", "filler"):
             return 0.0
         return 0.5 if q.is_question else 0.12
 
@@ -27,14 +29,14 @@ class WebResearch(BaseAlgorithm):
         if ans and ans.confidence >= self.cfg.confidence_threshold:
             ctx.sources = ans.sources
             self.db.put_cached(_key(q), q.formal, ans.text, ans.confidence, ans.sources,
-                               {"kind": ans.kind, "value": ans.value})
+                               {"kind": ans.kind, "value": ans.value, "support": ans.support, "rival": ans.rival})
             if ans.kind == "pattern":
                 self.db.add_fact(ans.relation, ans.subject, ans.value, ans.text, ans.confidence,
                                  ans.sources[0]["url"] if ans.sources else "")
-            return Result(ans.text, ans.confidence, sources=ans.sources,
-                          data={"kind": ans.kind, "value": ans.value, "support": ans.support})
-        return Result("نتوانستم پاسخ مطمئنی پیدا کنم و ترجیح می‌دهم حدس نزنم. "
-                      "می‌توانید سؤال را کمی دقیق‌تر یا کامل‌تر بپرسید.",
+            data = {"kind": ans.kind, "value": ans.value, "support": ans.support, "rival": ans.rival}
+            return Result(self.researcher.phrase(ctx, ans.text, data), ans.confidence, sources=ans.sources, data=data)
+        return Result(ctx.say("no_answer", s=(q.subject or q.formal)[:60], default="نتوانستم پاسخ مطمئنی پیدا کنم و ترجیح می‌دهم حدس نزنم. "
+                      "می‌توانید سؤال را کمی دقیق‌تر یا کامل‌تر بپرسید."),
                       confidence=ans.confidence if ans else 0.0, status="no_answer",
                       data={"best_candidate": ans.text if ans else None,
                             "web_errors": list(getattr(self.web, "errors", []))[-5:]})

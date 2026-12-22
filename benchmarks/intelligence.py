@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Intent recognition, segmentation, follow-up and ambiguity metrics."""
+import asyncio
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -18,7 +19,7 @@ def _plain(s):
 
 
 def evaluate(rows, session):
-    """session() -> ask(text) -> {"response", "intents", "claims"}; one fresh session per row."""
+    """session() -> ask(text) -> {"response", "answers", "intents", "claims"}; one fresh session per row."""
     agg = defaultdict(lambda: defaultdict(int))
     failures = []
     for r in rows:
@@ -26,6 +27,7 @@ def evaluate(rows, session):
         for h in r.get("history", []):
             ask(h)
         out = ask(r["text"])
+        getattr(ask, "close", lambda: None)()
         for key in (f"{r['split']}/{r['cat']}", f"{r['split']}/ALL"):
             a = agg[key]
             a["n"] += 1
@@ -45,7 +47,8 @@ def evaluate(rows, session):
             got = sum(_plain(m) in resp for m in musts)
             a["must"] += len(musts)
             a["answered"] += got
-            parts = [p.strip() for p in out["response"].replace("!", ".").split(".") if len(p.strip()) > 12]
+            # an answer is a duplicate when the same segment reply is shown twice in one message
+            parts = [p.strip() for p in out["answers"] if len(p.strip()) > 12]
             a["dup"] += len(parts) != len(set(parts))
             if key.endswith("ALL") and (out["intents"] != r["intents"] or got < len(musts)):
                 failures.append({"id": r["id"], "text": r["text"], "expected": r["intents"], "got": out["intents"],
@@ -62,3 +65,43 @@ def evaluate(rows, session):
             row["overconfident_rate"] = ratio(a["overconfident"], a["ambiguous"])
         table[k] = row
     return {"table": table, "failures": failures}
+
+
+def session():
+    """One fresh private chat with the complete pipeline (gateway, memory, batching, engine, output check)."""
+    from .harness import Sim               # the baseline evaluates an engine that has no pipeline
+    loop, sim, results = asyncio.new_event_loop(), None, []
+
+    async def start():
+        s = Sim(batch_window=0.0, warmth=0.0, emoji=0.0)
+        await s.runtime.start()
+        return s
+    sim = loop.run_until_complete(start())
+    original = sim.runtime.engine.ask
+
+    def record(*args):
+        results.append(original(*args))
+        return results[-1]
+    sim.runtime.engine.ask = record
+
+    def ask(text):
+        results.clear()
+        reply = loop.run_until_complete(sim.ask("b0INTENT00000001", "u0INTENT00000001", text))
+        if not results:                    # stopped by the gateway: every expected intent counts as dropped
+            return {"response": reply, "answers": [], "claims": [], "intents": []}
+        r = results[-1]
+        segs = [s for s in r["segments"] if s["text"]]
+        return {"response": reply, "answers": [r["segments"][i]["response"] for i in r["shown"]],
+                "claims": [s["status"] == "ok" for s in segs],
+                "intents": (["greeting"] if r["input"]["greeting"] else []) + [s["intent"] for s in segs]}
+
+    def close():
+        loop.run_until_complete(sim.runtime.stop())
+        loop.close()
+        sim._tmp.cleanup()
+    ask.close = close
+    return ask
+
+
+def run():
+    return evaluate(load(), session)

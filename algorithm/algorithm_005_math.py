@@ -46,6 +46,7 @@ def extract_expr(text: str):
 class Calc(BaseAlgorithm):
     number = 5
     name = "calculator"
+    intent = "calc"
     description = "محاسبات ریاضی"
     priority = 14
 
@@ -77,4 +78,4 @@ class Calc(BaseAlgorithm):
         if isinstance(val, float):
             val = int(val) if val == int(val) and abs(val) < 1e15 else round(val, 10)
         shown = expr.replace("sqrt:", "جذر ").replace("**", "^").replace("*", "×").replace("/", "÷")
-        return Result(f"حاصل {shown} برابر است با {val}.", data={"expression": expr, "value": val})
+        return Result(ctx.say("calc", f"حاصل {shown} برابر است با {val}.", e=shown, v=val), data={"expression": expr, "value": val})

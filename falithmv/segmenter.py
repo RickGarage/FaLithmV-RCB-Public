@@ -1,0 +1,180 @@
+# -*- coding: utf-8 -*-
+"""Dynamic segmentation: one message -> any number of ordered intents.
+
+1. hard boundaries      ؟ ! newline . ؛ and numbered lists
+2. soft boundaries      commas, «و», «راستی»… and *no punctuation at all*; accepted only when both
+                        sides can stand alone as a question, request or statement
+3. distribution         «پایتخت و جمعیت ژاپن چیه» -> two questions sharing one subject
+4. clean-up             filler («یه سوال داشتم») is recognised so it never becomes an answer
+"""
+import re
+from dataclasses import dataclass, field
+from typing import List
+
+from .fa_text import L, ZWNJ, plain
+
+_B, _E = rf"(?<![{L}\w])", rf"(?![{L}\w])"
+QUESTION_END = (r"کجاست|کجاس|کجان|چیه|چیست|چیا|کیه|کیست|کیا|چنده|چندمه|چندم|چقدره|چطوره|چجوریه|چطوریه|کدومه|چی بود|کی بود|"
+                r"کجا بود|چند میشه|چقدر میشه|چی میشه|چند است|چقدر است|چطور است|کجا است|چه خبره|چه روزیه|چند درجه(?:س|ست| است)|"
+                r"چند نفر(?:ه| است)|کدوم شهره|کی هستی(?:د|ن)?|کی بودی|چیکاره ای|چند سالته")
+QUESTION_WORD = (rf"{QUESTION_END}|کجا|کی|چی|چه|چند|چقدر|چقد|چطور|چطوری|چجوری|چگونه|چرا|کدوم|کدام|آیا|مگه|what|who|where|when|why|how")
+IMPERATIVE = (r"معرفی کن(?:ید|ین)?|پیشنهاد (?:بده|بدید|بدین|کن|میدی)|تعریف کن|توضیح بده|حساب کن|بگو|بگید|بگین|بده|بدید|بفرست|پیدا کن|"
+              r"یاد بگیر|تحقیق کن|مطالعه کن|بنویس|ترجمه کن|یادت باشه|یادت بمونه|یادت نره|پاک کن|فراموش کن|بخون|نشون بده|نشونم بده|"
+              r"کمک کن|کمکم کن|سرچ کن|جستجو کن|صدام کن|بشمار|مقایسه کن|انتخاب کن")
+_VERB = (r"است|هست|هستم|هستی|بود|بودم|نیست|نیستم|شد|شدم|شده|کرد|کردم|کردیم|دارم|داری|داره|داریم|دارن|رفتم|رفت|اومد|اومدم|"
+         r"گرفتم|گرفت|خوردم|خورد|دیدم|زدم|زد|گفتم|گفت|خریدم|باختیم|بردیم|میشه|میشم|میشی|"
+         rf"ن?می[{L}]{{2,}}(?:م|ی|ه|یم|ن|د)|خستم|خستهم|خوبم|خوشحالم|ناراحتم|عصبانیم|حالم|دلم")
+_SOCIAL = (r"خوبی|خوبین|خوبید|چطوری|چطورید|چطورین|حالت چطوره|حالت خوبه|چه خبرا?|چخبرا?|خوب هستی(?:ن|د)?|احوالت چطوره|سلامتی|"
+           r"چیکار میکنی|چیکارا میکنی|خسته نباشی(?:د|ن)?")
+_THANKS = (r"(?:خیلی )?(?:ممنون(?:م|تم)?(?: ازت)?|مرسی|سپاس(?:گزارم)?|تشکر|دمت گرم|مچکرم?|دستت درد نکنه)")
+_BYE = r"خداحافظ|خدافظ|خدانگهدار|فعلا بای|بای|بدرود|شب بخیر|شبت بخیر"
+_CONNECT = (r"راستی|همچنین|ضمنا|ضمناً|در ضمن|بعدش|بعدشم|بعدم|بعد هم|یه چیز دیگه|یه سوال دیگه|سوال بعدی|سوال دیگه(?: اینکه)?|"
+            r"یکی دیگه اینکه|و اینکه|حالا")
+_FILLER = (r"(?:(?:بعدشم?|بعدم|ضمنا|همچنین|در ضمن|سوال بعدی(?: اینکه)?|یه چیز دیگه|ببخشید|ببین|خب|خوب|میگم|راستی|حالا|لطفا|لطفاً|رفیق|داداش|بچه ها|بچهها|عزیزم|یه لحظه|بگو ببینم|بی زحمت|بیزحمت|"
+           r"(?:من )?(?:یه|یک|چند تا|چندتا|دو تا|دوتا|سه تا) سوال(?:ی|ات)?(?: (?:داشتم|دارم|بپرسم|میپرسم|دیگه))?|سوال(?:م)? اینه(?: که)?|سوال داشتم|سوال دارم|میخواستم بپرسم|"
+           rf"میشه بپرسم|میتونم بپرسم|اممم?|عه|اوکی|باشه|آها|اها|و|هم)(?![{L}])[\s،,.:!؟]*)+")
+_SUBORDINATE = re.compile(rf"^(?:و )?(?:اگه|اگر|وقتی|چون|هرچند|با اینکه|تا وقتی|هر وقت|از وقتی|درسته که){_E}")
+
+_rx = lambda p: re.compile(p, re.I)                                            # noqa: E731
+QWORD_RX = _rx(rf"{_B}(?:{QUESTION_WORD}){_E}")
+IMP_RX = _rx(rf"{_B}(?:{IMPERATIVE}){_E}")
+VERB_RX = _rx(rf"{_B}(?:{_VERB}){_E}|[{L}]{{2,}}ام{_E}")
+SOCIAL_RX = _rx(rf"^(?:{_SOCIAL}){_E}")
+THANKS_RX = _rx(rf"^{_THANKS}{_E}")
+BYE_RX = _rx(rf"^(?:{_BYE}){_E}")
+FILLER_RX = _rx(rf"^{_FILLER}$")
+FILLER_LEAD_RX = _rx(rf"^{_FILLER}(?=\S)")
+_CONNECT_RX = _rx(rf"\s+(?:و )?(?=(?:{_CONNECT}){_E})")
+_POLAR = _rx(rf"{_B}(?:رباتی|آدمی|زنده ای|بلدی|میدونی|میشناسی|دوست داری|یادته|هستی|بودی|داری){_E}")
+_WHOLE = _rx(rf"{_B}(?:همه|هر|هیچ) ?(?:چی|چه|کی|کجا){_E}|{_B}هیچی{_E}")
+_NOT_AN_ASK = _rx(r"^(?:بهم |به من |لطفا |میشه |اگه میشه )*(?:بگو|بگید|بگین|بده)(?: ببینم)?$")
+
+ATTR = r"پایتخت|جمعیت|مساحت|وسعت|واحد پول|زبان رسمی|زبان|رئیس ?جمهور"
+_PAIR_ATTR = _rx(rf"^(?P<pre>.*?)(?P<attrs>(?:{ATTR})(?:\s*(?:،|و)\s*(?:{ATTR}))+)\s+(?P<rest>\S.*)$")
+_PAIR_SUBJ = _rx(rf"^(?P<attr>{ATTR})\s+(?P<a>[{L}{ZWNJ}]+(?: [{L}{ZWNJ}]+)?)\s+و\s+(?P<b>[{L}{ZWNJ}]+(?: [{L}{ZWNJ}]+)?)\s+(?P<end>(?:{QUESTION_END}).*)$")
+_COMPOUND = ("بوسنی و هرزگوین", "ترینیداد و توباگو", "سنت کیتس و نویس", "آب و هوا")
+
+
+@dataclass
+class Segment:
+    text: str
+    kind: str = "statement"         # question | request | social | thanks | bye | filler | statement
+    depends_on: List[int] = field(default_factory=list)
+
+
+def classify(text: str) -> str:
+    p = plain(text).strip(" ؟!.،,؛:")
+    if not p or FILLER_RX.match(p):
+        return "filler"
+    if THANKS_RX.match(p):
+        return "thanks"
+    if BYE_RX.match(p):
+        return "bye"
+    if SOCIAL_RX.match(p) and len(p.split()) <= 5:
+        return "social"
+    if IMP_RX.search(p) and not _NOT_AN_ASK.match(p):
+        return "request"
+    if QWORD_RX.search(_WHOLE.sub(" ", p)) or "؟" in text or _POLAR.search(p):
+        return "question"
+    return "statement"
+
+
+def _stands_alone(text: str) -> bool:
+    """Can this piece be a segment of its own, judged without punctuation?"""
+    p = plain(text).strip(" ؟!.،,؛")
+    if not p or _SUBORDINATE.match(p):
+        return False
+    return (classify(p) in ("question", "request", "social", "thanks", "bye")
+            or bool(VERB_RX.search(p) and len(p.split()) >= 2))
+
+
+def _strong(text: str) -> bool:
+    return classify(plain(text).strip(" ؟!.،,؛")) in ("question", "request", "social", "thanks", "bye")
+
+
+def _split_plain_flow(piece: str) -> List[str]:
+    """Split a run of clauses that has no punctuation: «... کجاست هوای برلین چطوره یه جوک بگو»."""
+    words = piece.split()
+    for i in range(1, len(words)):
+        left, right = " ".join(words[:i]), " ".join(words[i:])
+        if right.startswith(("،", ",")):
+            continue
+        pl = plain(left)
+        ended = (re.search(rf"(?:^|\s)(?:{QUESTION_END})$", pl) or re.search(rf"(?:^|\s)(?:{IMPERATIVE})$", pl)
+                 or re.match(rf"^(?:{_SOCIAL}|{_THANKS})$", pl))
+        if not ended or _NOT_AN_ASK.match(pl) or FILLER_RX.match(pl):
+            continue
+        # «حساب کن ۲+۲ چنده» / «بگو پایتخت ... کجاست»: the verb introduces the question
+        if re.match(rf"^(?:\S+ ){{0,1}}(?:{IMPERATIVE})$", pl) and classify(right) == "question" and len(pl.split()) <= 2:
+            continue
+        # «چند میشه» may still be completed: «چی میشه اگه ...»
+        if _SUBORDINATE.match(plain(right)):
+            continue
+        body = re.sub(r"^(?:و|هم)\s+", "", right)
+        if _strong(body):
+            return [left] + _split_plain_flow(body)
+    return [piece]
+
+
+def _split_soft(piece: str) -> List[str]:
+    """Commas and «و» between two clauses that can both stand alone."""
+    for m in re.finditer(r"\s*[،,]\s*(?:و\s+)?|\s+و\s+", piece):
+        left, right = piece[:m.start()], piece[m.end():]
+        if not left.strip() or any(c in piece[max(0, m.start() - 9):m.end() + 9] for c in _COMPOUND):
+            continue
+        is_and = "،" not in m.group() and "," not in m.group()
+        if _stands_alone(left) and (_strong(right) or (not is_and and _stands_alone(right))):
+            return _split_soft(left) + _split_soft(right)
+    # a bare noun list such as «پایتخت ژاپن، جمعیت برزیل، واحد پول روسیه»
+    parts = [x.strip() for x in re.split(r"[،,]", piece) if x.strip()]
+    if len(parts) > 1 and all(re.match(rf"^(?:{ATTR})\s+\S", plain(x)) for x in parts):
+        return parts
+    return [piece]
+
+
+def _distribute(seg: str) -> List[str]:
+    if any(c in seg for c in _COMPOUND):
+        return [seg]
+    m = _PAIR_ATTR.match(seg)
+    if m:
+        attrs = [a.strip() for a in re.split(r"\s*(?:،|و)\s+", m.group("attrs")) if a.strip()]
+        return [f"{a} {m.group('rest')}" for a in attrs]
+    m = _PAIR_SUBJ.match(seg)
+    if m and not QWORD_RX.search(plain(m.group("b"))):
+        return [f"{m.group('attr')} {m.group(k)} {m.group('end')}" for k in ("a", "b")]
+    return [seg]
+
+
+def segment(text: str) -> List[Segment]:
+    """Ordered segments of a normalized message (greeting already removed)."""
+    t = re.sub(rf"(?:^|(?<=\s))\d{{1,2}}\s*[.)\-]\s+(?=[{L}A-Za-z])", "\n", text or "")
+    pieces = re.split(r"(?<=[؟!؛])\s*|(?<=\.)\s+|(?<=…)\s*|\n+", t)
+    out = []
+    for piece in pieces:
+        for part in _CONNECT_RX.split(piece):
+            for soft in _split_soft(part.strip()):
+                out += _split_plain_flow(soft)
+    segs = []
+    for raw in out:
+        raw = raw.strip(" ،,")
+        if not re.search(rf"[{L}A-Za-z0-9]", raw):
+            continue
+        body = raw if FILLER_RX.match(plain(raw).strip(" ؟!.،,؛:")) else _strip_lead(raw)
+        # leading small talk glued to a real request: «خوبی چه خبر ساعت چنده»
+        segs += [Segment(x, classify(x)) for x in _distribute(body)]
+    return segs
+
+
+def _strip_lead(raw: str) -> str:
+    """Drop filler words from the start («ببخشید یه سوال، پایتخت ...») but never the whole text."""
+    m = FILLER_LEAD_RX.match(raw.replace(ZWNJ, ""))
+    if not m:
+        return raw
+    rest = raw.replace(ZWNJ, "")[m.end():]
+    # map back to the original string so that ZWNJ inside the remaining text survives
+    keep = len(rest)
+    i = len(raw)
+    while keep and i > 0:
+        i -= 1
+        keep -= raw[i] != ZWNJ
+    return raw[i:].strip() or raw

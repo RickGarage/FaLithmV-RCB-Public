@@ -1,170 +1,135 @@
-# -*- coding: utf-8 -*-
-"""اجرای FaLithmV:
-    python main.py                      # گفتگوی تعاملی (خروجی JSON)
-    python main.py "سلام پایتخت ایران چیه؟"
-    python main.py --serve 8000         # رابط وب:  http://127.0.0.1:8000/
-                                         #  POST /ask         {"text": "..."}  -> JSON
-                                         #  POST /ask/stream  {"text": "..."}  -> SSE (رویدادِ زنده)
+#!/usr/bin/env python3
+"""FaLithmV-RCB entry point.
+
+    python main.py            run the Rubika bot (needs RUBIKA_TOKEN)
+    python main.py --check    validate configuration, databases and algorithms, then exit (no network)
+    python main.py --chat     talk to the same pipeline in the terminal, without Rubika
 """
 import argparse
-import json
+import asyncio
+import logging
+import signal
 import sys
-import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
-from urllib.parse import urlparse
+import time
 
-from falithmv import FaLithmV, Config
+from rcb.config import Settings, load_dotenv
+from rcb.logs import Redactor, setup_logging
 
-WEB = Path(__file__).resolve().parent / "web"
-STATIC = {
-    "/": ("index.html", "text/html; charset=utf-8"),
-    "/index.html": ("index.html", "text/html; charset=utf-8"),
-    "/style.css": ("style.css", "text/css; charset=utf-8"),
-    "/app.js": ("app.js", "application/javascript; charset=utf-8"),
-}
+log = logging.getLogger("rcb.main")
 
 
-def serve(core, port, host="127.0.0.1", max_ask=4):
-    # چند پرسش هم‌زمان اجرا شوند؛ فقط تعدادشان محدود است (نه یکی یکی)
-    slots = threading.BoundedSemaphore(max(1, int(max_ask)))
+class ConsoleTransport:
+    """Local private chat for trying the bot without a token."""
 
-    class H(BaseHTTPRequestHandler):
-        protocol_version = "HTTP/1.1"
+    async def send(self, chat_id, text, reply_to=""):
+        print(f"\nفالیتم: {text}\n", flush=True)
 
-        # -------------------------------------------------- فایل‌های رابط وب
-        def do_GET(self):
-            path = urlparse(self.path).path
-            if path == "/api/algorithms":
-                data = json.dumps([alg.info() for alg in core], ensure_ascii=False).encode("utf-8")
-                return self._plain(200, data, "application/json; charset=utf-8")
-            name, ctype = STATIC.get(path, (None, None))
-            if name is None:
-                return self._plain(404, b"not found", "text/plain")
-            try:
-                data = (WEB / name).read_bytes()
-            except OSError:
-                return self._plain(404, b"missing ui files", "text/plain")
-            return self._plain(200, data, ctype, cache="no-cache")
-
-        def do_HEAD(self):
-            path = urlparse(self.path).path
-            if path == "/api/algorithms" or path in STATIC:
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8" if path in ("/", "/index.html")
-                                 else "application/octet-stream")
-                self.send_header("Cache-Control", "no-cache")
-                self.send_header("Content-Length", "0")
-                self.send_header("Connection", "close")
-                self.end_headers()
-                self.close_connection = True
-            else:
-                self._plain(404, b"", "text/plain")
-
-        # -------------------------------------------------- API
-        def do_POST(self):
-            path = urlparse(self.path).path
-            if path not in ("/ask", "/ask/stream"):
-                return self._plain(404, b'{"error":"not found"}', "application/json")
-            body = self.rfile.read(int(self.headers.get("Content-Length", 0) or 0))
-            try:
-                text = json.loads(body.decode("utf-8")).get("text", "")
-            except Exception:
-                text = body.decode("utf-8", "ignore")
-            if not isinstance(text, str):
-                text = str(text)
-            if path == "/ask":                     # سازگار با قبل: یک JSON کامل
-                out = json.dumps(core.ask(text), ensure_ascii=False).encode("utf-8")
-                return self._plain(200, out, "application/json; charset=utf-8")
-            return self._stream(text)
-
-        # رویدادهای زنده: هر قدمِ هسته همان لحظه به مرورگر می‌رود
-        def _stream(self, text):
-            self.send_response(200)
-            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
-            self.send_header("Cache-Control", "no-cache")
-            self.send_header("Connection", "close")
-            self.end_headers()
-            self.close_connection = True
-            dead = {"v": False}
-
-            def send(obj):
-                if dead["v"]:
-                    return
-                try:
-                    blob = json.dumps(obj, ensure_ascii=False).encode("utf-8")
-                    self.wfile.write(b"data: " + blob + b"\n\n")
-                    self.wfile.flush()
-                except Exception:
-                    dead["v"] = True          # مرورگر رفت؛ محاسبه را بی‌صدا تمام کن
-
-            send({"type": "start", "text": text})
-            try:
-                with slots:
-                    result = core.ask(text, on_step=send)
-                send({"type": "result", "data": result})
-            except Exception as e:
-                send({"type": "error", "message": f"{type(e).__name__}: {e}"})
-
-        # -------------------------------------------------- کمکی‌ها
-        def _plain(self, code, data, ctype, cache=None):
-            self.send_response(code)
-            self.send_header("Content-Type", ctype)
-            if cache:
-                self.send_header("Cache-Control", cache)
-            self.send_header("Content-Length", str(len(data)))
-            self.send_header("Connection", "close")
-            self.end_headers()
-            self.close_connection = True
-            self.wfile.write(data)
-
-        def log_message(self, *a):
-            pass
-
-    class Srv(ThreadingHTTPServer):
-        daemon_threads = True
-        allow_reuse_address = True
-
-    print(f"FaLithmV  ->  http://{host}:{port}/")
-    print(f"          POST http://{host}:{port}/ask        (JSON)")
-    print(f"          POST http://{host}:{port}/ask/stream (SSE)")
-    Srv((host, port), H).serve_forever()
+    async def chat_info(self, chat_id):
+        return {}
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("text", nargs="?")
-    ap.add_argument("--db", default=None)
-    ap.add_argument("--serve", type=int, default=0)
-    ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--max-ask", type=int, default=4, help="چند پرسش هم‌زمان پردازش شود")
-    ap.add_argument("--compact", action="store_true", help="فقط پاسخ و شماره‌ی الگوریتم")
-    a = ap.parse_args()
-    cfg = Config(**({"db_path": a.db} if a.db else {}))
-    core = FaLithmV(cfg)
-    for e in core.load_errors:
-        print("هشدار:", e, file=sys.stderr)
+async def chat(settings, redact):
+    from rcb.runtime import Incoming, Runtime
+    runtime = Runtime(settings, ConsoleTransport(), redact=redact)
+    await runtime.start()
+    print("گفتگو با فالیتم؛ برای خروج Ctrl+D")
+    try:
+        while True:
+            line = await asyncio.to_thread(sys.stdin.readline)
+            if not line:
+                break
+            if line.strip():
+                now = time.time()
+                await runtime.on_message(Incoming("b0console", f"c{time.time_ns()}", "u0console", line.strip(), now))
+    finally:
+        await runtime.stop()
 
-    def show(t):
-        r = core.ask(t)
-        if a.compact:
-            print(f"[Algorithm {r['Algorithm']}] {r['response']}")
-        else:
-            print(json.dumps(r, ensure_ascii=False, indent=2))
 
-    if a.serve:
-        return serve(core, a.serve, a.host, a.max_ask)
-    if a.text:
-        return show(a.text)
-    print(f"FaLithmV آماده است — {len(core)} الگوریتم بار شد. (خروج: Ctrl+C)")
+async def check(settings, redact) -> int:
+    from rcb.runtime import Runtime
+    settings.engine.web_enabled = False                      # a check never touches the network
+    runtime = Runtime(settings, ConsoleTransport(), redact=redact)
+    errors = runtime.engine.load_errors
+    print(f"algorithms: {len(runtime.engine)}  databases: ok  mode: {settings.mode}  token: {'set' if settings.token else 'MISSING'}")
+    for e in errors:
+        print("algorithm error:", e)
+    await runtime.stop()
+    return 1 if errors else 0
+
+
+def connect(settings):
+    """Builds the Rubika application; waits for the network instead of dying at boot."""
+    import requests
+    from rcb.rubika import RubikaApp
+    delay = 2
     while True:
         try:
-            t = input("\n> ").strip()
-        except (EOFError, KeyboardInterrupt):
-            break
-        if t:
-            show(t)
+            return RubikaApp(settings.token, settings.data_dir, settings.api_base)
+        except requests.HTTPError as e:
+            code = e.response.status_code if e.response is not None else 0
+            if code in (400, 401, 403, 404):
+                raise SystemExit(f"Rubika rejected the request (HTTP {code}). Check RUBIKA_TOKEN.") from None
+            log.warning("Rubika answered HTTP %s, retrying in %ss", code, delay)
+        except requests.RequestException as e:
+            log.warning("cannot reach Rubika (%s), retrying in %ss", type(e).__name__, delay)
+        time.sleep(delay)
+        delay = min(delay * 2, 60)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="FaLithmV-RCB, a Persian conversational bot for Rubika")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="validate the installation and exit")
+    mode.add_argument("--chat", action="store_true", help="chat in the terminal without Rubika")
+    args = ap.parse_args()
+    load_dotenv()
+    try:
+        settings = Settings.from_env()
+        redact: Redactor = setup_logging("WARNING" if args.chat else settings.log_level, settings.log_json,
+                                         (settings.token, settings.webhook_secret))
+    except ValueError as e:                                   # ConfigError or an unknown log level
+        print(f"configuration error: {e}", file=sys.stderr)
+        return 2
+    if args.check:
+        return asyncio.run(check(settings, redact))
+    if args.chat:
+        settings.batch_window = 0.0
+        asyncio.run(chat(settings, redact))
+        return 0
+    if not settings.token:
+        print("RUBIKA_TOKEN is not set. Copy .env.example to .env and fill it in, or try: python main.py --chat", file=sys.stderr)
+        return 2
+    if settings.mode == "webhook" and not (settings.webhook_url.startswith("https://") and len(settings.webhook_secret) >= 16):
+        print("webhook mode needs RCB_WEBHOOK_URL (https://...) and RCB_WEBHOOK_SECRET (16+ characters)", file=sys.stderr)
+        return 2
+
+    from rcb.rubika import InvalidToken, RubikaBridge, RubikaTransport
+    from rcb.runtime import Runtime
+    try:
+        app = connect(settings)
+    except InvalidToken as e:
+        print(e, file=sys.stderr)
+        return 2
+
+    async def run():
+        runtime = Runtime(settings, RubikaTransport(app), redact=redact)
+        runtime.participation.set_names((*settings.bot_names, app.bot_info.username, app.bot_info.bot_title))
+        bridge = RubikaBridge(app, runtime)
+        task = asyncio.ensure_future(bridge.serve_webhook(settings) if settings.mode == "webhook" else bridge.poll(settings))
+        try:                                              # systemd and Docker stop services with SIGTERM
+            asyncio.get_running_loop().add_signal_handler(signal.SIGTERM, task.cancel)
+        except NotImplementedError:                       # Windows
+            pass
+        try:
+            await task
+        except asyncio.CancelledError:
+            log.info("stopped")
+    try:
+        asyncio.run(run())
+    except KeyboardInterrupt:
+        log.info("stopped")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
