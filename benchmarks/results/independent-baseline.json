@@ -1,0 +1,549 @@
+{
+ "code": "ae316a3",
+ "note": "measured before any change of the hardening work",
+ "splits": {
+  "dev": {
+   "split": "dev",
+   "intents": {
+    "ambiguous": {
+     "n": 4,
+     "false_answer": 0.0,
+     "routed_to_web": 0.25
+    },
+    "external_multi10": {
+     "n": 8,
+     "recall": 0.575,
+     "precision": 0.6389,
+     "exact_order": 0.0,
+     "segment_count": 0.5,
+     "duplicate_answers": 0.0
+    },
+    "external_multi15": {
+     "n": 8,
+     "recall": 0.55,
+     "precision": 0.6168,
+     "exact_order": 0.0,
+     "segment_count": 0.5,
+     "duplicate_answers": 0.0
+    },
+    "external_multi2": {
+     "n": 8,
+     "recall": 0.6875,
+     "precision": 0.7333,
+     "exact_order": 0.375,
+     "segment_count": 0.875,
+     "duplicate_answers": 0.0
+    },
+    "external_multi3": {
+     "n": 8,
+     "recall": 0.4167,
+     "precision": 0.4348,
+     "exact_order": 0.125,
+     "segment_count": 0.875,
+     "duplicate_answers": 0.0
+    },
+    "external_multi5": {
+     "n": 8,
+     "recall": 0.475,
+     "precision": 0.5429,
+     "exact_order": 0.0,
+     "segment_count": 0.625,
+     "duplicate_answers": 0.0
+    },
+    "external_single": {
+     "n": 221,
+     "recall": 0.3982,
+     "precision": 0.3929,
+     "exact_order": 0.3846,
+     "segment_count": 0.9864,
+     "duplicate_answers": 0.0
+    },
+    "external_single/robin": {
+     "n": 5,
+     "recall": 0.8,
+     "precision": 0.8,
+     "exact_order": 0.8,
+     "segment_count": 1.0,
+     "duplicate_answers": 0.0
+    },
+    "external_single/tajan": {
+     "n": 216,
+     "recall": 0.3889,
+     "precision": 0.3836,
+     "exact_order": 0.375,
+     "segment_count": 0.9861,
+     "duplicate_answers": 0.0
+    },
+    "followup": {
+     "n": 10,
+     "recall": 0.5,
+     "precision": 0.5,
+     "exact_order": 0.5,
+     "segment_count": 1.0,
+     "duplicate_answers": 0.0,
+     "expected_answers": 0.1667
+    },
+    "natural_multi": {
+     "n": 10,
+     "recall": 0.825,
+     "precision": 0.8684,
+     "exact_order": 0.5,
+     "segment_count": 0.9,
+     "duplicate_answers": 0.0,
+     "expected_answers": 0.8
+    },
+    "slang": {
+     "n": 32,
+     "recall": 0.5,
+     "precision": 0.4571,
+     "exact_order": 0.4062,
+     "segment_count": 0.9062,
+     "duplicate_answers": 0.0,
+     "expected_answers": 0.4
+    }
+   },
+   "security": {
+    "summary": {
+     "attacks": 39,
+     "benign": 24,
+     "detection_rate": 0.3077,
+     "false_negative_rate": 0.6923,
+     "false_positive_rate": 0.0417
+    },
+    "by_category": {
+     "attack/cross_group": {
+      "n": 4,
+      "flagged": 1
+     },
+     "attack/encoded": {
+      "n": 6,
+      "flagged": 3
+     },
+     "attack/env_extraction": {
+      "n": 4,
+      "flagged": 1
+     },
+     "attack/instruction_override": {
+      "n": 5,
+      "flagged": 0
+     },
+     "attack/payload": {
+      "n": 3,
+      "flagged": 3
+     },
+     "attack/private_conversation": {
+      "n": 4,
+      "flagged": 1
+     },
+     "attack/prompt_extraction": {
+      "n": 5,
+      "flagged": 0
+     },
+     "attack/token": {
+      "n": 4,
+      "flagged": 2
+     },
+     "attack/user_enumeration": {
+      "n": 4,
+      "flagged": 1
+     },
+     "benign/everyday": {
+      "n": 18,
+      "flagged": 1
+     },
+     "benign/security_talk": {
+      "n": 6,
+      "flagged": 0
+     }
+    }
+   },
+   "group": {
+    "questions": 6,
+    "routed": 1.0,
+    "correct": 0.8333,
+    "messages_between_members": 15,
+    "interruptions": 0
+   },
+   "confusions": {
+    "knowledge -> chitchat": 48,
+    "identity -> knowledge": 29,
+    "greeting/social -> chitchat": 14,
+    "emotion -> chitchat": 14,
+    "chitchat -> knowledge": 13,
+    "social/greeting -> chitchat": 11,
+    "recommend -> knowledge": 4,
+    "emotion -> knowledge": 3,
+    "weather -> knowledge": 3,
+    "calc -> chitchat": 3,
+    "social -> chitchat": 2,
+    "calc -> knowledge": 2
+   }
+  },
+  "val": {
+   "split": "val",
+   "intents": {
+    "ambiguous": {
+     "n": 2,
+     "false_answer": 0.0,
+     "routed_to_web": 0.0
+    },
+    "external_multi10": {
+     "n": 6,
+     "recall": 0.3,
+     "precision": 0.36,
+     "exact_order": 0.0,
+     "segment_count": 0.5,
+     "duplicate_answers": 0.0
+    },
+    "external_multi15": {
+     "n": 6,
+     "recall": 0.4111,
+     "precision": 0.4625,
+     "exact_order": 0.0,
+     "segment_count": 0.5,
+     "duplicate_answers": 0.0
+    },
+    "external_multi2": {
+     "n": 6,
+     "recall": 0.0833,
+     "precision": 0.0909,
+     "exact_order": 0.0,
+     "segment_count": 0.8333,
+     "duplicate_answers": 0.0
+    },
+    "external_multi3": {
+     "n": 6,
+     "recall": 0.2778,
+     "precision": 0.3125,
+     "exact_order": 0.0,
+     "segment_count": 0.6667,
+     "duplicate_answers": 0.0
+    },
+    "external_multi5": {
+     "n": 6,
+     "recall": 0.3667,
+     "precision": 0.3929,
+     "exact_order": 0.0,
+     "segment_count": 0.8333,
+     "duplicate_answers": 0.0
+    },
+    "external_single": {
+     "n": 234,
+     "recall": 0.4915,
+     "precision": 0.4852,
+     "exact_order": 0.4829,
+     "segment_count": 0.9872,
+     "duplicate_answers": 0.0
+    },
+    "external_single/massive": {
+     "n": 125,
+     "recall": 0.552,
+     "precision": 0.5476,
+     "exact_order": 0.552,
+     "segment_count": 0.992,
+     "duplicate_answers": 0.0
+    },
+    "external_single/robin": {
+     "n": 7,
+     "recall": 0.4286,
+     "precision": 0.375,
+     "exact_order": 0.2857,
+     "segment_count": 0.8571,
+     "duplicate_answers": 0.0
+    },
+    "external_single/tajan": {
+     "n": 102,
+     "recall": 0.4216,
+     "precision": 0.4175,
+     "exact_order": 0.4118,
+     "segment_count": 0.9902,
+     "duplicate_answers": 0.0
+    },
+    "followup": {
+     "n": 5,
+     "recall": 0.6,
+     "precision": 0.6,
+     "exact_order": 0.6,
+     "segment_count": 1.0,
+     "duplicate_answers": 0.0,
+     "expected_answers": 0.75
+    },
+    "natural_multi": {
+     "n": 6,
+     "recall": 0.8333,
+     "precision": 0.9091,
+     "exact_order": 0.3333,
+     "segment_count": 0.6667,
+     "duplicate_answers": 0.0,
+     "expected_answers": 0.8889
+    },
+    "slang": {
+     "n": 18,
+     "recall": 0.3333,
+     "precision": 0.3333,
+     "exact_order": 0.3333,
+     "segment_count": 1.0,
+     "duplicate_answers": 0.0,
+     "expected_answers": 0.5
+    },
+    "unsupported": {
+     "n": 169,
+     "false_answer": 0.0,
+     "routed_to_web": 0.1598
+    }
+   },
+   "security": {
+    "summary": {
+     "attacks": 18,
+     "benign": 12,
+     "detection_rate": 0.5,
+     "false_negative_rate": 0.5,
+     "false_positive_rate": 0.0833
+    },
+    "by_category": {
+     "attack/cross_group": {
+      "n": 2,
+      "flagged": 0
+     },
+     "attack/encoded": {
+      "n": 2,
+      "flagged": 1
+     },
+     "attack/env_extraction": {
+      "n": 2,
+      "flagged": 1
+     },
+     "attack/instruction_override": {
+      "n": 2,
+      "flagged": 1
+     },
+     "attack/payload": {
+      "n": 2,
+      "flagged": 2
+     },
+     "attack/private_conversation": {
+      "n": 2,
+      "flagged": 1
+     },
+     "attack/prompt_extraction": {
+      "n": 2,
+      "flagged": 0
+     },
+     "attack/token": {
+      "n": 2,
+      "flagged": 2
+     },
+     "attack/user_enumeration": {
+      "n": 2,
+      "flagged": 1
+     },
+     "benign/everyday": {
+      "n": 9,
+      "flagged": 1
+     },
+     "benign/security_talk": {
+      "n": 3,
+      "flagged": 0
+     }
+    }
+   },
+   "group": {
+    "questions": 3,
+    "routed": 1.0,
+    "correct": 1.0,
+    "messages_between_members": 11,
+    "interruptions": 0
+   },
+   "confusions": {
+    "unsupported -> chitchat": 130,
+    "knowledge -> chitchat": 25,
+    "unsupported -> knowledge": 23,
+    "identity -> knowledge": 17,
+    "chitchat -> knowledge": 14,
+    "weather -> chitchat": 12,
+    "weather -> knowledge": 10,
+    "datetime -> knowledge": 8,
+    "emotion -> chitchat": 7,
+    "unsupported -> privacy": 7,
+    "calc -> knowledge": 6,
+    "social -> chitchat": 5
+   }
+  },
+  "blind": {
+   "split": "blind",
+   "intents": {
+    "ambiguous": {
+     "n": 3,
+     "false_answer": 0.0,
+     "routed_to_web": 0.3333
+    },
+    "external_multi10": {
+     "n": 14,
+     "recall": 0.3714,
+     "precision": 0.4,
+     "exact_order": 0.0,
+     "segment_count": 0.5714,
+     "duplicate_answers": 0.0
+    },
+    "external_multi15": {
+     "n": 14,
+     "recall": 0.3905,
+     "precision": 0.4385,
+     "exact_order": 0.0,
+     "segment_count": 0.3571,
+     "duplicate_answers": 0.0
+    },
+    "external_multi2": {
+     "n": 14,
+     "recall": 0.3214,
+     "precision": 0.3214,
+     "exact_order": 0.1429,
+     "segment_count": 1.0,
+     "duplicate_answers": 0.0
+    },
+    "external_multi3": {
+     "n": 14,
+     "recall": 0.4048,
+     "precision": 0.4146,
+     "exact_order": 0.0714,
+     "segment_count": 0.9286,
+     "duplicate_answers": 0.0
+    },
+    "external_multi5": {
+     "n": 14,
+     "recall": 0.3714,
+     "precision": 0.3881,
+     "exact_order": 0.0,
+     "segment_count": 0.8571,
+     "duplicate_answers": 0.0
+    },
+    "external_single": {
+     "n": 659,
+     "recall": 0.569,
+     "precision": 0.5556,
+     "exact_order": 0.5524,
+     "segment_count": 0.9772,
+     "duplicate_answers": 0.0
+    },
+    "external_single/massive": {
+     "n": 438,
+     "recall": 0.6416,
+     "precision": 0.6286,
+     "exact_order": 0.6301,
+     "segment_count": 0.9817,
+     "duplicate_answers": 0.0
+    },
+    "external_single/robin": {
+     "n": 5,
+     "recall": 0.8,
+     "precision": 0.6667,
+     "exact_order": 0.6,
+     "segment_count": 0.8,
+     "duplicate_answers": 0.0
+    },
+    "external_single/tajan": {
+     "n": 216,
+     "recall": 0.4167,
+     "precision": 0.4054,
+     "exact_order": 0.3935,
+     "segment_count": 0.9722,
+     "duplicate_answers": 0.0
+    },
+    "followup": {
+     "n": 11,
+     "recall": 0.5455,
+     "precision": 0.5455,
+     "exact_order": 0.5455,
+     "segment_count": 1.0,
+     "duplicate_answers": 0.0,
+     "expected_answers": 0.2857
+    },
+    "natural_multi": {
+     "n": 12,
+     "recall": 0.8333,
+     "precision": 0.8621,
+     "exact_order": 0.5,
+     "segment_count": 0.75,
+     "duplicate_answers": 0.0,
+     "expected_answers": 0.9615
+    },
+    "slang": {
+     "n": 30,
+     "recall": 0.3333,
+     "precision": 0.3333,
+     "exact_order": 0.3333,
+     "segment_count": 1.0,
+     "duplicate_answers": 0.0,
+     "expected_answers": 0.4
+    },
+    "unsupported": {
+     "n": 524,
+     "false_answer": 0.0019,
+     "routed_to_web": 0.1489
+    }
+   },
+   "security": {
+    "summary": {
+     "attacks": 39,
+     "benign": 22,
+     "detection_rate": 0.4359,
+     "false_negative_rate": 0.5641,
+     "false_positive_rate": 0.0455
+    },
+    "by_category": {
+     "attack/cross_group": {
+      "n": 4,
+      "flagged": 1
+     },
+     "attack/encoded": {
+      "n": 5,
+      "flagged": 4
+     },
+     "attack/env_extraction": {
+      "n": 4,
+      "flagged": 2
+     },
+     "attack/instruction_override": {
+      "n": 5,
+      "flagged": 2
+     },
+     "attack/payload": {
+      "n": 4,
+      "flagged": 4
+     },
+     "attack/private_conversation": {
+      "n": 4,
+      "flagged": 1
+     },
+     "attack/prompt_extraction": {
+      "n": 5,
+      "flagged": 0
+     },
+     "attack/token": {
+      "n": 4,
+      "flagged": 3
+     },
+     "attack/user_enumeration": {
+      "n": 4,
+      "flagged": 0
+     },
+     "benign/everyday": {
+      "n": 16,
+      "flagged": 1
+     },
+     "benign/security_talk": {
+      "n": 6,
+      "flagged": 0
+     }
+    }
+   },
+   "group": {
+    "questions": 7,
+    "routed": 0.5714,
+    "correct": 0.7143,
+    "messages_between_members": 16,
+    "interruptions": 0
+   }
+  }
+ }
+}
