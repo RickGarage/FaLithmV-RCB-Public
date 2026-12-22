@@ -14,7 +14,7 @@ import time
 from dataclasses import dataclass
 from typing import List, Optional
 
-from falithmv.fa_text import plain, stem, tokens
+from falithmv.fa_text import STOP, plain, stem, tokens
 from falithmv.followup import Focus
 from falithmv.security import detect_injection, detect_payloads, find_pii
 from falithmv.segmenter import classify
@@ -225,6 +225,17 @@ class ChatView:
                     and word in {stem(plain(w)) for w in tokens(m["text"])}:
                 count[m["sender_id"]] = count.get(m["sender_id"], 0) + 1
         return sorted(count, key=count.get, reverse=True)
+
+    def who_wrote(self, words, limit=200):
+        """(member, message) of the latest message in THIS group that shares most of these words; None when it is not clear."""
+        stems = lambda t: {stem(plain(w)) for w in tokens(t) if len(plain(w)) >= 3}                    # noqa: E731
+        wanted, best = stems(words) - {stem(w) for w in STOP}, (0, None)
+        for m in self.history(limit) if self.is_group and wanted else ():
+            if m["role"] == "user" and classify(m["text"]) != "question" and len(m["text"]) <= 160 and not SENSITIVE.search(plain(m["text"])):
+                n = len(wanted & stems(m["text"]))
+                if n > best[0]:
+                    best = n, (m["sender_id"], m["text"])
+        return best[1] if best[0] >= max(1, len(wanted) / 2) else None
 
     def alias(self, member):
         return self._insight.alias(self._who.chat_id, member) if self.is_group else None

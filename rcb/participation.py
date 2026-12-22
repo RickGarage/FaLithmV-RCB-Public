@@ -23,6 +23,7 @@ class Participation:
     def __init__(self, names, mode="balanced", cooldown=45.0, followup_window=90.0):
         self.mode, self.cooldown, self.window = mode, cooldown, followup_window
         self._last_unsolicited, self._active = {}, {}       # chat -> t ; (chat, sender) -> t
+        self._hushed = {}                                   # chat -> silent until
         self.set_names(names)
 
     def set_names(self, names):
@@ -54,6 +55,11 @@ class Participation:
         if len(self._active) > 5000:
             self._active = {k: t for k, t in self._active.items() if now - t <= self.window}
 
+    def hush(self, chat_id, now, seconds=1800.0):
+        """Somebody asked for silence: for half an hour the bot only answers when it is named or replied to."""
+        self._active = {k: t for k, t in self._active.items() if k[0] != chat_id}
+        self._hushed[chat_id] = now + seconds
+
     def decide(self, chat_id, sender_id, texts, now, reply_to_bot, reply_to_other, vocative_other, route) -> Decision:
         """``route()`` lazily returns [(kind, intent, structured)] for the message segments."""
         joined = "\n".join(texts)
@@ -63,6 +69,8 @@ class Participation:
             return Decision(True, "named", True)
         if reply_to_other or vocative_other:
             return Decision(False, "talking_to_someone_else")
+        if now < self._hushed.get(chat_id, 0):
+            return Decision(False, "asked_to_be_quiet")
         active = now - self._active.get((chat_id, sender_id), -1e9) <= self.window
         if self.mode == "quiet" and not active:
             return Decision(False, "quiet_mode")

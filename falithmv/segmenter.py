@@ -47,7 +47,9 @@ BYE_RX = _rx(rf"^(?:{_BYE}){_E}")
 FILLER_RX = _rx(rf"^{_FILLER}$")
 FILLER_LEAD_RX = _rx(rf"^{_FILLER}(?=\S)")
 _CONNECT_RX = _rx(rf"\s+(?:و )?(?=(?:{_CONNECT}){_E})")
-_POLAR = _rx(rf"{_B}(?:رباتی|آدمی|زنده ای|بلدی|میدونی|میشناسی|دوست داری|یادته|هستی|بودی|داری){_E}")
+_POLAR = _rx(rf"{_B}(?:رباتی|آدمی|زنده ای|بلدی|میدونی|میشناسی|دوست داری|یادته|هستی|بودی|داری){_E}|{_B}یا (?:نه|نیست){_E}")
+# «چه روز قشنگی» admires (or complains), it does not ask
+_EXCLAIMS = _rx(r"^(?:به به |وای |عجب |واقعا )*(?:چه|عجب) (?:\S+ ){1,2}(?:قشنگ|خوشگل|زیبا|خوب|خفن|باحال|عالی|جالب|عجیب|بد|مزخرف|گند|بیخود|مسخره|افتضاح|سخت|سرد|گرم|شلوغ|طولانی|باهوش|زرنگ|بامزه|خنده دار|شیرین)(?:ی|ایی|یی)?$")
 _WHOLE = _rx(rf"{_B}(?:همه|هر|هیچ) ?(?:چی|چه|کی|کجا){_E}|{_B}هیچی{_E}")
 _NOT_AN_ASK = _rx(r"^(?:بهم |به من |لطفا |میشه |اگه میشه )*(?:بگو|بگید|بگین|بده)(?: ببینم)?$")
 
@@ -81,6 +83,8 @@ def classify(text: str) -> str:
         return "social"
     if IMP_RX.search(p) and not _NOT_AN_ASK.match(p):
         return "request"
+    if "؟" not in text and _EXCLAIMS.match(p):
+        return "statement"
     if QWORD_RX.search(_WHOLE.sub(" ", p)) or "؟" in text or _POLAR.search(p):
         return "question"
     return "statement"
@@ -129,7 +133,7 @@ def _split_plain_flow(piece: str) -> List[str]:
         if classify(left) == "social" and SOCIAL_RX.match(plain(right)) and len(right.split()) <= 3:
             return [piece]                          # «چه خبرا خوبی خوشی» is one «how are you»
         # «چند میشه» may still be completed: «چی میشه اگه ...»
-        if _SUBORDINATE.match(plain(right)):
+        if _SUBORDINATE.match(plain(right)) or right.startswith("که "):       # «مرسی که هستی»
             continue
         body = re.sub(r"^(?:و|هم)\s+", "", right)
         if _strong(body):

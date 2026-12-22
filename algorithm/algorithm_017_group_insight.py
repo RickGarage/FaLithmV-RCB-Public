@@ -22,6 +22,7 @@ _RULES = [
     ("terms", r"(?:تکیه ?کلام|تیکه ?کلام|شوخی(?: ?های?)? (?:داخلی|همیشگی|تکراری|معروف))|چی (?:مدام|زیاد|همش) تکرار"),
     ("who", rf"(?<![{L}])(?:کیا|کی|چه کسی)(?: ?ها)?(?![{L}])[^؟]{{0,20}}{_ABOUT} (?P<t>[^؟]{{2,30}}?) (?:بیشتر |زیاد )?(?:{_TALK}|میدونه|میدونن|بلده|بلدن|میگه|میگن|میپرسه)|"
             rf"(?<![{L}])(?:کی|کیا)(?: اینجا)? (?:بیشتر )?(?:از )?(?P<t2>[^؟]{{2,25}}?) (?:بلده|بلدن|سردرمیاره|سر در میاره|کار میکنه|کاره|حرف میزنه|حرف میزنن)"),
+    ("said", r"^(?:کی|چه کسی) (?:بود (?:که )?)?(?:میگفت|گفت|گفته بود|گفته|نوشت|نوشته) (?:که )?(?P<s>.{3,80})$"),
     ("recent", rf"خلاصه[^؟]{{0,12}}(?:بحث|حرف|{_HERE}|چی)|(?:قبل از من|الان|امروز|دیشب|نبودم)[^؟]{{0,20}}چی (?:گفتید|گفتن|میگفتن|میگفتید|شد|بحث)|"
                rf"{_HERE} چه خبر(?:ه|ا)?$|(?:بحث|موضوع)(?: ?ی)? (?:الان|فعلی|امروز)"),
     ("topics", rf"(?:{_HERE}|ما)[^؟]{{0,30}}{_ABOUT} چی|{_ABOUT} چی (?:بیشتر |اینجا |معمولا )*{_TALK} (?:میزنیم|میزنید|میزنن|میکنیم|میکنید|میکنن|میشه)|"
@@ -51,6 +52,8 @@ class GroupInsightAlgo(BaseAlgorithm):
                 if name in _NOT_MEMBER or (m.group("m3") and not ctx.chat.find_member(name)):
                     continue
                 return key, name
+            if key == "said":
+                return key, m.group("s").strip(" ؟!.")
             if key == "who":
                 return key, next(g for g in m.groupdict().values() if g).strip()
             return key, ""
@@ -61,7 +64,7 @@ class GroupInsightAlgo(BaseAlgorithm):
             return 0.0
         key, arg = self._find(ctx)
         ctx.extra["group"] = (key, arg)
-        if not key or (not ctx.chat.is_group and key in ("label", "who", "member")):
+        if not key or (not ctx.chat.is_group and key in ("label", "who", "member", "said")):
             return 0.0
         return 0.94
 
@@ -130,6 +133,12 @@ class GroupInsightAlgo(BaseAlgorithm):
             return Result(chat.say("topic_people_none", t=topic or name), 0.3)
         names = list(dict.fromkeys(self._names(chat, [p.value for p in people])))
         return self._est(chat, "topic_people", people[0].confidence, t=topic, x=chat.join(names[:3]))
+
+    def _said(self, chat, words):
+        found = chat.who_wrote(words)
+        if not found:
+            return Result(chat.say("said_by_none"), 0.3)
+        return Result(chat.say("said_by", x=self._names(chat, [found[0]])[0], q=found[1]), 0.8)
 
     def _member(self, chat, name):
         member = chat.find_member(name)

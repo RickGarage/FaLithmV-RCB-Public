@@ -81,10 +81,12 @@ def extract(text: str):
     p = _LEAD.sub("", plain(text).strip(" .،,!"))
     if "؟" in p:
         return []
-    m = re.match(rf"^من (?P<v>[{L}]{{2,12}}?)(?:م|ام| هستم)?$|^من (?P<w>[{L}]{{2,12}}?)(?:م|ام| هستم) .*", p)
-    m = m and (m.group("v") or m.group("w"))
-    if m in NAMES:
-        return [("name", m, 0.9)]
+    m = re.match(rf"^من ([{L}]{{2,14}})(?: هستم)?(?: |$)", p)
+    if m:
+        w = m.group(1)                                              # «سینام» is «سینا» + «م», not «سین» + «ام»
+        name = next((n for n in (w, w[:-1], w[:-2]) if n in NAMES and w[len(n):] in ("", "م", "ام")), None)
+        if name and (w != name or p == f"من {name}" or p.startswith(f"من {name} هستم")):
+            return [("name", name, 0.9)]
     for kind, rx, conf in _RULES:
         m = rx.match(p)
         if not m:

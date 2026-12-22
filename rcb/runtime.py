@@ -330,7 +330,10 @@ class Runtime:
             return                                          # the inbox keeps the messages: a restart answers them
         self.store.inbox_done(chat_id, [m.message_id for m in messages])
         now = self.clock()
-        self.participation.touched(chat_id, sender_id, now)
+        if any(s["data"].get("key") == "hush" for s in result.get("segments", ())):
+            self.participation.hush(chat_id, now)
+        else:
+            self.participation.touched(chat_id, sender_id, now)
         if not any(s["data"].get("forgotten") for s in result.get("segments", ())):
             focus = result["focus"].as_dict() if result.get("focus") else {}
             # a subject nobody returned to for a few turns is no longer what «اون» refers to

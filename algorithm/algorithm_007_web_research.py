@@ -33,7 +33,7 @@ class WebResearch(BaseAlgorithm):
             return 0.0
         if not q.pattern and small_talk(ctx):
             return 0.0                                   # «هیچی، فقط می‌خواستم ببینم هستی»: talk between us, nothing a search engine knows
-        return 0.5 if q.is_question else 0.12
+        return 0.5 if q.pattern or (q.is_question and ctx.kind != "statement") else 0.12      # «چه روز قشنگی» only looks like a question
 
     def accepts(self, ctx):
         """«رود نیل» یا «قانون جاذبه نیوتن» پرسش است، حتی بی علامتِ سؤال؛ حرفِ کسی درباره‌ی خودش نه."""

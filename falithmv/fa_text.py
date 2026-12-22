@@ -107,6 +107,8 @@ def fix_typos(text: str, known=frozenset()) -> str:
 
 def attach_is(text: str, known) -> str:
     """«شنبس»، «خستس»، «خوبس»: «سِ» محاوره‌ایِ «است» که به واژه چسبیده و «ه»ی آن را خورده است."""
+    text = re.sub(r"(?<!\S)س(?= ?چند)", "ساعت", text)           # the usual one-letter abbreviation
+
     def fix(m):
         w = m.group().replace(ZWNJ, "")
         return w[:-1] + "ه" if w not in known and w not in _COL and w[:-1] + "ه" in known else m.group()

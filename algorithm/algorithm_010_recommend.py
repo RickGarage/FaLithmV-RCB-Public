@@ -7,12 +7,12 @@ from falithmv.fa_text import plain
 from falithmv.intent import evidence
 from rcb.persona import detect_tone
 
-_ASK = re.compile(r"معرفی|پیشنهاد|(?:شام|ناهار|نهار|صبحانه|صبحونه|غذا) چی|چی (?:بخورم|بپزم|درست کنم|ببینم|بخونم|بازی کنم|گوش بدم|گوش کنم)|بگو ببینم|سراغ داری|بلدی|خوب چی|توصیه")
+_ASK = re.compile(r"معرفی|پیشنهاد|(?:شام|ناهار|نهار|صبحانه|صبحونه|غذا) چی|چی (?:بخورم|بپزم|درست کنم|ببینم|بخونم|بازی کنم|گوش بدم|گوش کنم)|بگو ببینم|سراغ داری|بلدی|خوب چی|توصیه|(?:^| )(?:یه|یک|یکی|چند ?تا|دو تا) \S+(?: \S+){0,2} (?:بگو|بده|بنداز|بذار|میخوام)(?: |$)")
 _KINDS = [("film", r"فیلم|سریال|سینما|انیمه|movie|چی ببینم"), ("book", r"کتاب|رمان|چی بخونم|book"),
           ("game", r"بازی|گیم|game"), ("music", r"آهنگ|موسیقی|موزیک|آلبوم|music|چی گوش"),
           ("food", r"غذا|شام|ناهار|نهار|صبحانه|صبحونه|خوراک|دسر|چی بخورم|چی بپزم|food")]
 _KINDS = [(k, re.compile(p)) for k, p in _KINDS]
-_MOOD = [(re.compile(p), t) for p, t in ((r"خنده ?دار|کمدی|طنز|بامزه|شاد|بخندیم|بخندم", "خنده"), (r"آروم|آرام|خواب|ریلکس|سبک", "آروم"),
+_MOOD = [(re.compile(p), t) for p, t in ((r"خنده ?دار|کمدی|طنز|بامزه|شاد|بخندیم|بخندم|حال و ?هوا|روحیه|دلم باز", "خنده"), (r"آروم|آرام|خواب|ریلکس|سبک", "آروم"),
                                         (r"رفیق|دوست(?:ام|ان|هام)|بچه ?ها|چند ?نفره|دورهمی", "چندنفره"), (r"ترسناک|وحشت", "ترسناک"), (r"کوتاه", "کوتاه"))]
 _FA = {"film": "فیلم", "book": "کتاب", "game": "بازی", "music": "موسیقی", "food": "غذا"}
 # (عنوان، دلیل کوتاه، برچسب‌ها)
@@ -50,7 +50,7 @@ class Recommend(BaseAlgorithm):
     priority = 13
 
     def accepts(self, ctx):
-        return True
+        return bool(_ASK.search(ctx.plain) or any(rx.search(ctx.plain) for _, rx in _KINDS) or ctx.evidence.p >= 0.6)
 
     @staticmethod
     def _wanted(ctx, tags):
@@ -59,7 +59,7 @@ class Recommend(BaseAlgorithm):
         named += [t for t in tags if len(t) > 2 and t in ctx.plain]
         if named:
             return named
-        if detect_tone(ctx.raw) in ("sad", "angry") or evidence(ctx.raw).facet("emotion") in ("sad", "tired") and evidence(ctx.raw).of("emotion") > .3:
+        if ctx.extra["focus"].mood in ("sad", "angry", "tired", "anxious") or detect_tone(ctx.raw) in ("sad", "angry") or evidence(ctx.raw).facet("emotion") in ("sad", "tired") and evidence(ctx.raw).of("emotion") > .3:
             return ["خنده", "آروم", "کمدی", "فانتزی"]          # کسی که خسته یا دلگیر است فیلمِ تلخ نمی‌خواهد
         liked = " ".join(plain(m.value) for m in ctx.chat.memory.recall("like")) if ctx.chat else ""
         return [t for t in tags if len(t) > 3 and t in liked]
@@ -78,10 +78,12 @@ class Recommend(BaseAlgorithm):
         items = ITEMS[kind]
         own = plain(_FA[kind])
         wanted = self._wanted(ctx, [t for _, _, tags in items for t in tags.split() if t not in own])
+        if "ترسناک" not in wanted:                               # not everybody likes horror: only on request
+            items = [i for i in items if "ترسناک" not in i[2].split()]
         pool = [i for i in items if any(t in i[2].split() for t in wanted)] or items
         i = ctx.chat.pick("rec_" + kind, [p[0] for p in pool]) if ctx.chat else random.randrange(len(pool))
         title, why, _ = pool[i]
         asked = [t for rx, t in _MOOD if rx.search(ctx.plain)]
         near = ctx.say("rec_near", "دقیقاً همان مدل را ندارم.") + " " if asked and pool is items else ""
         return Result(near + ctx.say("rec_" + kind, f"{_FA[kind]} «{title}» را پیشنهاد می‌کنم؛ {why}.", x=title, w=why), 0.8,
-                      data={"kind": kind, "title": title, "focus": {"kind": "recommend", "subject": title, "relation": "", "again": f"یه {_FA[kind]} معرفی کن"}})
+                      data={"kind": kind, "title": title, "focus": {"kind": "recommend", "subject": title, "relation": "", "mood": "", "again": f"یه {_FA[kind]} معرفی کن"}})

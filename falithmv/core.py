@@ -15,7 +15,7 @@ from pathlib import Path
 from .base import BaseAlgorithm, Context, Result
 from .config import Config
 from .db import Database
-from .fa_text import attach_is, fix_typos, formalize, greeting_reply, normalize, split_greeting, to_fa_digits
+from .fa_text import attach_is, fix_typos, formalize, greeting_reply, normalize, plain, split_greeting, to_fa_digits
 from .followup import Focus, asks_again, is_dependent, resolve
 from .intent import model
 from .latin import to_persian
@@ -23,7 +23,7 @@ from .miner import Miner
 from .plugins import BUILT_IN, Approvals, Sandbox, sandboxed_algorithm
 from .qa import question_key
 from .research import Researcher
-from .segmenter import Segment, segment
+from .segmenter import VERB_RX, Segment, segment
 from .web import WebClient, domain_of
 
 VERSION = "1.0.0"
@@ -32,10 +32,12 @@ CERTAIN = 0.95                  # قانون‌های این‌قدر مطمئن
 CLAIM = 0.4                     # کمترین احتمالِ مدلِ نیت برای وارد کردنِ یک الگوریتم به رقابت
 LIKELY = 0.35                   # زیر CLAIM ولی با فاصله‌ی روشن از بقیه: بهتر از «نفهمیدم»، ضعیف‌تر از هر قانون
 CONFLICT = 0.85                 # مدل این‌قدر به نیتِ دیگری مطمئن است و قانون را بی‌اساس می‌داند
+CERTAINLY_SAID = 0.8            # جمله‌ای که مدل این‌قدر خبری می‌داند، سؤال نیست هرچند واژه‌ی پرسشی دارد
 FAILURE_LIMIT = 5               # این تعداد خطای پشت‌سرهم -> کنار گذاشتنِ موقت
 FAILURE_COOLDOWN = 60.0
 _CORRECTION = re.compile(r"^(?:نه[،,]? ?(?:یعنی|منظورم)|منظورم) (?:این بود |اینه )?(?:که )?")
 
+_BARE_OBJECT = re.compile(r"^(?:چی|کی|کدوم|کدومش|کجا) ?(?:رو|و|را)$")
 _MOODS = ("crisis", "sorry_loss", "sick", "sad", "anxious", "angry", "tired")      # the first one present is answered
 
 
@@ -179,9 +181,13 @@ class FaLithmV:
         res = resolve(seg.text, focus)
         formal = formalize(res.text)
         ctx = Context(self, raw, res.text, res.text, formal, greeting, greeting_only, chat=chat, kind=seg.kind)
+        if ctx.kind == "question" and "؟" not in seg.text and ctx.evidence.best == "statement" and ctx.evidence.p >= CERTAINLY_SAID:
+            ctx.kind = "statement"                                   # «فقط می‌خواستم ببینم هستی» has the form of a question only
         # «این بابت خوشحالم» یا «چطوری؟» ضمیر دارد ولی به موضوعِ قبلی نیاز ندارد
         about_us = ctx.evidence.best in ("social", "identity", "chitchat", "emotion") and ctx.evidence.p >= 0.6
-        unresolved = res.unresolved and not (seg.kind == "social" or about_us)
+        # «تقصیر اون بود» tells something; only a question or a wish needs to know who «اون» is
+        told = ctx.kind == "statement" and VERB_RX.search(plain(seg.text).split()[-1] if seg.text.split() else "") and "؟" not in seg.text
+        unresolved = res.unresolved and not (seg.kind == "social" or about_us or told)
         ctx.extra.update(focus=focus, unresolved=unresolved, original=seg.text, rules=set())
         if res.changed:
             ctx.step(f"ارجاع حل شد: «{seg.text}» → «{res.text}»")
@@ -215,11 +221,12 @@ class FaLithmV:
         if rule >= CERTAIN or not ctx.plain or ctx.extra["unresolved"] or algo.intent not in ev.intents:
             return rule
         p = ev.of(algo.intent)
-        if len(ctx.plain.split()) == 1 and p < 0.85:             # «ریاضی» تنها، جوابِ یک سؤال است نه درخواست
+        if p < 0.85 and (len(ctx.plain.split()) == 1 or _BARE_OBJECT.match(ctx.plain)):
+            # «ریاضی» تنها، جوابِ یک سؤال است نه درخواست؛ «چی رو؟» هم چیزی برای فهمیدن ندارد
             return rule
         if ev.best == algo.intent and p >= CLAIM and algo.accepts(ctx):
             return max(rule, min(algo.claim_max, 0.52 + 0.33 * p))
-        if ev.best == algo.intent and p >= LIKELY and ev.margin >= 0.15 and rule < 0.35 and algo.accepts(ctx):
+        if ev.best == algo.intent and p >= LIKELY and ctx.kind != "statement" and ev.margin >= 0.15 and rule < 0.35 and algo.accepts(ctx):
             return 0.35                                          # better than small talk, weaker than any rule that knows the sentence
         if rule > 0.6 and ev.best != algo.intent and ev.p >= CONFLICT and p < 0.05:
             return rule * 0.8

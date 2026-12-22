@@ -21,7 +21,7 @@ _VOWELS = str.maketrans("", "", "aAeiouv'")
 
 
 def _latin(word: str) -> str:
-    w = word.lower()
+    w = re.sub(r"(?<!^)c(?=[eiy])", "s", word.lower())          # «merci»
     for a, b in _PAIRS:
         w = w.replace(a, b)
     return re.sub(r"(.)\1", r"\1", "".join(_ONE.get(c, c) for c in w))
