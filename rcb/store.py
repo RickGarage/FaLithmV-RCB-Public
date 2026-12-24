@@ -61,7 +61,59 @@ CREATE TABLE group_stats(
   group_id TEXT PRIMARY KEY, total INTEGER, weight REAL, laugh REAL, question REAL, disagree REAL, thanks REAL, last_ts REAL);
 """, """
 ALTER TABLE users ADD COLUMN name_in_groups INTEGER NOT NULL DEFAULT 0;
+""", """
+ALTER TABLE users ADD COLUMN followup_at REAL;
+ALTER TABLE users ADD COLUMN no_profile INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE memories ADD COLUMN fact_type TEXT NOT NULL DEFAULT 'other';
+ALTER TABLE memories ADD COLUMN source_chat_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE memories ADD COLUMN source_message_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE memories ADD COLUMN consent_level TEXT NOT NULL DEFAULT 'scope' CHECK(consent_level IN ('scope','shared'));
+ALTER TABLE memories ADD COLUMN sensitivity_level TEXT NOT NULL DEFAULT 'normal';
+ALTER TABLE memories ADD COLUMN last_confirmed_at REAL;
+UPDATE memories SET last_confirmed_at=updated_at, source_chat_id=group_id, fact_type=CASE
+  WHEN kind IN ('name','city') THEN 'identity' WHEN kind='job' THEN 'occupation' WHEN kind IN ('like','dislike') THEN 'preference'
+  WHEN kind='style' THEN 'communication' WHEN kind='note' THEN 'note' ELSE 'other' END;
+CREATE INDEX ix_memories_type ON memories(owner_id, fact_type, updated_at);
+CREATE VIEW personal_facts AS SELECT id AS fact_id, owner_id AS subject_sender_id, fact_type, kind AS fact_key, value AS fact_value,
+  norm AS normalized_value, scope AS scope_type, CASE scope WHEN 'private' THEN owner_id ELSE group_id END AS scope_id, source, source_chat_id,
+  source_message_id, created_at, updated_at, confidence, consent_level, last_confirmed_at, expires_at, sensitivity_level FROM memories;
+CREATE TABLE projects(
+  project_id INTEGER PRIMARY KEY, owner_sender_id TEXT NOT NULL, scope_type TEXT NOT NULL, scope_id TEXT NOT NULL,
+  project_name TEXT NOT NULL DEFAULT '', project_type TEXT NOT NULL DEFAULT 'project', project_description TEXT NOT NULL,
+  goal TEXT NOT NULL DEFAULT '', current_status TEXT NOT NULL DEFAULT 'active'
+    CHECK(current_status IN ('active','paused','completed','abandoned','unknown')),
+  technologies TEXT NOT NULL DEFAULT '', last_progress TEXT NOT NULL DEFAULT '', known_blockers TEXT NOT NULL DEFAULT '',
+  next_expected_milestone TEXT NOT NULL DEFAULT '', due_at REAL, confidence REAL NOT NULL, source_message_id TEXT NOT NULL DEFAULT '',
+  created_at REAL, last_mentioned_at REAL, last_update_at REAL, followup_at REAL, expires_at REAL,
+  CHECK((scope_type='private' AND scope_id=owner_sender_id) OR (scope_type='member' AND scope_id GLOB 'g*')));
+CREATE INDEX ix_projects_owner ON projects(owner_sender_id, scope_type, scope_id, last_mentioned_at);
+CREATE INDEX ix_projects_expiry ON projects(expires_at);
+INSERT INTO projects(owner_sender_id,scope_type,scope_id,project_description,confidence,created_at,last_mentioned_at,last_update_at,expires_at)
+  SELECT owner_id, scope, CASE scope WHEN 'private' THEN owner_id ELSE group_id END, value, confidence, created_at, updated_at, updated_at, expires_at
+  FROM memories WHERE kind='project' AND scope IN ('private','member');
+DELETE FROM memories WHERE kind='project';
+CREATE TABLE behavior_days(
+  group_id TEXT NOT NULL CHECK(group_id GLOB 'g*'), sender_id TEXT NOT NULL, day INTEGER NOT NULL, messages INTEGER NOT NULL DEFAULT 0,
+  substantive INTEGER NOT NULL DEFAULT 0, sessions INTEGER NOT NULL DEFAULT 0, words INTEGER NOT NULL DEFAULT 0,
+  last_ts REAL, PRIMARY KEY(group_id, sender_id, day)) WITHOUT ROWID;
+CREATE INDEX ix_behavior_day ON behavior_days(day);
+CREATE TABLE behavior_evidence(
+  group_id TEXT NOT NULL CHECK(group_id GLOB 'g*'), sender_id TEXT NOT NULL, category TEXT NOT NULL, message_id TEXT NOT NULL, ts REAL NOT NULL,
+  PRIMARY KEY(group_id, sender_id, category, message_id)) WITHOUT ROWID;
+CREATE INDEX ix_behavior_evidence ON behavior_evidence(group_id, message_id);
+CREATE TABLE styles(
+  chat_id TEXT, sender_id TEXT, messages REAL, words REAL, laughs REAL, questions REAL, details REAL, last_ts REAL,
+  PRIMARY KEY(chat_id, sender_id)) WITHOUT ROWID;
+ALTER TABLE edges ADD COLUMN helps REAL NOT NULL DEFAULT 0;
+ALTER TABLE edges ADD COLUMN jokes REAL NOT NULL DEFAULT 0;
+ALTER TABLE edges ADD COLUMN heated REAL NOT NULL DEFAULT 0;
+ALTER TABLE edges ADD COLUMN collab REAL NOT NULL DEFAULT 0;
+ALTER TABLE edges ADD COLUMN hits INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE edges ADD COLUMN first_ts REAL;
+UPDATE edges SET hits=CAST(round(replies) AS INTEGER), first_ts=last_ts;
 """]
+PROFILE_DAYS_KEPT = 90                 # the longest observation window that can be configured
+PROJECTS_KEPT = 20                     # per person and scope
 CORRUPT_DAYS = 7                       # an unreadable database is kept this long for a manual rescue
 
 
@@ -75,6 +127,13 @@ class Reads:
     def user(self, sender_id):
         r = self.one("SELECT * FROM users WHERE sender_id=?", (sender_id,))
         return dict(r) if r else {}
+
+    def allow_profiling(self, sender_id, allow):
+        with self.tx() as c:
+            c.execute("INSERT INTO users(sender_id, no_profile) VALUES(?,?) ON CONFLICT(sender_id) DO UPDATE SET no_profile=excluded.no_profile", (sender_id, int(not allow)))
+            if not allow:
+                c.execute("DELETE FROM behavior_days WHERE sender_id=?", (sender_id,))
+                c.execute("DELETE FROM behavior_evidence WHERE sender_id=?", (sender_id,))
 
     def group(self, chat_id):
         r = self.one("SELECT * FROM groups WHERE chat_id=?", (chat_id,))
@@ -215,7 +274,7 @@ class Store(Reads):
                 c.execute("UPDATE users SET private_chat_id=? WHERE sender_id=?", (private_chat_id, sender_id))
 
     def set_user(self, sender_id, **cols):
-        assert set(cols) <= {"first_name", "profile_at", "hinted_at", "name_in_groups"}
+        assert set(cols) <= {"first_name", "profile_at", "hinted_at", "name_in_groups", "followup_at"}
         with self.tx() as c:
             c.execute(f"UPDATE users SET {','.join(k + '=?' for k in cols)} WHERE sender_id=?", (*cols.values(), sender_id))
 
@@ -263,6 +322,13 @@ class Store(Reads):
             for r in c.execute("SELECT scope,group_id,owner_id,COUNT(*) n FROM memories GROUP BY 1,2,3 HAVING n > ?", (memory_limit,)).fetchall():
                 c.execute("DELETE FROM memories WHERE id IN (SELECT id FROM memories WHERE scope=? AND group_id=? AND owner_id=? "
                           "ORDER BY confidence, updated_at LIMIT ?)", (r["scope"], r["group_id"], r["owner_id"], r["n"] - memory_limit))
+            c.execute("DELETE FROM projects WHERE expires_at < ?", (now,))
+            for r in c.execute("SELECT owner_sender_id o, scope_type t, scope_id s, COUNT(*) n FROM projects GROUP BY 1,2,3 HAVING n > ?", (PROJECTS_KEPT,)).fetchall():
+                c.execute("DELETE FROM projects WHERE project_id IN (SELECT project_id FROM projects WHERE owner_sender_id=? AND scope_type=? AND scope_id=? "
+                          "ORDER BY current_status='active', last_mentioned_at LIMIT ?)", (r["o"], r["t"], r["s"], r["n"] - PROJECTS_KEPT))
+            c.execute("DELETE FROM behavior_days WHERE day < ?", (int(now // 86400) - PROFILE_DAYS_KEPT,))
+            c.execute("DELETE FROM behavior_evidence WHERE ts < ?", (now - PROFILE_DAYS_KEPT * 86400,))
+            c.execute("DELETE FROM styles WHERE last_ts < ?", (now - 180 * 86400,))
             c.execute("DELETE FROM topics WHERE decay(weight, ? - last_ts) < 0.05", (now,))
             c.execute("DELETE FROM edges WHERE decay(replies, ? - last_ts) < 0.05", (now,))
             c.execute("DELETE FROM topics WHERE kind IN ('term','joke') AND (group_id, topic) IN (SELECT group_id, topic FROM (SELECT group_id, topic, "
@@ -288,12 +354,13 @@ class Store(Reads):
         with self.tx() as c:
             u = c.execute("SELECT private_chat_id FROM users WHERE sender_id=?", (sender_id,)).fetchone()
             if u and u["private_chat_id"]:
-                for t in ("messages", "focus", "inbox"):
+                for t in ("messages", "focus", "inbox", "styles"):
                     c.execute(f"DELETE FROM {t} WHERE chat_id=?", (u["private_chat_id"],))
             c.execute("DELETE FROM memories WHERE owner_id=?", (sender_id,))
-            for t in ("messages", "focus", "topics", "members", "users"):
+            for t in ("messages", "focus", "topics", "members", "behavior_days", "behavior_evidence", "styles", "users"):
                 c.execute(f"DELETE FROM {t} WHERE sender_id=?", (sender_id,))
             c.execute("DELETE FROM edges WHERE a=? OR b=?", (sender_id, sender_id))
+            c.execute("DELETE FROM projects WHERE owner_sender_id=?", (sender_id,))
         with self.lock:
             self.conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         self._drop_corrupt(0)

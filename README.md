@@ -9,7 +9,7 @@ picks an algorithm for each one, searches the web when it does not know the answ
 
 It is a rule-based engine, not a language model. It needs no AI service, no API key other than the Rubika bot token, and one Python package.
 
-> 🧪 **Status:** first public release, see the [changelog](CHANGELOG.md). Automated tests use a mocked Rubika API and a simulated web. The project owner
+> 🧪 **Status:** version 1.1.0, see the [changelog](CHANGELOG.md). Automated tests use a mocked Rubika API and a simulated web. The project owner
 > also ran the bot with a real Rubika bot and reported a good first impression; the detailed [live checklist](docs/LIVE_SMOKE_TEST.md) is still open.
 > Measured results, including the weak ones, are in [`benchmarks/REPORT.md`](benchmarks/REPORT.md).
 
@@ -19,6 +19,9 @@ It is a rule-based engine, not a language model. It needs no AI service, no API 
 - **Many questions in one message.** Answers come back in the original order, in one reply.
 - **Follow-ups.** «پایتخت فرانسه کجاست؟» then «جمعیتش چقدره؟» works, also through a reply to an older answer.
 - **Group awareness.** It learns what a group talks about, who talks about which topic, and who often replies to whom.
+- **Personal memory.** Say «اسم سگم رکسه» once and ask «اسم سگم چی بود؟» later. Corrections and deletion work in the same way.
+- **Projects.** It remembers what you are building, follows «گیر کردم» or «تموم شد», and now and then asks how it goes.
+- **Opinions about members.** «علی چه جور آدمیه؟» gets a real answer, based on that member's behavior in this group.
 - **Scoped memory.** What you say in private never appears in a group, and groups never see each other.
 - **Web research.** It reads several sources, compares them, and says so when it is not sure.
 - **Varied wording.** Recent phrasings are avoided in each chat. Tone follows the message; sad news gets no jokes.
@@ -156,9 +159,24 @@ Old evidence fades (half-life 21 days). Results are worded as estimates, with a 
 | list members or admins, count members, read the description | the Bot API as used by IDKRubika does not offer this |
 | know messages from before it joined | they are never delivered |
 | know a member's name that nobody mentioned | messages carry no name |
-| judge people or guess motives | refused on purpose |
+| judge intelligence, honesty, motives or health | group messages do not show them |
 
 Messages with health, religion, politics, sexuality and similar subjects are left out of group statistics.
+
+### Opinions about members
+
+«رضا چه جور آدمیه؟», «علی چقدر فحش می‌ده؟», «با سارا می‌شه کار کرد؟» and «کی بیشتر کمک می‌کنه؟» are answered from counted behavior.
+
+- **What counts.** The member's own messages in this group, during the last 30 days. Recent ones count more (half-life 14 days). What others say about someone
+  changes nothing.
+- **What is measured, from 0 to 100.** Friendliness, respect, helpfulness, humor, collaboration, aggression and activity; 50 is ordinary for the first five.
+- **Swearing is not insulting.** Swearing at nobody, joking with friends, joking about oneself and insulting someone are counted separately.
+- **How much is needed.** 10 messages of three or more words in 2 sessions for a first impression, 30 in 5 sessions on 3 days for a dependable one. Something
+  counts as a habit after 3 separate occasions. With less, the bot says that it does not know the person well enough.
+- **Possible results.** Very positive, positive, mostly neutral, mixed, often disrespectful, often in conflict, or not known yet.
+- **Limits.** Word lists miss irony and new slang, so judgements can be wrong. The bot gives them only when asked, and never carries them to another chat.
+
+A member can say «رفتارم رو تحلیل نکن», which also deletes the counts. `RCB_MEMBER_PROFILES=false` turns the feature off for everyone.
 
 ## 🧠 Memory
 
@@ -166,7 +184,7 @@ Messages with health, religion, politics, sexuality and similar subjects are lef
 |---|---|---|
 | global | everyone | facts found on the web |
 | group | that group only | topics, projects, recurring jokes |
-| member | that person, in that group | «دارم یه بازی می‌سازم» said in the group |
+| member | that person, in that group; others there only when they ask about that person | «اسم سگم رکسه» said in the group |
 | private | that person, in the private chat | anything said in private; here they also see their own facts from groups |
 | temporary | one conversation | the current subject, for 20 minutes |
 
@@ -175,16 +193,26 @@ database handle, only a read-only view that SQLite itself limits to the rows of 
 nothing. This guards against mistakes, not against a hostile algorithm: a trusted one is Python code in the same process and can read
 everything. See [Write your own](#write-your-own).
 
+It learns names, pets, relatives, age, birthday, city, job, skills, favorites, games, goals, habits, friends and projects from ordinary sentences.
+
 Each fact has a source, confidence, timestamps and an expiry date. A new city replaces the old one, and «از قهوه متنفرم» replaces «عاشق قهوه‌ام».
 
 **What members can say**
 
 - «چی ازم یادته؟» shows what is stored about them.
 - «یادت باشه …» stores a note.
+- «نه، اشتباه گفتم. اسم سگم مکس بود» corrects a fact, and «اسم سگم رو فراموش کن» deletes one.
+- «اسم گربه‌م رو تو گروه بگو», said in private, allows one private fact in the groups the person writes in. «… تو گروه نگو» takes it back.
+- «باهام شوخی نکن» or «کوتاه جواب بده» sets the style of the answers.
+- «رفتارم رو تحلیل نکن» stops the profile of their behavior.
 - «هرچی ازم یادته پاک کن» deletes everything about them, in all chats and in the backup, after a confirmation.
 
 **Names in groups.** The profile name that Rubika shows in a private chat stays private. It is used in groups only when the operator sets
 `RCB_USE_FIRST_NAME=true` *and* the person says «تو گروه با اسمم صدام کن». «تو گروه اسمم رو نگو» takes it back.
+
+**Projects.** «دارم یه ربات می‌سازم» starts a project. Later sentences about its tools, problems, deadline or end belong to it. When its owner says hello,
+the bot may ask how it goes: at most once a day per person and once a week per project, never in the middle of a question, never with an unasked private
+message, and never about a private project in a group. `RCB_PROJECT_FOLLOWUPS=false` turns the questions off.
 
 ## 🌐 Web research
 
@@ -194,6 +222,13 @@ disagree. Weather comes from Open-Meteo. None of them needs an API key.
 - `RCB_SEARCH_PROVIDERS` chooses the search sites, and `RCB_SEARCH_BUDGET` limits the time per question to 25 seconds.
 - Each service has its own availability and limits. Some may be blocked or slow in your network; the bot uses `HTTPS_PROXY` when it is set.
 - `RCB_WEB_SEARCH=false` turns web access off. Small talk, calculations, time and memory still work.
+
+### Minecraft servers
+
+Questions about the Minecraft server RoyalLand (address, port, modes, links, joining) are answered from
+[`knowledge/servers/royalland.json`](knowledge/servers/royalland.json) without a search. The file marks where each fact comes from; statements of the
+server about itself are repeated as such. **The bot recommends this server because it is configured to**, and says so when someone asks whether that is impartial.
+To change it, edit or delete the file. A server file without a `preference` is used for answers but not for recommendations.
 
 ## 🛡️ Security
 
@@ -219,7 +254,7 @@ off, none of the test attacks reached data of another chat; see the [report](ben
 ## 🔒 Privacy notes for operators
 
 - The bot stores cleaned messages of its chats: at most 300 per chat, for 14 days, by default.
-- `RCB_LEARN_GROUPS=false` turns off group statistics.
+- `RCB_LEARN_GROUPS=false` turns off group statistics, `RCB_MEMBER_PROFILES=false` only the behavior profiles. Profiles are kept as daily counts for 90 days.
 - Questions are sent to Wikipedia, DuckDuckGo and Bing, and weather questions to Open-Meteo. `RCB_WEB_SEARCH=false` stops all of these requests.
 - **The databases and backups are not encrypted at rest.** Anyone who can read the files can read the messages. Use disk encryption if needed.
 - On Linux and macOS the data folder and its files, backups included, are readable only by the user who runs the bot. `--check` reports files that
@@ -242,6 +277,9 @@ All settings are environment variables or lines in `.env`. [`.env.example`](.env
 | `RCB_HUMOR`, `RCB_EMOJI`, `RCB_WARMTH` | `0.4`, `0.35`, `0.6` | personality, from 0 to 1 |
 | `RCB_HISTORY_DAYS`, `RCB_MEMORY_DAYS` | `14`, `180` | how long messages and facts are kept |
 | `RCB_USE_FIRST_NAME` | `false` | allow profile names in groups, for people who agreed |
+| `RCB_MEMBER_PROFILES` | `true` | count how members behave in each group, to answer questions about them |
+| `RCB_PROFILE_DAYS`, `RCB_PROFILE_HALF_LIFE` | `30`, `14` | days a profile looks back, and days after which an observation counts half |
+| `RCB_PROJECT_FOLLOWUPS` | `true` | ask about a person's project now and then |
 | `RCB_DATA_DIR` | `./data` | databases and backup |
 | `RCB_MODE` | `polling` | `polling` or `webhook` |
 | `RCB_DROP_PENDING` | `true` | skip messages that were sent while the bot was off |
@@ -258,6 +296,7 @@ All settings are environment variables or lines in `.env`. [`.env.example`](.env
 | 14–15 | user_memory, user_recall | remembers, recalls and deletes a person's own facts |
 | 16–18 | group_info, group_insight, conversation | group facts, group estimates, earlier discussion |
 | 19–21 | verification, onboarding, limits | notes on source conflicts, private-chat hint, says so when asked to control a device |
+| 22–24 | projects, member_profile, servers | a person's projects, opinions about members, known Minecraft servers |
 
 ### Write your own
 
@@ -365,6 +404,8 @@ when many people wait for web answers, because Python uses one core for the rest
 - It is not a language model. Creative writing, long reasoning and unusual wording are beyond it.
 - About one in five intents in new messages is misread. Long messages with ten or more questions rarely come out perfect.
 - In group scenes it had not seen before, about four in ten questions got a wrong or missing answer.
+- Opinions about members rest on word lists and were tested on simulated groups only. Nobody has compared them with what real members think.
+- Facts are learned from common sentence forms. An unusual wording is not remembered, and a name ending in «ه» may be stored without it.
 - Remarks without a clear mood sometimes get a reaction that does not fit.
 - Only a first, informal test with a real Rubika bot was done. The [live checklist](docs/LIVE_SMOKE_TEST.md) is open, and web answers were not measured with live sites.
 - Topics and emotions are recognised with word lists, so new slang is missed.

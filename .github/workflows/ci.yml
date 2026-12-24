@@ -30,7 +30,7 @@ jobs:
       - name: No credentials in the files or the history
         run: .github/annotate.sh python .github/check_secrets.py
       - name: Attacks, isolation and deletion must pass their gates
-        run: .github/annotate.sh python -m benchmarks.run security memory group
+        run: .github/annotate.sh python -m benchmarks.run security memory social group
       - name: Conversation smoke benchmark (offline, own texts)
         run: .github/annotate.sh python -m benchmarks.chat dev --own --gates
 

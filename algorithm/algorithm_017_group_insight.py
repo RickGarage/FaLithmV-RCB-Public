@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Algorithm(17): شناختِ گروه فعلی از روی پیام‌های خودش: موضوع‌ها، جو، آدم‌ها، ریپلای‌ها
 
-هر جواب یک برآوردِ شمارشی با میزان اطمینان است؛ درباره‌ی شخصیت یا نیتِ کسی حکمی داده نمی‌شود.
+هر جواب یک برآوردِ شمارشی با میزان اطمینان است. نظر درباره‌ی رفتارِ آدم‌ها در الگوریتم ۲۳ است.
 """
 import re
 from falithmv.base import BaseAlgorithm, Result
@@ -12,10 +12,10 @@ _ABOUT = r"(?:درباره(?: ی)?|راجع به|در مورد|راجبه?|سر)
 _TALK = r"(?:حرف|صحبت|بحث|پیام|گپ|چت)"
 _HERE = r"(?:گروه|گپ|اینجا|بچه ?ها)"
 _RULES = [
-    ("label", r"کی (?:از همه )?(?:بدترین|احمق|خنگ|سمی|دروغگو|بی ?شعور|رو ?اعصاب)|(?:آدم|شخصیت)(?:ی|ش)? (?:چجور|چطور|خوب|بد)|چجور آدمی|"
-              r"(?:خوبه|بده) یا (?:بد|خوب)ه?$|کی از کی (?:متنفره|بدش میاد)"),
+    ("helpers", r"کی به کی[^؟]{0,12}کمک"),
+    ("partners", rf"^(?:کی|کیا) (?:با|جواب) (?P<w>من|[{L}]{{2,15}}) (?:بیشتر|زیاد|خیلی)[^؟]{{0,12}}(?:حرف|جواب|شوخی|چت|گپ)|^(?P<w2>[{L}]{{2,15}}) (?:بیشتر |زیاد )?با (?:کی|کیا) (?:بیشتر |زیاد )?(?:حرف|شوخی|چت|گپ|رفیق)"),
     ("disagree", r"(?:کی با کی|کیا با هم|کدوما با هم|کیا)[^؟]{0,15}(?:دعوا|اختلاف|مخالف|مشکل دار|قهر|کل ?کل)"),
-    ("collab", r"(?:کیا|کی با کی)[^؟]{0,15}(?:همکار|کار میکنن|کار میکنه|تیم)"),
+    ("collab", r"(?:کیا|کی با کی)[^؟]{0,15}(?:همکار|کار میکنن|کار میکنه|تیم|همکاری)"),
     ("pairs", r"(?:کیا|کی با کی|کدوما)[^؟]{0,25}با هم[^؟]{0,15}(?:حرف|صحبت|چت|گپ|رفیق|صمیمی)"),
     ("projects", rf"پروژه(?: ?های?)?[^؟]{{0,12}}{_HERE}|{_HERE}[^؟]{{0,25}}(?:پروژه|رو چی کار)"),
     ("mood", rf"(?:جو|فضا|حال ?و ?هوا)(?:ی|ش)? (?:این )?{_HERE}|{_HERE} (?:چجوریه|چطوریه|چه جوریه|چطور جاییه|چجور جاییه)"),
@@ -54,6 +54,11 @@ class GroupInsightAlgo(BaseAlgorithm):
                 return key, name
             if key == "said":
                 return key, m.group("s").strip(" ؟!.")
+            if key == "partners":
+                name = m.group("w") or m.group("w2")
+                if name != "من" and not ctx.chat.find_member(name):
+                    continue
+                return key, name
             if key == "who":
                 return key, next(g for g in m.groupdict().values() if g).strip()
             return key, ""
@@ -64,7 +69,7 @@ class GroupInsightAlgo(BaseAlgorithm):
             return 0.0
         key, arg = self._find(ctx)
         ctx.extra["group"] = (key, arg)
-        if not key or (not ctx.chat.is_group and key in ("label", "who", "member", "said")):
+        if not key or (not ctx.chat.is_group and key in ("helpers", "partners", "who", "member", "said")):
             return 0.0
         return 0.94
 
@@ -91,8 +96,24 @@ class GroupInsightAlgo(BaseAlgorithm):
     def _est(self, chat, key, conf, **slots):
         return Result(chat.say(key, h=self._hedge(conf), **slots), conf, data={"estimate": True})
 
-    def _label(self, chat, _):
-        return Result(chat.say("no_label"))
+    def _helpers(self, chat, _):
+        found = [e for e in chat.group("helpers") if all(chat.is_me(m) or chat.alias(m) for m in e.value)]
+        if not found:
+            return Result(chat.say("too_early"), 0.3)
+        text = "؛ ".join(f"{a} جواب سؤالای {b} رو داده" for a, b in (self._names(chat, e.value) for e in found))
+        return Result(chat.say("member_fact", x=text), found[0].confidence, data={"estimate": True})
+
+    def _partners(self, chat, name):
+        member = chat.my_id if name == "من" else chat.find_member(name)
+        found = [e for e in chat.group("partners", member) if chat.is_me(e.value[0]) or chat.alias(e.value[0])]
+        if not found:
+            return Result(chat.say("too_early"), 0.3)
+        parts = []
+        for e in found[:2]:
+            _, helps, jokes, heated = e.value
+            how = " (بیشتر شوخی)" if jokes >= 2 and jokes >= helps else " (بیشتر کمک و سؤال)" if helps >= 2 else " (گاهی بحثشون می‌شه)" if heated >= 2.5 else ""
+            parts.append(self._names(chat, [e.value[0]])[0] + how)
+        return Result(chat.say("partners", x=chat.join(parts)), found[0].confidence, data={"estimate": True})
 
     def _topics(self, chat, _):
         top = chat.group("topics")

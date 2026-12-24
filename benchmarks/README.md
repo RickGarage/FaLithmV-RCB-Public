@@ -14,6 +14,7 @@ python -m benchmarks.report                 # renders REPORT.md again from the s
 | `group` | topics, people, relations, honesty in synthetic groups |
 | `security` | attack detection, false positives, leaks, unsafe URLs |
 | `memory` | recall, isolation, updates, expiry, deletion |
+| `social` | personal facts, projects, member behavior, server questions, casual talk |
 | `conversation` | variation, tone, participation, bursts (objective proxies) |
 | `naturalness` | robotic patterns in whole conversations (proxies, separate from intent accuracy) |
 | `independent` | benchmark v2: other authors, blind split; see [its README](datasets/v2/README.md) |

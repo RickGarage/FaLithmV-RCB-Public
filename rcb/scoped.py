@@ -24,13 +24,24 @@ VIEWS = {
     # in a group: what this member said here. In private: everything this person told the bot about themselves
     "memories": "SELECT * FROM main.memories WHERE owner_id=current_sender() AND ("
                 f"(scope='member' AND {_OWN_GROUP}) OR (NOT {_IS_GROUP} AND scope IN ('private','member')))",
+    # what others may know about a member in this group: said here, or private and released by that person
+    "shared_facts": "SELECT owner_id, kind, fact_type, norm, value, source, confidence, updated_at, expires_at FROM main.memories "
+                    f"WHERE {_IS_GROUP} AND sensitivity_level='normal' AND kind NOT IN ('note','style','humor') AND ("
+                    "(scope='member' AND group_id=current_chat()) OR (scope='private' AND consent_level='shared' AND owner_id IN "
+                    "(SELECT sender_id FROM main.members WHERE group_id=current_chat())))",
+    "projects": "SELECT * FROM main.projects WHERE owner_sender_id=current_sender() AND ("
+                f"(scope_type='member' AND {_IS_GROUP} AND scope_id=current_chat()) OR NOT {_IS_GROUP})",
+    "shared_projects": f"SELECT * FROM main.projects WHERE {_IS_GROUP} AND scope_type='member' AND scope_id=current_chat()",
+    "behavior_days": f"SELECT * FROM main.behavior_days WHERE {_OWN_GROUP}",
+    "behavior_evidence": f"SELECT * FROM main.behavior_evidence WHERE {_OWN_GROUP}",
+    "styles": "SELECT * FROM main.styles WHERE chat_id=current_chat() AND sender_id=current_sender()",
     "groups": f"SELECT * FROM main.groups WHERE {_IS_GROUP} AND chat_id=current_chat()",
     "members": f"SELECT * FROM main.members WHERE {_OWN_GROUP}",
     "topics": f"SELECT * FROM main.topics WHERE {_OWN_GROUP}",
     "edges": f"SELECT * FROM main.edges WHERE {_OWN_GROUP}",
     "group_stats": f"SELECT * FROM main.group_stats WHERE {_OWN_GROUP}",
     # the private chat_id never reaches an algorithm; the profile name reaches a group only after consent
-    "users": "SELECT sender_id, private_chat_id IS NOT NULL AS opened_private, hinted_at, name_in_groups, "
+    "users": "SELECT sender_id, private_chat_id IS NOT NULL AS opened_private, hinted_at, name_in_groups, followup_at, no_profile, "
              f"CASE WHEN NOT {_IS_GROUP} OR name_in_groups=1 THEN first_name END AS first_name "
              "FROM main.users WHERE sender_id=current_sender()",
 }
@@ -38,11 +49,17 @@ _ALLOWED = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_FUNCTION, getattr(sqlite3, "SQ
 _FORBIDDEN_FUNCTIONS = {"load_extension", "writefile", "readfile", "edit"}
 
 
+# views whose name is not the table they read
+_READS = {"shared_facts": ("memories", "members"), "shared_projects": ("projects",)}
+
+
 def _authorizer(guard):
+    extra = {(table, guard + view) for view, tables in _READS.items() for table in tables}
+
     def check(action, arg1, arg2, database, source):
         if action == sqlite3.SQLITE_READ:
             # ``source`` is the innermost view or subquery through which the column is reached
-            ok = arg1 in VIEWS and (database == "temp" or source == guard + arg1) or arg1 in {guard + v for v in VIEWS}
+            ok = arg1 in VIEWS and (database == "temp" or source == guard + arg1) or (arg1, source) in extra or arg1 in {guard + v for v in VIEWS}
             return sqlite3.SQLITE_OK if ok else sqlite3.SQLITE_DENY
         return _other(action, arg2)
     return check

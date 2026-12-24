@@ -16,15 +16,18 @@ from falithmv import FaLithmV
 from falithmv.fa_text import plain
 
 from .batching import Batcher
+from .behavior import BehaviorProfiler, StyleLearner, signals
 from .config import Settings
+from .facts import PersonalFactMemory
 from .gateway import Action, Gateway, check_output
 from .ids import ChatKind, chat_kind
 from .insight import NOT_NAME, VOCATIVE, GroupInsight
 from .logs import Redactor, event
-from .memory import ChatView, Principal, ScopedMemory
-from .participation import Participation
+from .memory import ChatView, Principal
+from .participation import ABOUT_MEMBERS, Participation
 from .persona import Voice, detect_tone, informalize
 from .profile import extract_all
+from .projects import UserProjectTracker, read
 from .store import Store
 
 log = logging.getLogger("rcb")
@@ -79,6 +82,8 @@ class Runtime:
         self.store = Store(settings.db_path, settings.half_life_days, settings.backup)
         self.insight = GroupInsight(self.store)
         self.gateway = Gateway(settings.max_input_chars, settings.flood_messages, settings.flood_seconds, settings.repeat_limit)
+        self.profiler = BehaviorProfiler(self.store, settings.profile_days, settings.profile_half_life, (*settings.profile_preliminary, 1), settings.profile_stable, settings.behavior_weights)
+        self.style = StyleLearner(self.store)
         self.voice = Voice(settings.humor, settings.emoji, settings.warmth, settings.seed)
         self.participation = Participation(settings.bot_names, settings.participation, settings.group_cooldown, settings.followup_window)
         self.batcher = Batcher(self._turn, settings.batch_window, settings.batch_max_wait, settings.batch_max_messages)
@@ -161,7 +166,10 @@ class Runtime:
         other = replied["sender_id"] if replied and replied["role"] == "user" and replied["sender_id"] != msg.sender_id else ""
         # a question to the bot says what someone wants to know, not what the group talks about
         if group and msg.learn and self.s.learn_groups and not self.participation.names_bot(msg.text):
-            self.insight.observe(msg.chat_id, msg.sender_id, msg.text, msg.ts, other)
+            found = signals(msg.text, bool(other), replied["text"] if other else "")
+            self.insight.observe(msg.chat_id, msg.sender_id, msg.text, msg.ts, other, found)
+            if self.s.member_profiles:
+                self.profiler.observe(msg.chat_id, msg.sender_id, msg.message_id, msg.text, msg.ts, found)
         if now - msg.ts > self.s.max_reply_age:
             return self.stats.add("too_old")
 
@@ -187,6 +195,7 @@ class Runtime:
         old = self.store.message(raw.chat_id, raw.message_id)
         if verdict.action is Action.REJECT:
             self.store.delete_message(raw.chat_id, raw.message_id)
+            self.profiler.amend(raw.chat_id, raw.message_id)
             if self.batcher.discard(raw.chat_id, raw.message_id):
                 self.store.inbox_done(raw.chat_id, [raw.message_id])
         elif old and old["sender_id"] == raw.sender_id:
@@ -194,6 +203,7 @@ class Runtime:
                 self.store.delete_message(raw.chat_id, raw.message_id)
             else:
                 self.store.edit_message(raw.chat_id, raw.message_id, verdict.text)
+            self.profiler.amend(raw.chat_id, raw.message_id, verdict.text if verdict.learn else None)
             pending = self.batcher.replace_text((raw.chat_id, raw.sender_id), raw.message_id, verdict.text)
             if pending:
                 pending.restricted, pending.notice = verdict.action is Action.RESTRICT, verdict.notice
@@ -203,6 +213,7 @@ class Runtime:
 
     async def on_removed(self, chat_id, message_id) -> None:
         self.store.delete_message(chat_id, message_id)
+        self.profiler.amend(chat_id, message_id)
         if self.batcher.discard(chat_id, message_id):
             self.store.inbox_done(chat_id, [message_id])
 
@@ -242,7 +253,7 @@ class Runtime:
         first = p.split()[0] if p.split() else ""
         if len(first) < 2 or not self.insight.find_member(msg.chat_id, first):
             return False
-        return all(intent != "group_insight" for _, intent, _ in self._route(msg))     # «علی درباره چی حرف می‌زنه؟» is about him
+        return all(intent not in ABOUT_MEMBERS for _, intent, _ in self._route(msg))     # «علی درباره چی حرف می‌زنه؟» is about him
 
     def _route(self, msg):
         """(kind, intent, has_fact_pattern) per segment, without executing anything."""
@@ -256,9 +267,13 @@ class Runtime:
 
     def _learn_quietly(self, msg, now):
         """Facts people state about themselves in the group, outside a conversation with the bot."""
-        memory = ScopedMemory(self.store, Principal(msg.chat_id, msg.sender_id, True), self.s.memory_days, now)
+        who = Principal(msg.chat_id, msg.sender_id, True)
+        update = read(msg.text)
+        if update.new or update.changes:
+            UserProjectTracker(self.store, who, self.s.memory_days, now, msg.message_id).apply(update)
+        memory = PersonalFactMemory(self.store, who, self.s.memory_days, now, msg.message_id)
         for kind, value, conf in extract_all(msg.text):
-            if kind not in ("note", "style") and memory.remember(kind, value, "statement", conf - 0.15) and kind == "name":
+            if kind not in ("note", "style", "humor") and memory.remember(kind, value, "statement", conf - 0.15) and kind == "name":
                 self.insight.set_alias(msg.chat_id, msg.sender_id, value, now)
 
     async def _explain(self, msg, notice, group, replied):
@@ -361,7 +376,9 @@ class Runtime:
         text = "\n".join(self.participation.strip_name(m.text) for m in messages).strip()
         replied = self.store.message(chat_id, next((m.reply_to for m in reversed(messages) if m.reply_to), ""))
         view = ChatView(self.store, self.insight, self.voice, Principal(chat_id, sender_id, group), self.s,
-                        detect_tone(text), self.clock(), replied, upto=min(m.ts for m in messages) - 1e-3)
+                        detect_tone(text), self.clock(), replied, upto=min(m.ts for m in messages) - 1e-3, profiler=self.profiler, message_id=messages[-1].message_id)
+        if all(m.learn for m in messages) and (self.s.learn_groups or not group):
+            self.style.observe(chat_id, sender_id, text, messages[-1].ts)
         result = self.engine.ask(text, view)
         reply = informalize(result["response"])
         notice = next((m.notice for m in messages if m.notice), "")

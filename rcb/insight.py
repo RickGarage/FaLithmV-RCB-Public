@@ -53,7 +53,7 @@ def topics_of(text: str) -> dict:
     for n in (1, 2):
         for i in range(len(words) - n + 1):
             w = "".join(words[i:i + n])
-            t = _LEX.get(w) or next((_LEX[w[:-len(s)]] for s in ("های", "ها", "هام", "مون", "تون", "شون", "ی", "م", "ش", "و", "ه")
+            t = _LEX.get(w) or next((_LEX[w[:-len(s)]] for s in ("های", "ها", "هام", "مون", "تون", "شون", "یی", "ی", "م", "ش", "و", "ه")
                                      if w.endswith(s) and len(w) - len(s) >= 3 and w[:-len(s)] in _LEX), None)
             if t:
                 out[t] = out.get(t, 0) + 1
@@ -87,7 +87,8 @@ class GroupInsight:
         self.store = store
 
     # ------------------------------------------------------------------ learning
-    def observe(self, group_id, sender_id, text, ts, reply_to_sender=""):
+    def observe(self, group_id, sender_id, text, ts, reply_to_sender="", signals=frozenset()):
+        """``signals``: what rcb/behavior.py read in this message; they colour the edge between the two people."""
         p = plain(text)
         with self.store.tx() as c:
             c.execute("INSERT INTO members(group_id,sender_id,messages,last_ts) VALUES(?,?,1,?) ON CONFLICT DO UPDATE SET "
@@ -99,10 +100,11 @@ class GroupInsight:
                       + ", last_ts=excluded.last_ts", (group_id, *map(float, sig.values()), ts))
             if reply_to_sender and reply_to_sender != sender_id:
                 agree, dis = float(bool(_AGREE.search(p))), float(sig["disagree"])
-                c.execute("INSERT INTO edges VALUES(?,?,?,1,?,?,?) ON CONFLICT DO UPDATE SET "
-                          "replies=decay(replies,excluded.last_ts-last_ts)+1, agree=decay(agree,excluded.last_ts-last_ts)+excluded.agree, "
-                          "disagree=decay(disagree,excluded.last_ts-last_ts)+excluded.disagree, last_ts=excluded.last_ts",
-                          (group_id, sender_id, reply_to_sender, agree, dis, ts))
+                seen = {"replies": 1.0, "agree": agree, "disagree": dis, "helps": float("help" in signals), "jokes": float(bool(signals & {"laugh", "tease"})),
+                        "heated": float(bool(signals & {"insult", "threat"})), "collab": float("collab" in signals)}
+                c.execute(f"INSERT INTO edges(group_id,a,b,first_ts,last_ts,hits,{','.join(seen)}) VALUES(?,?,?,?,?,1,{','.join('?' * len(seen))}) ON CONFLICT DO UPDATE SET hits=hits+1, "
+                          + ",".join(f"{k}=decay({k},excluded.last_ts-last_ts)+excluded.{k}" for k in seen) + ", last_ts=excluded.last_ts",
+                          (group_id, sender_id, reply_to_sender, ts, ts, *seen.values()))
                 m = VOCATIVE.match(p)
                 name = m and (m.group("n") or m.group("m"))
                 if name and name not in NOT_NAME:
@@ -194,6 +196,19 @@ class GroupInsight:
             if shared and d / max(1, e.evidence) < 0.2:
                 out.append(Estimate((a, b, sorted(shared)[0]), e.confidence, e.evidence))
         return out[:limit]
+
+    def partners(self, group_id, now, member, limit=3):
+        """With whom one member exchanges replies most, both directions counted: value = (other, helps, jokes, heated)."""
+        rows = self.store.q(
+            "SELECT o, SUM(decay(replies,?-last_ts)) w, SUM(decay(helps,?-last_ts)) h, SUM(decay(jokes,?-last_ts)) j, SUM(decay(heated,?-last_ts)) x, SUM(hits) n "
+            "FROM (SELECT b AS o, * FROM edges WHERE group_id=? AND a=? UNION ALL SELECT a AS o, * FROM edges WHERE group_id=? AND b=?) "
+            "GROUP BY o ORDER BY w DESC LIMIT ?", (now,) * 4 + (group_id, member, group_id, member, limit))
+        return [Estimate((r["o"], r["h"], r["j"], r["x"]), _conf(r["w"] / 2), r["n"]) for r in rows if r["w"] >= 2.9]
+
+    def helpers(self, group_id, now, limit=3):
+        """Who answered whose questions repeatedly: value = (helper, helped)."""
+        rows = self.store.q("SELECT a, b, decay(helps,?-last_ts) w, hits FROM edges WHERE group_id=? ORDER BY w DESC LIMIT ?", (now, group_id, limit))
+        return [Estimate((r["a"], r["b"]), _conf(r["w"]), round(r["w"])) for r in rows if r["w"] >= 2.5]
 
     def mood(self, group_id, now):
         """Estimate of the atmosphere, or None while there is too little evidence."""

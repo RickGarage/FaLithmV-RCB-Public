@@ -7,8 +7,9 @@ from falithmv.fa_text import L, plain
 from falithmv.segmenter import classify
 
 # intents that can be answered from facts without sending the group's words to a search engine
-SAFE_UNSOLICITED = {"weather", "calc", "datetime", "group_info", "group_insight"}
-ANSWERABLE = SAFE_UNSOLICITED | {"recommend", "user_recall", "conversation"}      # a wish even without a question word: «ضربدر ۲»
+SAFE_UNSOLICITED = {"weather", "calc", "datetime", "group_info", "group_insight", "servers"}
+ANSWERABLE = SAFE_UNSOLICITED | {"recommend", "user_recall", "conversation", "member_profile", "projects"}      # a wish even without a question word: «ضربدر ۲»
+ABOUT_MEMBERS = {"group_insight", "member_profile"}         # «علی چه جور آدمیه؟» is about Ali, not to him
 _GENERIC = r"ربات|بات|روبات"
 
 
