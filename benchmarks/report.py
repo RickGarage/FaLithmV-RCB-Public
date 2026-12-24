@@ -153,6 +153,25 @@ How far this can be trusted:
 - The blind split was run twice before the final code (both times on the old engine, to correct a clock setting of the evaluator) and then for this report."""
 
 
+def social(now):
+    """Section 20: facts, projects, behavior, servers. The first run is kept, because later ones were made after fixing its failures."""
+    first = json.loads((HERE / "results" / "social-first-run.json").read_text(encoding="utf-8"))
+    rows = [(k, f"{first['by_area'][k]['passed']} / {first['by_area'][k]['of']}", f"{v['passed']} / {v['of']}") for k, v in now["by_area"].items()]
+    return f"""## 20. Personal memory, projects and member behavior
+
+{now['checks']} checks written by the author of the code. The first run passed {p(first['accuracy'])}, now {p(now['accuracy'])} pass.
+**Use the first number as the estimate for new wording**; its failures were then fixed, so the current one is only a regression check.
+One expected answer was wrong and was corrected: it asked for an Instagram page that the server data does not contain.
+
+{table(("Area", "First run", "Now"), rows)}
+
+In sections 17 and 19 the frozen labels are older than the new algorithms. A development question about one's own project is answered correctly by `projects`
+but counts as wrongly routed, because the label says `user_recall`. The labels were left as they are; blind items were not inspected.
+
+Behavior is measured on a simulated group with clear-cut members. Nobody compared the judgements with the opinion of real group members.
+Computing one uncached member profile took {now['uncached_profile_ms']} ms at most."""
+
+
 def write(data):
     base = json.loads((HERE / "results" / "baseline.json").read_text(encoding="utf-8"))
     env, r = data["environment"], data["results"]
@@ -292,7 +311,7 @@ Peak memory: {perf['peak_rss_mb']} MB for the whole benchmark process (baseline 
 - Search providers were unreachable from the test machine, so live web answers are unmeasured.
 - The topic lexicon and emotion patterns are fixed word lists; slang outside them is missed.
 - Tuning on held-out failures would invalidate them. Write a new held-out set (and raise `DATASET_VERSION`) before doing so.""",
-             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"])]
+             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"])]
     (HERE / "REPORT.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
 

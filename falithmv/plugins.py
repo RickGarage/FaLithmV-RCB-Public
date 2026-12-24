@@ -29,7 +29,8 @@ from .files import write_private
 
 BUILT_IN = frozenset(f"algorithm_{x}.py" for x in (
     "001_identity 002_social 003_datetime 004_weather 005_math 006_memory 007_web_research 008_learner 009_emotion 010_recommend 011_chitchat 012_clarify "
-    "013_privacy_guard 014_user_memory 015_user_recall 016_group_info 017_group_insight 018_conversation 019_verification 020_onboarding 021_limits").split())
+    "013_privacy_guard 014_user_memory 015_user_recall 016_group_info 017_group_insight 018_conversation 019_verification 020_onboarding 021_limits "
+    "022_projects 023_member_profile 024_servers").split())
 MODES = ("trusted", "sandboxed")
 PERMISSIONS = {"history": "the asking member's own last messages in this chat", "facts": "what the asking member told the bot about themselves in this chat"}
 CHILD = Path(__file__).with_name("sandbox_child.py")

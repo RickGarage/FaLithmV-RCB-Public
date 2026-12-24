@@ -6,7 +6,7 @@ from falithmv.fa_text import L
 from falithmv.qa import question_key as _key, good_answer
 
 # فعلِ اول‌شخص یا ضمیرِ «من/ما»: گزاره‌ای درباره‌ی خودِ گوینده که نباید به موتور جستجو برود
-_SELF = re.compile(rf"(?<![{L}])(?:من|ما|منم|ماهم|خودم|خودمون)(?![{L}])|(?<![{L}])ن?می[{L}]+(?:م|یم)(?![{L}])|[{L}]{{2,}}(?:دم|تم|شتم|رم|مون)(?![{L}])")
+_SELF = re.compile(rf"(?<![{L}])(?:من|ما|منم|ماهم|خودم|خودمون)(?![{L}])|(?<![{L}])ن?می[{L}]+(?:م|یم)(?![{L}])|[{L}]{{2,}}(?:دم|تم|شتم|رم|مون)(?![{L}])|(?<![{L}])(?:زدم|شدم)(?![{L}])")
 
 
 _YOU = re.compile(rf"(?<![{L}])(?:تو|بهت|ازت|خودت|باهات|هستی|بودی|ن?می[{L}]+ی)(?![{L}])")
@@ -37,6 +37,8 @@ class WebResearch(BaseAlgorithm):
 
     def accepts(self, ctx):
         """«رود نیل» یا «قانون جاذبه نیوتن» پرسش است، حتی بی علامتِ سؤال؛ حرفِ کسی درباره‌ی خودش نه."""
+        if ctx.kind == "statement" and re.match(r"(?:نه|نخیر|آره|اره|بله)[\s،,]", ctx.plain):
+            return False                                 # «نه، سیاه بود» answers somebody, it asks nothing
         return self.match(ctx) > 0 and len(ctx.plain.split()) <= 9 and ctx.evidence.p >= 0.6 and not _SELF.search(ctx.plain)
 
     def run(self, ctx):

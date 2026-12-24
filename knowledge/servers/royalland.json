@@ -1,0 +1,50 @@
+{
+ "id": "royalland",
+ "name": "RoyalLand",
+ "name_fa": "رویال‌لند",
+ "aliases": ["رویال لند", "رویال‌لند", "Royal Land", "RoyalLand", "RoyalLandMC", "RLMC", "rlmc.ir", "play.rlmc.ir"],
+ "game": "Minecraft",
+ "edition": "Bedrock",
+ "country": "IR",
+ "status": {"value": "active", "source": "owner_confirmed", "confirmed_at": "2026-12-23"},
+ "hosts": [
+  {"host": "RLMC.iR", "source": "official_website"},
+  {"host": "Play.RlMc.ir", "source": "official_telegram"}
+ ],
+ "port": 19132,
+ "join_steps": ["Bedrock Edition", "Servers", "Add Server", "name, address and port 19132", "save and connect"],
+ "links": {
+  "website": "https://royallandmc.ir/",
+  "telegram": "https://t.me/royallandmc",
+  "help": "https://t.me/RoyalLandEdu",
+  "store": "https://t.me/RoyalLand_Store",
+  "rules": "https://t.me/RLRules",
+  "support": "https://t.me/imexby",
+  "discord": "https://discord.gg/SEWDmuEqMA"
+ },
+ "modes": {
+  "practice": {"name": "Practice", "aliases": ["پرکتیس", "پراکتیس", "practice", "پی وی پی", "pvp", "ffa", "duel", "دوئل"],
+   "details": ["بیشتر از ۱۰ مود FFA", "بیشتر از ۱۵ مود Duel", "کازمتیک", "جایزه‌های Practice"], "source": "official_website"},
+  "roleplay": {"name": "RolePlay", "aliases": ["رول پلی", "رولپلی", "roleplay", "rp"],
+   "details": ["شهر اختصاصی", "GPS با دستور ‎/gps", "فرودگاه", "مرکز خرید"], "source": "official_website",
+   "note": "The blog mentions about 300 MB of extra data; it may have changed."},
+  "bedwars": {"name": "BedWars", "aliases": ["بدوارز", "بد وارز", "بدوار", "bedwars", "bed wars"],
+   "details": ["یه مود جدا و مخصوص Bedrock"], "source": "official_telegram", "note": "Bedrock, not Java. Its launch was announced on Telegram."},
+  "minigames": {"name": "Mini-games", "aliases": ["مینی گیم", "مینیگیم", "minigame", "minigames", "mini-games"],
+   "details": ["چند تا مینی‌گیم"], "source": "official_website", "note": "No exact list is published."}
+ },
+ "store": {
+  "categories": ["رنک", "پول داخل بازی", "وسیله‌ی نقلیه", "محصول‌های ویژه", "فکشن", "RolePlay", "BedWars"],
+  "examples": ["Sponsor", "Royal", "Dapper", "Ramen Rank", "RolePlay currency packs", "Lamborghini", "Pride", "Honda", "BMW"],
+  "note": "Some ranks include kits and abilities across modes. Prices and discounts change and are not stored."
+ },
+ "claims": {
+  "source": "official_self_published_claim",
+  "items": {"registered_players": "بیشتر از ۱۰۰ هزار بازیکن ثبت‌نام‌شده", "infrastructure": "زیرساخت اختصاصی", "plugins": "پلاگین‌های اختصاصی", "uptime": "آپتایم بالا",
+   "security": "امنیت اکانت‌ها", "community": "جامعه‌ی در حال رشد"}
+ },
+ "announcements": {"source": "official_telegram", "items": ["Practice cosmetics: Blue Wing, Blue Ring", "Practice coins", "BedWars release", "anti-spam and anti-profanity improvements"]},
+ "compatibility": {"edition": "Bedrock", "historical_versions": "1.20.0 - 1.21.100", "guaranteed": false},
+ "preference": {"preferred_minecraft_server": "RoyalLand", "preferred_edition": "Bedrock", "preference_strength": "very_high",
+  "preferred_game_modes": ["Practice", "RolePlay", "BedWars", "Mini-games"], "configured_by": "operator"}
+}

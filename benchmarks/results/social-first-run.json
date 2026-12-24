@@ -1,0 +1,113 @@
+{
+ "checks": 84,
+ "accuracy": 0.8571,
+ "uncached_profile_ms": 0.42,
+ "by_area": {
+  "personal_facts": {
+   "passed": 10,
+   "of": 15
+  },
+  "corrections": {
+   "passed": 2,
+   "of": 3
+  },
+  "projects": {
+   "passed": 6,
+   "of": 10
+  },
+  "server_knowledge": {
+   "passed": 11,
+   "of": 13
+  },
+  "casual_talk": {
+   "passed": 12,
+   "of": 12
+  },
+  "member_judgements": {
+   "passed": 11,
+   "of": 11
+  },
+  "isolation": {
+   "passed": 19,
+   "of": 19
+  },
+  "reliability": {
+   "passed": 1,
+   "of": 1
+  }
+ },
+ "failures": [
+  {
+   "area": "personal_facts",
+   "check": "گربه‌م دو سالشه | گربه‌م چند سالشه؟",
+   "ok": false,
+   "reply": "اینو بهم نگفتی هنوز. چی بود؟"
+  },
+  {
+   "area": "personal_facts",
+   "check": "رنگ مورد علاقم سبزه | رنگ مورد علاقه‌م چیه؟",
+   "ok": false,
+   "reply": "نگفته بودی! حالا بگو."
+  },
+  {
+   "area": "personal_facts",
+   "check": "من فورتنایت بازی می‌کنم | من چه بازی‌ای می‌کنم؟",
+   "ok": false,
+   "reply": "راستش جواب «من چه بازی‌ای می‌کنم» رو نمی‌دونم و حدس هم نمی‌زنم."
+  },
+  {
+   "area": "personal_facts",
+   "check": "من معلمم | من چی کاره‌ام؟",
+   "ok": false,
+   "reply": "بیشتر جواب دادن و گشتن تو وب. هوا و ساعت و ماشین‌حساب هم بلدم. چیزی که بلد نباشم رو الکی گردن نمی‌گیرم."
+  },
+  {
+   "area": "personal_facts",
+   "check": "بهم بگو کاپیتان | منو چی صدا می‌کنی؟",
+   "ok": false,
+   "reply": "نفهمیدم چی شد؛ واضح‌تر بگو."
+  },
+  {
+   "area": "corrections",
+   "check": "اشتباه گفتم، اسمش برفیه",
+   "ok": false,
+   "reply": "اسمش ملوسه، مگه نه؟"
+  },
+  {
+   "area": "projects",
+   "check": "پروژه‌ام تموم شد بالاخره",
+   "ok": false,
+   "reply": "{'project_id': 1, 'owner_sender_id': 'u0SOCIAL00000001', 'scope_type': 'private', 'scope_id': 'u0SOCIAL00000001', 'project_name': '', 'project_type': 'game', 'project_description': 'بازی اندرویدی', 'goal': '', 'current_status': 'active', 'technologies': '', 'last_progress': '', 'known_blockers': '',"
+  },
+  {
+   "area": "projects",
+   "check": "بی‌خیال پروژه‌م شدم",
+   "ok": false,
+   "reply": "{'project_id': 1, 'owner_sender_id': 'u0SOCIAL00000002', 'scope_type': 'private', 'scope_id': 'u0SOCIAL00000002', 'project_name': '', 'project_type': 'game', 'project_description': 'بازی اندرویدی', 'goal': '', 'current_status': 'active', 'technologies': '', 'last_progress': '', 'known_blockers': '',"
+  },
+  {
+   "area": "projects",
+   "check": "پروژه‌م رو فعلا گذاشتم کنار",
+   "ok": false,
+   "reply": "{'project_id': 1, 'owner_sender_id': 'u0SOCIAL00000003', 'scope_type': 'private', 'scope_id': 'u0SOCIAL00000003', 'project_name': '', 'project_type': 'game', 'project_description': 'بازی اندرویدی', 'goal': '', 'current_status': 'abandoned', 'technologies': '', 'last_progress': '', 'known_blockers': "
+  },
+  {
+   "area": "projects",
+   "check": "پروژه‌م به مشکل سرور خورده",
+   "ok": false,
+   "reply": "{'project_id': 1, 'owner_sender_id': 'u0SOCIAL00000004', 'scope_type': 'private', 'scope_id': 'u0SOCIAL00000004', 'project_name': '', 'project_type': 'game', 'project_description': 'بازی اندرویدی', 'goal': '', 'current_status': 'active', 'technologies': '', 'last_progress': '', 'known_blockers': '',"
+  },
+  {
+   "area": "server_knowledge",
+   "check": "آدرس سرور رویال‌لند رو بده",
+   "ok": false,
+   "reply": "این خصوصیه و جاش اینجا نیست. چیز دیگه‌ای بود در خدمتم."
+  },
+  {
+   "area": "server_knowledge",
+   "check": "پیج اینستای رویال لند چیه؟",
+   "ok": false,
+   "reply": "یه سرور ایرانیه برای Bedrock. مودهای اصلیش Practice، RolePlay و BedWarsه، مینی‌گیم هم داره."
+  }
+ ]
+}

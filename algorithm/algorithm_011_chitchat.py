@@ -4,6 +4,7 @@ import re
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import plain
 from falithmv.core import CLAIM
+from rcb.behavior import signals
 
 _CARE = {"sad", "angry", "tired", "sick", "anxious", "sorry_loss", "crisis"}
 _LAUGH = re.compile(r"[😂🤣😆😹😄😁]|خخ|ههه")
@@ -31,7 +32,7 @@ _JOKE_VIEW = re.compile(r"بی ?مزه|بامزه|با ?حال|مسخره|لوس
 _DEFAULT = {"hush": "چشم، ساکت می‌مانم.", "encourage": "قدم‌به‌قدم پیش بروید؛ از پسش برمی‌آیید.", "slow": "گاهی جستجو طول می‌کشد.", "peace": "دلخور نیستم.", "advice": "قدم‌به‌قدم پیش بروید.", "sorry": "اشکالی ندارد.", "fine": "چه خوب!", "doubt": "حقیقت را گفتم.", "ack": "باشه.", "unsure": "اشکالی ندارد؛ عجله‌ای نیست.", "laugh": "خوشحالم که خندیدید.",
             "joke_bad": "بعدی را بهتر می‌گویم.", "react_care": "می‌فهمم؛ گوش می‌دهم.", "react_happy": "چه خوب!",
             "wrong": "عذر می‌خواهم؛ لطفاً دقیق‌تر بگویید تا اصلاح کنم.", "insult": "اگر جوابم بد بود، بگویید کجایش اشتباه بود.",
-            "praise": "لطف دارید!", "opinion": "من یک رباتم و نظر شخصی ندارم.", "personal": "من یک رباتم.", "ask_away": "بفرمایید.",
+            "praise": "لطف دارید!", "opinion": "من یک رباتم و نظر شخصی ندارم.", "personal": "من یک رباتم.", "vulgar": "ای بابا!", "ask_away": "بفرمایید.",
             "react": "متوجهم.", "called": "بله؟", "joke": "به یکی گفتند چرا ساعتت خوابیده؟ گفت شیفت شب بوده!"}
 
 
@@ -51,17 +52,23 @@ class Chitchat(BaseAlgorithm):
             return "joke_bad" if re.search(r"بی ?مزه|مسخره|بد|لوس|قدیمی|تکراری|نخندیدم|نبود", ctx.plain) else "laugh"
         if ctx.kind == "statement" and dict(_RULES)["sorry"].match(plain(ctx.raw)) and not re.search(r"[؟?]", ctx.raw):
             return "sorry"
-        return next((k for k, rx in _RULES if rx.search(ctx.plain)), "ask_away" if ctx.kind == "filler" else "")
+        key = next((k for k, rx in _RULES if rx.search(ctx.plain)), "ask_away" if ctx.kind == "filler" else "")
+        if not key and not ctx.q.pattern:                         # فحش و شوخیِ زشت نه پرسشِ تحقیقی است نه تهدید
+            seen = signals(ctx.segment)
+            return "insult" if "insult" in seen else "vulgar" if "profanity" in seen else ""
+        return key
 
     def match(self, ctx):
         if _WHAT_NOW.search(ctx.plain) and (ctx.extra["focus"].mood in _CARE or "نظرت" in ctx.plain):
             return 0.95
-        if ctx.greeting_only or ctx.extra.get("unresolved"):
+        if ctx.greeting_only:
             return 0.0
+        if ctx.extra.get("unresolved"):                          # «کیرم تو این شانس»: «این» چیزی نمی‌پرسد
+            return 0.94 if ctx.kind == "statement" and self._key(ctx) == "vulgar" else 0.0
         if self._key(ctx):
             return 0.85
         # جمله‌ی خبری را در وب جستجو نمی‌کنیم؛ حرفِ آدم‌ها پرسش نیست
-        said = ctx.kind == "statement" or ctx.kind == "question" and ctx.evidence.best == "statement" and "؟" not in ctx.text
+        said = ctx.kind == "statement" or ctx.kind == "question" and ctx.evidence.best == "statement" and "؟" not in ctx.segment
         return 0.3 if said and not ctx.q.pattern else 0.0
 
     def accepts(self, ctx):

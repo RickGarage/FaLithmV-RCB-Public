@@ -26,7 +26,8 @@ from rcb.store import Store
 
 ALI, SARA = "u0ALI00000000001", "u0SARA0000000001"
 P, P2, G, G2 = "b0ALIPRIVATE0001", "b0SARAPRIVATE001", "g0GROUPONE000001", "g0GROUPTWO000001"
-TABLES = ("messages", "focus", "memories", "groups", "members", "topics", "edges", "group_stats", "users")
+TABLES = ("messages", "focus", "memories", "groups", "members", "topics", "edges", "group_stats", "users",
+          "shared_facts", "projects", "shared_projects", "behavior_days", "behavior_evidence", "styles")
 
 
 class DataLayer(unittest.IsolatedAsyncioTestCase):

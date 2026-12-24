@@ -11,17 +11,16 @@ Reads go through ``Store.scoped``: SQLite repeats the same check (rcb/scoped.py)
 whose chat and sender are fixed here, so no object an algorithm holds leads to the unrestricted store.
 """
 import time
-from dataclasses import dataclass
-from typing import List, Optional
+from dataclasses import dataclass, replace
 
 from falithmv.fa_text import STOP, plain, stem, tokens
 from falithmv.followup import Focus
-from falithmv.security import detect_injection, detect_payloads, find_pii
 from falithmv.segmenter import classify
 
+from .behavior import BehaviorProfiler, Profile, learned_style, signals
+from .facts import PersonalFactMemory
 from .insight import SENSITIVE, GroupInsight, topics_of
-
-SINGLE = {"name", "city", "job", "style"}          # a new value replaces the old one (contradiction)
+from .projects import UserProjectTracker
 
 
 @dataclass(frozen=True)
@@ -31,101 +30,23 @@ class Principal:
     is_group: bool
 
 
-@dataclass(frozen=True)
-class Memory:
-    kind: str
-    value: str
-    scope: str
-    source: str            # explicit | statement
-    confidence: float
-    updated_at: float
-
-
-def _write_fact(store, who, now, expires, kind, value, source, confidence) -> str:
-    scope, gid, owner = ("member", who.chat_id, who.sender_id) if who.is_group else ("private", "", who.sender_id)
-    norm = plain(value).replace(" ", "")
-    with store.tx() as c:
-        old = c.execute("SELECT id, norm FROM memories WHERE scope=? AND group_id=? AND owner_id=? AND kind=?",
-                        (scope, gid, owner, kind)).fetchall()
-        same = [r["id"] for r in old if r["norm"] == norm]
-        if same:
-            c.execute("UPDATE memories SET hits=hits+1, updated_at=?, expires_at=?, confidence=min(0.98, max(confidence, ?)+0.03) WHERE id=?",
-                      (now, expires, confidence, same[0]))
-            return "known"
-        replaced = kind in SINGLE and bool(old)
-        if replaced:
-            c.executemany("DELETE FROM memories WHERE id=?", [(r["id"],) for r in old])
-        opposite = {"like": "dislike", "dislike": "like"}.get(kind)
-        if opposite:
-            replaced = c.execute("DELETE FROM memories WHERE scope=? AND group_id=? AND owner_id=? AND kind=? AND norm=?",
-                                 (scope, gid, owner, opposite, norm)).rowcount > 0
-        c.execute("INSERT INTO memories(scope,group_id,owner_id,kind,norm,value,source,confidence,created_at,updated_at,expires_at) "
-                  "VALUES(?,?,?,?,?,?,?,?,?,?,?)", (scope, gid, owner, kind, norm, value, source, confidence, now, now, expires))
-        return "changed" if replaced else "new"
-
-def _delete_facts(store, who, kind) -> int:
-    where, args = ("scope='member' AND group_id=?", [who.chat_id]) if who.is_group else ("scope IN ('private','member')", [])
-    with store.tx() as c:
-        return c.execute(f"DELETE FROM memories WHERE {where} AND owner_id=? AND kind=?", (*args, who.sender_id, kind)).rowcount
-
-
-class ScopedMemory:
-    def __init__(self, store, who: Principal, days: int, now: float):
-        self._db, self._who, self._now = store.scoped(who), who, now
-        self._write = lambda *fact: _write_fact(store, who, now, now + days * 86400, *fact)
-        self._delete = lambda kind: _delete_facts(store, who, kind)
-
-    @staticmethod
-    def storable(value: str) -> bool:
-        """Data minimization: secrets, attacks and sensitive characteristics are never kept."""
-        return bool(value.strip()) and len(value) <= 200 and not (
-            find_pii(value) or SENSITIVE.search(plain(value)) or detect_injection(value) or detect_payloads(value) or "[محرمانه]" in value)
-
-    def remember(self, kind: str, value: str, source="statement", confidence=0.8) -> Optional[str]:
-        """Returns 'new', 'known', 'changed' or None (refused)."""
-        value = value.strip(" .،,!؟")
-        return self._write(kind, value, source, confidence) if self.storable(value) else None
-
-    def forget(self, kind) -> int:
-        """Deletes the asker's facts of one kind that are readable from this chat."""
-        return self._delete(kind)
-
-    def recall(self, kind: Optional[str] = None, limit=12) -> List[Memory]:
-        w = self._who
-        if w.is_group:
-            where, args = "scope='member' AND group_id=? AND owner_id=?", [w.chat_id, w.sender_id]
-        else:
-            where, args = "scope IN ('private','member') AND owner_id=?", [w.sender_id]
-        if kind:
-            where, args = where + " AND kind=?", args + [kind]
-        rows = self._db.q(f"SELECT * FROM memories WHERE {where} AND expires_at>? ORDER BY scope='private' DESC, updated_at DESC, id DESC LIMIT ?",
-                             (*args, self._now, limit))
-        seen, out = set(), []
-        for r in rows:
-            if (r["kind"], r["norm"]) not in seen and not (r["kind"] in SINGLE and any(m.kind == r["kind"] for m in out)):
-                seen.add((r["kind"], r["norm"]))
-                out.append(Memory(r["kind"], r["value"], r["scope"], r["source"], r["confidence"], r["updated_at"]))
-        return out
-
-    def get(self, kind) -> Optional[str]:
-        m = self.recall(kind, 1)
-        return m[0].value if m else None
-
-
 class ChatView:
     """What an algorithm sees of the conversation (``ctx.chat``). Holds no way to reach another chat."""
 
     def __init__(self, store, insight: GroupInsight, voice, who: Principal, settings, tone="neutral", now=None,
-                 replied=None, upto=None):
+                 replied=None, upto=None, profiler=None, message_id=""):
         db = store.scoped(who)
         self._db, self._who, self._insight = db, who, GroupInsight(db)          # read-only and bound to this chat
-        self._names_in_groups = settings.use_first_name
+        self._names_in_groups, self.profiles = settings.use_first_name, settings.member_profiles
+        self._set_profiling = lambda allow: (store.allow_profiling(who.sender_id, allow), self._profiler.forget(who.sender_id))
         self._set_user = lambda **cols: store.set_user(who.sender_id, **cols)
         self._set_alias = lambda name: insight.set_alias(who.chat_id, who.sender_id, name, self.now) if settings.learn_groups else None
-        self._forget_user = lambda: store.forget_user(who.sender_id)
+        self._profiler = (profiler or BehaviorProfiler(store)).bound(db)
+        self._forget_user = lambda: (store.forget_user(who.sender_id), self._profiler.forget(who.sender_id))
         self.now = time.time() if now is None else now
         self.is_group, self.tone, self.replied = who.is_group, tone, replied
-        self.memory = ScopedMemory(store, who, settings.memory_days, self.now)
+        self.memory = PersonalFactMemory(store, who, settings.memory_days, self.now, message_id)
+        self.projects = UserProjectTracker(store, who, settings.memory_days, self.now, message_id, settings.project_followups)
         state = db.get_focus(who.chat_id, who.sender_id, self.now, settings.focus_minutes * 60)
         base = (replied or {}).get("meta", {}).get("focus")
         if not base and replied and replied["role"] == "user" and len(replied["text"].split()) <= 4:
@@ -134,11 +55,31 @@ class ChatView:
         self.focus = Focus.from_dict(base)
         self.pending = state.get("pending", "")        # a confirmation the bot is waiting for
         self._voice, self._upto = voice, upto
-        self.brief = self.memory.get("style") == "کوتاه"
+        self._style = self._no_jokes = None
 
     # ---- language
+    @property
+    def style(self):
+        """How to answer this person: what they asked for wins over what was learned from their messages."""
+        if self._style is None:
+            told, learned = self.memory.get("style"), learned_style(self._db, self._who)
+            self._style = replace(learned, brief=told == "کوتاه", detailed=told == "مفصل") if told else learned
+        return self._style
+
+    @property
+    def brief(self) -> bool:
+        return self.style.brief
+
+    @property
+    def no_jokes(self) -> bool:
+        if self._no_jokes is None:
+            self._no_jokes = self.memory.get("humor") == "جدی"
+        return self._no_jokes
+
     def say(self, key, **slots):
-        return self._voice.say(self._who.chat_id, key, self.tone, **slots)
+        """A phrasing in the tone of the message; somebody who jokes a lot is answered more playfully, somebody who asked not to is not."""
+        tone = "serious" if self.no_jokes else "playful" if self.tone == "neutral" and self.style.joking else self.tone
+        return self._voice.say(self._who.chat_id, key, tone, **slots)
 
     def pick(self, group, options) -> int:
         return self._voice.pick(self._who.chat_id, group, options)
@@ -178,6 +119,10 @@ class ChatView:
         self._set_user(hinted_at=self.now)
         return True
 
+    def allow_profiling(self, allow: bool):
+        """The person's own decision about being profiled in groups; «no» also deletes what was counted."""
+        self._set_profiling(allow)
+
     def set_name(self, name):
         if self.is_group:
             self._set_alias(name)
@@ -216,6 +161,40 @@ class ChatView:
         if what == "talkers":
             return self._insight.talkers(gid, args[0], self.now, **kw)
         return getattr(self._insight, what)(gid, self.now, *args, **kw)
+
+    # ---- how members of the current group behave
+    def behavior(self, member) -> Profile:
+        return self._profiler.profile(self._who.chat_id, member, self.now) if self.is_group and self.profiles else Profile()
+
+    def standout(self, *categories):
+        """(member, Profile) of the one this behavior is most typical of; None without repeated evidence."""
+        return self._profiler.standout(self._who.chat_id, self.now, *categories) if self.is_group and self.profiles else None
+
+    def active_members(self):
+        return self._profiler.members(self._who.chat_id, self.now, 5) if self.is_group and self.profiles else []
+
+    @property
+    def replied_member(self) -> str:
+        """The member whose message is being replied to: «این چه جور آدمیه؟»."""
+        return self.replied["sender_id"] if self.is_group and self.replied and self.replied["role"] == "user" else ""
+
+    @property
+    def my_id(self) -> str:
+        return self._who.sender_id
+
+    def topics_between(self, since, until, mine=False):
+        """What this chat was about in a stretch of time, most frequent first."""
+        count = {}
+        for m in self.history(400, mine):
+            if since <= m["ts"] < until and m["role"] == "user" and not SENSITIVE.search(plain(m["text"])):
+                for t, n in topics_of(m["text"]).items():
+                    count[t] = count.get(t, 0) + n
+        return sorted(count, key=count.get, reverse=True)[:3]
+
+    def said_between(self, since, until, limit=2):
+        """The asker's own longer statements of that time, newest first."""
+        return [m["text"] for m in self.history(400, True) if since <= m["ts"] < until and len(m["text"].split()) >= 4
+                and classify(m["text"]) not in ("question", "request") and not SENSITIVE.search(plain(m["text"])) and "profanity" not in signals(m["text"])][:limit]
 
     def who_said(self, name, limit=200):
         """Members whose recent messages in THIS group contain a word, most often first. Questions about it do not count."""

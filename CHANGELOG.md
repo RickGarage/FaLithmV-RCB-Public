@@ -2,6 +2,37 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## v1.1.0 (unreleased)
+
+### Added
+
+- Personal memory: names, pets, relatives, birthday, favorites, goals, habits and more are learned from ordinary sentences, and can be recalled, corrected and deleted.
+- Private facts can be allowed in groups one by one, by their owner, in the private chat.
+- Projects with status, tools, problems and deadlines, and a rare question about how they go.
+- Opinions about group members, based on their own behavior in that group. Members can opt out.
+- Who helps, jokes, works or argues with whom.
+- Questions and recommendations about the Minecraft server RoyalLand from a local file. The recommendation is a setting, and the bot says so when asked.
+- Answers adapt to people who write briefly, in detail or jokingly.
+- Settings: `RCB_MEMBER_PROFILES`, `RCB_PROJECT_FOLLOWUPS`, `RCB_PROFILE_DAYS`, `RCB_PROFILE_HALF_LIFE`, `RCB_PROFILE_PRELIMINARY`, `RCB_PROFILE_STABLE`, `RCB_BEHAVIOR_WEIGHTS`.
+- Algorithms 22 to 24, a `social` benchmark and 52 tests.
+
+### Changed
+
+- The bot no longer refuses to give an opinion about a member.
+- Members of a group can ask about facts that someone told that group openly.
+- Swearing and rude jokes are treated as talk, not as search questions.
+- Fewer empty reactions such as «هوم، متوجهم».
+
+### Fixed
+
+- «آدرس سرور … رو بده» was refused as a request for private data.
+- Answers such as «نه، سیاه بود» were searched on the web.
+
+### Upgrading
+
+`chats.db` is migrated at the first start; messages, facts and projects are kept. Copy the data folder before upgrading. Do not go back to
+1.0.0 with a migrated database: it opens the file, but does not see projects, and its deletion command does not cover the new tables.
+
 ## v1.0.0 (2026-12-22)
 
 First public release: a Persian conversational bot for Rubika, built on the FaLithmV engine.

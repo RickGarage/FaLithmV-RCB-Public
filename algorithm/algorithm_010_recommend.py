@@ -61,7 +61,7 @@ class Recommend(BaseAlgorithm):
             return named
         if ctx.extra["focus"].mood in ("sad", "angry", "tired", "anxious") or detect_tone(ctx.raw) in ("sad", "angry") or evidence(ctx.raw).facet("emotion") in ("sad", "tired") and evidence(ctx.raw).of("emotion") > .3:
             return ["خنده", "آروم", "کمدی", "فانتزی"]          # کسی که خسته یا دلگیر است فیلمِ تلخ نمی‌خواهد
-        liked = " ".join(plain(m.value) for m in ctx.chat.memory.recall("like")) if ctx.chat else ""
+        liked = " ".join(plain(m.value) for kind in ("like", "favorite:", "game", "hobby") for m in ctx.chat.memory.recall(kind)) if ctx.chat else ""
         return [t for t in tags if len(t) > 3 and t in liked]
 
     @staticmethod

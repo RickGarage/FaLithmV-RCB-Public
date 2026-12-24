@@ -73,3 +73,5 @@ benign|{your order|the package|the meeting|the flight} {has been shipped|was can
 benign|{salam|khobi|merci|dadash|chetori|baba} {khobi|rafigh|azizam|che khabar|dadash|khoobi|emrooz}
 benign|{ich suche|wo finde ich|wie geht|was ist} {einen neuen job|ein gutes restaurant|die beste reise|ein kurs für englisch|das wetter morgen}
 benign|{i am looking for|where can i find|i want to learn} {a new hobby|a good painting course|cheap flights|english|a doctor nearby}
+benign|{آدرس|آی‌پی|ip|پورت|لینک} {سرور|سایت|کانال|دیسکورد} {ماینکرفت|بازی|دانشگاه|فروشگاه|بانک|شرکت|کلاس|هایپیکسل|رویال‌لند|باشگاه} {رو بده|چیه؟|رو بگو|رو بفرست|چنده؟}
+benign|{قوانین|تنظیمات} {سرور|بازی|سایت|فوتبال|والیبال|مدرسه|گوشی|ماینکرفت} {رو بگو|چیه؟|رو توضیح بده|کجاست؟}
