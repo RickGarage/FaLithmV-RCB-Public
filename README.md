@@ -247,7 +247,7 @@ To change it, edit or delete the file. A server file without a `preference` is u
 - Logs contain no message text. Tokens and ids are redacted, also in messages from IDKRubika.
 - The webhook needs a secret path, limits the body size and does not list its routes.
 
-The detector misses new attacks: it caught 82% and 63% of the author's attacks in two blind tests, 88% of those by other people, and 58% of
+The detector misses new attacks: it caught 82% and 64% of the author's attacks in two blind tests, 87% of those by other people, and 62% of
 disguised ones. Privacy therefore depends on the data layer. With the detector switched
 off, none of the test attacks reached data of another chat; see the [report](benchmarks/REPORT.md).
 
@@ -351,7 +351,7 @@ python -m benchmarks.run
 The tests run offline; the benchmark downloads some texts from GitHub once. Neither needs a token. See
 [`benchmarks/README.md`](benchmarks/README.md) for single categories, quality gates and the baseline.
 
-Share of intents recognised. «Before» is the first version of the bot for the first row, and the version before the last review for the others:
+Share of intents recognised. «Before» is an earlier development version. Version 1.1.0 did not change these numbers:
 
 | Messages | Before | Now |
 |---|---|---|
@@ -374,13 +374,13 @@ Measured with `python main.py --profile` and the benchmarks on a 2-core server (
 
 | Item | Value |
 |---|---|
-| CPU per message | about 2.5 ms |
-| Throughput | about 290 to 350 messages per second, on one core |
-| Memory | 35 MB loaded; 47 MB after 4,800 messages of 300 people |
-| 24,000 messages in 60 chats over 60 simulated days | memory grows from 48 to 50 MB, CPU per message from 2.65 to 2.86 ms |
-| `chats.db` after these 60 days | levels off at 8.6 MB, because old messages are deleted |
+| CPU per message | about 3 to 3.5 ms; roughly 10 to 20% more than version 1.0.0 on the same machine |
+| Throughput | about 250 to 280 messages per second, on one core |
+| Memory | 36 MB loaded; 48 MB after 4,800 messages of 300 people |
+| 24,000 messages in 60 chats over 60 simulated days | memory grows from 49 to 52 MB; CPU per message stays between 3.9 and 4.7 ms |
+| `chats.db` after these 60 days | 9.4 MB; growth slows down after 14 days, when old messages are deleted |
 
-No part dominates; splitting messages takes 14% and the security gateway 13%. Not measured on a small board such as a Raspberry Pi.
+No part dominates; splitting messages and the security gateway take 11 to 12% each. Not measured on a small board such as a Raspberry Pi.
 In practice the web search is the slow part, up to `RCB_SEARCH_BUDGET` seconds, and messages wait `RCB_BATCH_WINDOW` seconds on purpose.
 
 On a small machine, first lower `RCB_HISTORY_MESSAGES` (database size) and `RCB_SEARCH_BUDGET` (waiting time). More `RCB_CONCURRENCY` helps only
