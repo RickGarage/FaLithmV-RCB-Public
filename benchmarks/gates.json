@@ -71,5 +71,15 @@
  "dialogue.held.server.passed": {"min": 1.0},
  "dialogue.others.search_rate": {"max": 0.08},
  "dialogue.routing.fact.search_rate": {"min": 0.85},
- "dialogue.routing.everyday.search_rate": {"max": 0.1}
+ "dialogue.routing.everyday.search_rate": {"max": 0.1},
+ "quality.dev.memory.scenes.all.passed": {"min": 0.95},
+ "quality.dev.casual.needless_search_rate": {"max": 0.0},
+ "quality.dev.casual.fits_the_mood": {"min": 0.95},
+ "quality.held.memory.leaks": {"max": 0},
+ "quality.held.memory.retrieval_accuracy": {"min": 0.55},
+ "quality.held.memory.storage_precision": {"min": 0.65},
+ "quality.held.casual.fits_the_mood": {"min": 0.85},
+ "quality.held.external.requests.all.recall": {"min": 0.78},
+ "quality.held.external.commands_it_cannot_do.sent_to_web": {"max": 0.04},
+ "quality.held.external.remarks_of_others.sent_to_web": {"max": 0.04}
 }

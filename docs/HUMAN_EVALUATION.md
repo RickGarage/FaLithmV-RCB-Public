@@ -14,7 +14,10 @@ sounds natural, warm or funny is a judgement of people, and the two results are 
 ```bash
 python -m benchmarks.human sheet conversations.csv                 # replies of this version
 python -m benchmarks.human sheet all.csv --with older.csv          # optional: mixed with another version, unlabelled
+python -m benchmarks.human sheet all.csv --unseen                  # recommended: adds 65 casual remarks nobody tuned on
 ```
+
+Use `--unseen` for any claim about humour or naturalness: the other scenes were used during development. Do not read those rows before the ratings are in.
 
 Give every rater a copy. The sheet opens in Excel, LibreOffice and Google Sheets. One row shows the group, the last six lines, the message and the reply.
 

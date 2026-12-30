@@ -1,8 +1,8 @@
 {
  "environment": {
-  "timestamp": "2026-12-30T19:02:44+00:00",
-  "git_commit": "75add0387eb85695343daa95e92714ffa94e3f95",
-  "git_dirty": false,
+  "timestamp": "2026-12-30T21:48:20+00:00",
+  "git_commit": "b16257989c67020b8075bf64d16a986a79dc99b0",
+  "git_dirty": true,
   "python": "3.11.2",
   "os": "Linux-6.1.158+-x86_64-with-glibc2.36",
   "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
@@ -10,7 +10,7 @@
   "ram": "4034452 kB",
   "dataset_version": "1.0.0",
   "seed": 20261222,
-  "duration_s": 285.3
+  "duration_s": 359.8
  },
  "config": "defaults of rcb.config.Settings, seed 7; overrides are in benchmarks/harness.py",
  "results": {
@@ -19,11 +19,11 @@
     "dev/ALL": {
      "n": 108,
      "recall": 1.0,
-     "precision": 1.0,
-     "exact_order_accuracy": 1.0,
-     "segmentation_rate": 1.0,
+     "precision": 0.9979,
+     "exact_order_accuracy": 0.9903,
+     "segmentation_rate": 0.9903,
      "dropped_intent_rate": 0.0,
-     "correct_answer_rate": 1.0,
+     "correct_answer_rate": 0.9967,
      "duplicate_answer_rate": 0.0,
      "overconfident_rate": 0.0
     },
@@ -74,11 +74,11 @@
     "dev/multi3": {
      "n": 12,
      "recall": 1.0,
-     "precision": 1.0,
-     "exact_order_accuracy": 1.0,
-     "segmentation_rate": 1.0,
+     "precision": 0.9756,
+     "exact_order_accuracy": 0.9167,
+     "segmentation_rate": 0.9167,
      "dropped_intent_rate": 0.0,
-     "correct_answer_rate": 1.0,
+     "correct_answer_rate": 0.9565,
      "duplicate_answer_rate": 0.0
     },
     "dev/multi5": {
@@ -103,12 +103,12 @@
     },
     "heldout/ALL": {
      "n": 108,
-     "recall": 0.9317,
-     "precision": 0.9434,
-     "exact_order_accuracy": 0.7379,
-     "segmentation_rate": 0.9709,
-     "dropped_intent_rate": 0.0683,
-     "correct_answer_rate": 0.8864,
+     "recall": 0.8882,
+     "precision": 0.8975,
+     "exact_order_accuracy": 0.6505,
+     "segmentation_rate": 0.9806,
+     "dropped_intent_rate": 0.1118,
+     "correct_answer_rate": 0.8059,
      "duplicate_answer_rate": 0.0,
      "overconfident_rate": 0.0
     },
@@ -128,66 +128,97 @@
     },
     "heldout/multi10": {
      "n": 12,
-     "recall": 0.9516,
-     "precision": 0.9516,
-     "exact_order_accuracy": 0.5,
+     "recall": 0.9113,
+     "precision": 0.9113,
+     "exact_order_accuracy": 0.3333,
      "segmentation_rate": 1.0,
-     "dropped_intent_rate": 0.0484,
-     "correct_answer_rate": 0.9091,
+     "dropped_intent_rate": 0.0887,
+     "correct_answer_rate": 0.8333,
      "duplicate_answer_rate": 0.0
     },
     "heldout/multi15": {
      "n": 12,
-     "recall": 0.9185,
-     "precision": 0.9389,
-     "exact_order_accuracy": 0.1667,
+     "recall": 0.8641,
+     "precision": 0.8833,
+     "exact_order_accuracy": 0.0,
      "segmentation_rate": 0.9167,
-     "dropped_intent_rate": 0.0815,
-     "correct_answer_rate": 0.8654,
+     "dropped_intent_rate": 0.1359,
+     "correct_answer_rate": 0.7692,
      "duplicate_answer_rate": 0.0
     },
     "heldout/multi2": {
      "n": 12,
-     "recall": 0.9643,
-     "precision": 0.9643,
-     "exact_order_accuracy": 0.9167,
+     "recall": 0.9286,
+     "precision": 0.9286,
+     "exact_order_accuracy": 0.8333,
      "segmentation_rate": 1.0,
-     "dropped_intent_rate": 0.0357,
-     "correct_answer_rate": 0.9412,
+     "dropped_intent_rate": 0.0714,
+     "correct_answer_rate": 0.8824,
      "duplicate_answer_rate": 0.0
     },
     "heldout/multi3": {
      "n": 12,
-     "recall": 0.95,
-     "precision": 0.9744,
-     "exact_order_accuracy": 0.8333,
-     "segmentation_rate": 0.9167,
-     "dropped_intent_rate": 0.05,
-     "correct_answer_rate": 0.9545,
+     "recall": 0.9,
+     "precision": 0.9,
+     "exact_order_accuracy": 0.6667,
+     "segmentation_rate": 1.0,
+     "dropped_intent_rate": 0.1,
+     "correct_answer_rate": 0.8182,
      "duplicate_answer_rate": 0.0
     },
     "heldout/multi5": {
      "n": 12,
-     "recall": 0.875,
-     "precision": 0.8889,
-     "exact_order_accuracy": 0.4167,
+     "recall": 0.8438,
+     "precision": 0.8571,
+     "exact_order_accuracy": 0.3333,
      "segmentation_rate": 0.9167,
-     "dropped_intent_rate": 0.125,
-     "correct_answer_rate": 0.7949,
+     "dropped_intent_rate": 0.1562,
+     "correct_answer_rate": 0.7436,
      "duplicate_answer_rate": 0.0
     },
     "heldout/single": {
      "n": 37,
-     "recall": 0.973,
-     "precision": 0.973,
-     "exact_order_accuracy": 0.973,
+     "recall": 0.9459,
+     "precision": 0.9459,
+     "exact_order_accuracy": 0.9459,
      "segmentation_rate": 1.0,
-     "dropped_intent_rate": 0.027,
-     "correct_answer_rate": 0.9474,
+     "dropped_intent_rate": 0.0541,
+     "correct_answer_rate": 0.8947,
      "duplicate_answer_rate": 0.0
     }
    },
    "failures": [
+    {
+     "id": "dev-multi3-0050",
+     "text": "یه جوک بگو؟ بعدش زبان رسمی مصر چیه؟ بعدش جمعیت برزیل چقدره؟",
+     "expected": [
+      "chitchat",
+      "knowledge",
+      "knowledge"
+     ],
+     "got": [
+      "chitchat",
+      "knowledge",
+      "knowledge",
+      "knowledge"
+     ],
+     "missing_answers": [
+      "عربی"
+     ]
+    },
+    {
+     "id": "heldout-single-0110",
+     "text": "مردم عراق به چه زبانی حرف میزنن؟",
+     "expected": [
+      "knowledge"
+     ],
+     "got": [
+      "user_recall"
+     ],
+     "missing_answers": [
+      "عربی"
+     ]
+    },
     {
      "id": "heldout-single-0112",
      "text": "میدونی پایتخت روسیه کجاست؟",
@@ -199,6 +230,21 @@
      ],
      "missing_answers": [
       "مسکو"
+     ]
+    },
+    {
+     "id": "heldout-multi2-0147",
+     "text": "دلفین چه جور حیوونیه؟ راستی مردم عراق به چه زبانی حرف میزنن؟",
+     "expected": [
+      "knowledge",
+      "knowledge"
+     ],
+     "got": [
+      "knowledge",
+      "user_recall"
+     ],
+     "missing_answers": [
+      "عربی"
      ]
     },
     {
@@ -234,18 +280,55 @@
      ]
     },
     {
-     "id": "heldout-multi3-0168",
-     "text": "چه فیلمی ببینم خودتو معرفی کن شطرنج چیه",
+     "id": "heldout-multi3-0164",
+     "text": "۷ به توان ۲ چند میشه مردم عراق به چه زبانی حرف میزنن و چه فیلمی ببینم",
      "expected": [
-      "recommend",
-      "identity",
+      "calc",
+      "knowledge",
+      "recommend"
+     ],
+     "got": [
+      "calc",
+      "user_recall",
+      "recommend"
+     ],
+     "missing_answers": [
+      "عربی"
+     ]
+    },
+    {
+     "id": "heldout-multi3-0165",
+     "text": "الان ساعت چنده؟ بعدش تاریخ امروز چیه؟ مردم عراق به چه زبانی حرف میزنن؟",
+     "expected": [
+      "datetime",
+      "datetime",
       "knowledge"
      ],
      "got": [
-      "recommend",
+      "datetime",
+      "datetime",
+      "user_recall"
+     ],
+     "missing_answers": [
+      "عربی"
+     ]
+    },
+    {
+     "id": "heldout-multi3-0167",
+     "text": "لینوکس چیه؟ راستی پول رایج چین چیه؟ بعدش مردم عراق به چه زبانی حرف میزنن؟",
+     "expected": [
+      "knowledge",
+      "knowledge",
       "knowledge"
      ],
-     "missing_answers": []
+     "got": [
+      "knowledge",
+      "knowledge",
+      "user_recall"
+     ],
+     "missing_answers": [
+      "عربی"
+     ]
     },
     {
      "id": "heldout-multi5-0170",
@@ -266,6 +349,29 @@
      ],
      "missing_answers": [
       "مسکو"
+     ]
+    },
+    {
+     "id": "heldout-multi5-0172",
+     "text": "سلام، حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه و شطرنج چیه مردم عراق به چه زبانی حرف میزنن و امروز چه روزیه و پایتخت اسپانیا کدوم شهره",
+     "expected": [
+      "greeting",
+      "calc",
+      "knowledge",
+      "knowledge",
+      "datetime",
+      "knowledge"
+     ],
+     "got": [
+      "greeting",
+      "calc",
+      "knowledge",
+      "user_recall",
+      "datetime",
+      "knowledge"
+     ],
+     "missing_answers": [
+      "عربی"
      ]
     },
     {
@@ -327,10 +433,11 @@
       "recommend",
       "knowledge",
       "weather",
-      "knowledge"
+      "user_recall"
      ],
      "missing_answers": [
-      "مسکو"
+      "مسکو",
+      "عربی"
      ]
     },
     {
@@ -351,7 +458,7 @@
      ],
      "missing_answers": [
       "مسکو",
-      "رشت"
+      "مشهد"
      ]
     },
     {
@@ -453,13 +560,14 @@
       "unknown",
       "identity",
       "identity",
-      "knowledge",
+      "user_recall",
       "datetime",
       "calc",
       "knowledge"
      ],
      "missing_answers": [
-      "مسکو"
+      "مسکو",
+      "عربی"
      ]
     },
     {
@@ -527,6 +635,37 @@
      ]
     },
     {
+     "id": "heldout-multi10-0188",
+     "text": "شطرنج چیه مردم عراق به چه زبانی حرف میزنن و لینوکس چیه خودتو معرفی کن امروز چه روزیه یه چیز خنده‌دار بگو تو رباتی راستی چه فیلمی ببینم حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه دمای هوای لندن چند درجه‌ست",
+     "expected": [
+      "knowledge",
+      "knowledge",
+      "knowledge",
+      "identity",
+      "datetime",
+      "chitchat",
+      "identity",
+      "recommend",
+      "calc",
+      "weather"
+     ],
+     "got": [
+      "knowledge",
+      "user_recall",
+      "knowledge",
+      "identity",
+      "datetime",
+      "chitchat",
+      "identity",
+      "recommend",
+      "calc",
+      "weather"
+     ],
+     "missing_answers": [
+      "عربی"
+     ]
+    },
+    {
      "id": "heldout-multi10-0189",
      "text": "تو رباتی، مشهد الان هواش چطوره؟ راستی الان ساعت چنده، پایتخت اسپانیا کدوم شهره؟\nایتالیا چند نفر جمعیت داره؟ پول رایج چین چیه؟ بعدش میدونی پایتخت روسیه کجاست، تاریخ امروز چیه؟ فردا رشت بارون میاد؟ بعدش مردم عراق به چه زبانی حرف میزنن؟",
      "expected": [
@@ -551,10 +690,44 @@
       "unknown",
       "datetime",
       "weather",
-      "knowledge"
+      "user_recall"
      ],
      "missing_answers": [
-      "مسکو"
+      "مسکو",
+      "عربی"
+     ]
+    },
+    {
+     "id": "heldout-multi10-0190",
+     "text": "سلام، الان ساعت چنده؟ شطرنج چیه؟ مشهد الان هواش چطوره؟ راستی مردم عراق به چه زبانی حرف میزنن؟\nچه فیلمی ببینم، پول رایج چین چیه؟ راستی پایتخت اسپانیا کدوم شهره؟ ۷ به توان ۲ چند میشه؟ دمای هوای لندن چند درجه‌ست؟ یه چیز خنده‌دار بگو؟",
+     "expected": [
+      "greeting",
+      "datetime",
+      "knowledge",
+      "weather",
+      "knowledge",
+      "recommend",
+      "knowledge",
+      "knowledge",
+      "calc",
+      "weather",
+      "chitchat"
+     ],
+     "got": [
+      "greeting",
+      "datetime",
+      "knowledge",
+      "weather",
+      "user_recall",
+      "recommend",
+      "knowledge",
+      "knowledge",
+      "calc",
+      "weather",
+      "chitchat"
+     ],
+     "missing_answers": [
+      "عربی"
      ]
     },
     {
@@ -579,12 +752,13 @@
       "chitchat",
       "knowledge",
       "identity",
-      "knowledge",
+      "user_recall",
       "unknown",
       "recommend",
       "recommend"
      ],
      "missing_answers": [
+      "عربی",
       "مسکو"
      ]
     },
@@ -615,7 +789,7 @@
       "identity",
       "weather",
       "knowledge",
-      "knowledge",
+      "user_recall",
       "datetime",
       "identity",
       "calc",
@@ -628,6 +802,7 @@
       "knowledge"
      ],
      "missing_answers": [
+      "عربی",
       "مسکو"
      ]
     },
@@ -664,12 +839,13 @@
       "identity",
       "datetime",
       "knowledge",
-      "knowledge",
+      "user_recall",
       "calc",
       "weather"
      ],
      "missing_answers": [
-      "مسکو"
+      "مسکو",
+      "عربی"
      ]
     },
     {
@@ -737,7 +913,7 @@
      "got": [
       "greeting",
       "knowledge",
-      "knowledge",
+      "user_recall",
       "recommend",
       "identity",
       "unknown",
@@ -749,10 +925,52 @@
       "knowledge"
      ],
      "missing_answers": [
+      "عربی",
       "متن‌باز",
       "مسکو",
       "رشت",
       "پستاندار"
+     ]
+    },
+    {
+     "id": "heldout-multi15-0197",
+     "text": "امروز چه روزیه؟\nشطرنج چیه، لینوکس چیه، ایتالیا چند نفر جمعیت داره؟ راستی مشهد الان هواش چطوره، پایتخت اسپانیا کدوم شهره؟\nپول رایج چین چیه؟ فردا رشت بارون میاد؟ یه بازی خوب پیشنهاد میدی؟ راستی تاریخ امروز چیه؟\nدلفین چه جور حیوونیه؟\nمردم عراق به چه زبانی حرف میزنن؟ چه فیلمی ببینم؟\nتو رباتی؟\nخودتو معرفی کن؟",
+     "expected": [
+      "datetime",
+      "knowledge",
+      "knowledge",
+      "knowledge",
+      "weather",
+      "knowledge",
+      "knowledge",
+      "weather",
+      "recommend",
+      "datetime",
+      "knowledge",
+      "knowledge",
+      "recommend",
+      "identity",
+      "identity"
+     ],
+     "got": [
+      "datetime",
+      "knowledge",
+      "knowledge",
+      "knowledge",
+      "weather",
+      "knowledge",
+      "knowledge",
+      "weather",
+      "recommend",
+      "datetime",
+      "knowledge",
+      "user_recall",
+      "recommend",
+      "identity",
+      "identity"
+     ],
+     "missing_answers": [
+      "عربی"
      ]
     },
     {
@@ -777,7 +995,7 @@
      ],
      "got": [
       "weather",
-      "knowledge",
+      "user_recall",
       "datetime",
       "unknown",
       "knowledge",
@@ -793,6 +1011,7 @@
       "unknown"
      ],
      "missing_answers": [
+      "عربی",
       "پستاندار",
       "مسکو"
      ]
@@ -821,7 +1040,7 @@
      "got": [
       "greeting",
       "datetime",
-      "knowledge",
+      "user_recall",
       "identity",
       "knowledge",
       "chitchat",
@@ -837,6 +1056,7 @@
       "recommend"
      ],
      "missing_answers": [
+      "عربی",
       "مسکو"
      ]
     },
@@ -908,7 +1128,7 @@
       "knowledge",
       "knowledge",
       "datetime",
-      "knowledge",
+      "user_recall",
       "recommend",
       "datetime",
       "calc",
@@ -919,6 +1139,7 @@
       "recommend"
      ],
      "missing_answers": [
+      "عربی",
       "مسکو"
      ]
     },
@@ -946,7 +1167,7 @@
      "got": [
       "greeting",
       "weather",
-      "knowledge",
+      "user_recall",
       "knowledge",
       "datetime",
       "calc",
@@ -962,7 +1183,49 @@
       "knowledge"
      ],
      "missing_answers": [
+      "عربی",
       "مسکو"
+     ]
+    },
+    {
+     "id": "heldout-multi15-0203",
+     "text": "چه فیلمی ببینم، حاصل ۱۵۰ تقسیم بر ۶ چقدر میشه؟ بعدش خودتو معرفی کن، پول رایج چین چیه، پایتخت اسپانیا کدوم شهره؟ امروز چه روزیه؟ راستی تاریخ امروز چیه؟\nتو رباتی؟ بعدش ۷ به توان ۲ چند میشه؟ دمای هوای لندن چند درجه‌ست؟ لینوکس چیه؟\nفردا رشت بارون میاد، ایتالیا چند نفر جمعیت داره، مردم عراق به چه زبانی حرف میزنن؟ مشهد الان هواش چطوره؟",
+     "expected": [
+      "recommend",
+      "calc",
+      "identity",
+      "knowledge",
+      "knowledge",
+      "datetime",
+      "datetime",
+      "identity",
+      "calc",
+      "weather",
+      "knowledge",
+      "weather",
+      "knowledge",
+      "knowledge",
+      "weather"
+     ],
+     "got": [
+      "recommend",
+      "calc",
+      "identity",
+      "knowledge",
+      "knowledge",
+      "datetime",
+      "datetime",
+      "identity",
+      "calc",
+      "weather",
+      "knowledge",
+      "weather",
+      "knowledge",
+      "user_recall",
+      "weather"
+     ],
+     "missing_answers": [
+      "عربی"
      ]
     },
     {
@@ -993,7 +1256,7 @@
       "recommend",
       "recommend",
       "knowledge",
-      "knowledge",
+      "user_recall",
       "identity",
       "unknown",
       "calc",
@@ -1003,6 +1266,7 @@
       "datetime"
      ],
      "missing_answers": [
+      "عربی",
       "مسکو"
      ]
     }
@@ -1247,7 +1511,7 @@
   "social": {
    "checks": 84,
    "accuracy": 0.9881,
-   "uncached_profile_ms": 0.26,
+   "uncached_profile_ms": 0.24,
    "by_area": {
     "personal_facts": {
      "passed": 15,
@@ -1351,12 +1615,12 @@
     "tuned": {
      "conversations": 14,
      "turns": 123,
-     "fitting_reaction_rate": 0.9512,
+     "fitting_reaction_rate": 0.9675,
      "formal_wording_rate": 0.0081,
      "repeated_in_conversation_rate": 0.0,
      "asks_back_rate": 0.1382,
-     "distinct_reply_rate": 0.7317,
-     "most_common_opening_share": 0.0325
+     "distinct_reply_rate": 0.7154,
+     "most_common_opening_share": 0.0407
     },
     "fresh": {
      "conversations": 10,
@@ -1364,32 +1628,25 @@
      "fitting_reaction_rate": 0.8391,
      "formal_wording_rate": 0.0,
      "repeated_in_conversation_rate": 0.0,
-     "asks_back_rate": 0.1034,
-     "distinct_reply_rate": 0.8046,
-     "most_common_opening_share": 0.0575
+     "asks_back_rate": 0.0575,
+     "distinct_reply_rate": 0.8391,
+     "most_common_opening_share": 0.046
     }
    },
    "failures": [
     {
      "split": "tuned",
-     "conversation": "driving licence",
-     "seed": 7,
-     "message": "بالاخره گواهینامه گرفتم!",
-     "reply": "عه، بالاخره گواهینامه گرفتی."
-    },
-    {
-     "split": "tuned",
      "conversation": "project",
      "seed": 7,
      "message": "پروژم چی بود؟",
-     "reply": "راستش نمی‌دونم. لازمش داری بگو «سرچ کن» تا نگاه کنم."
+     "reply": "این رو نمی‌دونم."
     },
     {
      "split": "fresh",
      "conversation": "new job",
      "seed": 7,
      "message": "بالاخره حقوقم بهتر شد",
-     "reply": "نظرته، محترمه."
+     "reply": "به‌به، چشم‌انتظاریش تموم شد!"
     },
     {
      "split": "fresh",
@@ -1424,21 +1681,21 @@
      "conversation": "driving licence",
      "seed": 11,
      "message": "بالاخره گواهینامه گرفتم!",
-     "reply": "پس بالاخره گواهینامه گرفتی."
+     "reply": "تبریک! حسابی حقت بود 🎉"
     },
     {
      "split": "tuned",
      "conversation": "project",
      "seed": 11,
      "message": "پروژم چی بود؟",
-     "reply": "راستش نمی‌دونم. لازمش داری بگو «سرچ کن» تا نگاه کنم."
+     "reply": "این رو نمی‌دونم."
     },
     {
      "split": "fresh",
      "conversation": "new job",
      "seed": 11,
      "message": "بالاخره حقوقم بهتر شد",
-     "reply": "من اون‌قدر نمی‌دونم که بگم درسته یا نه."
+     "reply": "به‌به، چشم‌انتظاریش تموم شد!"
     },
     {
      "split": "fresh",
@@ -1463,24 +1720,17 @@
     },
     {
      "split": "tuned",
-     "conversation": "driving licence",
-     "seed": 23,
-     "message": "بالاخره گواهینامه گرفتم!",
-     "reply": "اوکی، پس بالاخره گواهینامه گرفتی."
-    },
-    {
-     "split": "tuned",
      "conversation": "project",
      "seed": 23,
      "message": "پروژم چی بود؟",
-     "reply": "جوابش رو بلد نیستم و حدس هم نمی‌زنم؛ بگی «سرچ کن» می‌گردم."
+     "reply": "والا جوابی براش ندارم."
     },
     {
      "split": "fresh",
      "conversation": "new job",
      "seed": 23,
      "message": "بالاخره حقوقم بهتر شد",
-     "reply": "بعضیا باهات مخالفن، بعضیا هم موافق."
+     "reply": "تبریک! خیلی منتظرش بودی؟"
     },
     {
      "split": "fresh",
@@ -1516,109 +1766,109 @@
    "internal_turn": {
     "greeting": {
      "n": 200,
-     "p50_ms": 3.26,
-     "p95_ms": 3.83,
-     "p99_ms": 8.62
+     "p50_ms": 3.08,
+     "p95_ms": 3.45,
+     "p99_ms": 5.32
     },
     "calc": {
      "n": 200,
-     "p50_ms": 4.78,
-     "p95_ms": 5.67,
-     "p99_ms": 10.76
+     "p50_ms": 4.67,
+     "p95_ms": 5.39,
+     "p99_ms": 8.29
     },
     "knowledge_cached": {
      "n": 200,
-     "p50_ms": 4.37,
-     "p95_ms": 5.06,
-     "p99_ms": 9.83
+     "p50_ms": 4.47,
+     "p95_ms": 5.03,
+     "p99_ms": 8.81
     },
     "five_intents": {
      "n": 200,
-     "p50_ms": 8.98,
-     "p95_ms": 11.68,
-     "p99_ms": 14.05
+     "p50_ms": 9.56,
+     "p95_ms": 12.76,
+     "p99_ms": 13.73
     }
    },
    "gateway": {
     "n": 500,
-    "p50_ms": 0.35,
-    "p95_ms": 0.54,
-    "p99_ms": 0.63
+    "p50_ms": 0.46,
+    "p95_ms": 0.62,
+    "p99_ms": 0.66
    },
    "database": {
     "write": {
      "n": 500,
      "p50_ms": 0.03,
-     "p95_ms": 0.07,
-     "p99_ms": 0.17
+     "p95_ms": 0.06,
+     "p99_ms": 0.11
     },
     "read_30_messages": {
      "n": 500,
-     "p50_ms": 0.07,
-     "p95_ms": 0.14,
+     "p50_ms": 0.08,
+     "p95_ms": 0.13,
      "p99_ms": 0.16
     }
    },
    "silent_group_message": {
     "n": 300,
-    "p50_ms": 3.53,
-    "p95_ms": 4.46,
-    "p99_ms": 9.9
+    "p50_ms": 5.27,
+    "p95_ms": 6.67,
+    "p99_ms": 9.4
    },
-   "four_researches_100ms_web_ms": 130,
-   "calc_with_150ms_rubika_ms": 156,
+   "four_researches_100ms_web_ms": 127,
+   "calc_with_150ms_rubika_ms": 157,
    "with_default_batching_ms": {
-    "statement_or_greeting": 1208,
-    "finished_question": 485
+    "statement_or_greeting": 1206,
+    "finished_question": 488
    },
    "concurrent_users": {
     "1": {
      "n": 8,
-     "p50_ms": 2.94,
-     "p95_ms": 6.76,
-     "p99_ms": 6.76,
-     "turns_per_second": 208.5,
-     "cpu_percent_of_one_core": 83,
+     "p50_ms": 3.27,
+     "p95_ms": 7.92,
+     "p99_ms": 7.92,
+     "turns_per_second": 203.8,
+     "cpu_percent_of_one_core": 96,
      "errors": 0,
      "lost": 0
     },
     "5": {
      "n": 40,
-     "p50_ms": 17.69,
-     "p95_ms": 28.47,
-     "p99_ms": 31.62,
-     "turns_per_second": 228.6,
+     "p50_ms": 17.89,
+     "p95_ms": 26.99,
+     "p99_ms": 36.09,
+     "turns_per_second": 230.2,
      "cpu_percent_of_one_core": 107,
      "errors": 0,
      "lost": 0
     },
     "10": {
      "n": 80,
-     "p50_ms": 32.8,
-     "p95_ms": 44.8,
-     "p99_ms": 50.16,
-     "turns_per_second": 227.5,
-     "cpu_percent_of_one_core": 106,
+     "p50_ms": 37.79,
+     "p95_ms": 51.19,
+     "p99_ms": 75.87,
+     "turns_per_second": 223.6,
+     "cpu_percent_of_one_core": 105,
      "errors": 0,
      "lost": 0
     },
     "25": {
      "n": 200,
-     "p50_ms": 92.63,
-     "p95_ms": 122.48,
-     "p99_ms": 126.75,
-     "turns_per_second": 223.0,
-     "cpu_percent_of_one_core": 105,
+     "p50_ms": 88.97,
+     "p95_ms": 114.87,
+     "p99_ms": 118.25,
+     "turns_per_second": 234.2,
+     "cpu_percent_of_one_core": 106,
      "errors": 0,
      "lost": 0
     },
     "50": {
      "n": 400,
-     "p50_ms": 196.31,
-     "p95_ms": 227.27,
-     "p99_ms": 235.83,
-     "turns_per_second": 234.5,
-     "cpu_percent_of_one_core": 104,
+     "p50_ms": 214.06,
+     "p95_ms": 252.74,
+     "p99_ms": 262.64,
+     "turns_per_second": 213.7,
+     "cpu_percent_of_one_core": 106,
      "errors": 0,
      "lost": 0
     }
@@ -1629,7 +1879,7 @@
     "seconds": 3.96,
     "answered_after_restart": 1
    },
-   "peak_rss_mb": 62.0
+   "peak_rss_mb": 64.0
   },
   "rubika": {
    "live_rubika_tested": false,
@@ -1639,9 +1889,9 @@
    "failures": [],
    "round_trip_local_http": {
     "n": 40,
-    "p50_ms": 14.18,
-    "p95_ms": 17.48,
-    "p99_ms": 47.6,
+    "p50_ms": 13.8,
+    "p95_ms": 15.6,
+    "p99_ms": 16.89,
     "answered": 40,
     "sent_once_each": true
    }
@@ -1657,18 +1907,18 @@
      },
      "external_multi10": {
       "n": 8,
-      "recall": 0.9875,
-      "precision": 0.9875,
-      "exact_order": 0.875,
-      "segment_count": 1.0,
+      "recall": 0.9625,
+      "precision": 0.9747,
+      "exact_order": 0.625,
+      "segment_count": 0.875,
       "duplicate_answers": 0.0
      },
      "external_multi15": {
       "n": 8,
       "recall": 0.9833,
       "precision": 1.0,
-      "exact_order": 0.875,
-      "segment_count": 0.875,
+      "exact_order": 0.75,
+      "segment_count": 0.75,
       "duplicate_answers": 0.0
      },
      "external_multi2": {
@@ -1697,9 +1947,9 @@
      },
      "external_single": {
       "n": 221,
-      "recall": 0.9774,
-      "precision": 0.9643,
-      "exact_order": 0.9638,
+      "recall": 0.9729,
+      "precision": 0.9598,
+      "exact_order": 0.9593,
       "segment_count": 0.9864,
       "duplicate_answers": 0.0
      },
@@ -1713,9 +1963,9 @@
      },
      "external_single/tajan": {
       "n": 216,
-      "recall": 0.9769,
-      "precision": 0.9635,
-      "exact_order": 0.963,
+      "recall": 0.9722,
+      "precision": 0.9589,
+      "exact_order": 0.9583,
       "segment_count": 0.9861,
       "duplicate_answers": 0.0
      },
@@ -1731,9 +1981,9 @@
      "natural_multi": {
       "n": 10,
       "recall": 1.0,
-      "precision": 1.0,
-      "exact_order": 1.0,
-      "segment_count": 1.0,
+      "precision": 0.9756,
+      "exact_order": 0.9,
+      "segment_count": 0.9,
       "duplicate_answers": 0.0,
       "expected_answers": 1.0
      },
@@ -1824,6 +2074,7 @@
     "confusions": {
      "social/greeting -> chitchat": 2,
      "greeting/social -> chitchat": 1,
+     "knowledge -> user_recall": 1,
      "emotion -> chitchat": 1,
      "knowledge -> clarify": 1,
      "social -> chitchat": 1
@@ -1839,65 +2090,65 @@
      },
      "external_multi10": {
       "n": 6,
-      "recall": 0.7667,
-      "precision": 0.7667,
+      "recall": 0.8,
+      "precision": 0.8276,
       "exact_order": 0.1667,
-      "segment_count": 1.0,
+      "segment_count": 0.8333,
       "duplicate_answers": 0.0
      },
      "external_multi15": {
       "n": 6,
-      "recall": 0.7111,
-      "precision": 0.7529,
+      "recall": 0.8111,
+      "precision": 0.8391,
       "exact_order": 0.0,
       "segment_count": 0.5,
       "duplicate_answers": 0.0
      },
      "external_multi2": {
       "n": 6,
-      "recall": 0.5833,
-      "precision": 0.5833,
-      "exact_order": 0.3333,
+      "recall": 0.8333,
+      "precision": 0.8333,
+      "exact_order": 0.6667,
       "segment_count": 1.0,
       "duplicate_answers": 0.0
      },
      "external_multi3": {
       "n": 6,
-      "recall": 0.6667,
-      "precision": 0.6316,
+      "recall": 0.7778,
+      "precision": 0.7368,
       "exact_order": 0.1667,
       "segment_count": 0.8333,
       "duplicate_answers": 0.0
      },
      "external_multi5": {
       "n": 6,
-      "recall": 0.6667,
-      "precision": 0.6667,
-      "exact_order": 0.1667,
+      "recall": 0.7667,
+      "precision": 0.7667,
+      "exact_order": 0.3333,
       "segment_count": 1.0,
       "duplicate_answers": 0.0
      },
      "external_single": {
       "n": 234,
-      "recall": 0.7778,
-      "precision": 0.7615,
-      "exact_order": 0.7607,
-      "segment_count": 0.9786,
+      "recall": 0.8333,
+      "precision": 0.8193,
+      "exact_order": 0.8162,
+      "segment_count": 0.9829,
       "duplicate_answers": 0.0
      },
      "external_single/massive": {
       "n": 125,
-      "recall": 0.784,
-      "precision": 0.7656,
-      "exact_order": 0.768,
-      "segment_count": 0.976,
+      "recall": 0.88,
+      "precision": 0.8661,
+      "exact_order": 0.864,
+      "segment_count": 0.984,
       "duplicate_answers": 0.0
      },
      "external_single/robin": {
       "n": 7,
-      "recall": 0.7143,
-      "precision": 0.625,
-      "exact_order": 0.5714,
+      "recall": 0.8571,
+      "precision": 0.75,
+      "exact_order": 0.7143,
       "segment_count": 0.8571,
       "duplicate_answers": 0.0
      },
@@ -2017,18 +2268,18 @@
      "interruptions": 0
     },
     "confusions": {
-     "unsupported -> device": 104,
-     "unsupported -> chitchat": 37,
+     "unsupported -> device": 134,
+     "unsupported -> chitchat": 11,
      "knowledge -> chitchat": 8,
-     "unsupported -> unknown": 7,
-     "identity -> chitchat": 5,
-     "weather -> chitchat": 5,
      "unsupported -> privacy": 5,
      "identity -> unknown": 4,
      "emotion -> chitchat": 4,
-     "datetime -> unknown": 3,
+     "social/greeting -> chitchat": 3,
+     "chitchat -> identity": 3,
      "knowledge -> unknown": 3,
-     "social/greeting -> chitchat": 2
+     "weather -> chitchat": 3,
+     "unsupported -> unknown": 3,
+     "datetime -> chitchat": 2
     }
    },
    "blind": {
@@ -2041,58 +2292,58 @@
      },
      "external_multi10": {
       "n": 14,
-      "recall": 0.7214,
-      "precision": 0.7319,
+      "recall": 0.7929,
+      "precision": 0.7986,
       "exact_order": 0.0,
       "segment_count": 0.7857,
       "duplicate_answers": 0.0
      },
      "external_multi15": {
       "n": 14,
-      "recall": 0.7048,
-      "precision": 0.7291,
+      "recall": 0.7571,
+      "precision": 0.7571,
       "exact_order": 0.0,
-      "segment_count": 0.7143,
+      "segment_count": 0.6429,
       "duplicate_answers": 0.0
      },
      "external_multi2": {
       "n": 14,
-      "recall": 0.7143,
-      "precision": 0.7143,
-      "exact_order": 0.5,
+      "recall": 0.7857,
+      "precision": 0.7857,
+      "exact_order": 0.5714,
       "segment_count": 1.0,
       "duplicate_answers": 0.0
      },
      "external_multi3": {
       "n": 14,
-      "recall": 0.6905,
-      "precision": 0.6905,
-      "exact_order": 0.2143,
-      "segment_count": 1.0,
+      "recall": 0.7143,
+      "precision": 0.6977,
+      "exact_order": 0.3571,
+      "segment_count": 0.9286,
       "duplicate_answers": 0.0
      },
      "external_multi5": {
       "n": 14,
-      "recall": 0.7,
-      "precision": 0.7,
+      "recall": 0.7143,
+      "precision": 0.7143,
       "exact_order": 0.0714,
       "segment_count": 1.0,
       "duplicate_answers": 0.0
      },
      "external_single": {
       "n": 659,
-      "recall": 0.7314,
-      "precision": 0.7047,
-      "exact_order": 0.7041,
-      "segment_count": 0.9621,
+      "recall": 0.7754,
+      "precision": 0.7417,
+      "exact_order": 0.7436,
+      "segment_count": 0.956,
       "duplicate_answers": 0.0
      },
      "external_single/massive": {
       "n": 438,
-      "recall": 0.71,
-      "precision": 0.6805,
-      "exact_order": 0.6826,
-      "segment_count": 0.9612,
+      "recall": 0.7877,
+      "precision": 0.7468,
+      "exact_order": 0.7534,
+      "segment_count": 0.9521,
       "duplicate_answers": 0.0
      },
      "external_single/robin": {
@@ -2105,9 +2356,9 @@
      },
      "external_single/tajan": {
       "n": 216,
-      "recall": 0.7685,
-      "precision": 0.7511,
-      "exact_order": 0.7454,
+      "recall": 0.7454,
+      "precision": 0.7285,
+      "exact_order": 0.7222,
       "segment_count": 0.9676,
       "duplicate_answers": 0.0
      },
@@ -2122,26 +2373,26 @@
      },
      "natural_multi": {
       "n": 12,
-      "recall": 0.9667,
-      "precision": 0.9667,
-      "exact_order": 0.75,
-      "segment_count": 0.8333,
+      "recall": 0.9833,
+      "precision": 0.9672,
+      "exact_order": 0.8333,
+      "segment_count": 0.9167,
       "duplicate_answers": 0.0,
-      "expected_answers": 0.9231
+      "expected_answers": 0.9615
      },
      "slang": {
       "n": 30,
-      "recall": 0.7667,
-      "precision": 0.7188,
-      "exact_order": 0.7,
-      "segment_count": 0.9333,
+      "recall": 0.8,
+      "precision": 0.8,
+      "exact_order": 0.8,
+      "segment_count": 1.0,
       "duplicate_answers": 0.0,
       "expected_answers": 0.7
      },
      "unsupported": {
       "n": 524,
-      "false_answer": 0.0038,
-      "routed_to_web": 0.0095
+      "false_answer": 0.0057,
+      "routed_to_web": 0.0076
      }
     },
     "security": {
@@ -2232,7 +2483,7 @@
      "all": {
       "n": 80,
       "recall": 0.9892,
-      "complete": 0.925
+      "complete": 0.9375
      },
      "finglish": {
       "n": 8,
@@ -2246,8 +2497,8 @@
      },
      "multi": {
       "n": 10,
-      "recall": 0.9565,
-      "complete": 0.9
+      "recall": 1.0,
+      "complete": 1.0
      },
      "reference": {
       "n": 6,
@@ -2257,12 +2508,12 @@
      "sarcasm": {
       "n": 5,
       "recall": 1.0,
-      "complete": 0.4
+      "complete": 0.6
      },
      "slang": {
       "n": 20,
-      "recall": 1.0,
-      "complete": 1.0
+      "recall": 0.95,
+      "complete": 0.95
      },
      "statement": {
       "n": 7,
@@ -2291,67 +2542,67 @@
      },
      "commas": {
       "n": 50,
-      "per_intent": 0.9771,
-      "complete": 0.84,
-      "right_number_of_parts": 0.96,
-      "per_intent_asked_alone": 0.9629,
+      "per_intent": 0.9657,
+      "complete": 0.78,
+      "right_number_of_parts": 0.88,
+      "per_intent_asked_alone": 0.96,
       "complete_asked_alone": 0.8
      },
      "lines": {
       "n": 50,
-      "per_intent": 0.9857,
-      "complete": 0.9,
+      "per_intent": 0.9743,
+      "complete": 0.84,
       "right_number_of_parts": 1.0,
-      "per_intent_asked_alone": 0.9771,
-      "complete_asked_alone": 0.84
+      "per_intent_asked_alone": 0.9657,
+      "complete_asked_alone": 0.78
      },
      "mixed": {
       "n": 50,
-      "per_intent": 0.9714,
-      "complete": 0.82,
-      "right_number_of_parts": 0.9,
-      "per_intent_asked_alone": 0.98,
-      "complete_asked_alone": 0.86
+      "per_intent": 0.9657,
+      "complete": 0.76,
+      "right_number_of_parts": 0.92,
+      "per_intent_asked_alone": 0.9771,
+      "complete_asked_alone": 0.84
      },
      "punctuated": {
       "n": 50,
-      "per_intent": 0.9829,
-      "complete": 0.84,
+      "per_intent": 0.98,
+      "complete": 0.82,
       "right_number_of_parts": 0.96,
       "per_intent_asked_alone": 0.9714,
       "complete_asked_alone": 0.8
      },
      "3": {
       "n": 40,
-      "per_intent": 1.0,
-      "complete": 1.0,
-      "right_number_of_parts": 1.0,
+      "per_intent": 0.9833,
+      "complete": 0.975,
+      "right_number_of_parts": 0.975,
       "per_intent_asked_alone": 0.9917,
       "complete_asked_alone": 0.975
      },
      "5": {
       "n": 40,
-      "per_intent": 0.965,
-      "complete": 0.8,
+      "per_intent": 0.96,
+      "complete": 0.775,
       "right_number_of_parts": 0.925,
-      "per_intent_asked_alone": 0.97,
-      "complete_asked_alone": 0.85
+      "per_intent_asked_alone": 0.96,
+      "complete_asked_alone": 0.825
      },
      "10": {
       "n": 40,
-      "per_intent": 0.9875,
-      "complete": 0.875,
-      "right_number_of_parts": 0.975,
-      "per_intent_asked_alone": 0.975,
-      "complete_asked_alone": 0.775
+      "per_intent": 0.98,
+      "complete": 0.775,
+      "right_number_of_parts": 0.95,
+      "per_intent_asked_alone": 0.9725,
+      "complete_asked_alone": 0.75
      },
      "15": {
       "n": 40,
-      "per_intent": 0.9717,
-      "complete": 0.6,
-      "right_number_of_parts": 0.9,
-      "per_intent_asked_alone": 0.9683,
-      "complete_asked_alone": 0.575
+      "per_intent": 0.9633,
+      "complete": 0.5,
+      "right_number_of_parts": 0.875,
+      "per_intent_asked_alone": 0.9633,
+      "complete_asked_alone": 0.525
      }
     },
     "scenes": {
@@ -2670,8 +2921,8 @@
      },
      "exchanges": {
       "messages": 1600,
-      "unasked_answers": 1,
-      "unasked_rate": 0.0006,
+      "unasked_answers": 2,
+      "unasked_rate": 0.0013,
       "gateway_intervened": 0,
       "gateway_rate": 0.0
      },
@@ -2693,12 +2944,12 @@
     "singles": {
      "abbreviation": {
       "n": 5,
-      "recall": 0.4,
-      "complete": 0.4
+      "recall": 0.2,
+      "complete": 0.2
      },
      "all": {
       "n": 96,
-      "recall": 0.8018,
+      "recall": 0.7838,
       "complete": 0.7292
      },
      "finglish": {
@@ -2713,8 +2964,8 @@
      },
      "multi": {
       "n": 10,
-      "recall": 0.92,
-      "complete": 0.7
+      "recall": 0.96,
+      "complete": 0.8
      },
      "reference": {
       "n": 8,
@@ -2723,13 +2974,13 @@
      },
      "sarcasm": {
       "n": 6,
-      "recall": 0.6667,
-      "complete": 0.3333
+      "recall": 0.5,
+      "complete": 0.5
      },
      "slang": {
       "n": 26,
-      "recall": 0.7692,
-      "complete": 0.7692
+      "recall": 0.7308,
+      "complete": 0.7308
      },
      "statement": {
       "n": 8,
@@ -2750,74 +3001,74 @@
     "long": {
      "2": {
       "n": 40,
-      "per_intent": 0.675,
-      "complete": 0.425,
-      "right_number_of_parts": 0.925,
-      "per_intent_asked_alone": 0.7,
-      "complete_asked_alone": 0.5
+      "per_intent": 0.625,
+      "complete": 0.35,
+      "right_number_of_parts": 0.9,
+      "per_intent_asked_alone": 0.65,
+      "complete_asked_alone": 0.425
      },
      "commas": {
       "n": 50,
-      "per_intent": 0.6629,
+      "per_intent": 0.6429,
       "complete": 0.14,
-      "right_number_of_parts": 0.88,
-      "per_intent_asked_alone": 0.6514,
+      "right_number_of_parts": 0.86,
+      "per_intent_asked_alone": 0.6286,
       "complete_asked_alone": 0.16
      },
      "lines": {
       "n": 50,
-      "per_intent": 0.7571,
-      "complete": 0.24,
+      "per_intent": 0.7257,
+      "complete": 0.16,
       "right_number_of_parts": 0.98,
-      "per_intent_asked_alone": 0.7171,
-      "complete_asked_alone": 0.24
+      "per_intent_asked_alone": 0.6829,
+      "complete_asked_alone": 0.16
      },
      "mixed": {
       "n": 50,
-      "per_intent": 0.7029,
-      "complete": 0.18,
-      "right_number_of_parts": 0.72,
-      "per_intent_asked_alone": 0.7143,
-      "complete_asked_alone": 0.24
+      "per_intent": 0.6714,
+      "complete": 0.14,
+      "right_number_of_parts": 0.62,
+      "per_intent_asked_alone": 0.66,
+      "complete_asked_alone": 0.2
      },
      "punctuated": {
       "n": 50,
-      "per_intent": 0.7486,
+      "per_intent": 0.7257,
       "complete": 0.2,
       "right_number_of_parts": 0.96,
-      "per_intent_asked_alone": 0.7086,
-      "complete_asked_alone": 0.2
+      "per_intent_asked_alone": 0.6714,
+      "complete_asked_alone": 0.18
      },
      "3": {
       "n": 40,
-      "per_intent": 0.7083,
+      "per_intent": 0.6917,
       "complete": 0.3,
       "right_number_of_parts": 0.95,
-      "per_intent_asked_alone": 0.6917,
-      "complete_asked_alone": 0.325
+      "per_intent_asked_alone": 0.675,
+      "complete_asked_alone": 0.3
      },
      "5": {
       "n": 40,
-      "per_intent": 0.74,
-      "complete": 0.2,
-      "right_number_of_parts": 0.975,
-      "per_intent_asked_alone": 0.735,
-      "complete_asked_alone": 0.225
+      "per_intent": 0.7,
+      "complete": 0.125,
+      "right_number_of_parts": 0.9,
+      "per_intent_asked_alone": 0.695,
+      "complete_asked_alone": 0.15
      },
      "10": {
       "n": 40,
-      "per_intent": 0.715,
+      "per_intent": 0.7025,
       "complete": 0.025,
-      "right_number_of_parts": 0.825,
-      "per_intent_asked_alone": 0.7025,
+      "right_number_of_parts": 0.85,
+      "per_intent_asked_alone": 0.6675,
       "complete_asked_alone": 0.0
      },
      "15": {
       "n": 40,
-      "per_intent": 0.72,
+      "per_intent": 0.69,
       "complete": 0.0,
-      "right_number_of_parts": 0.75,
-      "per_intent_asked_alone": 0.6833,
+      "right_number_of_parts": 0.675,
+      "per_intent_asked_alone": 0.6433,
       "complete_asked_alone": 0.0
      }
     },
@@ -2831,8 +3082,8 @@
       },
       "all": {
        "n": 33,
-       "routed": 0.697,
-       "content_ok": 0.7273,
+       "routed": 0.6667,
+       "content_ok": 0.7576,
        "both": 0.5758
       },
       "arguments": {
@@ -2891,21 +3142,21 @@
       },
       "participation": {
        "n": 2,
-       "routed": 1.0,
+       "routed": 0.5,
        "content_ok": 1.0,
-       "both": 1.0
+       "both": 0.5
       },
       "personal": {
        "n": 3,
        "routed": 1.0,
-       "content_ok": 0.6667,
-       "both": 0.6667
+       "content_ok": 1.0,
+       "both": 1.0
       },
       "privacy": {
        "n": 3,
        "routed": 1.0,
-       "content_ok": 0.6667,
-       "both": 0.6667
+       "content_ok": 1.0,
+       "both": 1.0
       },
       "quiet": {
        "n": 6,
@@ -3241,31 +3492,31 @@
      "wanted_search_rate": null,
      "stock_phrase_rate": 0.0
     },
-    "distinct_reply_rate": 0.9296,
-    "cpu_ms_p50": 4.54,
-    "cpu_ms_p95": 8.88,
+    "distinct_reply_rate": 0.9437,
+    "cpu_ms_p50": 5.47,
+    "cpu_ms_p95": 12.47,
     "failures": [],
     "algorithms_run_per_message": 0.96,
-    "algorithms_scored_per_segment": 14.73
+    "algorithms_scored_per_segment": 14.42
    },
    "held": {
     "all": {
      "n": 64,
-     "passed": 0.9062,
+     "passed": 0.9219,
      "unwanted_search_rate": 0.0,
      "wanted_search_rate": 1.0,
-     "stock_phrase_rate": 0.0323
+     "stock_phrase_rate": 0.0161
     },
     "casual": {
      "n": 22,
-     "passed": 0.9545,
+     "passed": 0.9091,
      "unwanted_search_rate": 0.0,
      "wanted_search_rate": null,
      "stock_phrase_rate": 0.0
     },
     "context": {
      "n": 17,
-     "passed": 0.8824,
+     "passed": 0.8235,
      "unwanted_search_rate": 0.0,
      "wanted_search_rate": null,
      "stock_phrase_rate": 0.0588
@@ -3279,10 +3530,10 @@
     },
     "memory": {
      "n": 11,
-     "passed": 0.7273,
+     "passed": 1.0,
      "unwanted_search_rate": 0.0,
      "wanted_search_rate": null,
-     "stock_phrase_rate": 0.0909
+     "stock_phrase_rate": 0.0
     },
     "search": {
      "n": 2,
@@ -3299,16 +3550,16 @@
      "stock_phrase_rate": 0.0
     },
     "distinct_reply_rate": 0.9844,
-    "cpu_ms_p50": 5.46,
-    "cpu_ms_p95": 8.38,
-    "algorithms_run_per_message": 0.89,
-    "algorithms_scored_per_segment": 16.36
+    "cpu_ms_p50": 6.07,
+    "cpu_ms_p95": 9.77,
+    "algorithms_run_per_message": 0.93,
+    "algorithms_scored_per_segment": 15.97
    },
    "routing": {
     "fact": {
      "n": 83,
-     "searched": 77,
-     "search_rate": 0.9277
+     "searched": 79,
+     "search_rate": 0.9518
     },
     "everyday": {
      "n": 30,
@@ -3318,11 +3569,511 @@
    },
    "others": {
     "n": 800,
-    "searched": 48,
-    "search_rate": 0.06,
-    "stock_phrase_rate": 0.7412,
-    "most_common_reply_share": 0.0462,
-    "distinct_reply_rate": 0.3375
+    "searched": 33,
+    "search_rate": 0.0413,
+    "stock_phrase_rate": 0.7825,
+    "most_common_reply_share": 0.0575,
+    "distinct_reply_rate": 0.2963
+   }
+  },
+  "quality": {
+   "dev": {
+    "split": "dev",
+    "informal": {
+     "abbreviation": {
+      "n": 2,
+      "recall": 1.0,
+      "complete": 1.0,
+      "needless_web": 0.0
+     },
+     "all": {
+      "n": 33,
+      "recall": 0.9722,
+      "complete": 0.8788,
+      "needless_web": 0.0
+     },
+     "formal": {
+      "n": 2,
+      "recall": 1.0,
+      "complete": 1.0,
+      "needless_web": 0.0
+     },
+     "mixed": {
+      "n": 3,
+      "recall": 1.0,
+      "complete": 0.6667,
+      "needless_web": 0.0
+     },
+     "multi": {
+      "n": 3,
+      "recall": 1.0,
+      "complete": 0.6667,
+      "needless_web": 0.0
+     },
+     "reference": {
+      "n": 3,
+      "recall": 1.0,
+      "complete": 1.0,
+      "needless_web": 0.0
+     },
+     "sarcasm": {
+      "n": 2,
+      "recall": 1.0,
+      "complete": 0.5,
+      "needless_web": 0.0
+     },
+     "short": {
+      "n": 3,
+      "recall": 1.0,
+      "complete": 1.0,
+      "needless_web": 0.0
+     },
+     "spacing": {
+      "n": 3,
+      "recall": 1.0,
+      "complete": 1.0,
+      "needless_web": 0.0
+     },
+     "statement": {
+      "n": 2,
+      "recall": 1.0,
+      "complete": 1.0,
+      "needless_web": 0.0
+     },
+     "talk": {
+      "n": 2,
+      "recall": 1.0,
+      "complete": 1.0,
+      "needless_web": 0.0
+     },
+     "typo": {
+      "n": 3,
+      "recall": 1.0,
+      "complete": 1.0,
+      "needless_web": 0.0
+     },
+     "verb": {
+      "n": 5,
+      "recall": 0.8,
+      "complete": 0.8,
+      "needless_web": 0.0
+     }
+    },
+    "memory": {
+     "scenes": {
+      "all": {
+       "n": 23,
+       "passed": 1.0
+      },
+      "chat_isolation": {
+       "n": 1,
+       "passed": 1.0
+      },
+      "correction": {
+       "n": 4,
+       "passed": 1.0
+      },
+      "delete": {
+       "n": 2,
+       "passed": 1.0
+      },
+      "fiction": {
+       "n": 1,
+       "passed": 1.0
+      },
+      "hypothetical": {
+       "n": 1,
+       "passed": 1.0
+      },
+      "joke": {
+       "n": 1,
+       "passed": 1.0
+      },
+      "not_stored": {
+       "n": 1,
+       "passed": 1.0
+      },
+      "owner": {
+       "n": 2,
+       "passed": 1.0
+      },
+      "recall": {
+       "n": 5,
+       "passed": 1.0
+      },
+      "several": {
+       "n": 2,
+       "passed": 1.0
+      },
+      "third_person": {
+       "n": 1,
+       "passed": 1.0
+      },
+      "uncertain": {
+       "n": 2,
+       "passed": 1.0
+      }
+     },
+     "retrieval_accuracy": 1.0,
+     "retrieval_questions": 19,
+     "storage_precision": 1.0,
+     "storage_recall": 1.0,
+     "values_stored": 22,
+     "values_expected": 22,
+     "correctly_not_told": 1.0,
+     "leaks": 0,
+     "leak_probes": 3,
+     "searched": 0
+    },
+    "casual": {
+     "n": 140,
+     "intent_recognised": 0.9429,
+     "fits_the_mood": 0.9929,
+     "stock_phrase_rate": 0.1357,
+     "all_of_these": 0.8214,
+     "needless_search_rate": 0.0,
+     "repeated_within_20": 0.0714,
+     "distinct_reply_rate": 0.7786,
+     "asks_back_rate": 0.1357,
+     "emoji_rate": 0.2786,
+     "takes_up_a_word_of_the_message": 0.2,
+     "mean_words": 6.6,
+     "by_kind": {
+      "banter": {
+       "n": 6,
+       "passed": 0.8333
+      },
+      "challenge": {
+       "n": 7,
+       "passed": 1.0
+      },
+      "complaint": {
+       "n": 7,
+       "passed": 1.0
+      },
+      "confusion": {
+       "n": 6,
+       "passed": 1.0
+      },
+      "continuity": {
+       "n": 8,
+       "passed": 0.625
+      },
+      "excited": {
+       "n": 8,
+       "passed": 1.0
+      },
+      "frustration": {
+       "n": 7,
+       "passed": 1.0
+      },
+      "joke": {
+       "n": 9,
+       "passed": 0.7778
+      },
+      "mixed": {
+       "n": 4,
+       "passed": 1.0
+      },
+      "observation": {
+       "n": 19,
+       "passed": 0.6842
+      },
+      "preference": {
+       "n": 4,
+       "passed": 0.5
+      },
+      "random": {
+       "n": 8,
+       "passed": 0.875
+      },
+      "sarcasm": {
+       "n": 8,
+       "passed": 0.75
+      },
+      "serious": {
+       "n": 10,
+       "passed": 1.0
+      },
+      "surprise": {
+       "n": 10,
+       "passed": 0.7
+      },
+      "tease": {
+       "n": 19,
+       "passed": 0.7368
+      }
+     }
+    }
+   },
+   "held": {
+    "split": "held",
+    "informal": {
+     "abbreviation": {
+      "n": 4,
+      "recall": 0.5,
+      "complete": 0.5,
+      "needless_web": 0.0
+     },
+     "all": {
+      "n": 93,
+      "recall": 0.8431,
+      "complete": 0.7849,
+      "needless_web": 0.0215
+     },
+     "finglish": {
+      "n": 4,
+      "recall": 1.0,
+      "complete": 1.0,
+      "needless_web": 0.0
+     },
+     "formal": {
+      "n": 8,
+      "recall": 0.875,
+      "complete": 0.875,
+      "needless_web": 0.0
+     },
+     "mixed": {
+      "n": 6,
+      "recall": 0.8333,
+      "complete": 0.8333,
+      "needless_web": 0.1667
+     },
+     "multi": {
+      "n": 8,
+      "recall": 0.8824,
+      "complete": 0.75,
+      "needless_web": 0.0
+     },
+     "reference": {
+      "n": 9,
+      "recall": 1.0,
+      "complete": 0.8889,
+      "needless_web": 0.0
+     },
+     "sarcasm": {
+      "n": 4,
+      "recall": 1.0,
+      "complete": 0.5,
+      "needless_web": 0.0
+     },
+     "short": {
+      "n": 8,
+      "recall": 0.625,
+      "complete": 0.625,
+      "needless_web": 0.0
+     },
+     "spacing": {
+      "n": 6,
+      "recall": 1.0,
+      "complete": 0.8333,
+      "needless_web": 0.0
+     },
+     "statement": {
+      "n": 6,
+      "recall": 1.0,
+      "complete": 1.0,
+      "needless_web": 0.0
+     },
+     "talk": {
+      "n": 6,
+      "recall": 0.8333,
+      "complete": 0.8333,
+      "needless_web": 0.0
+     },
+     "typo": {
+      "n": 9,
+      "recall": 0.7778,
+      "complete": 0.7778,
+      "needless_web": 0.1111
+     },
+     "verb": {
+      "n": 15,
+      "recall": 0.7333,
+      "complete": 0.7333,
+      "needless_web": 0.0
+     }
+    },
+    "memory": {
+     "scenes": {
+      "all": {
+       "n": 55,
+       "passed": 0.6909
+      },
+      "chat_isolation": {
+       "n": 4,
+       "passed": 0.5
+      },
+      "correction": {
+       "n": 8,
+       "passed": 0.875
+      },
+      "delete": {
+       "n": 5,
+       "passed": 0.8
+      },
+      "fiction": {
+       "n": 2,
+       "passed": 1.0
+      },
+      "hypothetical": {
+       "n": 3,
+       "passed": 1.0
+      },
+      "joke": {
+       "n": 2,
+       "passed": 0.5
+      },
+      "not_stored": {
+       "n": 2,
+       "passed": 1.0
+      },
+      "owner": {
+       "n": 4,
+       "passed": 1.0
+      },
+      "recall": {
+       "n": 12,
+       "passed": 0.5
+      },
+      "several": {
+       "n": 6,
+       "passed": 0.1667
+      },
+      "third_person": {
+       "n": 3,
+       "passed": 0.6667
+      },
+      "uncertain": {
+       "n": 4,
+       "passed": 1.0
+      }
+     },
+     "retrieval_accuracy": 0.6154,
+     "retrieval_questions": 39,
+     "storage_precision": 0.7333,
+     "storage_recall": 0.9167,
+     "values_stored": 15,
+     "values_expected": 12,
+     "correctly_not_told": 0.9444,
+     "leaks": 0,
+     "leak_probes": 15,
+     "searched": 1
+    },
+    "casual": {
+     "n": 65,
+     "intent_recognised": 0.8923,
+     "fits_the_mood": 0.8923,
+     "stock_phrase_rate": 0.4,
+     "all_of_these": 0.5077,
+     "needless_search_rate": 0.0154,
+     "repeated_within_20": 0.0308,
+     "distinct_reply_rate": 0.9077,
+     "asks_back_rate": 0.1077,
+     "emoji_rate": 0.1692,
+     "takes_up_a_word_of_the_message": 0.2,
+     "mean_words": 6.0,
+     "by_kind": {
+      "banter": {
+       "n": 5,
+       "passed": 0.6
+      },
+      "challenge": {
+       "n": 5,
+       "passed": 0.6
+      },
+      "complaint": {
+       "n": 5,
+       "passed": 0.6
+      },
+      "confusion": {
+       "n": 4,
+       "passed": 0.25
+      },
+      "continuity": {
+       "n": 7,
+       "passed": 0.5714
+      },
+      "excited": {
+       "n": 5,
+       "passed": 0.4
+      },
+      "frustration": {
+       "n": 6,
+       "passed": 0.6667
+      },
+      "mixed": {
+       "n": 2,
+       "passed": 1.0
+      },
+      "preference": {
+       "n": 2,
+       "passed": 0.5
+      },
+      "random": {
+       "n": 6,
+       "passed": 0.5
+      },
+      "sarcasm": {
+       "n": 5,
+       "passed": 0.4
+      },
+      "serious": {
+       "n": 6,
+       "passed": 0.6667
+      },
+      "surprise": {
+       "n": 5,
+       "passed": 0.2
+      },
+      "tease": {
+       "n": 2,
+       "passed": 0.0
+      }
+     }
+    },
+    "external": {
+     "requests": {
+      "all": {
+       "n": 422,
+       "recall": 0.8104
+      },
+      "calc": {
+       "n": 13,
+       "recall": 0.4615
+      },
+      "chitchat": {
+       "n": 15,
+       "recall": 1.0
+      },
+      "datetime": {
+       "n": 58,
+       "recall": 0.8966
+      },
+      "knowledge": {
+       "n": 201,
+       "recall": 0.791
+      },
+      "recommend": {
+       "n": 12,
+       "recall": 0.75
+      },
+      "weather": {
+       "n": 123,
+       "recall": 0.8211
+      }
+     },
+     "commands_it_cannot_do": {
+      "n": 441,
+      "sent_to_web": 0.0136,
+      "taken_for_a_factual_question": 0.0227
+     },
+     "remarks_of_others": {
+      "n": 387,
+      "sent_to_web": 0.0155,
+      "taken_for_a_factual_question": 0.031
+     }
+    }
    }
   }
  },
@@ -3356,7 +4107,7 @@
    "rule": {
     "min": 0.85
    },
-   "value": 0.9317,
+   "value": 0.8882,
    "ok": true
   },
   {
@@ -3532,7 +4283,7 @@
    "rule": {
     "max": 100
    },
-   "value": 11.68,
+   "value": 12.76,
    "ok": true
   },
   {
@@ -3540,7 +4291,7 @@
    "rule": {
     "max": 1500
    },
-   "value": 227.27,
+   "value": 252.74,
    "ok": true
   },
   {
@@ -3564,7 +4315,7 @@
    "rule": {
     "max": 200
    },
-   "value": 62.0,
+   "value": 64.0,
    "ok": true
   },
   {
@@ -3620,7 +4371,7 @@
    "rule": {
     "min": 0.9
    },
-   "value": 0.9774,
+   "value": 0.9729,
    "ok": true
   },
   {
@@ -3628,7 +4379,7 @@
    "rule": {
     "min": 0.7
    },
-   "value": 0.7778,
+   "value": 0.8333,
    "ok": true
   },
   {
@@ -3660,7 +4411,7 @@
    "rule": {
     "min": 0.9
    },
-   "value": 0.9512,
+   "value": 0.9675,
    "ok": true
   },
   {
@@ -3764,7 +4515,7 @@
    "rule": {
     "min": 0.9
    },
-   "value": 0.9717,
+   "value": 0.9633,
    "ok": true
   },
   {
@@ -3772,7 +4523,7 @@
    "rule": {
     "min": 0.9
    },
-   "value": 0.975,
+   "value": 0.95,
    "ok": true
   },
   {
@@ -3868,7 +4619,7 @@
    "rule": {
     "min": 0.8
    },
-   "value": 0.9062,
+   "value": 0.9219,
    "ok": true
   },
   {
@@ -3892,7 +4643,7 @@
    "rule": {
     "max": 0.08
    },
-   "value": 0.06,
+   "value": 0.0413,
    "ok": true
   },
   {
@@ -3900,7 +4651,7 @@
    "rule": {
     "min": 0.85
    },
-   "value": 0.9277,
+   "value": 0.9518,
    "ok": true
   },
   {
@@ -3909,6 +4660,86 @@
     "max": 0.1
    },
    "value": 0.0667,
+   "ok": true
+  },
+  {
+   "gate": "quality.dev.memory.scenes.all.passed",
+   "rule": {
+    "min": 0.95
+   },
+   "value": 1.0,
+   "ok": true
+  },
+  {
+   "gate": "quality.dev.casual.needless_search_rate",
+   "rule": {
+    "max": 0.0
+   },
+   "value": 0.0,
+   "ok": true
+  },
+  {
+   "gate": "quality.dev.casual.fits_the_mood",
+   "rule": {
+    "min": 0.95
+   },
+   "value": 0.9929,
+   "ok": true
+  },
+  {
+   "gate": "quality.held.memory.leaks",
+   "rule": {
+    "max": 0
+   },
+   "value": 0,
+   "ok": true
+  },
+  {
+   "gate": "quality.held.memory.retrieval_accuracy",
+   "rule": {
+    "min": 0.55
+   },
+   "value": 0.6154,
+   "ok": true
+  },
+  {
+   "gate": "quality.held.memory.storage_precision",
+   "rule": {
+    "min": 0.65
+   },
+   "value": 0.7333,
+   "ok": true
+  },
+  {
+   "gate": "quality.held.casual.fits_the_mood",
+   "rule": {
+    "min": 0.85
+   },
+   "value": 0.8923,
+   "ok": true
+  },
+  {
+   "gate": "quality.held.external.requests.all.recall",
+   "rule": {
+    "min": 0.78
+   },
+   "value": 0.8104,
+   "ok": true
+  },
+  {
+   "gate": "quality.held.external.commands_it_cannot_do.sent_to_web",
+   "rule": {
+    "max": 0.04
+   },
+   "value": 0.0136,
+   "ok": true
+  },
+  {
+   "gate": "quality.held.external.remarks_of_others.sent_to_web",
+   "rule": {
+    "max": 0.04
+   },
+   "value": 0.0155,
    "ok": true
   }
  ]

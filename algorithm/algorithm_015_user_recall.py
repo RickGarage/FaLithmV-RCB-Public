@@ -7,16 +7,21 @@
 import re
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import L, plain, stem, terms
+from falithmv.need import is_yours
 from rcb.facts import base
-from rcb.persona import copula
-from rcb.profile import FAMILY, FRIENDS, NAMES, PETS, VULGAR, named_kind
+from rcb.phrases import THIRD, phrase, yours
+from rcb.profile import VULGAR
+from rcb.selftalk import wanted
+from rcb.things import asked, kind_of, kinds_for
+from rcb.words import FAMILY, FRIENDS, NAMES, PETS
 
 _WHAT = r"(?:چی|چیه|چیا|چه|کجا|کجاست|یادته|یادت|میدونی|بلدی|بود|کدوم)"
 _RULES = [
     ("name", rf"(?:اسمم|اسم من) (?:رو )?{_WHAT}|^اسم(?:م| من|منو| منو) (?:رو )?بگو|^من کی(?:م|ام| هستم)$|(?:منو|من رو) (?:چی|به چه اسمی) صدا |منو میشناسی|میدونی من کیم"),
     ("city", rf"^(?:من )?کجا (?:زندگی میکنم|میشینم)|شهر(?:م| من) {_WHAT}|اهل کجام"),
+    ("workplace", r"کجا (?:کار (?:میکنم|میکردم)|شاغلم|استخدامم)$|محل کارم (?:کجاست|چی|کجا)"),
     ("job", rf"(?:شغلم|شغل من|کارم) {_WHAT}|من چی ?کاره ?(?:م|ام)(?![آ-ی])"),
-    ("age", rf"^(?:من )?چند سالم(?:ه|ه الان| بود)?$|سنم {_WHAT}"),
+    ("age", rf"^(?:من )?(?:یادته |میدونی )?(?:من )?چند سالم(?:ه|ه الان| بود)?$|سنم {_WHAT}"),
     ("birthday", rf"(?:تولدم|تولد من) (?:کی|{_WHAT}|چندم)|کی به دنیا اومدم"),
     ("skill", r"(?:من )?(?:چی|چیا|چه (?:کاری|زبونی|مهارتی)) (?:رو )?بلد(?:م| بودم)|مهارت(?:م|ام|هام) (?:چی|چیه|چیا)"),
     ("game", r"(?:من )?(?:چی|چه بازی ?(?:ای|هایی|یی)?) (?:رو )?(?:بیشتر |معمولا )?بازی می ?(?:کنم|کردم)|چه بازی ?(?:ای|هایی|یی)? (?:رو )?می ?کنم|چه گیمی میزنم"),
@@ -40,7 +45,7 @@ _POSS = r"(?:م|مون| من| ما)"
 _KEYED = [(k, re.compile(p)) for k, p in (
     ("age", rf"^(?:راستی )?(?P<k>{PETS}){_POSS} چند (?:سال|ماه)(?:شه|ه|ش بود|شه الان)?$|^سن (?P<k2>{PETS}){_POSS} {_ASKED}$"),
     ("favorite", rf"^(?:راستی )?(?P<k>[{L}]{{2,12}}) (?:(?:مورد علاقه|محبوب)(?:ی من| ?ی ?م| ?ام|م| من)|مورد علاقم) {_ASKED}$|^چه (?P<k2>[{L}]{{2,12}}?)(?:ی|ی رو) (?:رو )?(?:دوست داشتم|دوست دارم|طرفدارم)$"),
-    ("name", rf"^(?:راستی )?اسم (?P<k>[{L}]{{2,14}}?|حیوون خونگی|بهترین دوست){_POSS} {_ASKED}$|^(?:راستی )?(?P<k2>[{L}]{{2,14}}?){_POSS} (?:اسمش|اسم) {_ASKED}$|^(?:راستی )?(?:یادته|میدونی|بگو) اسم (?P<k3>[{L}]{{2,14}}?){_POSS} (?:چی|چیه|چی بود)$"))]
+    ("name", rf"^(?:راستی )?اسم (?P<k>حیوون(?: خونگی)?|پت|بهترین دوست){_POSS} {_ASKED}$"))]
 _NOT_THING = {"من", "تو", "خود", "کاربری", "گروه", "پروژه", "کانال", "ربات"}
 # «اسم سگ علی چیه؟»، «علی چی دوست داره؟»، «تولد سارا کیه؟»
 _OTHERS = [(k, re.compile(p)) for k, p in (
@@ -53,32 +58,10 @@ _OTHERS = [(k, re.compile(p)) for k, p in (
     ("skill", rf"^(?P<n>[{L}]{{2,15}}) (?:چی|چیا) بلده$"))]
 _IT = re.compile(rf"^(?:راستی |خب )?(?:اسمش|اسم اون|چی بود اسمش|اسمشو|چی بود) ?(?:{_ASKED})?$|^چند سالش(?:ه|ه الان| بود)$")
 _ME = re.compile(r"(?<![آ-ی])(?:من|منو|برام|واسم|خودم)(?![آ-ی])|[آ-ی]{2,}(?:دارم|بودم|هستم|دم|تم)(?![آ-ی])")
-_SELF = re.compile(rf"(?<![{L}])(?:من|منو|برام|خودم)(?![{L}])|[{L}]{{2,}}(?:داشتم|دارم|بودم|میکردم|میکنم)(?![{L}])|[{L}]{{2,}}م (?:چی|چیه|کی|کیه|کجا|کجاست|چند)")
+_SELF = re.compile(rf"(?<![{L}])(?:من|منو|برام|خودم|دارم|داشتم|بودم|میکنم|میرم)(?![{L}])|[{L}]{{2,}}(?:داشتم|دارم|بودم|میکردم|میکنم)(?![{L}])|[{L}]{{2,}}م (?:چی|چیه|کی|کیه|کجا|کجاست|چند)")
+_ASKED_WORD = re.compile(r"(?<![آ-ی])(?:چی|چیه|چه|چند|کی|کیه|کجا|کجاست|کدوم|یادته|چیکارهم?)(?![آ-ی])")
 _VAGUE = {"دارم", "داشتم", "بودم", "هستم", "گفتم", "کردم", "یادته", "یادت", "میدونی"}
 _RULES = [(k, re.compile(p)) for k, p in _RULES]
-_PHRASE = {"name": "اسمت {is_}", "city": "{} زندگی می‌کنی", "job": "شغلت {is_}", "like": "{} دوست داری", "dislike": "از {} خوشت نمیاد", "note": "گفتی یادم بمونه: {}",
-           "style": "جواب {} رو ترجیح می‌دی", "humor": "دوست داری {} حرف بزنم", "age": "{} سالته", "birthday": "تولدت {is_}", "skill": "{} بلدی", "game": "{} بازی می‌کنی",
-           "goal": "می‌خواستی {}", "hobby": "سرگرمیت {is_}", "habit": "{}", "friend": "{} دوستته", "collaborator": "{} همکارته", "helper": "{} کمکت می‌کنه", "trait": "آدم {}ی هستی",
-           "has_pet": "یه {} داری", "pet": "اسم {k}ت {is_}", "pet_age": "{k}ت {}شه", "relative": "اسم {k}ت {is_}", "thing": "اسم {k}ت {is_}", "favorite": "{k} مورد علاقه‌ت {is_}"}
-_THIRD = {"like": "{} دوست داره", "game": "{} بازی می‌کنه", "job": "{is_}", "city": "{} زندگی می‌کنه", "skill": "{} بلده", "has_pet": "یه {} داره"}
-
-
-def second_person(text):
-    """«برنامه‌نویس بشم» -> «برنامه‌نویس بشی», «هر روز می‌دوم» -> «هر روز می‌دوی»."""
-    return re.sub(rf"(?<=[{L}]{{2}})م$", "ی", text)
-
-
-def yours(noun):
-    """«سگ» -> «سگت», «گربه» -> «گربه‌ت»."""
-    return noun + ("\u200cت" if noun.endswith("ه") else "ت")
-
-
-def phrase(f, table=_PHRASE):
-    kind = base(f.kind)
-    value = second_person(f.value) if kind in ("goal", "habit") else f.value
-    if kind == "trait":
-        value = re.sub("ی$", "", value)
-    return table.get(kind, "{}").replace("{k}ت", yours(f.thing) if ":" in f.kind else "").format(value, is_=copula(value), k=f.thing)
 
 
 class UserRecall(BaseAlgorithm):
@@ -115,9 +98,9 @@ class UserRecall(BaseAlgorithm):
                 return way, ["pet_age:" + noun], noun
             if way == "favorite":
                 return way, ["favorite:" + noun], noun
-            generic = noun in ("حیوون", "پت", "حیوون خونگی")
-            return way, ["pet:"] if generic else list(dict.fromkeys((named_kind(noun), "thing:" + noun))), noun
-        return None
+            return way, ["pet:"] if noun in ("حیوون", "پت", "حیوون خونگی") else [kind_of(noun)], noun
+        noun = asked(ctx.plain, ctx.kind == "question")
+        return ("name", kinds_for(noun), noun) if noun and noun not in _NOT_THING else None
 
     @staticmethod
     def _other(ctx):
@@ -132,7 +115,7 @@ class UserRecall(BaseAlgorithm):
                     return "", name, kind
                 if member and not ctx.chat.is_me(member):
                     noun = g.get("k") or g.get("k2")
-                    return member, name, named_kind(noun) if kind == "name" else kind
+                    return member, name, kind_of(noun) if kind == "name" else kind
         return None
 
     def match(self, ctx):
@@ -140,9 +123,13 @@ class UserRecall(BaseAlgorithm):
             return 0.0
         x = ctx.extra
         x["keyed"], x["other"] = self._keyed(ctx), self._other(ctx)
+        x["wanted"] = []
         x["it"] = ctx.chat.focus.kind == "fact" and bool(_IT.match(ctx.plain))
         if x["keyed"] or x["other"] or x["it"]:
             return 0.97
+        x["wanted"] = [] if is_yours(ctx.plain) and "یاد" not in ctx.plain and "میدونی" not in ctx.plain else wanted(ctx.plain)
+        if x["wanted"] and (ctx.kind != "statement" or _ASKED_WORD.search(ctx.plain)):
+            return 0.965
         if not self._key(ctx) and self._noted(ctx):
             return 0.93
         if ctx.kind != "statement" and self._key(ctx):
@@ -162,18 +149,31 @@ class UserRecall(BaseAlgorithm):
                 return Result(chat.say("member_fact_none", n=name), 0.4)
             if ":" in kind:
                 return Result(chat.say("member_fact", x=facts[0].value), facts[0].confidence)
-            return Result(chat.say("member_fact", x=f"{name} " + chat.join([phrase(f, _THIRD) for f in facts])), facts[0].confidence)
+            return Result(chat.say("member_fact", x=f"{name} " + chat.join([phrase(f, THIRD) for f in facts])), facts[0].confidence)
         if x["keyed"] or x["it"]:
             way, kinds, noun = x["keyed"] or ("name", [chat.focus.relation], "")
             facts = next((f for f in (chat.memory.recall(k, 3) for k in kinds) if f), [])
+            if noun and ":" in kinds[0] and " " not in noun:    # «اسم سگم»: there may be a second one, or only «سگ کوچیکم» is known
+                facts += [f for f in chat.memory.recall(kinds[0] + " ", 3, prefix=True) if f not in facts]
             if not facts:
+                facts = chat.memory.among(wanted(ctx.plain)) if x["keyed"] else []
+                if facts:
+                    return Result(chat.say("you_said", x=chat.join([phrase(f) for f in facts])), facts[0].confidence)
                 return Result(chat.say("recall_vulgar" if VULGAR.search(plain(noun) + " ") else "recall_missing"), 0.5, data={"missing": kinds[0]})
             focus = {"kind": "fact", "subject": "", "relation": facts[0].kind, "value": facts[0].value}
             text = chat.join([f.value + ("شه" if base(f.kind) == "pet_age" else "") for f in facts])
             thing = facts[0].thing if len(facts) == 1 else ""
-            if way == "name" and thing:                         # «اسم سگت اپکسه.»: whose name it is stays clear
+            if way == "name" and thing and base(facts[0].kind) != "own":                         # «اسم سگت اپکسه.»: whose name it is stays clear
                 return Result(chat.say("recall_name", x=text, k=yours(thing)), facts[0].confidence, data={"focus": focus})
             return Result(chat.say("recall_value", x=text), facts[0].confidence, data={"focus": focus})
+        if x.get("wanted"):
+            facts = chat.memory.among(x["wanted"])
+            if facts:
+                f = facts[0]
+                focus = {"kind": "fact", "subject": "", "relation": f.kind, "value": f.value}
+                return Result(chat.say("you_said", x=chat.join([phrase(f) for f in facts])), f.confidence, data={"focus": focus})
+            facts = chat.memory.search(ctx.plain, 1)
+            return Result(chat.say("you_said", x=phrase(facts[0])) if facts else chat.say("recall_missing"), 0.5, data={"missing": x["wanted"][0]})
         if x.get("found"):
             return Result(chat.say("you_said", x=chat.join([phrase(f) for f in x["found"]])))
         if not key:

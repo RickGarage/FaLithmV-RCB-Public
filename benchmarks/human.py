@@ -2,6 +2,7 @@
 
     python -m benchmarks.human sheet conversations.csv            replies of the current code to the dev scenes
     python -m benchmarks.human sheet all.csv --with other.csv     mixes in a sheet made by another version, unlabelled
+    python -m benchmarks.human sheet all.csv --unseen             adds the replies to the held casual remarks of v5
     python -m benchmarks.human score rater1.csv rater2.csv        averages, agreement and every strong disagreement
 
 The bot never rates itself: without filled-in sheets there is no score.
@@ -41,8 +42,23 @@ async def replies(split="dev"):
     return rows
 
 
-def sheet(path, other=None):
-    rows = asyncio.run(replies())
+async def remarks():
+    """Replies to the held casual remarks. Developers must not read this part of a sheet before it has been rated."""
+    from .quality import lines
+    rows = []
+    async with Sim(seed=11) as sim:
+        for n, (_, _, text) in enumerate(lines("casual.txt", "held")):
+            *before, text = [t.strip() for t in text.split(">>")]
+            chat, who, seen = f"b0HUMAN{n:08d}", f"u0RATED{n:08d}", []
+            for t in before:
+                seen += [f"A: {t}", f"bot: {await sim.ask(chat, who, t)}"]
+                sim.clock.advance(seconds=15)
+            rows.append({"group": "(private chat)", "before": "\n".join(seen), "message": f"A: {text}", "reply": await sim.ask(chat, who, text) or "(silence)"})
+    return rows
+
+
+def sheet(path, other=None, unseen=False):
+    rows = asyncio.run(replies()) + (asyncio.run(remarks()) if unseen else [])
     if other:                                                  # the raters must not know which version wrote what
         rows += [{k: r[k] for k in ("group", "before", "message", "reply")} for r in csv.DictReader(open(other, encoding="utf-8-sig"))]
         rows = list({(r["before"], r["message"], r["reply"]): r for r in rows}.values())
@@ -107,11 +123,12 @@ def main():
     s = sub.add_parser("sheet")
     s.add_argument("file")
     s.add_argument("--with", dest="other")
+    s.add_argument("--unseen", action="store_true")
     s = sub.add_parser("score")
     s.add_argument("files", nargs="+")
     a = p.parse_args()
     if a.do == "sheet":
-        sheet(a.file, a.other)
+        sheet(a.file, a.other, a.unseen)
     else:
         print(json.dumps(score(a.files), ensure_ascii=False, indent=1))
 

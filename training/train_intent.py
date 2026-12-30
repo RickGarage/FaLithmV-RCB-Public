@@ -2,7 +2,7 @@
 """Trains falithmv/intent_model.json (multinomial logistic regression, pure Python, deterministic).
 
     python -m training.train_intent                 rebuild the model from training/*.txt and *.jsonl
-    python -m training.train_intent --fetch DIR     first rebuild training/tajan.jsonl from the pinned source commit
+    python -m training.train_intent --fetch DIR     first rebuild tajan.jsonl, massive.jsonl and remarks.txt from the pinned source commits
 
 No text of the validation, blind or held-out sets may be used here; the script stops if one is.
 """
@@ -47,6 +47,58 @@ KNOWLEDGE = ("what_is_", "what is_", "science_", "geography_", "history_", "larg
              "human_organs", "first_aid_", "islam_", "sports_", "food_", "cyrus_", "nowruz", "machine_learning", "deep_learning", "cloud_computing",
              "database_basic", "difference_java", "frontend_", "backend_", "philosophy_", "art_", "literature_", "how_to_", "iran_history", "famous_iranians")
 
+# the official *train* partition of MASSIVE; v2 is evaluated on its test partition and v5 on its dev partition
+MASSIVE = {
+    **dict.fromkeys(("weather_query",), "weather"), **dict.fromkeys(("datetime_query", "datetime_convert"), "datetime"), "qa_maths": "calc", "general_joke": "chitchat.joke",
+    **dict.fromkeys(("qa_factoid", "qa_definition", "qa_currency", "qa_stock", "cooking_recipe", "news_query"), _K), "recommendation_movies": "recommend", "general_greet": "social.greet",
+    # the calendar, lists, mails and orders of the speaker, and what is on around their place: no encyclopedia knows
+    **dict.fromkeys(("calendar_query", "lists_query", "email_query", "email_querycontact", "takeaway_query", "alarm_query", "social_query", "transport_query", "transport_traffic",
+                     "recommendation_events", "recommendation_locations", "music_query"), "everyday"),
+    **dict.fromkeys(("alarm_set", "alarm_remove", "calendar_set", "calendar_remove", "email_sendemail", "email_addcontact", "iot_hue_lightoff", "iot_hue_lightup", "iot_hue_lightdim", "iot_hue_lighton",
+                     "iot_hue_lightchange", "iot_wemo_on", "iot_wemo_off", "iot_coffee", "iot_cleaning", "audio_volume_up", "audio_volume_down", "audio_volume_mute", "transport_taxi", "transport_ticket",
+                     "takeaway_order", "play_music", "play_radio", "play_podcasts", "play_audiobook", "lists_createoradd", "lists_remove", "social_post"), "device"),
+}
+MASSIVE_CAP = {"device": 700, "everyday": 700, _K: 1500}      # a hash of the id picks the rows
+REMARKS = 900
+WEIGHT_SEED, WEIGHT_TAJAN, WEIGHT_MASSIVE, WEIGHT_REMARK, WEIGHT_TYPO, TYPO_SHARE = 1.3, 1.9, 0.8, 0.5, 0.6, 0.3
+
+
+# ------------------------------------------------------------------ the same wish the way people type it
+_SPOKEN = [(re.compile(rf"(?<![آ-ی\u200c])(?:{a})(?![آ-ی\u200c])"), b) for a, b in (
+    ("چیست|چه است", "چیه"), ("کیست", "کیه"), ("کجاست|کجا است", "کجاس"), ("کدام است", "کدومه"), ("کدام", "کدوم"), ("چقدر است", "چقدره"), ("چند است", "چنده"), ("چطور است|چگونه است", "چطوره"),
+    ("چگونه", "چجوری"), ("را", "رو"), ("می[ \u200c]?شود", "میشه"), ("می[ \u200c]?خواهم", "میخوام"), ("می[ \u200c]?توانی(?:د)?", "میتونی"), ("می[ \u200c]?توانم", "میتونم"), ("می[ \u200c]?کند", "میکنه"),
+    ("می[ \u200c]?دهد", "میده"), ("می[ \u200c]?رود", "میره"), ("می[ \u200c]?آید", "میاد"), ("به من بگو(?:یید)?|برای من بگو", "بگو"), ("آیا", ""), ("لطفا|لطفاً", ""), ("من", ""), ("دارد", "داره"), ("هستند", "هستن"),
+    ("آن", "اون"), ("برای", "واسه"), ("خانه", "خونه"), ("باران", "بارون"), ("نان", "نون"), ("یک", "یه"), ("درباره|در مورد", "راجب"), ("است", "ه"), ("هست", "هس"), ("اگر", "اگه"), ("دیگر", "دیگه"),
+    ("می[ \u200c]?باشد", "هست"), ("در", "تو"), ("بگویید|بگوئید", "بگین"), ("بدهید", "بدین"), ("بدانم", "بدونم"), ("چه چیزی|چه چیز", "چی"), ("چه کسی", "کی"), ("چه زمانی", "کی"))]
+
+
+def spoken(text):
+    """«پایتخت تانزانیا کدام است» -> «پایتخت تانزانیا کدومه»: formal requests in everyday spelling."""
+    for rx, new in _SPOKEN:
+        text = rx.sub(new, text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"([آ-وی]) ه$", "\\1ه", text)
+
+
+def mistyped(text, rng):
+    """One slip of the finger: a letter lost, doubled or swapped, a neighbouring key, or a space lost."""
+    near = {"ا": "تل", "ت": "نا", "ن": "تم", "ر": "زذ", "ز": "رط", "د": "ذپ", "ه": "خع", "ی": "سب", "س": "شی", "ش": "س", "ب": "یل", "ل": "با", "م": "نک", "ک": "مگ", "ع": "هغ", "چ": "جح", "ج": "حچ", "خ": "هح", "ح": "خج", "ق": "فث", "ف": "قغ", "گ": "ک", "پ": "د", "و": "د"}
+    spaces = [i for i, c in enumerate(text) if c == " "]
+    if spaces and rng.random() < .3:
+        i = rng.choice(spaces)
+        return text[:i] + text[i + 1:]
+    places = [m.start() + rng.randrange(len(m.group())) for m in re.finditer(r"[آ-ی]{4,}", text)]
+    if not places:
+        return text
+    i, way = rng.choice(places), rng.randrange(4)
+    if way == 0:
+        return text[:i] + text[i + 1:]
+    if way == 1:
+        return text[:i] + rng.choice(near.get(text[i], text[i])) + text[i + 1:]
+    if way == 2 and i + 1 < len(text) and text[i + 1] != " ":
+        return text[:i] + text[i + 1] + text[i] + text[i + 2:]
+    return text[:i] + text[i] + text[i:]
+
 
 def label_of(tag):
     return TAJAN.get(tag) or (_K if tag.startswith(KNOWLEDGE) and tag not in ("what_is_your_name", "what_is_your_goal") else None)
@@ -64,6 +116,12 @@ def forbidden():
         for r in map(json.loads, f.read_text(encoding="utf-8").splitlines()):
             if r["split"] != "dev":
                 out.add(plain(r["text"]).strip(" ؟!.،"))
+    for r in map(json.loads, (DATASETS / "v5" / "external.jsonl").read_text(encoding="utf-8").splitlines()):
+        out.add(plain(r["text"]).strip(" ؟!.،"))
+    for f in ("informal.txt", "casual.txt"):
+        for line in (DATASETS / "v5" / f).read_text(encoding="utf-8").splitlines():
+            if line.startswith("held|"):
+                out.update(plain(t).strip(" ؟!.،") for t in line.split("|")[-1].split(">>"))
     return out | {plain(r["text"]).strip(" ؟!.،") for r in v3.informal("blind")}
 
 
@@ -76,6 +134,16 @@ def fetch(cache):
             if plain(t).strip(" ؟!.،") not in blocked and share(t.strip()) < .4:      # the development share only, for every label
                 rows.append({"label": lab, "text": t.strip()})
     (HERE / "tajan.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    from benchmarks.datasets.v5.build import massive, remarks
+    by, seen = collections.defaultdict(list), set()
+    for key, intent, text in sorted(massive("train", None), key=lambda r: share(r[0])):
+        lab, p = MASSIVE.get(intent), plain(text).strip(" ؟!.،")
+        if lab and p not in blocked and p not in seen and len(by[lab]) < MASSIVE_CAP.get(lab, 10 ** 6):
+            seen.add(p)
+            by[lab].append({"label": lab, "text": text})
+    (HERE / "massive.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for lab in sorted(by) for r in by[lab]), encoding="utf-8")
+    told = [t for t in sorted(remarks("train", None), key=share) if plain(t).strip(" ؟!.،") not in blocked][:REMARKS]
+    (HERE / "remarks.txt").write_text("".join(t.rstrip(" .") + "\n" for t in told), encoding="utf-8")
 
 
 def corpus(rng):
@@ -91,9 +159,20 @@ def corpus(rng):
         for n, fam in enumerate(families):
             family.update(dict.fromkeys(fam, f"{lab}{n}"))
             for t in rng.sample(fam, min(len(fam), max(24, PER_LABEL // len(families)))):
-                by[lab][t] = 1.0
+                by[lab][t] = WEIGHT_SEED
     for r in map(json.loads, (HERE / "tajan.jsonl").read_text(encoding="utf-8").splitlines()):
-        by[r["label"]][r["text"]] = 1.5                  # real sentences weigh more than templates
+        by[r["label"]][r["text"]] = WEIGHT_TAJAN                  # real sentences weigh more than templates
+    for r in map(json.loads, (HERE / "massive.jsonl").read_text(encoding="utf-8").splitlines()):
+        by[r["label"]].setdefault(r["text"], WEIGHT_MASSIVE)
+    for t in (HERE / "remarks.txt").read_text(encoding="utf-8").splitlines():
+        by["statement"].setdefault(t, WEIGHT_REMARK)
+    original = {t for texts in by.values() for t in texts}
+    for lab in sorted(by):                               # the same sentences once more, as they are typed in a chat
+        for t, w in list(by[lab].items()):
+            if w == WEIGHT_MASSIVE:
+                by[lab].setdefault(spoken(t), WEIGHT_MASSIVE)
+            if lab != "statement" and rng.random() < TYPO_SHARE:
+                by[lab].setdefault(mistyped(spoken(t), rng), w * WEIGHT_TYPO)
     data = []
     for lab in sorted(by):
         for t, w in by[lab].items():
@@ -102,7 +181,7 @@ def corpus(rng):
             else:
                 data.append((t, lab, w * min(1.6, (400 / len(by[lab])) ** .5)))
     assert not blocked & {plain(t).strip(" ؟!.،") for t, _, _ in data}
-    return data, dropped, family
+    return data, dropped, family, original
 
 
 def train(data, rng, labels=None, features=features, epochs=EPOCHS):
@@ -182,11 +261,14 @@ def main():
     if a.fetch:
         fetch(a.fetch)
     rng = random.Random(SEED)
-    data, dropped, family = corpus(rng)
+    data, dropped, family, original = corpus(rng)
     labels, W = train(data, rng)
     scale, weights = quantized([x for row in W for x in row])
-    words = sorted({w for t, _, _ in data for w in tokens(plain(t)) if len(w) >= 4})
-    count = collections.Counter(w for t, _, _ in data for w in tokens(plain(t)))
+    # rare words of the large sources are mostly names; a name must not look like a common word (see need.py)
+    foreign = {t for t, _, _ in data} - original | {r["text"] for r in map(json.loads, (HERE / "massive.jsonl").read_text(encoding="utf-8").splitlines())} | set((HERE / "remarks.txt").read_text(encoding="utf-8").splitlines())
+    common = collections.Counter(w for t, _, _ in data for w in set(tokens(plain(t))))
+    words = sorted({w for t, _, _ in data for w in tokens(plain(t)) if len(w) >= 4 and (t not in foreign or common[w] >= 5)})
+    count = collections.Counter(w for t, _, _ in data if t not in foreign for w in tokens(plain(t)))
     out = {"labels": labels, "buckets": BUCKETS, "scale": scale, "weights": weights, "vocabulary": " ".join(words),
            "lexicon": " ".join(w for w, _ in count.most_common() if re.fullmatch(r"[\u0600-\u06ff]{2,}", w))}
     # The boundary model reads intent evidence. Taken from sentences the intent model was trained on, that evidence
@@ -200,7 +282,7 @@ def main():
         MODEL_FILE.write_text(json.dumps({**out, **half}, ensure_ascii=False) + "\n", encoding="utf-8")
         model.cache_clear()
         evidence.cache_clear()
-        rows += boundary_rows(new, rng)
+        rows += boundary_rows([r for r in new if r[0] not in foreign], rng)       # chat only: requests to an assistant and long remarks taught it not to cut
     out["boundary_scale"], out["boundary"] = quantized(train_boundary(rows, rng))
     MODEL_FILE.write_text(json.dumps(out, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(data), "sentences,", dropped, "dropped because an evaluation set has them;", collections.Counter(lab for _, lab, _ in data))

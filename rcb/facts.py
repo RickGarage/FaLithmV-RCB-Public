@@ -18,20 +18,32 @@ from falithmv.fa_text import plain, stem, terms
 from falithmv.security import detect_injection, detect_payloads, find_pii
 
 from .insight import SENSITIVE, topics_of
+from .words import ALIASES
 
 TYPES = {"name": "identity", "city": "identity", "age": "identity", "job": "occupation", "skill": "occupation", "like": "preference", "dislike": "preference",
          "favorite": "preference", "hobby": "interest", "game": "gaming", "goal": "goal", "birthday": "date", "habit": "recurring", "friend": "relation",
-         "collaborator": "relation", "helper": "relation", "relative": "relation", "pet": "pet", "pet_age": "pet", "has_pet": "pet", "thing": "belonging",
+         "collaborator": "relation", "helper": "relation", "relative": "relation", "pet": "pet", "pet_age": "pet", "has_pet": "pet", "thing": "belonging", "own": "belonging", "workplace": "occupation", "has": "belonging", "status": "self_description", "date": "date", "does": "relation", "birth": "identity", "learns": "goal",
          "style": "communication", "humor": "communication", "trait": "self_description", "note": "note"}
-SINGLE = {"name", "city", "job", "style", "age", "birthday", "humor", "pet", "pet_age", "thing", "favorite", "relative"}      # a new value replaces the old one
+SINGLE = {"name", "city", "job", "style", "age", "birthday", "humor", "pet", "pet_age", "thing", "favorite", "relative", "own", "workplace", "date", "does", "birth"}      # a new value replaces the old one
 OPPOSITE = {"like": "dislike", "dislike": "like"}
 HINTS = {"game": "بازی گیم", "hobby": "سرگرمی تفریح", "habit": "عادت برنامه هفتگی", "goal": "هدف آرزو", "friend": "دوست رفیق", "collaborator": "همکار همتیمی",
-         "skill": "مهارت بلد", "birthday": "تولد", "age": "سن سال", "has_pet": "حیوون پت", "trait": "اخلاق شخصیت", "like": "علاقه"}
+         "skill": "مهارت بلد", "birthday": "تولد", "age": "سن سال", "has_pet": "حیوون پت", "trait": "اخلاق شخصیت", "like": "علاقه", "workplace": "محل کار شغل", "habit": "عادت برنامه هفتگی", "status": "وضعیت", "birth": "متولد سال تولد", "job": "شغل کار", "city": "شهر خونه"}
 
 
 def base(kind: str) -> str:
     """«pet:سگ» -> «pet»: the part after the colon says whose name or favourite it is."""
     return kind.split(":")[0]
+
+
+def same_things(kind: str):
+    """The kind and its synonyms: «does:بابا» -> «does:بابا», «does:پدر»."""
+    head, _, thing = kind.partition(":")
+    out = [kind]
+    for i, w in enumerate(words := thing.split()):
+        for group in ALIASES:
+            if w in group:
+                out += [f"{head}:{' '.join(words[:i] + [x] + words[i + 1:])}" for x in group if x != w]
+    return out
 
 
 @dataclass(frozen=True)
@@ -81,6 +93,10 @@ def _delete(store, who, kinds) -> int:
     """``kinds`` ending with ':' stand for all keys of that kind."""
     where, args = _where(who)
     with store.tx() as c:
+        for k in kinds:                                    # the sentence it came from would still be quoted by «دیروز چی گفتم؟»
+            told = c.execute(f"SELECT source_chat_id, source_message_id FROM memories WHERE {where} AND owner_id=? AND (kind=? OR kind GLOB ?)",
+                             (*args, who.sender_id, k, k + "*" if k.endswith(":") else k)).fetchall()
+            c.executemany("DELETE FROM messages WHERE chat_id=? AND message_id=? AND sender_id=?", [(r[0], r[1], who.sender_id) for r in told if r[1]])
         return sum(c.execute(f"DELETE FROM memories WHERE {where} AND owner_id=? AND (kind=? OR kind GLOB ?)",
                              (*args, who.sender_id, k, k + "*" if k.endswith(":") else k)).rowcount for k in kinds)
 
@@ -131,11 +147,11 @@ class PersonalFactMemory:
                 out.append(Memory(r["kind"], r["value"], r["scope"], r["source"], r["confidence"], r["updated_at"]))
         return out[:limit]
 
-    def recall(self, kind: Optional[str] = None, limit=12) -> List[Memory]:
+    def recall(self, kind: Optional[str] = None, limit=12, prefix=False) -> List[Memory]:
         """The asker's own facts; one indexed lookup when ``kind`` is given («pet:» = every pet)."""
         extra, args = "", []
         if kind:
-            extra, args = (" AND kind GLOB ?", [kind + "*"]) if kind.endswith(":") else (" AND kind=?", [kind])
+            extra, args = (" AND kind GLOB ?", [kind + "*"]) if prefix or kind.endswith(":") else (" AND kind=?", [kind])
         where, scope = _where(self._who)
         sql = f"SELECT kind,norm,value,scope,source,confidence,updated_at,id FROM memories WHERE {where} AND owner_id=?{extra} AND expires_at>?"
         rows = self._db.q(sql + " ORDER BY scope='private' DESC, updated_at DESC, id DESC LIMIT ?", (*scope, self._who.sender_id, *args, self._now, limit + 8))
@@ -147,6 +163,17 @@ class PersonalFactMemory:
     def get(self, kind) -> Optional[str]:
         m = self.recall(kind, 1)
         return m[0].value if m else None
+
+    def among(self, kinds, limit=4) -> List[Memory]:
+        """Facts of the first of several kinds that has any. «has?خواهر» = what was counted about sisters; a synonym or «خواهر کوچیک» also counts for «خواهر»."""
+        for kind in kinds:
+            head, word = kind.split("?") if "?" in kind else (kind, "")
+            found = [f for f in self.recall(head, 12) if not word or stem(word) in f.value]
+            for other in [] if found or ":" not in kind or kind.endswith(":") else same_things(kind):
+                found = found or self.recall(other, limit) or self.recall(other + " ", limit, prefix=True)
+            if found:
+                return found[:limit]
+        return []
 
     def of_member(self, member, kind, limit=3) -> List[Memory]:
         """Facts another member told *this* group (or released). Always empty in a private chat."""

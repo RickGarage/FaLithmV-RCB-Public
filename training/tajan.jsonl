@@ -251,7 +251,6 @@
 {"label": "social.greet", "text": "درود بر شما چطورید؟"}
 {"label": "social.how", "text": "خوبی ؟"}
 {"label": "social.how", "text": "حال و احوالت چطوره؟"}
-{"label": "chitchat.joke", "text": "یه جوک بگو"}
 {"label": "chitchat.joke", "text": "یه لطیفه بگو"}
 {"label": "chitchat.joke", "text": "نکته ای بگو"}
 {"label": "chitchat.joke", "text": "یه جوک بامزه بگو"}
@@ -289,7 +288,6 @@
 {"label": "knowledge", "text": "هنر چیه؟"}
 {"label": "knowledge", "text": "آیا تو هنرمندی یا تا اکنون هنرمندی دیده‌ای؟"}
 {"label": "knowledge", "text": "چرا هنر مهمه؟"}
-{"label": "chitchat.joke", "text": "یه جوک بگو"}
 {"label": "chitchat.joke", "text": "خنده‌دارترین جوکی که بلدی چیه؟"}
 {"label": "chitchat.joke", "text": "چیز خنده‌دار بگو"}
 {"label": "chitchat.joke", "text": "لطیفه‌ی باحال بگو"}

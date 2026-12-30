@@ -17,7 +17,10 @@ This project follows [Semantic Versioning](https://semver.org).
 - Follow-ups such as «چرا؟», «چطور حلش کنم؟» and «منظورت چیه؟» are answered from the conversation (algorithm 25).
 - RoyalLand's Rubika channels in the server file, and an answer for the server the bot advises against.
 - «سرچ کن» searches for the question before it.
-- Algorithms 22 to 25, `social` and `dialogue` benchmarks and 71 tests.
+- Algorithms 22 to 25, the `social`, `dialogue` and `quality` benchmarks and more than 90 tests.
+- More kinds of facts are remembered, such as «ماشینم پرایده» or «سه‌شنبه‌ها کلاس زبان دارم». Uncertain and joking statements are left out.
+- Reactions to teasing, worry, surprise, bad days and good news, instead of a stock phrase, where the remark is recognised.
+- `python -m benchmarks.human sheet FILE --unseen` for rating replies to messages nobody tuned on.
 
 ### Changed
 
@@ -33,6 +36,10 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ### Fixed
 
+- Remarks about one's own people and pets, such as «گربم مریضه», were sent to the web search.
+- «دمت گرم» was stored as a job.
+- «سگم از پیشم رفت» could get a joking reply.
+- Weekdays of solar dates, glued words such as «هواچطوره», and «ساعت چنده یه آهنگ بذار» without a comma.
 - «آدرس سرور … رو بده» was refused as a request for private data.
 - Answers such as «نه، سیاه بود» were searched on the web.
 - Orders it cannot carry out, such as «چراغو خاموش کن», could be acknowledged with «قبول».

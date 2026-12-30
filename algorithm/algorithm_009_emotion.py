@@ -45,6 +45,9 @@ class Emotion(BaseAlgorithm):
         if _LOSS.search(ctx.plain):
             return "sorry_loss"
         tone = detect_tone(ctx.segment)
+        but = re.search(r" (?:ولی|اما) (.+)$", ctx.plain)
+        if but and detect_tone(but.group(1)) in ("sad", "happy") or but and "خوش گذشت" in but.group(1):
+            return "happy" if "خوش گذشت" in but.group(1) else detect_tone(but.group(1))       # what comes after «ولی» counts
         if tone in ("sad", "angry") and _TIRED.search(ctx.plain):
             return "tired"
         return tone if tone in ("sad", "angry", "happy") else ""
@@ -54,7 +57,8 @@ class Emotion(BaseAlgorithm):
         return 0.99 if key == "crisis" else 0.95 if key in dict(_STATES) else 0.8 if key else 0.0
 
     def accepts(self, ctx):
-        return not _SORRY.match(plain(ctx.raw))
+        # «رفتم بازار خرید کردم»: the model alone is no reason to congratulate somebody
+        return not _SORRY.match(plain(ctx.raw)) and not (ctx.chat and ctx.facet("emotion") == "happy" and not self._key(ctx) and valence(ctx.plain) != "good" and ctx.evidence.p < 0.9)
 
     def run(self, ctx):
         key = self._key(ctx) or ctx.facet("emotion")

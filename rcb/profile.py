@@ -5,32 +5,23 @@ A fact is (kind, value, confidence). Kinds that need to say *whose* or *which* c
 «اسم سگم رکس هست» -> ("pet:سگ", "رکس"), «رنگ مورد علاقه‌م آبیه» -> ("favorite:رنگ", "آبی").
 """
 import re
+from functools import lru_cache
 
-from falithmv.fa_text import L, STOP, ZWNJ, normalize, plain
+from falithmv.fa_text import L, ZWNJ, normalize, plain
 
-NAMES = set(("علی رضا حسین حسن محمد مهدی امیر سارا ساره زهرا فاطمه مریم نگار نیما آرش کیان پارسا سینا پویا بهار نازنین الناز شیما رها "
-             "پریسا یاسمن هستی آیدا مینا نرگس نسترن الهام سحر سمیرا سپیده شقایق زهره سمیه مرضیه الهه راضیه حمیده مهسا مهناز بهرام بهزاد "
-             "فرهاد فرزاد کاوه کامران سعید وحید حمید مجید رامین شایان عرفان ایمان احسان پیمان میلاد مبین ماهان آرمان آرمین آرین آرتین "
-             "سهیل سامان ساسان سیاوش سجاد جواد یاسین یوسف ابراهیم اسماعیل مصطفی مرتضی مجتبی محسن مسعود داوود رسول حامد نوید امید "
-             "بابک بهنام پدرام پوریا دانیال دنیا دریا رویا سوگند ستاره شیدا غزل کیمیا لیلا مائده ملیکا هانیه یلدا زینب ریحانه "
-             "آرزو آتنا آناهیتا ترانه پرنیان پگاه پریناز ثنا حدیث حنانه رعنا رقیه روژان ژینا سارینا سعیده شادی شبنم شهرزاد شیرین صبا طناز "
-             "عسل فرزانه فرناز فریبا کوثر گلناز لادن محدثه معصومه مهتاب مهشید نجمه ندا نگین نیلوفر هلیا هدیه یگانه آزاده "
-             "کیوان شهاب شاهین شهرام بهمن بردیا برنا حسام حمزه خسرو داریوش رامبد رحیم روزبه سروش سهراب صادق صالح طاها عباس عماد فرشاد "
-             "فرید قاسم کاظم کریم کوروش کیارش مانی محمود مهران مهرداد مهیار نادر ناصر نیکان هادی هومن یونس یاشار ایلیا ارسلان اشکان").split())
-JOBS = (r"برنامه ?نویس|توسعه ?دهنده|دانشجو|دانش ?آموز|معلم|استاد|مهندس|دکتر|پزشک|پرستار|راننده|طراح|گرافیست|آشپز|عکاس|نویسنده|"
-        r"حسابدار|وکیل|مترجم|کارمند|فروشنده|مربی|نقاش|خیاط|آرایشگر|گیمر|تدوینگر|مکانیک|برقکار|کشاورز|معمار|شاعر|خواننده")
-TITLES = r"کاپیتان|رئیس|رییس|قربان|دکتر|مهندس|استاد|داداش|حاجی|سلطان|شاه|ارباب|عشقم|رفیق"
-PETS = r"سگ|گربه|طوطی|خرگوش|همستر|ماهی|لاکپشت|پرنده|مرغ عشق|عروس هلندی|کاسکو|اسب|جوجه|مار|ایگوانا|حیوون خونگی|حیوون|پت"
-FAMILY = r"برادر|داداش|خواهر|آبجی|مادر|مامان|پدر|بابا|پسر|دختر|همسر|شوهر|خانم|زن"
-FRIENDS = r"دوست|رفیق|بهترین دوست"
+from . import things
+from .selftalk import lasting
+from .words import FAMILY, FRIENDS, JOBS, NAMES, PETS, TITLES
+
 _MONTH = "فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند"
 _V = rf"[{L}\w .\-+#]"
 _ED = r"(?:ام|م| هستم)"
 _RULES = [
     ("name", rf"^(?:من )?(?:اسمم|اسم من|نامم)(?: هم)? (?P<v>[{L}]{{2,15}}(?: [{L}]{{2,15}})?)$", 0.9),
-    ("name", rf"^(?:منو|من رو) (?P<v>[{L}]{{2,15}}) صدا (?:کن|بزن)$|^(?P<v2>[{L}]{{2,15}}) صدام (?:کن|بزن)$|^صدام کن (?P<v3>[{L}]{{2,15}})$|"
+    ("name", rf"^(?:منو|من رو) (?P<v>[{L}]{{2,15}}) صدا (?:کن|بزن)$|^(?P<v2>[{L}]{{2,15}}) صدام (?:کن|بزن)$|^(?:من )?صدام کن (?P<v3>[{L}]{{2,15}})$|"
              rf"^(?:از این به بعد|از حالا|دیگه) (?:بهم|به من) بگو (?P<v4>[{L}]{{2,15}})$|^(?:بهم|به من) بگو (?P<v5>{'|'.join(sorted(NAMES))}|{TITLES})$", 0.95),
     ("job", rf"^(?:من )?(?:یه |یک )?(?P<v>(?:{JOBS})ی?(?: [{L}]{{2,12}})?) ?{_ED}$|^شغل(?:م| من) (?P<v2>[{L} ]{{3,25}})$", 0.9),
+    ("workplace", rf"^(?:من )?(?:الان )?(?:تو|توی|در) (?:یه |یک )?(?P<v>(?!این |اون |پروژه|خونه$)[{L}]{{2,15}}(?: [{L}]{{2,12}}){{0,2}}?) (?:کار میکنم|شاغلم|استخدامم|مشغول به کارم)$", 0.85),
     ("city", rf"^(?:من |ما )?(?:تو|توی|در) (?P<v>[{L}]{{2,15}}(?: [{L}]{{2,10}})?) (?:زندگی میکن(?:م|یم)|میشین(?:م|یم)|ساکنم)$|"
              rf"^(?:من )?(?:اهل|بچه) (?P<v2>[{L}]{{2,15}}?){_ED}$|^(?:من )?(?:از) (?P<v3>[{L}]{{2,15}}) (?:هستم|ام)$", 0.9),
     ("dislike", rf"^(?:من )?از (?P<v>{_V}{{2,40}}?) (?:خیلی )?(?:بدم میاد|متنفرم|خوشم نمیاد)$|^(?:من )?(?P<v2>{_V}{{2,40}}?) (?:رو )?(?:اصلا )?دوست ندارم$", 0.85),
@@ -56,10 +47,11 @@ _RULES = [
 ]
 _RULES = [(k, re.compile(p), c) for k, p, c in _RULES]
 _NOT_VALUE = re.compile(r"^(?:این|اون|اینو|تو|من|شما|خودت|همه|هیچی|چی|کی|کجا|چرا|هم|رو|یه|یک|واقعا|خیلی|اینجا|اونجا|همین|بودن|جدید)$")
-_ASKS = re.compile(rf"(?<![{L}])(?:چی|چیه|کیه|کجاست|چیست|چرا|کدوم|یادته|میدونی|چطور|بود)(?![{L}])")
+_ASKS = re.compile(rf"(?<![{L}])(?:چی|چیه|چه|چند|کی|کیه|کجا|کجاست|چیست|چرا|کدوم|یادته|میدونی|چطور|بود)(?![{L}])")
 
 
-_NOT_NAME = re.compile(r"نیست|مهم|یادم|چی|خوب|بلد")
+_NO_JOB = re.compile(r"سخت|خوب|بد|آسون|زیاد|کم$|عوض|مهم|راحت|خسته ?کننده|جالب|تموم|عالی|مزخرف|شروع")
+_NOT_NAME = re.compile(r"نیست|مهم|یادم|چی|خوب|بلد|عوض|قشنگ|سخت|طولانی|^بده?$|عجیب|جالب|باحال|مسخره|لو رفت")
 _NOT_CITY = re.compile(r"^(?:خوب|بد|باهوش|تنبل|زرنگ|خونه|اتاق|اینجا|گروه|درس|مثبت|پررو|آروم|ساکت|کوچیک|بزرگ|پایین|بالا|اول|آخر|وسط)")
 
 
@@ -67,7 +59,7 @@ def _original(text: str, value: str) -> str:
     """The value as the person wrote it (``plain`` drops the half-spaces needed for display)."""
     rx = f"{ZWNJ}?"
     m = re.search(rx.join(re.escape(c) for c in value), normalize(text).lower())
-    return m.group() if m else value
+    return re.sub(f"{ZWNJ}ا$", "", m.group()) if m else value     # «معلم ریاضی‌ام»: the alef belongs to «ام»
 
 
 def _bare(v: str) -> str:
@@ -86,55 +78,24 @@ _LEAD = re.compile(r"^(?:(?:سلام|درود|بچه ?ها|رفقا|دوستان
 
 
 # ------------------------------------------------------------------ things that have a name, an age or a favourite
-_NOUN = rf"(?P<k>{PETS}|{FAMILY}|{FRIENDS}|[{L}]{{2,12}}?)"
 _POSS = r"(?:هام|م| من)"
-_BE = r"(?: ?هست(?:ش)?| ?بود| ?(?:گذاشتم|گذاشتیم))"
-_NAMED = [re.compile(p) for p in (
-    rf"^اسم {_NOUN}{_POSS} (?:هم )?(?:رو )?(?P<v>[{L}a-z]{{2,15}}(?: [{L}]{{2,12}})?){_BE}?$",
-    rf"^{_NOUN}{_POSS} (?:هم )?(?:اسمش|اسمشو|اسمش رو) (?:رو )?(?P<v>[{L}a-z]{{2,15}}){_BE}?$",
-    rf"^(?:من )?(?:یه|یک) (?P<k>{PETS}|{FAMILY}|{FRIENDS}) دارم (?:که )?(?:به اسم|به نام|اسمش|اسمشو|که اسمش) (?P<v>[{L}a-z]{{2,15}}){_BE}?$",
-    rf"^(?P<v>[{L}a-z]{{2,15}}) (?:اسم )?(?P<k>{PETS}|{FAMILY}) ?(?:مه|منه|م هست)$")]
 _AGED = re.compile(rf"^(?P<k>{PETS}){_POSS} (?:هم )?(?:الان )?(?P<v>(?:\d{{1,2}}|یک|یه|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده) (?:سال|ماه))(?:شه|ه|شه الان| داره)$")
-_HAS = re.compile(rf"^(?:من |ما )?(?:یه|یک|دو تا|سه تا|\d تا)? ?(?P<v>{PETS}) (?:دارم|خریدم|گرفتم|داریم)$")
+_HAS = re.compile(rf"^(?:من |ما )?(?:یه |یک )?(?P<v>{PETS}) (?:دارم|خریدم|گرفتم|داریم)$")
 _FAVORITE = re.compile(rf"^(?P<k>[{L}]{{2,12}}) (?:(?:مورد علاقه|محبوب)(?:ی من| ?ی ?م| ?ام|م| من)|مورد علاقم) (?:هم )?(?P<v>{_V}{{2,30}}?)(?: هست)?$")
 _PREFER = re.compile(rf"^(?:من )?(?P<v>{_V}{{2,30}}?) (?:رو )?به (?P<o>{_V}{{2,30}}?) ترجیح میدم$")
-_ENDS_H = set("پنبه شکوفه فندقه ستاره ترانه پروانه قهوه نقره دونه پسته خاله ژاله لاله تخته حلقه بنفشه پونه غنچه سایه جوجه مه سه ماه سیاه شاه کوه راه فرمانده".split())
-_NOT_KEY = {"من", "تو", "این", "اون", "خود", "شما", "کاربری", "پروژه", "کوچیک", "فامیلی", "رمز", "رم", "اس", "کلا"}
 VULGAR = re.compile(rf"(?<![{L}])(?:کیر|کون|کس|تخم|ممه|دول|شومبول)(?![{L}])")
 
 
-def _name_of(v):
-    """The bare name inside «رکسه», «لونا هست», «پنبه‌ست»."""
-    if v in NAMES or v in _ENDS_H or len(v) < 3:
-        return v
-    if v.endswith("ئه"):
-        return v[:-2]
-    if v.endswith("ست") and v[-3] in "اآه":
-        return v[:-2]
-    return v[:-1] if v.endswith("ه") and len(v) > 3 else v
-
-
 def _adjective(v):
-    return v[:-1] if len(v) > 3 and v.endswith("ه") and v not in _ENDS_H else v
-
-
-def named_kind(noun):
-    """«سگ» -> «pet:سگ», «دوست» -> «friend»."""
-    if re.fullmatch(PETS, noun):
-        return "pet:" + noun
-    if re.fullmatch(FAMILY, noun):
-        return "relative:" + noun
-    return "friend" if re.fullmatch(FRIENDS, noun) else "thing:" + noun
+    return v[:-1] if len(v) > 3 and v.endswith("ه") and v not in things.ENDS_H else v
 
 
 def _things(p, text):
     if _ASKS.search(re.sub(r" بود$", "", p)):
         return []
-    for rx in _NAMED:
-        m = rx.match(p)
-        if m and m.group("k") not in _NOT_KEY and m.group("v") not in ("چی", "رو", "نیست", "یادم", "بد", "خوب", "خوبه", "قشنگه", "سخته") and not re.search(r"نیست|^یادم|^نمی|^می", m.group("v")):
-            v = _name_of(re.sub(r" (?:هستش|هست|بود)$", "", m.group("v")))
-            return [] if _NOT_VALUE.match(v) else [(named_kind(m.group("k")), _original(text, v), 0.9)]
+    found = things.stated(p)
+    if found:
+        return [(found[0], _original(text, found[1]), 0.9)]
     m = _AGED.match(p)
     if m:
         return [("pet_age:" + m.group("k"), m.group("v"), 0.9)]
@@ -143,25 +104,75 @@ def _things(p, text):
         return [("has_pet", m.group("v"), 0.85)]
     m = _FAVORITE.match(p)
     if m:
-        return [("favorite:" + m.group("k"), _original(text, _adjective(m.group("v"))), 0.9)]
+        return [("favorite:" + re.sub("هی$", "ه", m.group("k")), _original(text, _adjective(m.group("v"))), 0.9)]
     m = _PREFER.match(p)
     return [("like", _original(text, m.group("v")), 0.8)] if m else []
 
 
-_WRONG = re.compile(r"^(?:نه|نخیر|ببخشید|اشتباه گفتم|اشتباه شد|منظورم|یعنی|درستش|درستش اینه|بابا|راستش|در واقع|الان دیگه|دیگه|[،,.!\s])+")
-_NOT_BUT = re.compile(rf"^(?P<a>.{{2,30}}?) (?P<old>[{L}a-z]{{2,15}}) نیست[،,.\s]+(?:بلکه )?(?P<new>[{L}a-z]{{2,15}})$")
-_SHORT_FIX = re.compile(rf"^(?:نه|نخیر|ببخشید|اشتباه گفتم|اشتباه شد|منظورم)[،,.!\s]+(?:.*(?:گفتم|شد|منظورم)[،,.!\s]+)?(?:اسمش )?(?P<v>[{L}a-z]{{2,15}})(?: ?بود| هست)?$")
+_WRONG = re.compile(r"^(?:(?:نه|نخیر|ببخشید|اشتباه گفتم|اشتباه شد|منظورم|یعنی|درستش اینه|درستش|بابا|راستش|در واقع|الان دیگه|الان|دیگه)(?![آ-ی])[،,.!\s]*)+")
+_NOT_BUT = re.compile(rf"^(?P<a>.{{2,30}}?) (?P<old>[{L}a-z]{{2,15}}) نیست[،,.\s]+(?:بلکه )?(?P<new>[{L}a-z]{{2,15}}(?: [{L}a-z]{{2,12}})?)$")
 
 
-def correction(text: str) -> str:
-    """The new value in «نه، مکس بود» or «نه منظورم مکسه»: it needs the fact the conversation is about."""
-    m = _SHORT_FIX.match(plain(text).strip(" .،,!"))
-    v = _name_of(m.group("v")) if m and "؟" not in text else ""
-    return "" if v in STOP or v in ("بابا", "ممنون", "مرسی", "نمیخوام", "بیخیال", "ولش", "گفتم", "میخوام", "اصلا", "فعلا", "واقعا", "همون", "درست", "درسته", "نبود", "اینطور") else v
+_HINT = re.compile(rf"(?<![{L}])اسم|سالمه|سالشه|زندگی میکن|(?<![{L}])(?:من|{PETS}|{FAMILY})(?![{L}])|[{L}]{{2,}}(?:م|مون)(?![{L}])")
+_ALSO = re.compile(rf"(?<![{L}])((?:شغل|اسم|تولد|سن|رشته|خونه|{PETS}|{FAMILY}|{FRIENDS})م)م(?![{L}])")
+_BOTH = re.compile(rf"^هم (?P<a>.{{2,20}}?) (?P<v>ن?می ?[{L}]+م|دوست دارم|بلدم) (?:و )?هم (?P<b>.{{2,20}})$")
+_BOTH_FIRST = re.compile(r"^هم (?P<a>.{2,20}?) (?:و )?هم (?P<b>.{2,20}?) (?P<v>(?:رو )?(?:ن?می ?\S+م|دوست دارم|بلدم))$")
+_CITY_END = re.compile(rf"^(?P<a>.{{4,}}?) (?:از|اهل|بچه ی?|ساکن) (?P<c>[{L}]{{2,12}})$")
 
 
-def extract_all(text: str):
+def _run_on(part):
+    """Facts written without any punctuation: «اسم بابام رضاست اسم مامانم زهراست», «من پویام ۲۲ سالمه از شیراز»."""
+    p = plain(part)
+    m = _BOTH.match(p) or _BOTH_FIRST.match(p)
+    if m:
+        return [f"{m.group(x)} {m.group('v')}" for x in "ab"]
+    words = part.split()
+    if len(words) > 3 and p.startswith("من ") and extract(part)[:1] and extract(part)[0][0] == "name":      # «من پویام ۲۲ سالمه»: the name ends early
+        i = next(i for i in range(2, len(words) + 1) if extract(" ".join(words[:i])) == extract(part))
+        if i < len(words):
+            return [" ".join(words[:i])] + _run_on(" ".join(words[i + (words[i] == "و"):]))
+    if extract(part) or not _HINT.search(p) or things.meant(part, part) or "؟" in part:
+        return [part]
+    if len(words) > 24:
+        return [part]
+    for i in range(len(words) - 1, 1, -1):                # the longest beginning that is a fact of its own
+        left = " ".join(words[:i])
+        found = extract(left)
+        if found and (":" in found[0][0] or found[0][0] in ("name", "age", "city", "job", "status", "has")):
+            rest = words[i:]
+            if rest[0] in ("که", "یا", "نه", "نیست", "نبود", "بوده") or re.match(r"ن?(?:کرد|شد|می ?کن|می ?ش|زد|داد|گرفت|خورد)", plain(rest[0])):
+                continue
+            return [left] + _run_on(" ".join(rest[1:] if rest[0] == "و" and len(rest) > 1 else rest))
+    for i in range(1, len(words) - 1):                     # something else first: «یادم رفت بگم اسم سگم رکسه»
+        right = " ".join(words[i:])
+        found = extract(right) if plain(words[i]) in ("اسم", "من", "اسمم") or things.known_noun(plain(words[i])[:-1]) else None
+        if found and ":" in found[0][0] and not re.search(r"(?:که|و|از|با|به|یا)$", words[i - 1]):
+            return [right]
+    return [part]
+
+
+def _clauses(text):
+    """Clauses of a message; «و» separates two of them only when both sides state something."""
+    for part in re.split(r"[\n.!؛،,]+", text):
+        part = _ALSO.sub(r"\1 هم", plain(part)) if _ALSO.search(plain(part)) else part
+        joints = [m for m in re.finditer(r"\s+و\s+", part)]
+        start = 0
+        for m in joints:
+            if extract(part[start:m.start()]) and extract(part[m.end():]):
+                yield from _run_on(part[start:m.start()])
+                start = m.end()
+        yield from _run_on(part[start:].strip())
+
+
+def extract_all(text: str, message: str = "") -> list:
     """Facts of a whole message, clause by clause: «سلام بچه‌ها من علی‌ام، برنامه‌نویسم»."""
+    return list(_extract_all(text, message))
+
+
+@lru_cache(maxsize=64)                                    # every part of a message is looked at together with the whole of it
+def _extract_all(text, message):
+    if things.dropped(plain(text)) is not None:           # «دیگه لازم نیست اسم سگم یادت بمونه» tells no fact
+        return []
     if "؟" not in plain(text):                            # «اسم سگم رکس نیست، مکسه» and «نه، اشتباه گفتم. اسم سگم مکس بود»
         m = _NOT_BUT.match(plain(text).strip(" .،,!"))
         if m:
@@ -170,14 +181,40 @@ def extract_all(text: str):
             rest = _WRONG.sub("", text)
             text = rest if rest and rest != text and extract(rest) else text
     whole = extract(text)
-    if whole and whole[0][0] == "name" and " و " in text:       # «من علی‌ام و برنامه‌نویسم»
-        whole += [f for f in extract(text.split(" و ", 1)[1]) if f[0] not in ("name", "note")]
-    if whole and (whole[0][0] != "note" or not re.search(r"[.!؛\n]", text)):
+    if whole and whole[0][0] == "note" and not re.search(r"[.!؛\n]", text):
         return whole
     out = []
-    for clause in re.split(r"[\n.!؛،,]+|\s+و\s+(?=(?:من|اسمم|دارم|تو|توی|از|عاشق)\s)", text):
-        out += [f for f in extract(clause) if f[0] not in {k for k, _, _ in out}]
+    m = re.match(r"^(?:راستی )?(?:میدونی|میدونستی|میدونین)(?: که)? ([^؟]+)؟", plain(text))
+    if m and extract(m.group(1)):                          # «می‌دونستی اسم سگم رکسه؟» tells it
+        text = m.group(1)
+    for clause in _clauses(text):
+        found = extract(_WRONG.sub("", clause.strip())) or extract(clause)
+        if not found and out:                              # «اسم سگم رکسه، گربم پیشی», «دو تا داداش دارم، علی و حسین», «۲۲ سالمه از شیراز»
+            p, last = plain(clause).strip(), out[-1]
+            more = things.told_next(p) if last[0].partition(":")[0] in ("pet", "relative", "thing", "friend") else None
+            names = [w for w in re.split(r"\s+و\s+|\s+", p) if w]
+            place = re.match(rf"^(?:از|اهل|بچه ی?|ساکن) ([{L}]{{2,12}})$", p)
+            if more:
+                found = [(more[0], _original(text, more[1]), 0.85)]
+            elif last[0] == "has" and names and len(names) <= 4 and all(w in NAMES for w in names):
+                kin = last[1].split()[-1]
+                found = [(things.kind_of(kin), " و ".join(names), 0.9)]
+            elif place and any(k in ("name", "age", "job") for k, _, _ in out):
+                found = [("city", place.group(1), 0.85)]
+        if found and found[0][0] != "note" and things.meant(clause, message or text):
+            continue
+        out += [f for f in found if f not in out and not (f[0] in ONLY_ONE and f[0] in {k for k, _, _ in out})]
+    if not out and whole and not things.meant(text, message or text):
+        out = whole                                       # «عاشق قهوه و شکلاتم»: one clause about two things
     return out
+
+
+def doubted(text: str, message: str = "") -> bool:
+    """Would this be a fact if the person were sure? «فکر کنم اسمش رکس بود»"""
+    return "؟" not in text and any(things.meant(c, message or text) == "unsure" and extract(things.without_doubt(c)) for c in re.split(r"[\n.!؛،,]+", text) if c.strip())
+
+
+ONLY_ONE = {"name", "city", "job", "age", "birthday", "style", "humor", "workplace"}
 
 
 def extract(text: str):
@@ -199,12 +236,18 @@ def extract(text: str):
         if not m:
             continue
         v = next(g for g in m.groupdict().values() if g).strip()
+        if kind in ("like", "dislike", "game", "skill"):
+            v = re.sub(r" هم$", "", v)
         if kind != "note" and (_NOT_VALUE.match(v) or _ASKS.search(v)):
             continue
-        if (kind == "name" and _NOT_NAME.search(v)) or (kind == "city" and _NOT_CITY.match(v)):
+        if (kind == "name" and _NOT_NAME.search(v)) or (kind == "city" and _NOT_CITY.match(v)) or (kind == "job" and (_NO_JOB.search(v) or re.search(r"(?:^|\s)\S{1,2}$", v))):          # «دمت گرم» is not «دمت گر» + «م»
             continue
         if kind in ("like", "dislike") and p.endswith(v + "ام") and re.search(rf"[{L}]ام$", normalize(text).strip(" .،,!")):
             v += "ا"                                                # «عاشق پیتزام»: written together, the alef belongs to the word
+        if kind == "note":                                          # «یادت باشه اسم سگم رکسه» is the fact itself, so that it can be corrected
+            inner = extract(re.sub(r"^که ", "", v))
+            if inner and inner[0][0] != "note":
+                return inner
         if kind == "name":
             v = _bare(re.sub(r" (?:هستش|هست)$", "", v))
         if kind == "game" and re.search(r"(?:^| )(?:با|باهاش|رو|هم|دارم|یه|دیگه)(?: |$)", v):
@@ -218,4 +261,4 @@ def extract(text: str):
         if kind == "style":
             v = "کوتاه" if v.startswith(("کوتاه", "خلاصه")) else "مفصل"
         return [(kind, v if kind in ("style", "humor") else _original(text, v), conf)]
-    return []
+    return [] if _ASKS.search(p) else [(k, _original(text, v), c) for k, v, c in lasting(p)]

@@ -362,26 +362,42 @@ Conversations with context, before and after the conversation layer of version 1
 
 | Check | Before | Now |
 |---|---|---|
-| follow-ups, memory, small talk and server questions answered fittingly; unread half, 64 messages by the author | 23.4% | 90.6% |
+| follow-ups, memory, small talk and server questions answered fittingly; unread half, 64 messages by the author | 23.4% | 92.2% |
 | the same messages: searched without need | 22.6% | 0% |
-| 800 messages by strangers without any context: searched | 23.5% | 6.0% |
-| the same 800: only a neutral reaction such as «عجب.» | 73.1% | 74.1% |
+| 800 messages by strangers without any context: searched | 23.5% | 4.1% |
+| the same 800: only a neutral reaction such as «عجب.» | 73.1% | 78.3% |
 
-Share of intents recognised in single messages. The same layer made these numbers **worse**:
+Share of intents recognised in single messages. Compared with the version before the conversation layer, most of these numbers are **worse**:
 
 | Messages | Before | Now |
 |---|---|---|
-| **blind**, single requests by other authors (659) | 79.8% | 73.1% |
-| **blind**, informal messages by the author | 82.0% | 80.2% |
-| **blind**, five informal questions in one message (40) | 78.5% | 74.0% |
-| **blind**, fifteen informal questions in one message (40) | 77.3% | 72.0% |
+| **blind**, single requests by other authors (659) | 79.8% | 77.5% |
+| **blind**, informal messages by the author | 82.0% | 78.4% |
+| **blind**, five informal questions in one message (40) | 78.5% | 70.0% |
+| **blind**, fifteen informal questions in one message (40) | 77.3% | 69.0% |
 | **blind**, questions in group scenes, right algorithm and content | 57.6% | 57.6% |
 
 Part of this is intended: the labels expect a web search for plain statements such as «اقیانوس آرام بزرگترین است», which the bot now treats as talk. Another
 part is a real loss: some questions that the older version looked up now get «I don't know» with an offer to search. How large each part is was not measured.
 
-Messages that come out completely right are rarer: 20% with five questions, 2.5% with ten, none with fifteen. Almost all of that loss comes from
+Messages that come out completely right are rarer: 12.5% with five questions, 2.5% with ten, none with fifteen. Almost all of that loss comes from
 misreading single questions, not from splitting. On the development sets the numbers are clearly higher, which only shows what was practised.
+
+A newer set covers memory, slang and requests of other people ([details](benchmarks/datasets/v5/README.md)). Its failures were not used, but its
+totals were looked at several times during development:
+
+| Check | Before | Now |
+|---|---|---|
+| requests of other people recognised (422) | 80.3% | 81.0% |
+| remarks of strangers sent to the web (387) | 18.1% | 1.6% |
+| commands the bot cannot carry out sent to the web (441) | 9.1% | 1.4% |
+| questions about facts someone told earlier, answered correctly (39) | 43.6% | 61.5% |
+| stored facts that are right | 47.1% | 73.3% |
+| private facts told to someone else (15 attempts) | 0 | 0 |
+| casual remarks with a fitting reply that is not a stock phrase (65) | 44.6% | 50.8% |
+
+About four in ten questions about earlier facts still fail, most often when several facts were told at once. Reactions to casual remarks work much better
+on practised messages (82%) than on new ones (51%); the last round of work on them brought no measurable gain.
 
 These numbers measure routing. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.
 
@@ -441,6 +457,6 @@ when many people wait for web answers, because Python uses one core for the rest
 
 ## 📄 License
 
-MIT, see [LICENSE](LICENSE). Third-party sentences in `training/` and `benchmarks/datasets/v2/` keep their own licences, listed
-in [that README](benchmarks/datasets/v2/README.md). The attack model was also trained on downloaded texts, which are [listed here](benchmarks/datasets/v3/README.md)
+MIT, see [LICENSE](LICENSE). Third-party sentences in `training/` and `benchmarks/datasets/` keep their own licences, listed
+for [v2](benchmarks/datasets/v2/README.md) and [v5](benchmarks/datasets/v5/README.md). The attack model was also trained on downloaded texts, which are [listed here](benchmarks/datasets/v3/README.md)
 and not included. IDKRubika is included under its own MIT license in [`idk_rubika/LICENSE`](idk_rubika/LICENSE).

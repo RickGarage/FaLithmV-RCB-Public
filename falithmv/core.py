@@ -15,12 +15,13 @@ from pathlib import Path
 from .base import BaseAlgorithm, Context, Result
 from .config import Config
 from .db import Database
-from .fa_text import attach_is, fix_typos, formalize, greeting_reply, normalize, plain, split_greeting, to_fa_digits
+from .fa_text import attach_is, unglue, fix_typos, formalize, greeting_reply, normalize, plain, split_greeting, to_fa_digits
 from .followup import Focus, Resolution, asks_again, bare_act, is_dependent, resolve
 from .intent import model
 from .latin import to_persian
 from .miner import Miner
 from .situations import about_speaker
+from .remark import REACTIONS
 from .need import MINE, about_a_thing, is_yours, bare_search, could_be_looked_up, without_aside
 from .plugins import BUILT_IN, Approvals, Sandbox, sandboxed_algorithm
 from .qa import question_key
@@ -131,7 +132,7 @@ class FaLithmV:
     # ------------------------------------------------------------ برنامه‌ی اجرا
     def plan(self, text: str):
         """(متنِ نرمال، سلام، بخش‌ها). هیچ الگوریتمی اجرا نمی‌شود."""
-        norm = fix_typos(attach_is(normalize(to_persian(text)), model().vocabulary), model().vocabulary)
+        norm = fix_typos(attach_is(unglue(normalize(to_persian(text)), model().vocabulary), model().vocabulary), model().vocabulary)
         greeting, rest = split_greeting(norm)
         segs = [Segment(rest, "request")] if asks_again(rest) else [Segment(rest, "question")] if bare_act(rest) else segment(rest)
         useful = [s for s in segs if s.kind != "filler"] or segs[:1]
@@ -373,6 +374,12 @@ class FaLithmV:
             first = next((s for s in shown if s["data"].get("topic")), None) or next((s for s in shown if s["data"].get("key") == "react"), None)
             silent = {"clarify"} | ({"dont_know"} if "cannot_tell" in keys else set()) if any(k not in ("clarify", "dont_know", "cannot_tell") for k in keys) else set()
             shown = [s for s in shown if s["data"].get("key") not in silent and (s["data"].get("key") != "react" or s is first and "cannot_tell" not in keys)] or shown[:1]
+        said = set()
+        for s in list(shown):                     # «حقوقم اومد، سلام کرد رفت» is one joke, not two
+            key = s["data"].get("key")
+            if key in REACTIONS and key in said:
+                shown.remove(s)
+            said.add(key)
         moods = [s for s in shown if s["data"].get("emotion")]
         if len(moods) > 1:                        # «عالیه، باز نت قطع شد»: one reaction, to the mood that matters most
             keep = min(moods, key=lambda s: (_MOODS + (s["data"]["emotion"],)).index(s["data"]["emotion"]))

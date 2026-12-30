@@ -55,6 +55,17 @@ def is_yours(text: str) -> bool:
     return bool(YOURS.search(text)) or any(m.group(1) in known and m.group() not in known for m in _YOUR_THING.finditer(text))
 
 
+_KIN = re.compile(rf"{_B}(?:مامان|بابا|مادر|پدر|داداش|برادر|خواهر|آبجی|عمو|عمه|خاله|دایی|همسر|شوهر|خانم|زن|پسر|دختر|بچه|رفیق|دوست|همکار|رئیس|رییس|سگ|گربه?|گوشی|ماشین|خونه?)(?:م|مون|هامون|هام){_E}")
+
+
+def is_ours(text: str) -> bool:
+    """«معلم ریاضیمون», «گربم مریضه»: somebody's own; no encyclopedia knows them, and it is nobody else's business."""
+    known = model().vocabulary
+    if len(text.split()) > 1 and any(w not in known and (w[:-1] in known or w[:-1] + "ه" in known) for w in re.findall(rf"{_B}[{L}]{{3,}}م{_E}", text)):
+        return True
+    return bool(_KIN.search(text)) or any(m.group(1) in known and m.group() not in known for m in re.finditer(rf"{_B}([{L}]{{3,}}?)ا?مون{_E}", text))
+
+
 def has_owner(words: str) -> bool:
     """«گوشیم», «برنامه‌ات», «مهارت‌هات»: somebody's own thing. «لیتیم» only ends like one."""
     m = re.search(rf"([{L}]{{2,}}?)(?:ها|ا)?[متش]$", words)
@@ -111,6 +122,8 @@ def web_need(ctx) -> str:
     if ctx.extra.get("search") or EXPLICIT.search(t):
         return "asked"
     if ctx.chat and _SOMEBODY.match(t) and ctx.chat.is_first_name(t.split()[0]):      # «علی کجا زندگی میکنه»: no encyclopedia knows their Ali
+        return ""
+    if is_ours(t):
         return ""
     knows = ev.of("knowledge")
     bare = re.sub(r"\s+", " ", _FRAME.sub(" ", t)).strip()

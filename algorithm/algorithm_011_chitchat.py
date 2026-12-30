@@ -5,6 +5,7 @@ from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import L, plain
 from falithmv.core import CLAIM
 from falithmv.need import ASKS, MINE, asks_definition, is_yours
+from falithmv.remark import tone
 from falithmv.situations import about_speaker, mirror, notion, situation, valence
 from rcb.behavior import signals
 from rcb.insight import SENSITIVE
@@ -27,6 +28,9 @@ _BANTER = [(k, re.compile(p)) for k, p in (
     ("will_do", r"^(?:باشه|اوکی|حله|چشم|خب|مرسی|آها)[،, ]+(?:\S+ ){0,3}(?:میکنم|میرم|میدم|میزنم|میگم|میخونم|میبینم|میخرم|میشم|بکنم)$"),
     ("cool", r"^(?:ایول |واو |وای |به ?به )*(?:چه|چقدر|خیلی) (?:باحال|خفن|خوب|جالب|عالی|قشنگ)(?:ه|ی|یه)?$|^ایول$"),
     ("bot_likes", r"^(?:تو|خودت) (?:چی|به چی|از چی|چه) (?:دوست داری|علاقه داری|خوشت میاد)$"))]
+_FROM_TONE = {"blow", "hassle", "win", "gasp", "guess", "promised", "confused", "astonished", "bad_day", "not_that", "dare", "poke", "thanks_not", "kind", "worry", "alone"}        # recognised although it is phrased like a question
+_TONE_FIRST = {"blow", "win", "gasp", "guess", "worry", "alone", "confused", "thanks_not", "at_last"}
+_FELT = {"blow": "sad", "hassle": "angry", "win": "happy", "worry": "sad", "alone": "sad", "bad_day": "sad", "at_last": "happy", "again": "angry", "left_over": "tired"}     # what the next message should know
 _WORD = {w: g for g, ws in (("good", "خفن خوشگل باهوش جذاب بامزه باحال خوشتیپ زرنگ قوی مهربون خوب خاص شاخ گل ناز شیرین عاقل خوش‌اخلاق خوشگله"), ("bad", "خنگ زشت احمق بد تنبل ضعیف بیشعور کودن بی‌مزه چاق لاغر بازنده بدشانس نفهم خل دیوونه")) for w in ws.split()}
 _VIEW = re.compile(rf"^(?:خب |راستی )?(?:به ?نظرت )?(?P<me>من|خودم)(?: واقعا| خیلی| هم)? (?:(?:آدم|بچه|پسر|دختر|رفیق) )?(?P<w>[{L}]{{2,10}}?)(?:یم|ی ام| هستم|ام|م)$")
 _OR = re.compile(r"^(?:به ?نظرت |بین |از بین |کدوم بهتره |حالا |خب )*(?P<a>\S+(?: \S+){0,2}?)(?: بهتره| بهتر است| خوبه| بهترن)? یا (?P<b>\S+(?: \S+){0,2}?)(?: کدوم(?:ش|شون|و| رو)?)?(?: بهتره| بهترن| خوبه| رو دوست داری| دوست داری| رو ترجیح میدی| ترجیح میدی)?$|"
@@ -101,7 +105,13 @@ class Chitchat(BaseAlgorithm):
         key = next((k for k, rx in _RULES if rx.search(ctx.plain)), "ask_away" if ctx.kind == "filler" else "")
         if not key and not ctx.q.pattern:                         # فحش و شوخیِ زشت نه پرسشِ تحقیقی است نه تهدید
             seen = signals(ctx.segment)
-            return "insult" if "insult" in seen else "vulgar" if "profanity" in seen else ""
+            key = "insult" if "insult" in seen else "vulgar" if "profanity" in seen else ""
+            if key or not ctx.chat or ctx.greeting_only:
+                return key
+            key, ctx.extra["slots"] = tone(ctx.segment, ctx.raw)
+            if not key and not ctx.raw_is_segment and len(ctx.raw.split()) <= 14 and tone(ctx.raw)[0] == "absurd":
+                key = "absurd"                                   # the point of a joke is often in its other half
+            return key if ctx.kind == "statement" or key in _FROM_TONE else ""
         return key
 
     def match(self, ctx):
@@ -113,10 +123,11 @@ class Chitchat(BaseAlgorithm):
         if ctx.greeting_only:
             return 0.0
         if ctx.extra.get("unresolved"):                          # «کیرم تو این شانس»: «این» چیزی نمی‌پرسد
-            return 0.94 if ctx.kind == "statement" and self._key(ctx) == "vulgar" else 0.0
+            key = self._key(ctx)
+            return 0.94 if ctx.kind == "statement" and key == "vulgar" or key in _FROM_TONE else 0.0
         key = self._key(ctx)
         if key:
-            return 0.92 if key in dict(_BANTER) else 0.85
+            return 0.92 if key in dict(_BANTER) or key in _TONE_FIRST else 0.85
         # جمله‌ی خبری را در وب جستجو نمی‌کنیم؛ حرفِ آدم‌ها پرسش نیست
         said = ctx.kind == "statement" or not ASKS.search(ctx.segment) or ctx.kind == "question" and ctx.evidence.best == "statement" and "؟" not in ctx.segment
         return 0.3 if said and not ctx.q.pattern else 0.0
@@ -192,6 +203,8 @@ class Chitchat(BaseAlgorithm):
         elif key == "react" and mood in ("happy", "birthday"):
             key = "react_happy"
         data = {"key": key, "optional": key in ("react", "fine", "called", "ask_away", "ack", "react_care", "react_happy")}
+        if key == "cool" and not ctx.raw_is_segment and tone(ctx.raw)[0] in ("again", "bad_day"):
+            data["optional"] = True                              # «چه عالی، سه ساعت تو صف بودم»: not meant
         if key == "joke":
             data["focus"] = {"again": "یه جوک بگو"}
         if ctx.chat and key == "react":
@@ -203,5 +216,7 @@ class Chitchat(BaseAlgorithm):
                 return Result(s["fix"][0], 0.6, data={**data, "topic": s["id"], "because": s["why"][0]})
             if re.search(r"(?:میشم|میتونم|میرسم|میبرم|میاد|میشه)$", ctx.plain):
                 key = data["key"] = "encourage"
+        if key in _FELT:
+            data["focus"] = {"mood": _FELT[key]}
         name = ctx.chat.first_name() if ctx.chat else None
-        return Result(ctx.say(key, _DEFAULT.get(key, "متوجهم."), name=name), 0.6 if key != "react" else 0.4, data=data)
+        return Result(ctx.say(key, _DEFAULT.get(key, "متوجهم."), name=name, **(ctx.extra.get("slots") or {})), 0.6 if key != "react" else 0.4, data=data)

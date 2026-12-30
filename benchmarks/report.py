@@ -212,6 +212,37 @@ What this shows, and what it does not:
   of those numbers fell. The labels were left as they are.
 - Not every fall is intended: some real questions are now answered with «I don't know» or a reaction, where the older version searched. The bot then offers a search."""
 
+def quality(now):
+    """Section 22: benchmark v5 next to the same messages sent to two older versions."""
+    was = json.loads((HERE / "results" / "quality-baseline.json").read_text(encoding="utf-8"))
+    versions = [was["v1.1.0"]["held"], was["before"]["held"], now["held"]]
+
+    def row(name, path, show=p):
+        out = []
+        for d in versions:
+            for k in path.split("."):
+                d = d[k]
+            out.append(show(d))
+        return (name, *out)
+    held = now["held"]
+    return f"""## 22. Unseen requests, informal Persian, memory and casual talk
+
+Benchmark v5, the held part. Its failures were never listed, but its totals were measured several times during development. Columns: commit 9255e6d,
+commit b162579, this version. The first group was written by other people, the rest by the author of the bot; see the [dataset README](datasets/v5/README.md).
+
+{table(("Check", "9255e6d", "b162579", "Now"), [
+    row(f"Requests recognised ({held['external']['requests']['all']['n']})", "external.requests.all.recall"), row("… knowledge questions only", "external.requests.knowledge.recall"),
+    row("Commands it cannot carry out sent to the web", "external.commands_it_cannot_do.sent_to_web"), row("Remarks of strangers sent to the web", "external.remarks_of_others.sent_to_web"),
+    row(f"Informal messages: intents recognised ({held['informal']['all']['n']} messages)", "informal.all.recall"), row("Informal messages completely right", "informal.all.complete"),
+    row(f"Memory scenes passed ({held['memory']['scenes']['all']['n']})", "memory.scenes.all.passed"), row("… questions about oneself answered", "memory.retrieval_accuracy"),
+    row("… stored values that are right", "memory.storage_precision"), row("… facts that were stored", "memory.storage_recall"), row("… private facts told to others", "memory.leaks", str),
+    row(f"Casual remarks: all checks passed ({held['casual']['n']})", "casual.all_of_these"), row("… reply fits the mood", "casual.fits_the_mood"), row("… neutral stock reaction", "casual.stock_phrase_rate")])}
+
+- Casual talk: {p(now['dev']['casual']['all_of_these'])} on the development part, {p(held['casual']['all_of_these'])} on held rows. The reactions rest on hand-written signs and do not carry over well.
+- Knowledge questions of strangers are still recognised less often than by 9255e6d, which searched for almost everything, also for remarks.
+- None of this measures humour or naturalness. No person has rated the replies yet."""
+
+
 def write(data):
     base = json.loads((HERE / "results" / "baseline.json").read_text(encoding="utf-8"))
     env, r = data["environment"], data["results"]
@@ -351,7 +382,7 @@ Peak memory: {perf['peak_rss_mb']} MB for the whole benchmark process (baseline 
 - Search providers were unreachable from the test machine, so live web answers are unmeasured.
 - The topic lexicon and emotion patterns are fixed word lists; slang outside them is missed.
 - Tuning on held-out failures would invalidate them. Write a new held-out set (and raise `DATASET_VERSION`) before doing so.""",
-             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"]), dialogue(r["dialogue"])]
+             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"]), dialogue(r["dialogue"]), quality(r["quality"])]
     (HERE / "REPORT.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
 

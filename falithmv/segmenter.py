@@ -30,9 +30,9 @@ _SOCIAL = (r"خوبی|خوبین|خوبید|چطوری|چطورید|چطورین
            r"چیکار میکنی|چیکارا میکنی|خسته نباشی(?:د|ن)?")
 _THANKS = (r"(?:خیلی )?(?:ممنون(?:م|تم)?(?: ازت)?|مرسی|سپاس(?:گزارم)?|تشکر|دمت گرم|مچکرم?|دستت درد نکنه)")
 _BYE = r"خداحافظ|خدافظ|خدانگهدار|فعلا بای|بای|بدرود|شب بخیر|شبت بخیر"
-_CONNECT = (r"راستی|همچنین|ضمنا|ضمناً|در ضمن|بعدش|بعدشم|بعدم|بعد هم|یه چیز دیگه|یه سوال دیگه|سوال بعدی|سوال دیگه(?: اینکه)?|"
+_CONNECT = (r"راستی|همچنین|ضمنا|ضمناً|در ضمن|بعدش|بعدشم|بعدم|بعد هم|یه چیز دیگه(?![\s\u200c]*(?:است|ست|س(?!\w)))|یه سوال دیگه|سوال بعدی|سوال دیگه(?: اینکه)?|"
             r"یکی دیگه اینکه|و اینکه|حالا")
-_FILLER = (r"(?:(?:بعدشم?|بعدم|ضمنا|همچنین|در ضمن|سوال بعدی(?: اینکه)?|یه چیز دیگه|ببخشید|ببین|خب|خوب|میگم|راستی|حالا|لطفا|لطفاً|رفیق|داداش|بچه ها|بچهها|عزیزم|یه لحظه|بگو ببینم|بی زحمت|بیزحمت|"
+_FILLER = (r"(?:(?:بعدشم?|بعدم|ضمنا|همچنین|در ضمن|سوال بعدی(?: اینکه)?|یه چیز دیگه|ببخشید|ببین|خب|خوب|میگم|راستی|حالا|لطفا|لطفاً|رفیق(?! (?:صمیمی|قدیمی|دوران|جون ?جونی))|داداش|بچه ها|بچهها|عزیزم|یه لحظه|بگو ببینم|بی زحمت|بیزحمت|"
            r"(?:من )?(?:یه|یک|چند تا|چندتا|دو تا|دوتا|سه تا) سوال(?:ی|ات)?(?: (?:داشتم|دارم|بپرسم|میپرسم|دیگه))?|سوال(?:م)? اینه(?: که)?|سوال داشتم|سوال دارم|میخواستم بپرسم|"
            rf"میشه بپرسم|میتونم بپرسم|اممم?|عه|اوکی|باشه|آها|اها|و|هم)(?![{L}])[\s،,.:!؟]*)+")
 _SUBORDINATE = re.compile(rf"^(?:و )?(?:اگه|اگر|وقتی|چون|هرچند|با اینکه|تا وقتی|هر وقت|از وقتی|درسته که){_E}")
@@ -50,6 +50,7 @@ _CONNECT_RX = _rx(rf"\s+(?:و )?(?=(?:{_CONNECT}){_E})")
 _POLAR = _rx(rf"{_B}(?:رباتی|آدمی|زنده ای|بلدی|میدونی|میشناسی|دوست داری|یادته|هستی|بودی|داری){_E}|{_B}یا (?:نه|نیست){_E}")
 # «چه روز قشنگی» admires (or complains), it does not ask
 _EXCLAIMS = _rx(r"^(?:به به |وای |عجب |واقعا )*(?:چه|عجب) (?:\S+ ){1,2}(?:قشنگ|خوشگل|زیبا|خوب|خفن|باحال|عالی|جالب|عجیب|بد|مزخرف|گند|بیخود|مسخره|افتضاح|سخت|سرد|گرم|شلوغ|طولانی|باهوش|زرنگ|بامزه|خنده دار|شیرین)(?:ی|ایی|یی)?$")
+_FOUND_OUT = _rx(r"^(?:بالاخره |تازه |الان |خودم |آها |پس )*(?:فهمیدم|یادم (?:اومد|افتاد)|متوجه شدم) (?:که )?(?:چرا|چی|چطور|چطوری|کجا|کی|چه)(?!\S)")
 _WHOLE = _rx(rf"{_B}(?:همه|هر|هیچ) ?(?:چی|چه|کی|کجا){_E}|{_B}هیچی{_E}")
 _NOT_AN_ASK = _rx(r"^(?:بهم |به من |لطفا |میشه |اگه میشه )*(?:بگو|بگید|بگین|بده)(?: ببینم)?$")
 
@@ -83,7 +84,7 @@ def classify(text: str) -> str:
         return "social"
     if IMP_RX.search(p) and not _NOT_AN_ASK.match(p):
         return "request"
-    if "؟" not in text and _EXCLAIMS.match(p):
+    if "؟" not in text and (_EXCLAIMS.match(p) or _FOUND_OUT.match(p)):
         return "statement"
     if QWORD_RX.search(_WHOLE.sub(" ", p)) or "؟" in text or _POLAR.search(p):
         return "question"
@@ -149,6 +150,8 @@ def _split_soft(piece: str) -> List[str]:
         left, right = piece[:m.start()], piece[m.end():]
         if not left.strip() or any(c in piece[max(0, m.start() - 9):m.end() + 9] for c in _COMPOUND):
             continue
+        if boundary.is_number(left, right):
+            continue                                                   # «بیست و هشت اسفند»
         is_and = "،" not in m.group() and "," not in m.group()
         if (_stands_alone(left) and (_strong(right) or (not is_and and _stands_alone(right)))) or _different_wants(left, right):
             return _split_soft(left) + _split_soft(right)
@@ -188,7 +191,7 @@ def segment(text: str) -> List[Segment]:
             for soft in _split_soft(part.strip()):
                 for flow in _split_plain_flow(soft):
                     # one subject shared by several questions is handled below and must arrive there in one piece
-                    out += [flow] if len(_distribute(flow)) > 1 else boundary.split(flow)
+                    out += [flow] if len(_distribute(flow)) > 1 else boundary.split(flow, message=t)
     segs = []
     for raw in out:
         raw = raw.strip(" ،,")

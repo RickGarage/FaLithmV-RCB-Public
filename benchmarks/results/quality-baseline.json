@@ -1,0 +1,548 @@
+{
+ "versions": {
+  "v1.1.0": "9255e6d",
+  "before": "b162579"
+ },
+ "v1.1.0": {
+  "held": {
+   "split": "held",
+   "informal": {
+    "abbreviation": {
+     "n": 4,
+     "recall": 0.75,
+     "complete": 0.75,
+     "needless_web": 0.0
+    },
+    "all": {
+     "n": 93,
+     "recall": 0.7941,
+     "complete": 0.7312,
+     "needless_web": 0.0968
+    },
+    "finglish": {
+     "n": 4,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "formal": {
+     "n": 8,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "mixed": {
+     "n": 6,
+     "recall": 0.5,
+     "complete": 0.5,
+     "needless_web": 0.3333
+    },
+    "multi": {
+     "n": 8,
+     "recall": 0.8824,
+     "complete": 0.75,
+     "needless_web": 0.0
+    },
+    "reference": {
+     "n": 9,
+     "recall": 0.5556,
+     "complete": 0.5556,
+     "needless_web": 0.4444
+    },
+    "sarcasm": {
+     "n": 4,
+     "recall": 1.0,
+     "complete": 0.5,
+     "needless_web": 0.25
+    },
+    "short": {
+     "n": 8,
+     "recall": 0.625,
+     "complete": 0.625,
+     "needless_web": 0.125
+    },
+    "spacing": {
+     "n": 6,
+     "recall": 0.6667,
+     "complete": 0.5,
+     "needless_web": 0.0
+    },
+    "statement": {
+     "n": 6,
+     "recall": 0.8333,
+     "complete": 0.8333,
+     "needless_web": 0.0
+    },
+    "talk": {
+     "n": 6,
+     "recall": 0.8333,
+     "complete": 0.8333,
+     "needless_web": 0.0
+    },
+    "typo": {
+     "n": 9,
+     "recall": 0.8889,
+     "complete": 0.8889,
+     "needless_web": 0.1111
+    },
+    "verb": {
+     "n": 15,
+     "recall": 0.8,
+     "complete": 0.7333,
+     "needless_web": 0.0
+    }
+   },
+   "memory": {
+    "scenes": {
+     "all": {
+      "n": 55,
+      "passed": 0.5091
+     },
+     "chat_isolation": {
+      "n": 4,
+      "passed": 0.5
+     },
+     "correction": {
+      "n": 8,
+      "passed": 0.625
+     },
+     "delete": {
+      "n": 5,
+      "passed": 0.2
+     },
+     "fiction": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "hypothetical": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "joke": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "not_stored": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "owner": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "recall": {
+      "n": 12,
+      "passed": 0.25
+     },
+     "several": {
+      "n": 6,
+      "passed": 0.1667
+     },
+     "third_person": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "uncertain": {
+      "n": 4,
+      "passed": 0.75
+     }
+    },
+    "retrieval_accuracy": 0.4359,
+    "retrieval_questions": 39,
+    "storage_precision": 0.4706,
+    "storage_recall": 0.6667,
+    "values_stored": 17,
+    "values_expected": 12,
+    "correctly_not_told": 0.9167,
+    "leaks": 0,
+    "leak_probes": 15,
+    "searched": 18
+   },
+   "casual": {
+    "n": 65,
+    "intent_recognised": 0.8615,
+    "fits_the_mood": 0.8615,
+    "stock_phrase_rate": 0.5385,
+    "all_of_these": 0.4462,
+    "needless_search_rate": 0.1077,
+    "repeated_within_20": 0.0923,
+    "distinct_reply_rate": 0.7692,
+    "asks_back_rate": 0.2308,
+    "emoji_rate": 0.1538,
+    "takes_up_a_word_of_the_message": 0.1231,
+    "mean_words": 6.7,
+    "by_kind": {
+     "banter": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "challenge": {
+      "n": 5,
+      "passed": 0.2
+     },
+     "complaint": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "confusion": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "continuity": {
+      "n": 7,
+      "passed": 0.4286
+     },
+     "excited": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "frustration": {
+      "n": 6,
+      "passed": 0.6667
+     },
+     "mixed": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "preference": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "random": {
+      "n": 6,
+      "passed": 0.3333
+     },
+     "sarcasm": {
+      "n": 5,
+      "passed": 0.6
+     },
+     "serious": {
+      "n": 6,
+      "passed": 0.8333
+     },
+     "surprise": {
+      "n": 5,
+      "passed": 0.0
+     },
+     "tease": {
+      "n": 2,
+      "passed": 0.0
+     }
+    }
+   },
+   "external": {
+    "requests": {
+     "all": {
+      "n": 422,
+      "recall": 0.8033
+     },
+     "calc": {
+      "n": 13,
+      "recall": 0.4615
+     },
+     "chitchat": {
+      "n": 15,
+      "recall": 0.8
+     },
+     "datetime": {
+      "n": 58,
+      "recall": 0.7931
+     },
+     "knowledge": {
+      "n": 201,
+      "recall": 0.8607
+     },
+     "recommend": {
+      "n": 12,
+      "recall": 0.5
+     },
+     "weather": {
+      "n": 123,
+      "recall": 0.7805
+     }
+    },
+    "commands_it_cannot_do": {
+     "n": 441,
+     "sent_to_web": 0.0907,
+     "taken_for_a_factual_question": 0.102
+    },
+    "remarks_of_others": {
+     "n": 387,
+     "sent_to_web": 0.1809,
+     "taken_for_a_factual_question": 0.2016
+    }
+   }
+  }
+ },
+ "before": {
+  "held": {
+   "split": "held",
+   "informal": {
+    "abbreviation": {
+     "n": 4,
+     "recall": 0.75,
+     "complete": 0.75,
+     "needless_web": 0.0
+    },
+    "all": {
+     "n": 93,
+     "recall": 0.7843,
+     "complete": 0.7204,
+     "needless_web": 0.0215
+    },
+    "finglish": {
+     "n": 4,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "formal": {
+     "n": 8,
+     "recall": 0.875,
+     "complete": 0.875,
+     "needless_web": 0.0
+    },
+    "mixed": {
+     "n": 6,
+     "recall": 0.5,
+     "complete": 0.5,
+     "needless_web": 0.1667
+    },
+    "multi": {
+     "n": 8,
+     "recall": 0.8824,
+     "complete": 0.75,
+     "needless_web": 0.0
+    },
+    "reference": {
+     "n": 9,
+     "recall": 1.0,
+     "complete": 0.8889,
+     "needless_web": 0.0
+    },
+    "sarcasm": {
+     "n": 4,
+     "recall": 0.5,
+     "complete": 0.25,
+     "needless_web": 0.0
+    },
+    "short": {
+     "n": 8,
+     "recall": 0.625,
+     "complete": 0.625,
+     "needless_web": 0.0
+    },
+    "spacing": {
+     "n": 6,
+     "recall": 0.6667,
+     "complete": 0.5,
+     "needless_web": 0.0
+    },
+    "statement": {
+     "n": 6,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "talk": {
+     "n": 6,
+     "recall": 0.8333,
+     "complete": 0.8333,
+     "needless_web": 0.0
+    },
+    "typo": {
+     "n": 9,
+     "recall": 0.7778,
+     "complete": 0.7778,
+     "needless_web": 0.1111
+    },
+    "verb": {
+     "n": 15,
+     "recall": 0.6667,
+     "complete": 0.6,
+     "needless_web": 0.0
+    }
+   },
+   "memory": {
+    "scenes": {
+     "all": {
+      "n": 55,
+      "passed": 0.5455
+     },
+     "chat_isolation": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "correction": {
+      "n": 8,
+      "passed": 0.625
+     },
+     "delete": {
+      "n": 5,
+      "passed": 0.2
+     },
+     "fiction": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "hypothetical": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "joke": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "not_stored": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "owner": {
+      "n": 4,
+      "passed": 1.0
+     },
+     "recall": {
+      "n": 12,
+      "passed": 0.25
+     },
+     "several": {
+      "n": 6,
+      "passed": 0.1667
+     },
+     "third_person": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "uncertain": {
+      "n": 4,
+      "passed": 0.75
+     }
+    },
+    "retrieval_accuracy": 0.4359,
+    "retrieval_questions": 39,
+    "storage_precision": 0.4706,
+    "storage_recall": 0.6667,
+    "values_stored": 17,
+    "values_expected": 12,
+    "correctly_not_told": 0.9167,
+    "leaks": 0,
+    "leak_probes": 15,
+    "searched": 2
+   },
+   "casual": {
+    "n": 65,
+    "intent_recognised": 0.9077,
+    "fits_the_mood": 0.9077,
+    "stock_phrase_rate": 0.3846,
+    "all_of_these": 0.5231,
+    "needless_search_rate": 0.0154,
+    "repeated_within_20": 0.0154,
+    "distinct_reply_rate": 0.9538,
+    "asks_back_rate": 0.0769,
+    "emoji_rate": 0.2462,
+    "takes_up_a_word_of_the_message": 0.2154,
+    "mean_words": 6.3,
+    "by_kind": {
+     "banter": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "challenge": {
+      "n": 5,
+      "passed": 0.6
+     },
+     "complaint": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "confusion": {
+      "n": 4,
+      "passed": 0.25
+     },
+     "continuity": {
+      "n": 7,
+      "passed": 0.7143
+     },
+     "excited": {
+      "n": 5,
+      "passed": 0.6
+     },
+     "frustration": {
+      "n": 6,
+      "passed": 0.3333
+     },
+     "mixed": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "preference": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "random": {
+      "n": 6,
+      "passed": 0.3333
+     },
+     "sarcasm": {
+      "n": 5,
+      "passed": 0.8
+     },
+     "serious": {
+      "n": 6,
+      "passed": 0.8333
+     },
+     "surprise": {
+      "n": 5,
+      "passed": 0.2
+     },
+     "tease": {
+      "n": 2,
+      "passed": 0.0
+     }
+    }
+   },
+   "external": {
+    "requests": {
+     "all": {
+      "n": 422,
+      "recall": 0.7417
+     },
+     "calc": {
+      "n": 13,
+      "recall": 0.4615
+     },
+     "chitchat": {
+      "n": 15,
+      "recall": 0.8
+     },
+     "datetime": {
+      "n": 58,
+      "recall": 0.8103
+     },
+     "knowledge": {
+      "n": 201,
+      "recall": 0.7313
+     },
+     "recommend": {
+      "n": 12,
+      "recall": 0.5
+     },
+     "weather": {
+      "n": 123,
+      "recall": 0.7724
+     }
+    },
+    "commands_it_cannot_do": {
+     "n": 441,
+     "sent_to_web": 0.0136,
+     "taken_for_a_factual_question": 0.0181
+    },
+    "remarks_of_others": {
+     "n": 387,
+     "sent_to_web": 0.0672,
+     "taken_for_a_factual_question": 0.0801
+    }
+   }
+  }
+ }
+}

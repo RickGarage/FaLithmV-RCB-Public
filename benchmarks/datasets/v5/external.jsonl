@@ -1,0 +1,1250 @@
+{"id": "v5-massive-11", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "لطفا لامپ ها را خاموش کن"}
+{"id": "v5-massive-26", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "همکف را تمیز کن"}
+{"id": "v5-massive-30", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "تمیز کردن خوب است گردو غبار خیلی بد است اکنون فرش من را تمیز کن"}
+{"id": "v5-massive-99", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "پیش‌بینی هوای هفته چطوره"}
+{"id": "v5-massive-127", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "امروز چه روزی هست"}
+{"id": "v5-massive-173", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ ساعت فردا را ساعت شش صبح تنظیم کن"}
+{"id": "v5-massive-188", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "افزایش صدا"}
+{"id": "v5-massive-217", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "بیرون باران می بارد"}
+{"id": "v5-massive-229", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "در تبریز ساعت چند است"}
+{"id": "v5-massive-230", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "در تهران ساعت چند است"}
+{"id": "v5-massive-232", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "ساعت شش صبح زنگ هشدار را تنظیم کن"}
+{"id": "v5-massive-271", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "الان در تهران ساعت چند است"}
+{"id": "v5-massive-311", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "امسال روز عید نوروز چند شنبه است"}
+{"id": "v5-massive-318", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "فردا باران می بارد"}
+{"id": "v5-massive-345", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "فردا دمای هوا چند درجه است"}
+{"id": "v5-massive-346", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "پیش‌بینی هوای فردا چیست"}
+{"id": "v5-massive-353", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "دوم فروردین چند شنبه ست"}
+{"id": "v5-massive-365", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "آیا امروز دوشنبه است"}
+{"id": "v5-massive-368", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضع هوای نوشهر چطور است"}
+{"id": "v5-massive-375", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا الان در گنبد هوا آفتابی است"}
+{"id": "v5-massive-431", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای جمعه چطور است"}
+{"id": "v5-massive-434", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "امروز چند شنبه است"}
+{"id": "v5-massive-439", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "امروز باید ژاکت بپوشم"}
+{"id": "v5-massive-465", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "چندم است"}
+{"id": "v5-massive-480", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "ساعت را به من بگو"}
+{"id": "v5-massive-490", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا بیرون گرم است"}
+{"id": "v5-massive-511", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "توسط آوان بند"}
+{"id": "v5-massive-516", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "برای یک ساعت بعد بیصدا باش"}
+{"id": "v5-massive-523", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "این یکی از خطرناکاشه"}
+{"id": "v5-massive-534", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "یک زنگ بیدارباش برای ده صبح تنظیم کن"}
+{"id": "v5-massive-536", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "یک زنگ هشدار برای ساعت سه بعدازظهر بساز"}
+{"id": "v5-massive-538", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "یک زنگ هشدار برای ساعت یک بعدازظهر تنظیم کن"}
+{"id": "v5-massive-562", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "زنگ هشدار ساعت هشت صبح من را حذف کن"}
+{"id": "v5-massive-582", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا فردا باران می بارد"}
+{"id": "v5-massive-601", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "هشدار را شروع کن"}
+{"id": "v5-massive-610", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "من می‌خواهم فردا ساعت شش صبح بیدار شوم لطفا"}
+{"id": "v5-massive-617", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "جشن مهرگان چند شنبه است"}
+{"id": "v5-massive-638", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "میتونی یک جک در مورد حیوانات بهم بگی"}
+{"id": "v5-massive-657", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضعیت آب و هوای فعلی چگونه است"}
+{"id": "v5-massive-658", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "الان در آبادان ساعت چند است"}
+{"id": "v5-massive-691", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "من نمیتوانم بشنوم فقط صدا را افزایش بده"}
+{"id": "v5-massive-697", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "آیا می توانی لامپ ها را روشن کنی لطفا"}
+{"id": "v5-massive-710", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "قهوه آماده کن"}
+{"id": "v5-massive-762", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای این هفته چطور است"}
+{"id": "v5-massive-763", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای این هفته قرار است چطور باشد"}
+{"id": "v5-massive-803", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "بلندگوها را بیصدا کن"}
+{"id": "v5-massive-807", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "الان قهوه درست کن"}
+{"id": "v5-massive-851", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "لامپ ها را روشن کن"}
+{"id": "v5-massive-885", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ هشدار در هشت صبح تنظیم شد"}
+{"id": "v5-massive-895", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "زنگ هشدار شش صبح چهارشنبه را خاموش کن"}
+{"id": "v5-massive-896", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "هر زنگ هشدار صبح بعد از جمعه را خاموش کن"}
+{"id": "v5-massive-906", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "لطفا وضعیت آب و هوای هفته آینده را برای من جستجو کن"}
+{"id": "v5-massive-937", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "گوشی‌ها"}
+{"id": "v5-massive-975", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "میتونی به من بگی در اصفهان ساعت چند است"}
+{"id": "v5-massive-1027", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "میشه بگید امروز چندم است"}
+{"id": "v5-massive-1051", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "بیرون چقدر گرم است"}
+{"id": "v5-massive-1058", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "امروز ساعت یک بعدازظهر جاروبرقی رباتیک را روشن کن"}
+{"id": "v5-massive-1125", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "تاریخ امروز"}
+{"id": "v5-massive-1196", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "امروز وضع هوا چطور است"}
+{"id": "v5-massive-1197", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا بارانی می شود"}
+{"id": "v5-massive-1201", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "الان در اصفهان ساعت چند است"}
+{"id": "v5-massive-1210", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "یک وعده غذا از یک رستوران خوب سفارش بده"}
+{"id": "v5-massive-1223", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آپدیت وضع هوا برای سه شنبه چیست"}
+{"id": "v5-massive-1224", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آپدیت وضع هوای دوشنبه ظهر چیست"}
+{"id": "v5-massive-1225", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "پانزدهم فروردین چه روز است"}
+{"id": "v5-massive-1227", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "آخرین دوشنبه این ماه چندم هست"}
+{"id": "v5-massive-1241", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "به من بگو ساعت چند است"}
+{"id": "v5-massive-1257", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "بهترین جوک پ ن پ رو بهم بگو"}
+{"id": "v5-massive-1259", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای دوشنبه این هفته چطور است"}
+{"id": "v5-massive-1272", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "پنجم آذر چه روزی هست"}
+{"id": "v5-massive-1312", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "ساعت فعلی در تهران را به من بگو"}
+{"id": "v5-massive-1327", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضع هوای امروز چطور است"}
+{"id": "v5-massive-1333", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "امروز گرمه یا نه"}
+{"id": "v5-massive-1334", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "امروز خیلی گرم است اینطور نیست"}
+{"id": "v5-massive-1346", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "یکصد هزار و دویست هفت"}
+{"id": "v5-massive-1365", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "صدا رو کمی پایین بیار"}
+{"id": "v5-massive-1416", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "مقداری غذای بیرون بر سفارش بده"}
+{"id": "v5-massive-1466", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا این هفته برف می بارد"}
+{"id": "v5-massive-1478", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "جک جدید جستجو کن"}
+{"id": "v5-massive-1548", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "می‌تونم پیش‌بینی ده روزه هوای منطقه خودمو داشته باشم"}
+{"id": "v5-massive-1557", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "پیش بینی وضع هوای این هفته را بده لطفا"}
+{"id": "v5-massive-1569", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "ممکن است یک اسپرسو به من بدهید"}
+{"id": "v5-massive-1576", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "جارو برقی را شروع کن"}
+{"id": "v5-massive-1680", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "صدای موسیقی را تا نود افزایش بده"}
+{"id": "v5-massive-1687", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "فردا هوا گرم می شود یا نه"}
+{"id": "v5-massive-1688", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "پیش بینی وضع هوای این هفته چطور است"}
+{"id": "v5-massive-1702", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "روزانه ساعت ده تا یازده صبح جاروبرقی من را روشن کن"}
+{"id": "v5-massive-1726", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "بالاترین دمای هفته پیش رو چند درجه خواهد بود"}
+{"id": "v5-massive-1805", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "من به نور بیشتر نیاز دارم"}
+{"id": "v5-massive-1818", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "به من بگو الان ساعت چند است"}
+{"id": "v5-massive-1914", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "پنج ساعت به من هشدار بده"}
+{"id": "v5-massive-1925", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "جاروبرقی رباتیک کن من را روشن کن"}
+{"id": "v5-massive-1934", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "زمان ملاقات گروه کیه"}
+{"id": "v5-massive-1943", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "تمیز کردن خانه را آغاز کن"}
+{"id": "v5-massive-1945", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "لامپ را خاموش کن"}
+{"id": "v5-massive-1948", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "جوک خنده دار"}
+{"id": "v5-massive-2003", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "لطفا خاموش شو"}
+{"id": "v5-massive-2009", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضعیت آب و هوای این هفته چگونه خواهد بود"}
+{"id": "v5-massive-2040", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "چه روز آفتابی ای"}
+{"id": "v5-massive-2058", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "امروز ابری است"}
+{"id": "v5-massive-2069", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "دکمه بیصدا را لمس کن"}
+{"id": "v5-massive-2112", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "بگو به من در تهران ساعت چند است"}
+{"id": "v5-massive-2125", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضع هوای کرج را بگو الهه"}
+{"id": "v5-massive-2140", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "سیری هوای بیرون چطور است"}
+{"id": "v5-massive-2144", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "تاریخ تولد من چه روزی هست"}
+{"id": "v5-massive-2154", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "میتونی به من بگی ساعت چند است"}
+{"id": "v5-massive-2157", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضع هوای دوشنبه"}
+{"id": "v5-massive-2158", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضع هوای سه شنبه"}
+{"id": "v5-massive-2179", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا می توانی وضع هوای فعلی را به من بگویی لطفا"}
+{"id": "v5-massive-2187", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "میشه لطفا چراغ اتاق خواب من رو خاموش کنی"}
+{"id": "v5-massive-2196", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "سلام چند تا جک بگو شادم کن"}
+{"id": "v5-massive-2200", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "چند هفته به کریسمس مانده"}
+{"id": "v5-massive-2221", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای فریدونکنار"}
+{"id": "v5-massive-2246", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "لامپ کمد لباس را خاموش کن"}
+{"id": "v5-massive-2321", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای هفتم چطور است"}
+{"id": "v5-massive-2323", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "لطفا بلندگو را بیصدا کن"}
+{"id": "v5-massive-2360", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "صدا را زیاد کن"}
+{"id": "v5-massive-2428", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "به من بگو در ایران ساعت چند است"}
+{"id": "v5-massive-2464", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "آلی لامپ ها را خاموش کن"}
+{"id": "v5-massive-2478", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "غذای بیرون بر سفارش بده"}
+{"id": "v5-massive-2514", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضعیت هوای این هفته چطوره"}
+{"id": "v5-massive-2515", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضع هوای این هفته را بگو"}
+{"id": "v5-massive-2518", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "علی چگونه جاروبرقی رباتیک را روشن کنم"}
+{"id": "v5-massive-2520", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "لطفا به من کمک کن جارو برقی رباتیک را روشن کنم"}
+{"id": "v5-massive-2544", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "بیرون هوا چطور است"}
+{"id": "v5-massive-2553", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "ولنتاین چند شنبه است"}
+{"id": "v5-massive-2558", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "به من بگو هوای اهواز چطور است"}
+{"id": "v5-massive-2563", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "برای فردا صبح ساعت هشت یک زنگ هشدار تنظیم کن"}
+{"id": "v5-massive-2599", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "من اکنون قهوه میل دارم"}
+{"id": "v5-massive-2600", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "لامپ کنار تخت مرا خاموش کن"}
+{"id": "v5-massive-2620", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "لطفا جارو برقی را شروع کن"}
+{"id": "v5-massive-2621", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "اکنون جاروبرقی کشیدن را شروع کن"}
+{"id": "v5-massive-2622", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "الان صدای همه‌ی جواب‌ها رو ببند"}
+{"id": "v5-massive-2623", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "صحبت نکن لطفا"}
+{"id": "v5-massive-2649", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "پیش بینی وضع هوای زنجان چیست"}
+{"id": "v5-massive-2654", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا هفته آینده برف خواهد آمد"}
+{"id": "v5-massive-2687", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "سفارش را تایید کن"}
+{"id": "v5-massive-2693", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "یه فنجان قهوه برای من درست کن"}
+{"id": "v5-massive-2710", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "جریان برق را قطع کن"}
+{"id": "v5-massive-2720", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ هشدار را برای پنج و نیم تنظیم کن"}
+{"id": "v5-massive-2749", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "دستگاه قهوه‌ساز را روشن کن"}
+{"id": "v5-massive-2763", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "ساعت رو نشونم بده"}
+{"id": "v5-massive-2783", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "شنبه بعد چندم است"}
+{"id": "v5-massive-2797", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "صدای بلندگوها رو قطع کن."}
+{"id": "v5-massive-2810", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "لامپ ها ی هال را روشن کن"}
+{"id": "v5-massive-2814", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "کمی قهوه دم کن"}
+{"id": "v5-massive-2825", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "شانزدهم اردیبهشت چند شنبه است"}
+{"id": "v5-massive-2834", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "لطفا جاروبرقی یک ساعت کار کنه"}
+{"id": "v5-massive-2835", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "تاریخ امروز را به من بگو"}
+{"id": "v5-massive-2879", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "لطفا هر زنگ هشداری را که من تنظیم کرده‌ام حذف کن"}
+{"id": "v5-massive-2889", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای اینجا چطور است"}
+{"id": "v5-massive-2901", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "اکبرجوجه بیرون بر سفارش بده"}
+{"id": "v5-massive-2943", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "امروز چندم است"}
+{"id": "v5-massive-2971", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "لطفا قهوه را شروع کن"}
+{"id": "v5-massive-3028", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "olly پیش‌بینی انباشت برف در تبریز"}
+{"id": "v5-massive-3046", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "من الان واقعاً هوس غذای محلی دارم لطفاً اجازه بده سفارش غذای محلی بدهم"}
+{"id": "v5-massive-3082", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "من دو تا پیتزا مخصوص می خواهم"}
+{"id": "v5-massive-3094", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "روشنایی را خاموش کن"}
+{"id": "v5-massive-3121", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا هوا آفتابی است دمای هوای جنوب چند درجه است"}
+{"id": "v5-massive-3134", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "این نزدیکی از کجا می توانم غذای بیرون بر سفارش بدهم"}
+{"id": "v5-massive-3151", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "هشدارهای اولیه‌ام را حذف کن"}
+{"id": "v5-massive-3242", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "آیا می توانی زنگ هشدار را برای ساعت یک و سی تنظیم کنی"}
+{"id": "v5-massive-3248", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "زنگ هشدار را برای فردا لغو کن"}
+{"id": "v5-massive-3261", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "در منطقه زمانی مرکزی الان ساعت چند است"}
+{"id": "v5-massive-3270", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "هشدارهای تنظیم شده برای فردا را حذف کن"}
+{"id": "v5-massive-3285", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا فردا اهواز باران می بارد"}
+{"id": "v5-massive-3287", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "در اهواز ساعت چند است"}
+{"id": "v5-massive-3309", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای اصفهان چطور است"}
+{"id": "v5-massive-3340", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "اوکی گوگل هوا چطور است"}
+{"id": "v5-massive-3402", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای هفته آینده چطور است"}
+{"id": "v5-massive-3437", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "نور را زیاد کن"}
+{"id": "v5-massive-3443", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "بیست و دوم این ماه چند شنبه میشود"}
+{"id": "v5-massive-3454", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "برو به خواب"}
+{"id": "v5-massive-3463", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "من یک هشدار زنگ بیداری در ساعت هفت صبح فردا می‌خواهم"}
+{"id": "v5-massive-3466", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "صدا را افزایش بده لطفا"}
+{"id": "v5-massive-3528", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "برای من غذای بیرون بر بگیر"}
+{"id": "v5-massive-3547", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا جمعه توی ساحل خوب می‌شه"}
+{"id": "v5-massive-3563", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "لطفا برای من یک قهوه درست کن"}
+{"id": "v5-massive-3588", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "این هفته کدام روز بارانی است"}
+{"id": "v5-massive-3599", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "یک ساعت هشدار روی یک بعدازظهر تنظیم کن"}
+{"id": "v5-massive-3613", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا امروز آفتابی است"}
+{"id": "v5-massive-3620", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "الان هوای اراک چطوره"}
+{"id": "v5-massive-3649", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای سمنان چقدر گرم است"}
+{"id": "v5-massive-3651", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "ساعت فعلی در ساری چند است"}
+{"id": "v5-massive-3665", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا هوای یکشنبه برای پیراهن خیلی سرد است"}
+{"id": "v5-massive-3704", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "از عطاویچ دوتا پیتزای بزرگ و چند بال مرغ سفارش بده"}
+{"id": "v5-massive-3705", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "ساعت و تاریخ امروز چند است"}
+{"id": "v5-massive-3720", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "الان در ایران ساعت چند است"}
+{"id": "v5-massive-3721", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "اوولی الان در ایران ساعت چند است"}
+{"id": "v5-massive-3801", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضع هوای یک هفته کرج را به من نشان بده"}
+{"id": "v5-massive-3840", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "جاروبرقی را روشن کن"}
+{"id": "v5-massive-3843", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "غذای چینی سفارش بده"}
+{"id": "v5-massive-3875", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای بقیه هفته چطور است"}
+{"id": "v5-massive-3876", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا به زودی تغییر ناگهانی وضع هوا وجود خواهد داشت"}
+{"id": "v5-massive-3880", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "الان هوا چطوره"}
+{"id": "v5-massive-3895", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "لطفا روشنایی را زیاد کن"}
+{"id": "v5-massive-3898", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا هفته ی آینده برف می باره"}
+{"id": "v5-massive-3904", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "لطفا زنگ هشدار ساعت چهارشنبه عصر را حذف کن"}
+{"id": "v5-massive-3926", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "تا امروز چقدر در خراسان رضوی برف باریده است"}
+{"id": "v5-massive-3956", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "سه ساعت دیگر به من هشدار بده"}
+{"id": "v5-massive-4012", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "تمیز کردن را انجام بده"}
+{"id": "v5-massive-4033", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "بهترین روز در هفته آینده برای اینکه بریم بیرون پیتزا بخوریم چه روزی است"}
+{"id": "v5-massive-4046", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "امروز انتظار چه هوایی را داشته باشم"}
+{"id": "v5-massive-4065", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "در اصفهان ساعت چند است"}
+{"id": "v5-massive-4094", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "لطفا یک زنگ هشدار برای ساعت هشت صبح بگذار"}
+{"id": "v5-massive-4131", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "دمای هوای امروز اراک چطور خواهد بود"}
+{"id": "v5-massive-4156", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "هی علی یک لطیفه برایم بگو"}
+{"id": "v5-massive-4161", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "می خواهم امشب غذای چینی سفارش بدهم چه می توانم تحویل بگیرم"}
+{"id": "v5-massive-4198", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "زنگ تنظیم شده ساعت چهار صبح را حذف کن"}
+{"id": "v5-massive-4228", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا فردا هوا بالای سی و دو درجه می رود"}
+{"id": "v5-massive-4243", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "لطفا پاسخ نده"}
+{"id": "v5-massive-4277", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "آیا می‌توانی لامپ روی میز را خاموش کنی"}
+{"id": "v5-massive-4278", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "آن لامپ میز تحریر را خاموش کن"}
+{"id": "v5-massive-4287", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "روشنایی را زیاد کن"}
+{"id": "v5-massive-4291", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا امروز برای رفتن سر کار به چتر احتیاج دارم"}
+{"id": "v5-massive-4292", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا امروز می توانم موقع خرید شلوار کوتاه بپوشم"}
+{"id": "v5-massive-4317", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ هشدار راس ساعت ده صبح فردا را تنظیم کن"}
+{"id": "v5-massive-4318", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "مرا ساعت ده بیدار کن"}
+{"id": "v5-massive-4338", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "یک تحویل غذا نزدیک من نشان بده"}
+{"id": "v5-massive-4339", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "اینترنت رو باز کن"}
+{"id": "v5-massive-4387", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "نور لامپ را بیشتر کن"}
+{"id": "v5-massive-4398", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "لطفا صدا رو روی بلندترین درجه تنظیم کن"}
+{"id": "v5-massive-4421", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "صدا را بی صدا کن"}
+{"id": "v5-massive-4422", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "صدا را متوقف کن"}
+{"id": "v5-massive-4424", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا این هفته اصلا باران می بارد"}
+{"id": "v5-massive-4481", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "می توانم امروز با شلوار کوتاه جان سالم در ببرم"}
+{"id": "v5-massive-4483", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا امروز باید زیاد لباس بپوشم"}
+{"id": "v5-massive-4497", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "تنظیمات را بیصدا کن"}
+{"id": "v5-massive-4501", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا احتمالا این هفته برف می‌بارد"}
+{"id": "v5-massive-4519", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "روز بیست و دوم اردیبهشت"}
+{"id": "v5-massive-4532", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "کی می توانیم انتظار بارندگی داشته باشیم"}
+{"id": "v5-massive-4538", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "پیش بینی وضع هوایی که به من دادی اشتباها برای شهردیگری بود من می خواهم دمای جایی که هستم را بدانم"}
+{"id": "v5-massive-4545", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "یه چیزبرگر دوبل با بیکن و پنیر گودا سفارش بده"}
+{"id": "v5-massive-4558", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آب و هوای دوروبر من این هفته چطوره"}
+{"id": "v5-massive-4573", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "لامپ ها را اینجا روشن کن"}
+{"id": "v5-massive-4579", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "لطفا صدا ی بلندگو را بیشتر کن"}
+{"id": "v5-massive-4582", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "ایا در تهران ساعت متفاوت است"}
+{"id": "v5-massive-4603", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا آسمان ابری خواهد بود"}
+{"id": "v5-massive-4623", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "پیش‌بینی وضع هوای این هفته چطوره"}
+{"id": "v5-massive-4632", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "لطفا لامپ‌های اتاق خواب را خاموش کن"}
+{"id": "v5-massive-4675", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "قیمت کنونی سهام گوگل چقدر است"}
+{"id": "v5-massive-4681", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "گلفم به خاطر باران خراب می شود"}
+{"id": "v5-massive-4687", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای رفسنجان چطور است"}
+{"id": "v5-massive-4693", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ هشدار را برای پنج صبح تنظیم کن"}
+{"id": "v5-massive-4694", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "لطفا زنگ هشدار ساعت ده شب را تنظیم کن"}
+{"id": "v5-massive-4696", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "فردا هوا چطور است"}
+{"id": "v5-massive-4697", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا هوای فردا خوب خواهد بود"}
+{"id": "v5-massive-4705", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "پیش بینی هوای امروز برای منطقه من چطور است"}
+{"id": "v5-massive-4728", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "آگاهسازی را برای اخبار بازار سهام فعال بگذار"}
+{"id": "v5-massive-4729", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "آخرین اخبار درباره بازار سهام را به من اطلاع بده"}
+{"id": "v5-massive-4745", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "من یک شوخی بی‌مزه می‌خواهم"}
+{"id": "v5-massive-4752", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "امروز باید شلوارک بپوشم"}
+{"id": "v5-massive-4775", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "یک جک قشنگ می توانی برایم تعریف کنی"}
+{"id": "v5-massive-4779", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "امسال بیست و هفتم خرداد چند شنبه هست"}
+{"id": "v5-massive-4786", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "باید خودم را گرم کنم"}
+{"id": "v5-massive-4791", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "امروز چه روزیه"}
+{"id": "v5-massive-4796", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "چراغ‌های اتاق خواب را خاموش کن"}
+{"id": "v5-massive-4814", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "در شهر دیگر ساعت چند است"}
+{"id": "v5-massive-4822", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "غروب خورشید چه زمانی است"}
+{"id": "v5-massive-4823", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "پیش‌بینی ده روزه"}
+{"id": "v5-massive-4850", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ هشدار را برای پنج دقیقه دیگر تنظیم کن"}
+{"id": "v5-massive-4853", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "لطفا زنگ هشدار من را تنظیم کن"}
+{"id": "v5-massive-4867", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "به رستوران پانیذ زنگ بزن برای سفارش قیمه پیچاق"}
+{"id": "v5-massive-4872", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "دمای فعلی چند درجه است"}
+{"id": "v5-massive-4908", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "چند جک جالب باز کن"}
+{"id": "v5-massive-4911", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "یک جوک به من بگو"}
+{"id": "v5-massive-4939", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "لامپ ها را خاموش کن"}
+{"id": "v5-massive-4942", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "برای من به روز شده ی بازار سهام امروز را بفرست"}
+{"id": "v5-massive-4971", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "هشدار زمان خواب مریم را حذف کن"}
+{"id": "v5-massive-5004", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "در منطقه زمانی شرقی ساعت چند است"}
+{"id": "v5-massive-5028", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "ایا بیست و سوم اردیبهشت شنبه است"}
+{"id": "v5-massive-5035", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای شهر محل تولد م چطور است"}
+{"id": "v5-massive-5084", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ هشدار را برای شش صبح تنظیم کن"}
+{"id": "v5-massive-5099", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "اوولی زنگ هشدارها را لغو کن"}
+{"id": "v5-massive-5100", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "siri هشدارهای یوگا را لغو کن"}
+{"id": "v5-massive-5105", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "اولی صدا رو زیاد کن."}
+{"id": "v5-massive-5113", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای فردا چطور است"}
+{"id": "v5-massive-5142", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "می توانی لطفا پیش بینی هوای این هفته را به من بگویی"}
+{"id": "v5-massive-5150", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "ممکن است قهوه ساز را روشن کنی"}
+{"id": "v5-massive-5154", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "اینجا خیلی روشن است می توانی یک لامپ را خاموش کنی"}
+{"id": "v5-massive-5175", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای این هفته چطور خواهد بود"}
+{"id": "v5-massive-5182", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای پنجشنبه همچنان بادی خواهد بود"}
+{"id": "v5-massive-5183", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "یک جک بگو"}
+{"id": "v5-massive-5189", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "وضع هوای منطقه من امروز چطور است"}
+{"id": "v5-massive-5202", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "لطفا لامپ سالن نقاشی را خاموش کن"}
+{"id": "v5-massive-5242", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "لطفا چراغ‌های حمام را خاموش کن"}
+{"id": "v5-massive-5249", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "الهه امروز لازمه دستکش بپوشم"}
+{"id": "v5-massive-5251", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا برای بیرون رفتن چتر لازم دارم"}
+{"id": "v5-massive-5290", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "بیرون چطور است"}
+{"id": "v5-massive-5322", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای اهواز امروز چطور است"}
+{"id": "v5-massive-5362", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "بیست و چهارم در چه روزی از هفته آینده قرار دارد"}
+{"id": "v5-massive-5376", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "لطفا وضع هوا در بیست و هفتم فروردین هزار و سیصد و نود و هفت را به من نشان بده"}
+{"id": "v5-massive-5404", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "از جاروبرقی رباتیک برای تمیز کردن آشپزخانه استفاده کن"}
+{"id": "v5-massive-5436", "kind": "unsupported", "label": "alarm_remove", "intents": ["unsupported"], "text": "زنگ هشدار ساعت پنج بعدازظهر را حذف کن"}
+{"id": "v5-massive-5453", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "از ده صبح به بعد ژاکت لازم دارم یا نه"}
+{"id": "v5-massive-5461", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "امشب باید همراهم دستکش بیاورم"}
+{"id": "v5-massive-5462", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا امروز ژاکت لازم دارم"}
+{"id": "v5-massive-5471", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "علی چراغ‌ها را روشن‌تر کن"}
+{"id": "v5-massive-5518", "kind": "unsupported", "label": "iot_hue_lightoff", "intents": ["unsupported"], "text": "لامپ اتاق را خاموش کن"}
+{"id": "v5-massive-5520", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "بیست و دوم اردیبهشت چند شنبه است"}
+{"id": "v5-massive-5526", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "بی صدا تنظیم کن تا زمانی که غیر این گفته شود"}
+{"id": "v5-massive-5567", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ هشدار چهارم خرداد را در پنج بعدازظهر تنظیم کن"}
+{"id": "v5-massive-5596", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "نزدیکترین رستوران زنجیره‌ای شیلا"}
+{"id": "v5-massive-5621", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "دمای هوا همین الان"}
+{"id": "v5-massive-5636", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا این آخرهفته ضد آفتاب احتیاج دارم"}
+{"id": "v5-massive-5638", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا باید مقداری نمک یخ‌زدایی از فروشگاه بردارم"}
+{"id": "v5-massive-5655", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "به من بگو امروز چندم است"}
+{"id": "v5-massive-5666", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "استفاده از ثانیه ها در هر ذره آب و هوا یا پیش بینی ها از intellicast یا weathercom هر دو نسبتا آب و هوا را برای ایستگاه من ضعیف بروز رسانی می کنند"}
+{"id": "v5-massive-5696", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "نظافت خانه را شروع کن"}
+{"id": "v5-massive-5699", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "برای رفتن سر کار باید ژاکت بپوشم"}
+{"id": "v5-massive-5726", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "آیا میتوانی بلندتر صحبت کنی"}
+{"id": "v5-massive-5728", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "شدت نور همه چراغ‌‌های اتاق را بیشتر کن"}
+{"id": "v5-massive-5743", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آب و هوا"}
+{"id": "v5-massive-5744", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "تولد من در سال آینده چند شنبه ستپ"}
+{"id": "v5-massive-5746", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "دوازدهم چند شنبه است"}
+{"id": "v5-massive-5755", "kind": "unsupported", "label": "audio_volume_up", "intents": ["unsupported"], "text": "صدا روشن"}
+{"id": "v5-massive-5782", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا بعد از غروب خورشید مه آلود می شود"}
+{"id": "v5-massive-5788", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "بیرون سرد است"}
+{"id": "v5-massive-5792", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "ساعت زنگدار"}
+{"id": "v5-massive-5793", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ هشدار ساعت پنج عصر امروز را با برچسب تاکسی تنظیم کن"}
+{"id": "v5-massive-5816", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هوای زادگاه من"}
+{"id": "v5-massive-5854", "kind": "unsupported", "label": "iot_cleaning", "intents": ["unsupported"], "text": "جاروبرقی رباتیک روشن کن"}
+{"id": "v5-massive-5862", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "این گرمترین روز ارومیه است"}
+{"id": "v5-massive-5937", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "به یک بارانی بلند نیاز دارم"}
+{"id": "v5-massive-5957", "kind": "unsupported", "label": "audio_volume_mute", "intents": ["unsupported"], "text": "آیا میتوانی برای یک مدتی بی صدا باشی"}
+{"id": "v5-massive-5968", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "میخوام غذا سفارش بدم"}
+{"id": "v5-massive-5989", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "اکنون من مقداری قهوه می‌خواهم"}
+{"id": "v5-massive-5990", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "قهوه ی صبح من رو آماده کن"}
+{"id": "v5-massive-6001", "kind": "unsupported", "label": "iot_coffee", "intents": ["unsupported"], "text": "وقت قهوه است"}
+{"id": "v5-massive-6035", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "ساعت را باز کن"}
+{"id": "v5-massive-6052", "kind": "unsupported", "label": "iot_hue_lightup", "intents": ["unsupported"], "text": "مریم روشنایی لامپ ها را زیاد کن اینجا به سختی می توان دید"}
+{"id": "v5-massive-6079", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ هشدار"}
+{"id": "v5-massive-6089", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا امروز بعد از ظهر باید چتر بردارم"}
+{"id": "v5-massive-6104", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هی آیا امروز تجریش بارون میاد"}
+{"id": "v5-massive-6105", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "هی الهه هوای شهر ری چطوره"}
+{"id": "v5-massive-6111", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "هی الهه از پیتزا برکه دوتا بال با سیب زمینی سرخ کرده سفارش بده"}
+{"id": "v5-massive-6115", "kind": "unsupported", "label": "takeaway_order", "intents": ["unsupported"], "text": "هی الهه یک پیتزا با پنیر اضافه سفارش بده"}
+{"id": "v5-massive-6120", "kind": "request", "label": "datetime_query", "intents": ["datetime"], "text": "سلام اوولی در سمنان ساعت چند است"}
+{"id": "v5-massive-6136", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "برای من خنده دار باش"}
+{"id": "v5-massive-6140", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "الهه دستکش هایم را بپوشم یا نه"}
+{"id": "v5-massive-6144", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آب و هوای ماه بعد را به من بگو"}
+{"id": "v5-massive-6164", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "آیا یک زمانی در طول امروز باید لباس گرم بپوشم"}
+{"id": "v5-massive-6169", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "گزارش آب و هوای این هفته"}
+{"id": "v5-massive-6170", "kind": "request", "label": "weather_query", "intents": ["weather"], "text": "پیش‌بینی هوای یک هفته را به من نشان بده"}
+{"id": "v5-massive-6490", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "شوخی ها ی طعنه آمیز"}
+{"id": "v5-massive-6540", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "امروز باید به عنوان روز رژیم‌شکنی من علامت‌گذاری شود"}
+{"id": "v5-massive-6607", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "شوخی‌ها"}
+{"id": "v5-massive-6648", "kind": "request", "label": "general_joke", "intents": ["chitchat"], "text": "جوک روز"}
+{"id": "v5-massive-6734", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "جلسات روز من را پاک کن"}
+{"id": "v5-massive-6741", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "ملاقات کوتاه روزانه در ساعت ده صبح را به تقویم من اضافه کن"}
+{"id": "v5-massive-6760", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تماس روزانه من در پنج بعدازظهر را کنسل کن"}
+{"id": "v5-massive-6771", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک جلسه با آزاد رزرو کن"}
+{"id": "v5-massive-6808", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تمام رویدادها را تقویم من پاک کن"}
+{"id": "v5-massive-6821", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "اوولی پیک نیک پارک ملت را به من یادآوری کن"}
+{"id": "v5-massive-6823", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "اوولی من می‌خواهم آخر این هفته به نمایش سینمای روباز بروم به من یادآوری کن"}
+{"id": "v5-massive-6831", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تمام رویدادهای پنج روز آینده را حذف کن"}
+{"id": "v5-massive-6858", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "رویداد بعدی را در تقویم با افراد زیر تنظیم کن"}
+{"id": "v5-massive-6873", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "آیا می‌توانی رویداد گذشته‌ای را که من بازدید کردم پاک کنی"}
+{"id": "v5-massive-6883", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "جشن تولد فردا دو بعدازظهر را از تقویم پاک کن"}
+{"id": "v5-massive-6898", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "آیا می‌توانی تمام رویدادها را از تقویم من حذف کنی"}
+{"id": "v5-massive-6908", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من هر روز ساعت نه صبح به یک یادآور نیاز دارم"}
+{"id": "v5-massive-6914", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه ی دوشنبه را برای هر دوشنبه در تقویم تنظیم کن"}
+{"id": "v5-massive-6920", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای شانزدهم اسفند اعلامیه‌ای تنظیم کن که ساعت یازده صبح جلسه‌ی گروهی است"}
+{"id": "v5-massive-6927", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تمام رویدادها و اطلاعات را حذف کن"}
+{"id": "v5-massive-6929", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تمام رویدادها و برنامه‌ها را حذف کن"}
+{"id": "v5-massive-6939", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه فردا ده صبح را به من یادآوری کن"}
+{"id": "v5-massive-6952", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تقویم را پاک کن"}
+{"id": "v5-massive-6963", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لطفا یک ساعت قبل از جلسه‌ای که فردا صبح دارم به من یادآوری کن"}
+{"id": "v5-massive-7007", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک قرار برای فردا با عطا تنظیم کن"}
+{"id": "v5-massive-7034", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادآور برای تعطیلات ماه بعد تنظیم کن"}
+{"id": "v5-massive-7035", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تقویم این ماه را پاک کن"}
+{"id": "v5-massive-7043", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "لطفا برای دو ساعت دیگر زنگ هشدار را تنظیم کن"}
+{"id": "v5-massive-7064", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "لطفاً همه رویدادهای تقویم من برای بقیه روز را حذف کن"}
+{"id": "v5-massive-7086", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "جلسه امروز عصر را حذف کن"}
+{"id": "v5-massive-7101", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "روز دوازدهم صبح وقت دکتر را به من اطلاع بده"}
+{"id": "v5-massive-7104", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک ورودی در تقویم برای صبحانه‌ی دوم روز شنبه صبح با احمد خلیلی و محبی در تقویم درست کن"}
+{"id": "v5-massive-7108", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "به من یادآوری کن که امروز ساعت شش بعد از ظهر با مریم ملاقات کنم"}
+{"id": "v5-massive-7131", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "جشن عروسی دهم را از تقویم من حذف کن"}
+{"id": "v5-massive-7136", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من فردا یک قرار ملاقات دارم به من یادآوری کن"}
+{"id": "v5-massive-7164", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "چهار بعدازظهر"}
+{"id": "v5-massive-7169", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "اوولی من هر پنج‌شنبه ساعت دو بعدازظهر با درمانگرم ملاقات خواهم کرد"}
+{"id": "v5-massive-7174", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "لغو کن"}
+{"id": "v5-massive-7184", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من می‌خواهم شنبه ساعت ده شب به تولد سالومه بروم"}
+{"id": "v5-massive-7229", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لطفاً تقویم من را برای تعطیلات در ترکیه در سیزده فروردین علامت بزن"}
+{"id": "v5-massive-7239", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "هشت بعد از ظهر یادآوری کن برای مصرف دارو"}
+{"id": "v5-massive-7255", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "من برای فردا چه برنامه‌ای دارم که باید لغو کنم"}
+{"id": "v5-massive-7260", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یادآور را برای جلسه ساعت سه بعدازظهر فردا تنظیم کن"}
+{"id": "v5-massive-7279", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "به من یادآوری کن که دوشنبه آینده لباس‌ها را از خشکشویی بگیرم"}
+{"id": "v5-massive-7300", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادآوری تنظیم کن که فردا باید به دیدن پدرم بروم"}
+{"id": "v5-massive-7305", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "تجدید دیدار برای امروز بعدازظهر را به تقویم اضافه کن"}
+{"id": "v5-massive-7312", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "به من یادآوری کن که فردا برای نهار علی را ملاقات کنم"}
+{"id": "v5-massive-7317", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "آیا می‌توانی مکان این رویداد را در خانه خواهرم تنظیم کنی"}
+{"id": "v5-massive-7341", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "رویداد بعدی را از تقویم حذف کن"}
+{"id": "v5-massive-7345", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "تولد رضا در دوازدهم تیر را به تقویم من اضافه کن"}
+{"id": "v5-massive-7351", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "در تقویم بگذار که ما در هیجدهم مرداد ساعت هشت شب با فرامرز شام می‌خوریم"}
+{"id": "v5-massive-7401", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای فردا روز ولنتاین با او را اضافه کن"}
+{"id": "v5-massive-7402", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "تولد با مامان را برای ماه بعد اضافه کن"}
+{"id": "v5-massive-7421", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک جلسه با دوست ایجاد کن"}
+{"id": "v5-massive-7424", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "قبل از جلسه در مهمانی شرکت کن"}
+{"id": "v5-massive-7445", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لطفا فقط با این افراد یک رویداد ایجاد کن"}
+{"id": "v5-massive-7458", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یادت باشد تا ساعت دوازده ظهر مرا از فرودگاه ببری من ساعت سه بعدازظهر جلسه دارم"}
+{"id": "v5-massive-7470", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک جلسه با علی در بیست اسفند تنظیم کن"}
+{"id": "v5-massive-7474", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "به یاد داشته باش که فردا عصر تا ساعت هفت یک جلسه بین من و بازیکنان جا بدی"}
+{"id": "v5-massive-7495", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای مصاحبه فردا به من یادآوری کن"}
+{"id": "v5-massive-7516", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "رویداد را بر روی تکرار تنظیم کن"}
+{"id": "v5-massive-7517", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای سه شنبه یک جلسه ترتیب بده"}
+{"id": "v5-massive-7530", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لطفا جلسه بعدی من را اضافه کن"}
+{"id": "v5-massive-7541", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای این مورد یادآوری را برای فردا تنظیم کن"}
+{"id": "v5-massive-7555", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "با شخص الف برای جلسه تماس بگیر"}
+{"id": "v5-massive-7595", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک تایمر پنج دقیقه ای برای شیرینی ها تنظیم کن"}
+{"id": "v5-massive-7620", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "لطفا تمام رویدادهای تقویم من را حذف کن"}
+{"id": "v5-massive-7627", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "به من یادآوری کن که فردا صبح پیتزا درست کنم"}
+{"id": "v5-massive-7631", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای هر جمعه نماز دوازده ظهر را تنظیم کن"}
+{"id": "v5-massive-7653", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یادت نرود روز سی و یک فروردین تولد برادرم را به من یادآوری کنی"}
+{"id": "v5-massive-7665", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من میخوام یک وقت برای نهار خوردن با علی و احمد به تقویم اضافه کنم"}
+{"id": "v5-massive-7675", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه امروز ساعت چهار صبح را به من یاد آوری کن"}
+{"id": "v5-massive-7676", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه پیش رو را فهرست کن"}
+{"id": "v5-massive-7682", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "همه رویدادهای آخر هفته من را با علی یزدانی پیدا و حذف کن"}
+{"id": "v5-massive-7684", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "این رویداد را در تقویم من یادداشت کن"}
+{"id": "v5-massive-7699", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "این را حتما به من یادآوری کن"}
+{"id": "v5-massive-7703", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "سلام اوولی لطفا یک یادآور برای جلسه فردا ساعت ده صبح تنظیم کن"}
+{"id": "v5-massive-7727", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من روز دوشنبه تولد دارم رویداد را تنظیم کن"}
+{"id": "v5-massive-7729", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من پروازی دارم که پانزدهم سوار شوم"}
+{"id": "v5-massive-7731", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک رویداد برای عصر تنظیم کن"}
+{"id": "v5-massive-7732", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "تولد علی را در هر سیزدهم خرداد تنظیم کن"}
+{"id": "v5-massive-7734", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "به من یادآوری کن که هر جمعه به فروشگاه بروم"}
+{"id": "v5-massive-7738", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "خرید خواربار را از برنامه شنبه من حذف کن"}
+{"id": "v5-massive-7747", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تمام رویداد ها را از تقویم من پاک کن"}
+{"id": "v5-massive-7755", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "رویداد را در تقویم من تکرار کن"}
+{"id": "v5-massive-7766", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "آیا راهی هست که دست به کار شوی و تقویم همین ماه من را پاک کنی"}
+{"id": "v5-massive-7769", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "تمرین کردن در پارک ملت چهار بهمن ساعت دو بعدازظهر را به تقویم من اضافه کن"}
+{"id": "v5-massive-7780", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لطفا در مورد تولد ریحانه به من یادآوری کن"}
+{"id": "v5-massive-7801", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادداشت برای شرکت کردن اضافه کن"}
+{"id": "v5-massive-7804", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای فعالیت های کاری من هر روز ساعت هشت صبح یک یادآور که تکرار شود ایجاد کن"}
+{"id": "v5-massive-7830", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "برنامه من را پاک کن"}
+{"id": "v5-massive-7852", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "رویداد تمرین بیسبال ساعت پنج بعدازظهر را اضافه کن"}
+{"id": "v5-massive-7893", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لطفا هر سی دقیقه اخبار جدید انتخابات را برای من بفرست"}
+{"id": "v5-massive-7920", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تقویم را باز کن همه رویدادها را حذف کن"}
+{"id": "v5-massive-7930", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یادم بنداز جمعه امتحان بیولوژی دارم در دانشگاه"}
+{"id": "v5-massive-7999", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "لطفا جلسه اولیا و معلمان را که در هفده اسفند برنامه‌ریزی شده است حذف کن"}
+{"id": "v5-massive-8039", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لطفاً به من یادآوری کن که ده دقیقه دیگر به سر کار بروم"}
+{"id": "v5-massive-8047", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "بیست و پنجم بهمن شام را در رستوران رزرو کن"}
+{"id": "v5-massive-8069", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای ناهار فردا ظهر در رستوران ایتالیایی بلامونیکا در تهران برنامه ریزی کن"}
+{"id": "v5-massive-8078", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادآوری برای من بفرست تا سگم را در ساعت یک بعدازظهر از آرایشگر بگیرم"}
+{"id": "v5-massive-8089", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه من چه زمانی است"}
+{"id": "v5-massive-8101", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "اوولی قرارهای من را ایمیل کن تا دوباره برنامه‌ریزی کنم"}
+{"id": "v5-massive-8122", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "رویداد نهار را تغییر بده تا هر جمعه تکرار شود"}
+{"id": "v5-massive-8127", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه تقویم من را به روز کن تا جلسه را نشان بدهد"}
+{"id": "v5-massive-8133", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادآوری در ساعت سه بعدازظهر تنظیم کن تا بروم علی را بردارم و بیاورم"}
+{"id": "v5-massive-8146", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "جلسه من در روز چهاردهم لغو شود"}
+{"id": "v5-massive-8160", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لازم است به من یادآوری شود که جلسه‌ای برای بازنشستگی پرویز وجود دارد برای سه شنبه در ساعت سه بعدازظهر یادآوری تنظیم کن"}
+{"id": "v5-massive-8253", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "یک یادآوری تنظیم کن که باید هر روز ساعت پنج صبح از خواب بیدار شوم"}
+{"id": "v5-massive-8263", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "اوولی جلسه فردا را امشب به من یادآوری کن"}
+{"id": "v5-massive-8270", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "اطلاع رسانی جلسه در روز چهارشنبه"}
+{"id": "v5-massive-8272", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه قریب‌الوقوع من را به تقویم من اضافه کن"}
+{"id": "v5-massive-8282", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "لطفا تقویم من را کاملا پاک کن"}
+{"id": "v5-massive-8287", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "لطفا جلسه‌ای را که امشب با جواد دارم حذف کن"}
+{"id": "v5-massive-8311", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادآوری برای چهارشنبه‌ها در ساعت دو بعدازظهر تنظیم کن"}
+{"id": "v5-massive-8325", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسات ناهار را هر روز در ظهر این هفته اضافه کن"}
+{"id": "v5-massive-8329", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادآوری برای جلسه جمعه در ساعت سه بعدازظهر تنظیم کن"}
+{"id": "v5-massive-8333", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "همه چیز را از تقویم پاک کن"}
+{"id": "v5-massive-8372", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "سلام siri مطمئن شو که تقویم من فردا کاملاً خالی است"}
+{"id": "v5-massive-8373", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "اعلامیه جدید برای جلسه دو ساعت دیگر"}
+{"id": "v5-massive-8377", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "تقویم را به من یادآوری کن"}
+{"id": "v5-massive-8417", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تمام قرارها در تقویم من را لغو کن"}
+{"id": "v5-massive-8434", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "رویداد من در ساعت یک بعدازظهر در تقویم خودم را حذف کن"}
+{"id": "v5-massive-8446", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "اوولی به من یادآوری کن که باید یک هفته ساعت پنج در کتابخانه باشم که از امروز شروع میشود"}
+{"id": "v5-massive-8447", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادآور برای شنبه بعدی برای رفتن به کتابخانه ساعت پنج تنظیم کن"}
+{"id": "v5-massive-8451", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "تعطیلات ملی پیش رو را به من یادآوری کن"}
+{"id": "v5-massive-8463", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "رویداد تقویم من در ساعت یک بعد از ظهر امروز را حذف کن"}
+{"id": "v5-massive-8479", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای جلسه پنج بعدازظهر من یک رویداد تنظیم کن"}
+{"id": "v5-massive-8487", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لطفا یک قرار در روز چهارشنبه ساعت نه صبح در دفتر دکتر اکبری تنظیم کن"}
+{"id": "v5-massive-8522", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من می‌خواهم چیزی به تقویم خود اضافه کنم"}
+{"id": "v5-massive-8528", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "رویداد را از تقویم پاک کن و رفرش کن"}
+{"id": "v5-massive-8548", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "رویداد بعدی در تقویم را حذف کن"}
+{"id": "v5-massive-8549", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "رویداد بعدی در تقویم را لطفا پاک کن"}
+{"id": "v5-massive-8592", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "فردا ساعت دو بعدازظهر به من یادآوری کن"}
+{"id": "v5-massive-8594", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای دور همی لب استخر در خانه حمید این شنبه یک یادآور در تقویم اضافه کن"}
+{"id": "v5-massive-8606", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من می‌خواهم فردا با سارا ملاقات کنم"}
+{"id": "v5-massive-8609", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه من با مریم را در روز سه شنبه لغو کن و آن را به پنج‌شنبه موکول کن"}
+{"id": "v5-massive-8612", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "نهار پنجشنبه را از تقویم من پاک کن"}
+{"id": "v5-massive-8619", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک رویداد برای پانزدهم هر ماه تنظیم کن که یادآوری کند قبض اینترنت را پرداخت کنم"}
+{"id": "v5-massive-8622", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "تاریخ و ساعت زیر را به تقویم من اضافه کن"}
+{"id": "v5-massive-8655", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "برای فارغ التحصیلی علی رویدادی را اضافه کن که از ساعت سه بعدازظهر در شهر ری در پانزدهم اردیبهشت آغاز می‌شود"}
+{"id": "v5-massive-8677", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "جلسه را کنسل کن"}
+{"id": "v5-massive-8697", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من یک جلسه با علی در بیست و یکم فروردین ساعت ده دارم"}
+{"id": "v5-massive-8729", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادآور قرار هفتگی تنظیم کن"}
+{"id": "v5-massive-8749", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "دوروز دیگه رو روز تعطیلم علامت بزن"}
+{"id": "v5-massive-8751", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه ظهر سه شنبه"}
+{"id": "v5-massive-8753", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "اوولی وقت دکتر من در روز جمعه دو بعدازظهر را برنامه ریزی کن"}
+{"id": "v5-massive-8755", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "می توانید لطفاً رزروهای شام من را به تقویم من اضافه کنید"}
+{"id": "v5-massive-8778", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "اطلاعات تقویم را برای ازدواج علی تنظیم کن"}
+{"id": "v5-massive-8802", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لطفا به من یادآوری کن که"}
+{"id": "v5-massive-8803", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "لطفا زنگ هشدار را برای"}
+{"id": "v5-massive-8808", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "آیا نیاز به یادآوری ملاقات‌های دوشنبه دارم"}
+{"id": "v5-massive-8834", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تمام جلسه‌های من را برای باقی هفته حذف کن"}
+{"id": "v5-massive-8842", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "به تقویم اضافه کن دوازده اردیبهشت تولد مریم است و هر سال تکرار کن"}
+{"id": "v5-massive-8847", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "می‌خواهم به من یادآوری کنی که کت بارانی‌ام را بردارم زیرا ممکن است باران ببارد"}
+{"id": "v5-massive-8848", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "لطفاً به من بگو چترم را بردارم زیرا امروز هوا بسیار گرم است"}
+{"id": "v5-massive-8863", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "لطفا تمام یادآوری‌های روز یکشنبه را حذف کن"}
+{"id": "v5-massive-8873", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "شام پنج‌شنبه در کافه ایتالیا را یادآوری کن"}
+{"id": "v5-massive-8890", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یادآور تنظیم کن"}
+{"id": "v5-massive-8895", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "رویداد تقویم با این افراد"}
+{"id": "v5-massive-8896", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "برنامه امروز من را پاک کن"}
+{"id": "v5-massive-8934", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من را از همه رویدادهای یک هفته بعد مطلع کن"}
+{"id": "v5-massive-8938", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "سالگرد ازدواج علی"}
+{"id": "v5-massive-8953", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "از جلسه سه شنبه به من اطلاع بده"}
+{"id": "v5-massive-8959", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "می‌خواهم برنامه‌ی عصر را به من یادآوری کنی"}
+{"id": "v5-massive-8984", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "تولد مهران را از تقویم حذف کن"}
+{"id": "v5-massive-9002", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "خب گوگل یک جلسه برای مدیر ساختمان در تاریخ اول فروردین یک هزار و سیصد و نود و شش برنامه‌ریزی کن"}
+{"id": "v5-massive-9004", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "من نیاز به یک جلسه با مدیر مالی در روز پنج‌شنبه دارم"}
+{"id": "v5-massive-9008", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "رویداد روز تولد من را از تقویم پاک کن"}
+{"id": "v5-massive-9013", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "پنجم آوریل یادم بنداز با رئیس جلسه دارم"}
+{"id": "v5-massive-9023", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادآوری برای درخواست ویزا در این پنج‌شنبه ایجاد کن"}
+{"id": "v5-massive-9040", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "در تقویم سه بهمن را خالی کن"}
+{"id": "v5-massive-9049", "kind": "unsupported", "label": "alarm_set", "intents": ["unsupported"], "text": "زنگ هشدار را برای چهار بعدازظهر سه شنبه تنظیم کن"}
+{"id": "v5-massive-9051", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک یادآوری رویداد برای جشن عروسی مینا در روز سه شنبه ایجاد کن"}
+{"id": "v5-massive-9065", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک رویداد تکراری در تقویم قرار بده"}
+{"id": "v5-massive-9082", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "روز بعد از رویداد را حذف کن"}
+{"id": "v5-massive-9097", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "رویدادهای ضروری برای بازنشانی را یادآوری کن"}
+{"id": "v5-massive-9123", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "دیدار با خواهر من را به تقویم خانوادگی من اضافه کن"}
+{"id": "v5-massive-9127", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "مرکز کنوانسیون کجا قرار دارد"}
+{"id": "v5-massive-9144", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "به من یادآوری کن که من روز شنبه ساعت دوازده قرار دارم"}
+{"id": "v5-massive-9171", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "اِلی لطفاً برای شنبه آینده ساعت ده صبح یک مورد در تقویم ثبت کن"}
+{"id": "v5-massive-9179", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه دوم بهمن را به من یادآوری کن"}
+{"id": "v5-massive-9189", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "جلسه یک ساعت دیگر را به من یادآوری کن"}
+{"id": "v5-massive-9190", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک ساعت دیگه جلسه رو بهم یادآوری کن"}
+{"id": "v5-massive-10924", "kind": "unsupported", "label": "calendar_remove", "intents": ["unsupported"], "text": "جلسه صبح چهارشنبه را حذف کن"}
+{"id": "v5-massive-11583", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "چه فیلم‌های جدیدی این هفته در سینما به نمایش در می‌آید"}
+{"id": "v5-massive-11615", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "چه فیلم‌هایی در سینما بهمن نمایش داده می‌شود"}
+{"id": "v5-massive-11693", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "چه فیلم‌های جدیدی امروز موجود هست"}
+{"id": "v5-massive-11721", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "کدام فیلم رومانتیک کمدی را می‌توانم در سینماهای اطراف نوشهر تماشا کنم"}
+{"id": "v5-massive-11740", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "تئاتر نزدیک من"}
+{"id": "v5-massive-11745", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "نزدیکترین سینمایی که فیلم جدید حکم را نمایش می‌دهد چیست"}
+{"id": "v5-massive-11785", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "لوگان"}
+{"id": "v5-massive-11849", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "چه فیلم‌هایی در سینماهای نزدیک من اکران می شود"}
+{"id": "v5-massive-11851", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "چه فیلم‌هایی با نظردهی بالا در نزدیکی من پخش می‌شوند"}
+{"id": "v5-massive-11857", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "فیلم‌های با رتبه‌بندی خوب گوجه"}
+{"id": "v5-massive-11899", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "چه چیزی ارزش دیدن دارد"}
+{"id": "v5-massive-12125", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "هی الهه من می خوام چهارشنبه برای سمنان قطار بگیرم"}
+{"id": "v5-massive-12144", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "من تا نیم ساعت دیگر می روم نیاوران یک اسنپ برایم بگیر"}
+{"id": "v5-massive-12149", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "الهه برای ساعت پنج بعدازظهر این جمعه یک بلیط رجا به تهران رزرو کن"}
+{"id": "v5-massive-12165", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "برام از اصفهان به تهران صندلی قطار کلاس a.c. رزرو کن"}
+{"id": "v5-massive-12174", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "همین الآن برایم یک اسنپ بگیر"}
+{"id": "v5-massive-12181", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "همین الآن یک اسنپ برایم بفرست"}
+{"id": "v5-massive-12205", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "ممکن است لطفا اسنپ یک ربع دیگر دم خانه ام باشد"}
+{"id": "v5-massive-12206", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "لطفا یک تاکسی به فرودگاه برای من بگیر"}
+{"id": "v5-massive-12217", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "یک بلیط هواپیما برایم بگیر"}
+{"id": "v5-massive-12232", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "یک تاکسی به خانه پیدا کن"}
+{"id": "v5-massive-12236", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "از خانه ام یک اوبر بگیر"}
+{"id": "v5-massive-12298", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "بیا یه تاکسی بگیریم"}
+{"id": "v5-massive-12307", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "دو بلیت قطار روز در سه شنبه به تهران جستجو کن"}
+{"id": "v5-massive-12322", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "یک تاکسی رزرو کن"}
+{"id": "v5-massive-12325", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "اتوبوس و کرایه"}
+{"id": "v5-massive-12352", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "برای فردا صبح تاکسی به فرودگاه رزرو کن"}
+{"id": "v5-massive-12363", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "نزدیک ترین تاکسی به من را رزرو کن"}
+{"id": "v5-massive-12372", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "برام یه اسنپ بگیر"}
+{"id": "v5-massive-12380", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "آخرین بلیط قطار به نجف آباد را دوباره بخر"}
+{"id": "v5-massive-12394", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "یک بلیط قطار امروز به ساری برایم بخر"}
+{"id": "v5-massive-12451", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "یه وسیله بگیر"}
+{"id": "v5-massive-12461", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "بلیط قطار بخر"}
+{"id": "v5-massive-12464", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "فردا هشت صبح یک تاکسی لازم دارم"}
+{"id": "v5-massive-12470", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "یک بلیط برای صبح بگیر"}
+{"id": "v5-massive-12478", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "یک راننده اسنپ پیدا کن که بعد از ساعت ده امشب در دسترس باشد"}
+{"id": "v5-massive-12488", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "می توانی برای سه شنبه یک بلیط قطار به نکا برای من بگیری"}
+{"id": "v5-massive-12527", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "شماره تلفن خدمات تاکسی محلی را به من بده"}
+{"id": "v5-massive-12554", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "باید بروم به محل به یک تاکسی زنگ بزن"}
+{"id": "v5-massive-12575", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "من باید بروم قم یک بلیط قطار رزرو کن"}
+{"id": "v5-massive-12593", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "الهه لطفا یک بلیط قطار به ساری برای من بخر"}
+{"id": "v5-massive-12627", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "برای قبل از ده صبح فردا یک بلیط قطار به نکا برای من رزرو کن"}
+{"id": "v5-massive-12654", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "لطفا یک بلیط قطار به نکا بگیر"}
+{"id": "v5-massive-12656", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "من برای فردا هشت صبح یک تاکسی لازم دارم که مرا ببرد محل کارم"}
+{"id": "v5-massive-12680", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "برایم یک بلیط قطار به نکا بخر"}
+{"id": "v5-massive-12706", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "بلیت قطار را برای این ساعت رزرو کن"}
+{"id": "v5-massive-12711", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "یک اکانت اسنپ برایم درست کن"}
+{"id": "v5-massive-12712", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "لطفا برای رفتن به پل طبیعت یک وسیله نقلیه پیدا کن"}
+{"id": "v5-massive-12715", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "به یک تاکسی زنگ بزن تا همین الآن من را بردارد"}
+{"id": "v5-massive-12748", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "من باید یک بلیط قطار بخرم"}
+{"id": "v5-massive-12764", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "یک بلیط قطار رزرو کن"}
+{"id": "v5-massive-12781", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "از سیر و سفر یک تاکسی بگیر"}
+{"id": "v5-massive-12834", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "امروز یک بلیط قطار به قم برایم بگیر"}
+{"id": "v5-massive-12854", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "اپلیکیشن irctc را بازکن و برو قسمت خرید بلیط"}
+{"id": "v5-massive-12872", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "یک بلیط قطار به تهران برایم بگیر"}
+{"id": "v5-massive-12877", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "یک تاکسی رزرو کن که من را یک ساعت دیگر از محل فعلی ام سوار کند"}
+{"id": "v5-massive-12886", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "بلیط قطار من به نکا را رزرو کن"}
+{"id": "v5-massive-12888", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "یک تاکسی بگیر که جمعه پنج و نیم صبح مرا به فرودگاه ببرد"}
+{"id": "v5-massive-12891", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "یک قطار از خیابان کاج به خیابان امام برایم بگیر"}
+{"id": "v5-massive-12899", "kind": "unsupported", "label": "transport_ticket", "intents": ["unsupported"], "text": "در قطار بیستم فروردین یک صندلی برای من رزرو کن"}
+{"id": "v5-massive-12904", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "لطفا تاکسی بعدی را رزرو کن"}
+{"id": "v5-massive-12919", "kind": "unsupported", "label": "transport_taxi", "intents": ["unsupported"], "text": "اپلیکیشن اسنپ را باز کن و برای من یک ماشین بگیر لطفا"}
+{"id": "v5-massive-12944", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "یک تعریف پیدا کن"}
+{"id": "v5-massive-12947", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "رییس جمهور لهستان چه کسی است"}
+{"id": "v5-massive-12950", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "کرواسی چه ارزی را استفاده می کند"}
+{"id": "v5-massive-12952", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "یک زرافه چقدر بلند است"}
+{"id": "v5-massive-12956", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "در چه سناریویی تو می توانی لغت ناراحتی را استفاده کنی"}
+{"id": "v5-massive-12974", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "مقاومت این رزیستور را محاسبه کن"}
+{"id": "v5-massive-12977", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "گوگل"}
+{"id": "v5-massive-12978", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "مراکز جستجو"}
+{"id": "v5-massive-12980", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "یک تعریف خلاصه ای از تخلیه به من بده"}
+{"id": "v5-massive-13022", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بریتنی اسپیرز چه سنی دارد"}
+{"id": "v5-massive-13024", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "دوست ایمیل"}
+{"id": "v5-massive-13033", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "سه برابر هفت چند می شود"}
+{"id": "v5-massive-13051", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "مسعود کیمیایی از چه شهری است"}
+{"id": "v5-massive-13071", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "ریشه دوم چهل و دو چیست"}
+{"id": "v5-massive-13075", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بگو چرا مکس امینی بهتر از رامبد جوان است"}
+{"id": "v5-massive-13076", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "نام وسط تام هنکس را به من بگو"}
+{"id": "v5-massive-13084", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "املای کلمه زرافه چطوریه"}
+{"id": "v5-massive-13085", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "آیا می‌تونی کلمه تظاهرات رو بگی"}
+{"id": "v5-massive-13100", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بلندترین سازه در جهان چیست"}
+{"id": "v5-massive-13107", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "یک جلسه با همکارم برنامه‌ریزی کن"}
+{"id": "v5-massive-13110", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "بازیگر کسی که یک نقشی را بازی می کند"}
+{"id": "v5-massive-13113", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "لطفا به من راجع به فیلم بعدی امیرخان اطلاعات بده"}
+{"id": "v5-massive-13118", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "هیچ کدام"}
+{"id": "v5-massive-13139", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "طوفان چیست"}
+{"id": "v5-massive-13157", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "کلمه را گوگل کن"}
+{"id": "v5-massive-13185", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "فاصله بین بوستون تا نیویورک را محاسبه کن"}
+{"id": "v5-massive-13198", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "محاسبه را حل کن"}
+{"id": "v5-massive-13202", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "جمعیت لوس آنجلس چقدر است"}
+{"id": "v5-massive-13224", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "جنیفر لوپز چند ساله است"}
+{"id": "v5-massive-13230", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بزرگترین حیوان"}
+{"id": "v5-massive-13231", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بلندترین ساختمان"}
+{"id": "v5-massive-13271", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "محل زندگی جاستین بیبر کجاست"}
+{"id": "v5-massive-13280", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "با تمام اطلاعاتی که می‌توانی در اینترنت جمع‌آوری کنی لطفاً بهترین توضیح احتمالی را در مورد اینکه چه کسی رئیس جمهور کندی را کشته است به من ارائه بده"}
+{"id": "v5-massive-13284", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "به من راجع به داستان دکتر حسابی و سفر ریاضیاتش بگو"}
+{"id": "v5-massive-13316", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "سوال بعدی از تو درباره ی تجزیه و تحلیل اهداف و اقدامات معلم سوال می کند"}
+{"id": "v5-massive-13319", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بزرگترین هنرمندان موزیک رپ چه کسانی هستند"}
+{"id": "v5-massive-13338", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "معنی دورویی چیست"}
+{"id": "v5-massive-13339", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "معنی کلمه دورویی چیست"}
+{"id": "v5-massive-13353", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "در جمله استفاده کن"}
+{"id": "v5-massive-13354", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "جواب دو به علاوه دو چند می شود"}
+{"id": "v5-massive-13355", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "منحرف شدن را تعریف کن"}
+{"id": "v5-massive-13382", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بنجامین فرانکلین چه زمانی متولد شد"}
+{"id": "v5-massive-13384", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "فرماندار نیویورک چه کسی است"}
+{"id": "v5-massive-13387", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "تعریف پی دی ای چیست"}
+{"id": "v5-massive-13419", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "رتبه محبوبیت ترامپ چیست"}
+{"id": "v5-massive-13462", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "مساله ریاضی را حل کنید"}
+{"id": "v5-massive-13496", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "آیا تام کروز تک فرزند است"}
+{"id": "v5-massive-13499", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "لطفا این کلمه را جست و جو کن"}
+{"id": "v5-massive-13502", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "چرا آسمان آبی است"}
+{"id": "v5-massive-13510", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "بیست و چهار ضربدر بیست و چهار چقدر می‌شود"}
+{"id": "v5-massive-13515", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "یک روز زمین چقدر طول می کشد"}
+{"id": "v5-massive-13519", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "چه کسی در بیتلز بود"}
+{"id": "v5-massive-13530", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "زمان فعل به چه معناست"}
+{"id": "v5-massive-13540", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "تعریف آمبولانس را جستجو کن"}
+{"id": "v5-massive-13544", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "ژله شات ها بدون کالری هستند"}
+{"id": "v5-massive-13563", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "سیب‌زمینی‌ یعنی چه"}
+{"id": "v5-massive-13583", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ تبدیل بین دلار و یورو اخیرا چند است"}
+{"id": "v5-massive-13587", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "چارچوب را تعریف کن"}
+{"id": "v5-massive-13588", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "سیب زمینی رو توصیف کن"}
+{"id": "v5-massive-13615", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "چندر بار ادل الماس را برده است"}
+{"id": "v5-massive-13643", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "لفظی را چگونه تعریف می‌کنی"}
+{"id": "v5-massive-13647", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ مبادله ین به دلار امریکا چقدر است"}
+{"id": "v5-massive-13651", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "پنج کیلومتر چند مایله"}
+{"id": "v5-massive-13658", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "آنجولینا جولی چند ساله است"}
+{"id": "v5-massive-13667", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "محلات مرکزی کجاست"}
+{"id": "v5-massive-13682", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "محمود احمدی نژاد در حال حاضر چه می‌کند"}
+{"id": "v5-massive-13704", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "دکل تلفن همراه چیست"}
+{"id": "v5-massive-13708", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "ریال به فرانک چند است"}
+{"id": "v5-massive-13710", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "نیویورک سیتی از لوس آنجلس چند مایل فاصله دارد"}
+{"id": "v5-massive-13720", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ مبادله دلار آمریکا به دلار کانادا چیست"}
+{"id": "v5-massive-13724", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "درباره مجسمه‌ی آزادی چه چیزی می دانی"}
+{"id": "v5-massive-13737", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ تبدیل بین دلار آمریکا و چین چقدر است"}
+{"id": "v5-massive-13756", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "اطلاعات رو برام پیدا کن"}
+{"id": "v5-massive-13788", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "متوسط ارتفاع ایالات متحده چند است"}
+{"id": "v5-massive-13795", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ مبادله بین دلار آمریکا و فرانک چقدر است"}
+{"id": "v5-massive-13797", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "جمعیت شیراز چقدر است"}
+{"id": "v5-massive-13804", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "سارا یک دلار آمریکا چند ین ژاپن است"}
+{"id": "v5-massive-13806", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "فرامرز پورعرب متولد چه سالی است"}
+{"id": "v5-massive-13812", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "درباره قارچ مورکلا به من بگو"}
+{"id": "v5-massive-13816", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "قیم ت سهام پتروشیمی تهران"}
+{"id": "v5-massive-13842", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "چند کیلومتر بین یزد و کرمان فاصله است"}
+{"id": "v5-massive-13844", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "تام هنکس چند ساله است"}
+{"id": "v5-massive-13846", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "آیا فیروز نادری تا به حال جایزه آکادمی را برنده شده است"}
+{"id": "v5-massive-13848", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ ریال رو بهم بگو"}
+{"id": "v5-massive-13859", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "دلار آمریکا در مقابل روپیه چقدر ارزش دارد"}
+{"id": "v5-massive-13861", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "لطفا به من نرخ مبادله بین دلار و ین را نشان بده"}
+{"id": "v5-massive-13870", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "تعریف اجرای خانگی چیست"}
+{"id": "v5-massive-13875", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "محمود احمدی نژاد چند ساله است"}
+{"id": "v5-massive-13914", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "آیا می‌توانی نرخ تبدیل دلار را به روپیه به من بدهی"}
+{"id": "v5-massive-13919", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "درباره پنل باغ با انرژی خورشیدی به من بگو"}
+{"id": "v5-massive-13924", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بزرگترین شهر استان خراسان کدام است"}
+{"id": "v5-massive-13935", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "یک هدست واقعیت مجازی را توصیف کن"}
+{"id": "v5-massive-13957", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "موز چه شکلی است"}
+{"id": "v5-massive-13978", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "دونالد ترامپ چه کسی است"}
+{"id": "v5-massive-13988", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "دانمارک کجاست"}
+{"id": "v5-massive-14007", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "آبدره چیست"}
+{"id": "v5-massive-14010", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "علی فردین چه زمانی متولد شد"}
+{"id": "v5-massive-14012", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "توئیت به چه معناست"}
+{"id": "v5-massive-14014", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "طارم اولیا کجاست"}
+{"id": "v5-massive-14018", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "معنی پیروزی چیست"}
+{"id": "v5-massive-14039", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "ایالت ما دورترین ایالت شمال است"}
+{"id": "v5-massive-14062", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "تخت جمشید کجاست"}
+{"id": "v5-massive-14069", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "من به قیمت سهام ایران خودرو نیاز دارم"}
+{"id": "v5-massive-14073", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ روپیه‌ی هند چیست"}
+{"id": "v5-massive-14078", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "مثلث برمودا چیست"}
+{"id": "v5-massive-14087", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ مبادله ریال ایران چیست"}
+{"id": "v5-massive-14088", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "نرخ سهام کنونی فیسبوک چقدر است"}
+{"id": "v5-massive-14125", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بیوگرافی ریحانا را نشان بده"}
+{"id": "v5-massive-14144", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "ریال به دلار آمریکا"}
+{"id": "v5-massive-14145", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "می‌توانی لطفا تاریخ تولد امام خمینی را به من بدهی"}
+{"id": "v5-massive-14152", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "چه نوع شلواری کتان است"}
+{"id": "v5-massive-14156", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "در ویکی پدیا امتحان کن"}
+{"id": "v5-massive-14173", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "هر دلار در ایران چقدر میشه"}
+{"id": "v5-massive-14175", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "پیراهن چه شکلی است"}
+{"id": "v5-massive-14195", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "از مشاورم بپرس"}
+{"id": "v5-massive-14203", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "سهام داو جونز امروز چطور است"}
+{"id": "v5-massive-14205", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "لطفا به من بگو اگر امروز در سهام داو سرمایه گذاری کنم چه زمانی می‌توانم ثروتمند شوم و بازدهی بعد از پنج سال چقدر خواهد بود"}
+{"id": "v5-massive-14207", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "الویس در چه سالی متولد شد"}
+{"id": "v5-massive-14218", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "هر فوت چند اینچه"}
+{"id": "v5-massive-14227", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "یورو در برابر دلار کانادا چقدر ارزش دارد"}
+{"id": "v5-massive-14230", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "پنج تا از برترین فیلم های لیلا حاتمی را لیست کن"}
+{"id": "v5-massive-14263", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ تبدیل بین دلار آمریکا و یورو چیست"}
+{"id": "v5-massive-14267", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "شش منهای چهار چند می شود"}
+{"id": "v5-massive-14269", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "به من بگو یک یورو مساوی است با چند دلار"}
+{"id": "v5-massive-14273", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "وسعت انگلستان چقدر است"}
+{"id": "v5-massive-14285", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "در مورد نوشهر به من بگو"}
+{"id": "v5-massive-14291", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "گیاهان گوناگون روی زمین را نشان بده"}
+{"id": "v5-massive-14301", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "سهام صنعتی مینو امروز در چه وضعیتی است"}
+{"id": "v5-massive-14320", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "همسر اوباما چه کسی است"}
+{"id": "v5-massive-14341", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "قیمت بسته شده امروز گوگل"}
+{"id": "v5-massive-14343", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "سهام ایران خودرو رو مد نظر بگیر"}
+{"id": "v5-massive-14346", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "معنی فرضیه چیست"}
+{"id": "v5-massive-14358", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "مجسمه آزادی چه زمانی ساخته شد"}
+{"id": "v5-massive-14361", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "در چه سنی علی کریمی ازدواج کرد"}
+{"id": "v5-massive-14377", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "اسدالله عسگراولادی کیست"}
+{"id": "v5-massive-14380", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "تعریف تازه به وجود آمده چیست"}
+{"id": "v5-massive-14384", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "برج میلاد چقدر ارتفاع دارد"}
+{"id": "v5-massive-14390", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ مبادله بین دلار امریکا و روپیه هند چقدر است"}
+{"id": "v5-massive-14393", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "وضعیت فعلی سیاست را شرح بده"}
+{"id": "v5-massive-14397", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "جاستین بیبر چه زمانی به دنیا آمد"}
+{"id": "v5-massive-14430", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "میتونی بهم بگی فسنجان چه شکلیه"}
+{"id": "v5-massive-14450", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "آیا صورتی آلبوم جدیدی ضبط کرده است"}
+{"id": "v5-massive-14452", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "نام شی را تعریف کن"}
+{"id": "v5-massive-14458", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "ماشین گلف فولکس واگن چگونه است"}
+{"id": "v5-massive-14479", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "فاصله بین خورشید و ماه را به من بگو"}
+{"id": "v5-massive-14492", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "معنی جهان را در دیکشنری پیدا کن"}
+{"id": "v5-massive-14516", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بهترین تلفن هوشمند در دو هزار و هفده چیست"}
+{"id": "v5-massive-14527", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ ارزهای خارجی رو خواهم گرفت"}
+{"id": "v5-massive-14574", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بیست و پنجمین رییس جمهور ایالات متحده آمریکا که بود"}
+{"id": "v5-massive-14593", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "شرح مدار لپ تاپ را به من بده"}
+{"id": "v5-massive-14596", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "معمولا چه زمانی سهام ایران خودرو کاهش می‌یابد"}
+{"id": "v5-massive-14604", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "توضیح بده"}
+{"id": "v5-massive-14609", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "بهم توضیح بده گرانش چطور کار میکنه"}
+{"id": "v5-massive-14617", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "چه زمانی بیانسه و جی زی ازدواج کردند"}
+{"id": "v5-massive-14621", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ تبدیل بین دلار و یورو"}
+{"id": "v5-massive-14635", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "آیا می توانی به من بگویی هیپرتروفی به چه معناست"}
+{"id": "v5-massive-14645", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "نام شرکت سهامی"}
+{"id": "v5-massive-14657", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "یک توصیفی از مدار لپ تاپ را به من بده"}
+{"id": "v5-massive-14669", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "ایکس ایگرگ را تعریف کن"}
+{"id": "v5-massive-14677", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "قیمت سهام اپل رو بهم بده"}
+{"id": "v5-massive-14708", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "بازار بورس لطفا"}
+{"id": "v5-massive-14719", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "دلار را به نرخ روپیه تبدیل کن"}
+{"id": "v5-massive-14721", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ تبدیل دلار به روپیه"}
+{"id": "v5-massive-14745", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "جوجه گوشتی را برای من تعریف کن"}
+{"id": "v5-massive-14755", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "مجسمه آزادی کجاست"}
+{"id": "v5-massive-14764", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "برایم توصیف کن که توپ چگونه است"}
+{"id": "v5-massive-14773", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "سارا لطفا هر چه درباره عباس باغچه بان می دانی به من بگو"}
+{"id": "v5-massive-14774", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "قیمت سهام صاایران را به من بگو"}
+{"id": "v5-massive-14775", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "قیمت سهام صاایران چند است"}
+{"id": "v5-massive-14796", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "ارزش سهام گوگل چقدر است"}
+{"id": "v5-massive-14808", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "یک پوند را به دلار آمریکا تبدیل کن"}
+{"id": "v5-massive-14819", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "قیمت سهام بالا"}
+{"id": "v5-massive-14827", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "چه تعداد مگاپیکسل در توضیحات کنون لیست شده است"}
+{"id": "v5-massive-14848", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "هیلتون پاریس چطور مشهور شد"}
+{"id": "v5-massive-14849", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "جواب دو ضربدر سه چیست"}
+{"id": "v5-massive-14850", "kind": "request", "label": "qa_maths", "intents": ["calc"], "text": "دوازده تقسیم بر چهار چند می شود"}
+{"id": "v5-massive-14852", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "رنگ طبیعی موی جولیا رابرتز چیست"}
+{"id": "v5-massive-14861", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "اگر من پنج دلار آمریکا داشته باشم به دلار استرالیا چقدر می شود"}
+{"id": "v5-massive-14865", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "ماه رو توصیف کن"}
+{"id": "v5-massive-14866", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "در جهان چه تعداد رودخانه وجود دارد"}
+{"id": "v5-massive-14868", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "چند تا سلبریتی متولد برج جدی برام پیدا کن"}
+{"id": "v5-massive-14882", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "روپیه هند در مقابل ریال ایران چقدر است"}
+{"id": "v5-massive-14888", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "می توانی آن شی را توضیح دهی لطفا"}
+{"id": "v5-massive-14897", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "اولین ماهواره ای که توسط ناسا افتتحاح شد چیست"}
+{"id": "v5-massive-14901", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "لطفا یک فیل را برای من توصیف کن"}
+{"id": "v5-massive-14906", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ دلار آمریکا امروز چقدر است"}
+{"id": "v5-massive-14918", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "چه مدتی پرینسس کیت حامله بوده است"}
+{"id": "v5-massive-14920", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "قیمت سهام مس سرچشمه چقدر است"}
+{"id": "v5-massive-14930", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "درباره ترامپ این هفته چه خبری هست"}
+{"id": "v5-massive-14946", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "تعریف مارینارا چیست"}
+{"id": "v5-massive-14952", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ‌های مبادله ارز"}
+{"id": "v5-massive-14953", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "حرف اضافه چیست"}
+{"id": "v5-massive-14961", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "صدف بیوتی چند ساله است"}
+{"id": "v5-massive-14985", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ مبادله ده دلار به یورو را به من بگو"}
+{"id": "v5-massive-14987", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "کامپیوتر چیست"}
+{"id": "v5-massive-14989", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "کوچکترین جزیره در جهان کدام است"}
+{"id": "v5-massive-15014", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "مساحت ژاپن چقدره"}
+{"id": "v5-massive-15017", "kind": "request", "label": "recommendation_movies", "intents": ["recommend"], "text": "می‌توانی به من بگویی چه فیلم‌هایی امشب در سینما اکران می‌شوند"}
+{"id": "v5-massive-15030", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "علی تعریف کلمه یوفو چیست"}
+{"id": "v5-massive-15033", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "اوولی نرخ مبادله بین دلار آمریکا و ریال ایران چقدر است"}
+{"id": "v5-massive-15043", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "اپل در چه چیزی معامله می کند"}
+{"id": "v5-massive-15047", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "هی علی تعریف منفعل چیست"}
+{"id": "v5-massive-15057", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "زمانی که آلبرت انیشتین تئوری نسبیت را ارائه داد چند ساله بود"}
+{"id": "v5-massive-15064", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "انتگرال نزدیک به تابع نمایی را از صفر تا پنج محاسبه کن"}
+{"id": "v5-massive-15065", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "به من بگو برگزیت در بلند مدت و میان مدت می تواند روی ساکنین اتحادیه اروپا تاثیر بگذارد"}
+{"id": "v5-massive-15090", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "لطفا نرخ تبادل بین آمریکا و مکزیک را چک کن"}
+{"id": "v5-massive-15093", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "علی درباره تلوزیون سامسونگ یک توصیفی پیدا کن"}
+{"id": "v5-massive-15097", "kind": "request", "label": "qa_currency", "intents": ["knowledge"], "text": "نرخ مبادله سامسونگ چقدر است"}
+{"id": "v5-massive-15100", "kind": "request", "label": "qa_factoid", "intents": ["knowledge"], "text": "چقدر دور است"}
+{"id": "v5-massive-15125", "kind": "request", "label": "qa_definition", "intents": ["knowledge"], "text": "این چیز چیست"}
+{"id": "v5-massive-15134", "kind": "request", "label": "qa_stock", "intents": ["knowledge"], "text": "سهام آی بی ام چیست"}
+{"id": "v5-massive-15545", "kind": "unsupported", "label": "calendar_set", "intents": ["unsupported"], "text": "به من یادآوری کن که در این شرکت توئیت کنم"}
+{"id": "v5-massive-15778", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به امینه ایمیل بفرست و بگو من دیر میرسم برای شام منتظر من نباشه"}
+{"id": "v5-massive-15795", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "لطفا یک ایمیل به علی بفرست"}
+{"id": "v5-massive-15805", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به کامبیز در مورد جلسه فردا ایمیل کن کامبیز آیا می‌توانیم بعدازظهر جلسه داشته باشیم"}
+{"id": "v5-massive-15836", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "جدیدترین ایمیل من را باز کن و پاسخ بده"}
+{"id": "v5-massive-15858", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "این متن را از طریق ایمیل ارسال کن"}
+{"id": "v5-massive-15861", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "یک ایمیل به مامان بفرست که موضوعش آب و هوا باشه و متنش آب و هوای این هفته در آنجا چطوره"}
+{"id": "v5-massive-15897", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "سال نو مبارک را به آیدی علی اکبری ات جیمیل دات کام بفرست"}
+{"id": "v5-massive-15903", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "برای دوستم بخاطر سوالش پاسخ ارسال کن"}
+{"id": "v5-massive-15939", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "لطفا پیام زیر را به این مخاطب ایمیل کن"}
+{"id": "v5-massive-15993", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "آخرین اخبار فناوری آرمان را برایش بفرست"}
+{"id": "v5-massive-16025", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "می‌توانی به دوست من ماهان ایمیل بفرستی که می‌گوید من فردا مشغول هستم"}
+{"id": "v5-massive-16027", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "سلام یک ایمیل برای همکار شروع کن"}
+{"id": "v5-massive-16030", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "برای این همکار در این ایمیل یک ایمیل جدید باز کن"}
+{"id": "v5-massive-16066", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "یک سلام بفرست به"}
+{"id": "v5-massive-16081", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به مدیر من ایمیل بفرست"}
+{"id": "v5-massive-16085", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به امیر فرهادی ایمیل بزن"}
+{"id": "v5-massive-16104", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "یک ایمیل به دوستم بفرست و تبریک تولد بگو"}
+{"id": "v5-massive-16132", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "من می‌خواهم این ایمیل جدید به مخاطبین من اضافه شود"}
+{"id": "v5-massive-16135", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به اکرمی ایمیل بزن که من تصمیم دارم فایل‌ها را روز بعد بفرستم"}
+{"id": "v5-massive-16160", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "قسمت پاسخ را باز کن"}
+{"id": "v5-massive-16161", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به این ایمیل پاسخ بده"}
+{"id": "v5-massive-16173", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به نصرت بگو که مادربزرگ او را دوست دارد و امیدوار است آخر هفته خوبی داشته باشد"}
+{"id": "v5-massive-16176", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "پاسخ بنویس"}
+{"id": "v5-massive-16206", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "این پیام را به گروه خانوادگی بفرست که با حرف الف شروع می‌شوند"}
+{"id": "v5-massive-16232", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "اوولی لطفا به ایمیل جواد پاسخ بده و بیان کن که ایده او فوق‌العاده است"}
+{"id": "v5-massive-16241", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "در مورد قرار ملاقاتی برای بازبینی اجرا به رئیس ایمیل بده"}
+{"id": "v5-massive-16279", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "این پیام را ایمیل کن سلام برای شام امشب بیا به برادر"}
+{"id": "v5-massive-16286", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به قاسم قایق فروش ایمیل بزن بگو پول آماده ست"}
+{"id": "v5-massive-16305", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "برای من ایمیل بفرست"}
+{"id": "v5-massive-16319", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به همه پاسخ بده"}
+{"id": "v5-massive-16322", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به علی تیموری بگو"}
+{"id": "v5-massive-16330", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "پاسخ بده با تشکر"}
+{"id": "v5-massive-16396", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به علی ایمیل بده"}
+{"id": "v5-massive-16407", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "ایمیل بزن"}
+{"id": "v5-massive-16423", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "برای علی ایمیل بفرست وقت شام کی است"}
+{"id": "v5-massive-16442", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به شرکت مخابرات ایمیل بفرست که سرویس آنها بد است"}
+{"id": "v5-massive-16454", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "یک ایمیل به رئیس من بفرست که دیر می‌رسم"}
+{"id": "v5-massive-16479", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به ایمیل علی پاسخ بده"}
+{"id": "v5-massive-16512", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "برای مامان ایمیل بفرست که می‌خواهید فردا به خرید بروید"}
+{"id": "v5-massive-16533", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به من کمک می‌کنی برای ندا ایمیل بنویسم"}
+{"id": "v5-massive-16570", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "برای تمام کارگرهای شرکت من یک ایمیل ارسال کن"}
+{"id": "v5-massive-16573", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "پیام ایمیلی به آدرس"}
+{"id": "v5-massive-16574", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "آدرس جدید"}
+{"id": "v5-massive-16586", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "پاسخ بده"}
+{"id": "v5-massive-16601", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "من می‌خواهم برای جک ات جیمیل دات کام ایمیل بفرستم"}
+{"id": "v5-massive-16611", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به دختر ایمیل بفرست بگو که دوستت دارم"}
+{"id": "v5-massive-16612", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "برای مامان ایمیل بفرست تولدت مبارک"}
+{"id": "v5-massive-16699", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "ایمیل دیروز خواهرم را باز کن می خواهم برایش پیغام صوتی بگذارم"}
+{"id": "v5-massive-16744", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "لطفا ایمیل را برای مامانم بفرست"}
+{"id": "v5-massive-16768", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "ایمیل علی را باز کن"}
+{"id": "v5-massive-16829", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "یک پاسخ به علی بفرست"}
+{"id": "v5-massive-16840", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به علی ایمیل بزن"}
+{"id": "v5-massive-16848", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "من باید به سوسن و ابراهیم ایمیل بزنم"}
+{"id": "v5-massive-16881", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "ایمیل را پاسخ بده"}
+{"id": "v5-massive-16885", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "یک ایمیل به خانم شکوری بفرست و از او بپرس که آیا نصرت آخرین تکلیف خود را انجام داده است یا خیر"}
+{"id": "v5-massive-16903", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "یک پاسخ برای ایمیل آخر من بفرست"}
+{"id": "v5-massive-16929", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به ایمیل کوروش ساعت شش و سی پاسخ بده"}
+{"id": "v5-massive-16971", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "من می‌خواهم به ایمیل جواد پاسخ بدهم"}
+{"id": "v5-massive-17080", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "یک ایمیل با اطلاعات جلسه برنامه ریزی شده امروز برای کارگر شرکت من منتشر کن"}
+{"id": "v5-massive-17093", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "به سارا ایمیل ارسال کن"}
+{"id": "v5-massive-17140", "kind": "unsupported", "label": "email_sendemail", "intents": ["unsupported"], "text": "لطفا به ایمیلی که همین الان خواندم پاسخ بده"}
+{"id": "v5-iper-0", "kind": "remark", "label": "sentence", "intents": [], "text": "نگاه کردم به گنبد و پرچمی که خیلی دلبرانه تکون می‌خورد"}
+{"id": "v5-iper-1", "kind": "remark", "label": "sentence", "intents": [], "text": "ساعت از نیمه گذشته و بیست و سومین روز بهمن آغاز شده"}
+{"id": "v5-iper-2", "kind": "remark", "label": "sentence", "intents": [], "text": "همه اومدن و با نگاهای تحقیرآمیزی به او نگاه می‌کردن"}
+{"id": "v5-iper-3", "kind": "remark", "label": "sentence", "intents": [], "text": "آب سرد از بالا روی ملت میریخت و ملت از پایین رو هم آب میریختن"}
+{"id": "v5-iper-4", "kind": "remark", "label": "sentence", "intents": [], "text": "هر از گاهی یکی با سر میرفت زیر آب و کیلومتر‌ها اونور‌تر در میومد"}
+{"id": "v5-iper-5", "kind": "remark", "label": "sentence", "intents": [], "text": "به کجا داریم میریم رو خدا می‌دونه فقط"}
+{"id": "v5-iper-6", "kind": "remark", "label": "sentence", "intents": [], "text": "شاید تو ندانی وقتی از درد حرف میزنی من اینجا واقعا حس میکنم"}
+{"id": "v5-iper-7", "kind": "remark", "label": "sentence", "intents": [], "text": "آدمی که کم‌خونه شاید تمام دارایی و چیزی که داره اندک خون توی رگ‌هاش باشه"}
+{"id": "v5-iper-8", "kind": "remark", "label": "sentence", "intents": [], "text": "از زمان کودکی تا همین الان همیشه تحت تاثیر منش و شیوه رفتار جهان پهلوان‌مون بودم"}
+{"id": "v5-iper-9", "kind": "remark", "label": "sentence", "intents": [], "text": "پس دخترا رو بیاراست و پیش ایشون آورد"}
+{"id": "v5-iper-10", "kind": "remark", "label": "sentence", "intents": [], "text": "این روزها، به عنوان کار پاره وقت، مراقب امتحان بچه‌های لیسانس وایمیستم"}
+{"id": "v5-iper-11", "kind": "remark", "label": "sentence", "intents": [], "text": "با همون استدلال میشه جهان صفحه و نیروی اهریمنی‌اش و آتش دزد رو هم حماسه‌های ادبی معمولی دونست"}
+{"id": "v5-iper-12", "kind": "remark", "label": "sentence", "intents": [], "text": "برای داستان نویسندگی هم به نظرم کتاب‌ها و متون جدیدتری بخونید باز میشه گره"}
+{"id": "v5-iper-13", "kind": "remark", "label": "sentence", "intents": [], "text": "چه متن پر احساسی، خیلی خوب بود"}
+{"id": "v5-iper-14", "kind": "remark", "label": "sentence", "intents": [], "text": "من هنوز هم سیاست رو دوست دارم ولی متاسفانه شرایط موجود در جامعه‌ام منو مجبور به عقب نشینی میکنه"}
+{"id": "v5-iper-15", "kind": "remark", "label": "sentence", "intents": [], "text": "فرض کنید اکثر افرادی که با شما در یک محیط زندگی می‌کنن تصمیم گرفتن به ما بپیوندن"}
+{"id": "v5-iper-16", "kind": "remark", "label": "sentence", "intents": [], "text": "سریال جنایی بازی کردی، هیچ اعتراضی نکردیم"}
+{"id": "v5-iper-17", "kind": "remark", "label": "sentence", "intents": [], "text": "میخوام ۲۰ سالم که شد کلاس خلبانی برم"}
+{"id": "v5-iper-18", "kind": "remark", "label": "sentence", "intents": [], "text": "بیشتر از قیافۀ آن مرد خنده‌ام گرفته است"}
+{"id": "v5-iper-19", "kind": "remark", "label": "sentence", "intents": [], "text": "فقط اگر قانون کلت اجرایی بشه ممکنه یک راه حل مناسب دم دست باشه"}
+{"id": "v5-iper-20", "kind": "remark", "label": "sentence", "intents": [], "text": "تا وسطاش خوندم چون باید پاشم برم کلاس ولی تا همینجاش یه عالمه خندیدم"}
+{"id": "v5-iper-21", "kind": "remark", "label": "sentence", "intents": [], "text": "وقتی شما یک اسم کلی براش در نظر می‌گیری خب باید در عمل هم کلی عمل کنی"}
+{"id": "v5-iper-22", "kind": "remark", "label": "sentence", "intents": [], "text": "ولی خب یک دوست قدیمی از دوران وبلاگ‌نویسی دارم"}
+{"id": "v5-iper-23", "kind": "remark", "label": "sentence", "intents": [], "text": "خیلی اسم مخوفی بود خدایی"}
+{"id": "v5-iper-24", "kind": "remark", "label": "sentence", "intents": [], "text": "به قول میچ آلبوم یا عشق بورزید یا بمیرید"}
+{"id": "v5-iper-25", "kind": "remark", "label": "sentence", "intents": [], "text": "شاید خیلی پیگیر «چرا» نباشیم وقتی همسایمون بی‌هوا میاد خونمون و واسه‌مون از همون حلوایی که دوست داشتیم میاره"}
+{"id": "v5-iper-26", "kind": "remark", "label": "sentence", "intents": [], "text": "من یک خط قرمز کلفت و پررنگ کشیده بودم بین زندگی واقعی و زندگی مجازیم"}
+{"id": "v5-iper-27", "kind": "remark", "label": "sentence", "intents": [], "text": "من این‌ها رو براش خریدم به‌عنوان هدیه"}
+{"id": "v5-iper-28", "kind": "remark", "label": "sentence", "intents": [], "text": "امروز بطور قطعی مشخص میشه دانشجوی سنندج میشم یا نه"}
+{"id": "v5-iper-29", "kind": "remark", "label": "sentence", "intents": [], "text": "شاید ریختن موی جلوی سر مردها آنقدرها هم برایشان تلخ و گزنده نباشد"}
+{"id": "v5-iper-30", "kind": "remark", "label": "sentence", "intents": [], "text": "وقتی دلدارم میخنده تو سرم هزار تا پرنده میخونن با ساز تمبک"}
+{"id": "v5-iper-31", "kind": "remark", "label": "sentence", "intents": [], "text": "کاملا تضمینی داستانت رو دوست داشتم و به نظرم واقعا هر بار داری بهتر از دفه قبل می‌نویسی"}
+{"id": "v5-iper-32", "kind": "remark", "label": "sentence", "intents": [], "text": "عزیزم من شرفم رو نفروختم"}
+{"id": "v5-iper-33", "kind": "remark", "label": "sentence", "intents": [], "text": "حکومت باید نشون بده لیاقت خون شهیدا رو داره"}
+{"id": "v5-iper-34", "kind": "remark", "label": "sentence", "intents": [], "text": "پس از چند دقیقه سکون، بزرگتر‌ها در تاریکی مرموز، شروع به جنب و جوشی تکان‌دهنده کردند"}
+{"id": "v5-iper-35", "kind": "remark", "label": "sentence", "intents": [], "text": "جایی که این بی‌امان بغض‌ها را ببارد و کسی نباشد که با زخم زبان خنجر به دل خسته‌اش بزند"}
+{"id": "v5-iper-36", "kind": "remark", "label": "sentence", "intents": [], "text": "چون تو هرلایه یه سری عناصر تکرار می‌شدن"}
+{"id": "v5-iper-37", "kind": "remark", "label": "sentence", "intents": [], "text": "از یه واقعه می‌بینی چند تفسیر متفاوت پیدا میشه"}
+{"id": "v5-iper-38", "kind": "remark", "label": "sentence", "intents": [], "text": "میخوام خودم با نوشتنش کمی درمان بشم"}
+{"id": "v5-iper-39", "kind": "remark", "label": "sentence", "intents": [], "text": "وقتی مثلا شارژر گوشی می‌خواهم، به بهانۀ ارزان‌تر بودن جنس الف، آن را می‌خرم"}
+{"id": "v5-iper-40", "kind": "remark", "label": "sentence", "intents": [], "text": "تو عروسیا آقام می‌گفتن برو زنونه مادرت رو صدا بزن بگو بیا"}
+{"id": "v5-iper-41", "kind": "remark", "label": "sentence", "intents": [], "text": "این طفلک هم‌سفره‌ی ما بود خلاصه"}
+{"id": "v5-iper-42", "kind": "remark", "label": "sentence", "intents": [], "text": "حد فاصلی هست بین آرزو کردن، خواستن و رسیدن که نباید طولانی باشد"}
+{"id": "v5-iper-43", "kind": "remark", "label": "sentence", "intents": [], "text": "کتاب دستور خط رو که خوندم دیدم فعل‌های این شکلی رو جدا می‌نویسن"}
+{"id": "v5-iper-44", "kind": "remark", "label": "sentence", "intents": [], "text": "مامانم جواب داد بالاخره باید یاد بگیری به خجالتت غلبه کنی"}
+{"id": "v5-iper-45", "kind": "remark", "label": "sentence", "intents": [], "text": "حتی کاری به اسکار گرفتنش ندارم من"}
+{"id": "v5-iper-46", "kind": "remark", "label": "sentence", "intents": [], "text": "به هر فلاکت و جون کندنی بود او موفق شد منو سالم برسونه پایین و لب ساحل"}
+{"id": "v5-iper-47", "kind": "remark", "label": "sentence", "intents": [], "text": "با همه‌ی این‌ها اجازه نمی‌دهم لبخند از لب‌هایم فرار کند و ذره‌ای سایه‌ی دیوانگی از سر زندگی‌ام کم بشود"}
+{"id": "v5-iper-48", "kind": "remark", "label": "sentence", "intents": [], "text": "هرکی غیر تو می‌نوشت نمیخوندمش"}
+{"id": "v5-iper-49", "kind": "remark", "label": "sentence", "intents": [], "text": "دانشمندان هم هنوز کشف نکردن چرا"}
+{"id": "v5-iper-50", "kind": "remark", "label": "sentence", "intents": [], "text": "منم دوست دارم کار آرایشگری یاد بگیرم چون خیلی بدرد بخوره"}
+{"id": "v5-iper-51", "kind": "remark", "label": "sentence", "intents": [], "text": "این دوتا داستان رو حتما می‌خونم"}
+{"id": "v5-iper-52", "kind": "remark", "label": "sentence", "intents": [], "text": "جایی که جیم کری میرسه به آخر اون دنیای ساختگی"}
+{"id": "v5-iper-53", "kind": "remark", "label": "sentence", "intents": [], "text": "من و مستر هم مراسمات خواستگاری و عقدمون تو ماه رمضون بود"}
+{"id": "v5-iper-54", "kind": "remark", "label": "sentence", "intents": [], "text": "می‌دونم که یه عده‌ای بدون هیچ درکی وارد این محیط‌ها می‌شن"}
+{"id": "v5-iper-55", "kind": "remark", "label": "sentence", "intents": [], "text": "من که بهونهٔ پرسشم رو هم گفتم"}
+{"id": "v5-iper-56", "kind": "remark", "label": "sentence", "intents": [], "text": "حتی اگر گشنتون بود شامتون رو تا آخر بخورید"}
+{"id": "v5-iper-57", "kind": "remark", "label": "sentence", "intents": [], "text": "تنظیم گزارش که تمام می‌شود تیتر آن را می‌نویسم و برای او ارسال می‌کنم تا نظرش را بگوید"}
+{"id": "v5-iper-58", "kind": "remark", "label": "sentence", "intents": [], "text": "نه مثل الان که یه مرد هرچقدرم نخوادد ببینه صدتا زن و دختر با بدترین پوشش‌ها و غلیظ‌ترین آرایش‌ها جلوشه"}
+{"id": "v5-iper-59", "kind": "remark", "label": "sentence", "intents": [], "text": "البته اینجا منظور چیز دیگه‌ای بوده"}
+{"id": "v5-iper-60", "kind": "remark", "label": "sentence", "intents": [], "text": "به قول مامانم بعضیا انقدر بی آبرو ان که واسشون هیچی مهم نیست و دهنشونو باز کنن دیگه نمیشه بست"}
+{"id": "v5-iper-61", "kind": "remark", "label": "sentence", "intents": [], "text": "بعضی وقت‌ها کار بالا می‌گیرد و دعوا می‌شود"}
+{"id": "v5-iper-62", "kind": "remark", "label": "sentence", "intents": [], "text": "پس گشتاسپ به پسر بدگمان شد و اون رو در گنبدان دژ به بند کشید و زندانی کرد"}
+{"id": "v5-iper-63", "kind": "remark", "label": "sentence", "intents": [], "text": "پست رو به سبک خودتن تموم می‌کنم: «ایام به کام»"}
+{"id": "v5-iper-64", "kind": "remark", "label": "sentence", "intents": [], "text": "در این دنیای به این بزرگی، فقط تو آرام کردن مرا از بری"}
+{"id": "v5-iper-65", "kind": "remark", "label": "sentence", "intents": [], "text": "ظاهرا مو‌های من در تمام این سال‌ها وزوزی نبوده‌ن"}
+{"id": "v5-iper-66", "kind": "remark", "label": "sentence", "intents": [], "text": "عجب پایان شگفت انگیزی برای مطلبتون انتخاب کردین، اتفاقا چرت نبود"}
+{"id": "v5-iper-67", "kind": "remark", "label": "sentence", "intents": [], "text": "اصلا خاک تو سرت"}
+{"id": "v5-iper-68", "kind": "remark", "label": "sentence", "intents": [], "text": "چشمم را گرفت و ندیدم رنگ و رو رفتگی‌اش را"}
+{"id": "v5-iper-69", "kind": "remark", "label": "sentence", "intents": [], "text": "رفته بود و وسط دوچرخه‌ها چرخ‌هایش را زده بود و بعد دستش را گذاشته بود روی یکی از دوچرخه‌ها"}
+{"id": "v5-iper-70", "kind": "remark", "label": "sentence", "intents": [], "text": "دارم به حال مادری فکر می‌کنم که بیست سال زحمت کشیده تا پسرش قد بکشه"}
+{"id": "v5-iper-71", "kind": "remark", "label": "sentence", "intents": [], "text": "بخوای ببینی انقدر ازین تلخیا زیاده و جز تاسف چکار از دستمون برمیاد"}
+{"id": "v5-iper-72", "kind": "remark", "label": "sentence", "intents": [], "text": "یک مدت پویش نرفتن به ورزشگاه راه انداخته بودن"}
+{"id": "v5-iper-73", "kind": "remark", "label": "sentence", "intents": [], "text": "اون بچه‌ها هی نیشگونم می‌گرفتن کلاهمو بر می‌داشتن و اینا"}
+{"id": "v5-iper-74", "kind": "remark", "label": "sentence", "intents": [], "text": "محترمانه و دوستانه جدا می‌شوید"}
+{"id": "v5-iper-75", "kind": "remark", "label": "sentence", "intents": [], "text": "گفت: احسنت ای جادوی‌ استاد که تویی"}
+{"id": "v5-iper-76", "kind": "remark", "label": "sentence", "intents": [], "text": "مادرم در زمان بی‌پولی و فقرمان، همیشه بر روی میز غذا، اشتهایش کور می‌شد و رژیم سبزیجاتش گل می‌کرد"}
+{"id": "v5-iper-77", "kind": "remark", "label": "sentence", "intents": [], "text": "در حالی که کبک بیشترین تعداد مبتلا و مرگ‌و‌میر رو تو کل کانادا داره"}
+{"id": "v5-iper-78", "kind": "remark", "label": "sentence", "intents": [], "text": "حالا یه لشگر زرهی باس بشینن بچه رو کنترل کنن که یه املا بنویسه"}
+{"id": "v5-iper-79", "kind": "remark", "label": "sentence", "intents": [], "text": "ولی وقتی غالب مردم یک جامعه بهش رو بیارن خطر خودباختگی فرهنگی به وجود میاد"}
+{"id": "v5-iper-80", "kind": "remark", "label": "sentence", "intents": [], "text": "خدا رحمت کنه دایی عزیزت رو"}
+{"id": "v5-iper-81", "kind": "remark", "label": "sentence", "intents": [], "text": "خوشحالم که این میل رو به وجود آوردم"}
+{"id": "v5-iper-82", "kind": "remark", "label": "sentence", "intents": [], "text": "رسیدیم خونه و یکم کنارمون موندن و بعد یکی‌یکی همه رفتن"}
+{"id": "v5-iper-83", "kind": "remark", "label": "sentence", "intents": [], "text": "وقتی که می‌دانم باید قوی باشم"}
+{"id": "v5-iper-84", "kind": "remark", "label": "sentence", "intents": [], "text": "واقعیت این است که بسته‌بندی‌های شرکتی، اغلب بدون کاربرد بوده و فقط جهت شیک بودن بسته بندی است"}
+{"id": "v5-iper-85", "kind": "remark", "label": "sentence", "intents": [], "text": "بخاطر همین عده‌ی معدود که توی پست اشاره شده"}
+{"id": "v5-iper-86", "kind": "remark", "label": "sentence", "intents": [], "text": "سنگ قبرهای مربعی شکل بدون فاصله کنار هم قرار دارند"}
+{"id": "v5-iper-87", "kind": "remark", "label": "sentence", "intents": [], "text": "این دو عکس را به یکی از مسئولین فرهنگی کشور نشان دهید"}
+{"id": "v5-iper-88", "kind": "remark", "label": "sentence", "intents": [], "text": "بعد بر اساس تعداد صفحه‌ای که انتخاب کردید من هر روز می‌گم کجا تا کجا رو بخونید"}
+{"id": "v5-iper-89", "kind": "remark", "label": "sentence", "intents": [], "text": "نمیدونم چرا تو خواب اینقد بی‌تربیت می‌شم"}
+{"id": "v5-iper-90", "kind": "remark", "label": "sentence", "intents": [], "text": "از خانواده‌های ثروتمند که با دوبنده و لباسای شیک میان، ولی شعور ندارند"}
+{"id": "v5-iper-91", "kind": "remark", "label": "sentence", "intents": [], "text": "شاید بتونی اینستاگرامت رو بترکونی، اما اسکرین شات‌های ملت از صفحه اینستاگرامت رو نمی‌تونی پاک کنی"}
+{"id": "v5-iper-92", "kind": "remark", "label": "sentence", "intents": [], "text": "کاش یکی پیدا می‌شد همه این کتابا رو به نثر روان و درست حسابی می‌نوشت"}
+{"id": "v5-iper-93", "kind": "remark", "label": "sentence", "intents": [], "text": "یه بخش از وجود من تو خیابون قریبه خیابون قریب"}
+{"id": "v5-iper-94", "kind": "remark", "label": "sentence", "intents": [], "text": "خیابون قریب برا من حسرت دانشگاه تهران قبول نشدن داره"}
+{"id": "v5-iper-95", "kind": "remark", "label": "sentence", "intents": [], "text": "خیلی خیلی توی رشد آدم تاثیر داره"}
+{"id": "v5-iper-96", "kind": "remark", "label": "sentence", "intents": [], "text": "از اول هم راحت نبودم با فاصله‌ی کم یا روبوسی"}
+{"id": "v5-iper-97", "kind": "remark", "label": "sentence", "intents": [], "text": "ولی گشتاسپ دل به تاج و تخت بسته بود و پیوسته سر از این کار باز می‌زد"}
+{"id": "v5-iper-98", "kind": "remark", "label": "sentence", "intents": [], "text": "اگرچه این اسطوره‌ها در هر مکان و قومی دارای تفاوت‌هایی است، ولی در کلیت مسئله شباهت بسیاری داشت"}
+{"id": "v5-iper-99", "kind": "remark", "label": "sentence", "intents": [], "text": "من ی زندگی رویایی دارم توش خیلی خوش میگذره بهم"}
+{"id": "v5-iper-100", "kind": "remark", "label": "sentence", "intents": [], "text": "چند وقته هوس غذاهای مضر کردم ولی اسمشون رو که به زبون میارم، پدر عصبانی میشه"}
+{"id": "v5-iper-101", "kind": "remark", "label": "sentence", "intents": [], "text": "امروز برای ناهار ماکارونی داشتیم"}
+{"id": "v5-iper-102", "kind": "remark", "label": "sentence", "intents": [], "text": "از هر چهارتاشون متنفرم چون همچنان حس کلاهبرداری شدگی دارم"}
+{"id": "v5-iper-103", "kind": "remark", "label": "sentence", "intents": [], "text": "فکر کنم کتابای زویا پیرزاد این اواخر ممنوع شده بود"}
+{"id": "v5-iper-104", "kind": "remark", "label": "sentence", "intents": [], "text": "این دستش یه دانشگاه عظیم هست و اون سمتش نشونه‌های کمرنگی از تمدن و آدم و خونه و اینا"}
+{"id": "v5-iper-105", "kind": "remark", "label": "sentence", "intents": [], "text": "یه عده ام هستن که دغدغه‌شون نوشتن بقیه‌س"}
+{"id": "v5-iper-106", "kind": "remark", "label": "sentence", "intents": [], "text": "یکی از خانم‌ها داشت در جواب سوال استاد می‌گفت پیرنگ در قصه‌های قدیمی ضعیف است"}
+{"id": "v5-iper-107", "kind": "remark", "label": "sentence", "intents": [], "text": "این چند جمله را مرد رهگذری می‌گفت که چند روز پیش سوار ماشینم شد"}
+{"id": "v5-iper-108", "kind": "remark", "label": "sentence", "intents": [], "text": "برای آن روز‌ها که برای تولد‌هایمان بیشتر از عروسی‌ها به خودت می‌رسیدی"}
+{"id": "v5-iper-109", "kind": "remark", "label": "sentence", "intents": [], "text": "همیشه می‌ترسد که مبادا بلایی سر آن‌ها بیاید، یا بی‌سرپرست بمانند"}
+{"id": "v5-iper-110", "kind": "remark", "label": "sentence", "intents": [], "text": "به نظرم به طور کلی یه ذره جبهه‌دار خوندی حرفامو در صورتی که من صرفا نظر شخصیم رو گفتم"}
+{"id": "v5-iper-111", "kind": "remark", "label": "sentence", "intents": [], "text": "کاش اعمالمون هم گرانتی داشت وقتی غلط بود می‌شد می‌رفتیم درستش می‌کردیم"}
+{"id": "v5-iper-112", "kind": "remark", "label": "sentence", "intents": [], "text": "مثله دیوانه‌هایی که نتوانسته‌اند از محبوبشان کام بگیرند دست به نابودیش زدم"}
+{"id": "v5-iper-113", "kind": "remark", "label": "sentence", "intents": [], "text": "عاشق کشف کردنم، عاشق پیدا کردن چیز‌های تازه"}
+{"id": "v5-iper-114", "kind": "remark", "label": "sentence", "intents": [], "text": "یکی از سگ‌ها سفید رنگ است و سه سگ دیگر سیاه‌رنگ"}
+{"id": "v5-iper-115", "kind": "remark", "label": "sentence", "intents": [], "text": "فکرم دوید به ‌سمت زندگی این روزهایمان"}
+{"id": "v5-iper-116", "kind": "remark", "label": "sentence", "intents": [], "text": "هیکل ورزیده کشتی‌گیرها با پیرمردی که فقط چند لحظه دیده بودش قابل مقایسه نبود"}
+{"id": "v5-iper-117", "kind": "remark", "label": "sentence", "intents": [], "text": "کاش می‌شد بعضی ادمها همون طوری که تو ذهنمون هستن همیشه بمونن"}
+{"id": "v5-iper-118", "kind": "remark", "label": "sentence", "intents": [], "text": "مدتی بعد وقایع عجیب دیگه‌ای رخ داد"}
+{"id": "v5-iper-119", "kind": "remark", "label": "sentence", "intents": [], "text": "در به در دنبال انتقالیشیم"}
+{"id": "v5-iper-120", "kind": "remark", "label": "sentence", "intents": [], "text": "اون روز من آخرین نفر نوبتم بود"}
+{"id": "v5-iper-121", "kind": "remark", "label": "sentence", "intents": [], "text": "گوسفنده اومد به اذن خدا و نجاتشون داد"}
+{"id": "v5-iper-122", "kind": "remark", "label": "sentence", "intents": [], "text": "ایمانتون و توکل و توسل شما را آرام می‌کند و بهتون قوت قلب می‌دهد"}
+{"id": "v5-iper-123", "kind": "remark", "label": "sentence", "intents": [], "text": "هرچند در جهتش هیچ اقدامی نمی‌کنم، ولی هنوز دوست دارم"}
+{"id": "v5-iper-124", "kind": "remark", "label": "sentence", "intents": [], "text": "دیگر مهم نیست توی خانه نشسته‌ای یا بیرون توی کوچه ایستاده‌ای"}
+{"id": "v5-iper-125", "kind": "remark", "label": "sentence", "intents": [], "text": "هدر دادن وقت دیگران هم به نوعی حق الناس محسوب میشه"}
+{"id": "v5-iper-126", "kind": "remark", "label": "sentence", "intents": [], "text": "اگر آن دو خواهر گلایه‌ نمی‌کردند، همراه من هیچ‌وقت روحش خبردار نمی‌شد و نمی‌توانست از خودش دفاع کند"}
+{"id": "v5-iper-127", "kind": "remark", "label": "sentence", "intents": [], "text": "بیشتر راه‌هایم را با دوچرخه می‌روم"}
+{"id": "v5-iper-128", "kind": "remark", "label": "sentence", "intents": [], "text": "برعکس من از انقلاب فراری هستم"}
+{"id": "v5-iper-129", "kind": "remark", "label": "sentence", "intents": [], "text": "هنوز دل و دماغ قدم زدن توشو ندارم"}
+{"id": "v5-iper-130", "kind": "remark", "label": "sentence", "intents": [], "text": "این بنده نگارنده هیچگونه مسئولیتی در قبال دل ضعفه شما ندارد"}
+{"id": "v5-iper-131", "kind": "remark", "label": "sentence", "intents": [], "text": "اگر می‌توانید حتما حتما به سازمان‌های انتقال خون مراجعه کنید و خون اهدا کنید"}
+{"id": "v5-iper-132", "kind": "remark", "label": "sentence", "intents": [], "text": "دستور حمله به سپاهیان اون رو صادر کرد"}
+{"id": "v5-iper-133", "kind": "remark", "label": "sentence", "intents": [], "text": "صدای خوبی داره و خوش خنده هم هست"}
+{"id": "v5-iper-134", "kind": "remark", "label": "sentence", "intents": [], "text": "به ما یاد ندادن که ۹۹ درصد لذت و بهرهٔ از سفر به مسیرشه و فقط یک درصد مقصده"}
+{"id": "v5-iper-135", "kind": "remark", "label": "sentence", "intents": [], "text": "می‌خواستم هرچه در توان دارم بگذارم و توپ را به سمت در حیاط شوت کنم"}
+{"id": "v5-iper-136", "kind": "remark", "label": "sentence", "intents": [], "text": "ما همه به هم نگاه کردیم، و خب تقریبا هیچکس با هیچکس فامیل نبود"}
+{"id": "v5-iper-137", "kind": "remark", "label": "sentence", "intents": [], "text": "مرتبط‌ترین آهنگی که گفتم این روزا گوش می‌کنم اینه"}
+{"id": "v5-iper-138", "kind": "remark", "label": "sentence", "intents": [], "text": "کم‌کم که پیش می‌رن، دچار شک و تردید می‌شن"}
+{"id": "v5-iper-139", "kind": "remark", "label": "sentence", "intents": [], "text": "می‌فهمم که من هم باید زیر لب چیزی بگوییم"}
+{"id": "v5-iper-140", "kind": "remark", "label": "sentence", "intents": [], "text": "اگه منو ول کنین ساعت‌ها درمورد ملکه مورد علاقه‌م فک خواهم زد"}
+{"id": "v5-iper-141", "kind": "remark", "label": "sentence", "intents": [], "text": "نگاهی به برگه‌ی دستشون انداختند و گفتند آره اسمت رو فراموش کرده بودم اما چهره‌ات رو یادم بود"}
+{"id": "v5-iper-142", "kind": "remark", "label": "sentence", "intents": [], "text": "اگه قبل اینکه ارز گرون شه قبولیم میومد هزینه زندگی اعیونی یه سالمو داشتم"}
+{"id": "v5-iper-143", "kind": "remark", "label": "sentence", "intents": [], "text": "و اگر باهاشان بد تا کنی و از اخ و پیف و شاشو گهشان دلزدگی نشان بدهی می‌گویند حسودیش می‌شود"}
+{"id": "v5-iper-144", "kind": "remark", "label": "sentence", "intents": [], "text": "از این جهت باید بهشان دست‌مریزاد گفت"}
+{"id": "v5-iper-145", "kind": "remark", "label": "sentence", "intents": [], "text": "اینطور توصیفش بازم شنیدنی بود"}
+{"id": "v5-iper-146", "kind": "remark", "label": "sentence", "intents": [], "text": "من نمیتونم زیر دست آدمای کند و آدمای رییس مآب‌طور کار کنم"}
+{"id": "v5-iper-147", "kind": "remark", "label": "sentence", "intents": [], "text": "اگه مخالف نباشی که من اصرار نمی‌کنم"}
+{"id": "v5-iper-148", "kind": "remark", "label": "sentence", "intents": [], "text": "کلی حرف برای گفتن داریم، کلی موضوع مشترک، کلی خاطره و پیشینه مشترک، کلی علایق و سلایق مشترک"}
+{"id": "v5-iper-149", "kind": "remark", "label": "sentence", "intents": [], "text": "بحث این است که هر رفتارت حمل شونده به بی‌بچه ماندن است"}
+{"id": "v5-iper-150", "kind": "remark", "label": "sentence", "intents": [], "text": "غیر مستقیم مرتبط با درآمد اون آقا و کلا بیشتر سیستم ما هم بود"}
+{"id": "v5-iper-151", "kind": "remark", "label": "sentence", "intents": [], "text": "دلبسته و مبتلا میشوی به ریشه‌هایی که همه وجودت را فرا گرفته‌اند"}
+{"id": "v5-iper-152", "kind": "remark", "label": "sentence", "intents": [], "text": "تلوتلو میخوردم، یه قدم سمت چپ، یه قدم راست؛ اوضاع سخت شد"}
+{"id": "v5-iper-153", "kind": "remark", "label": "sentence", "intents": [], "text": "دی‌ماه ۹۷ می‌خواستم از اون اتاق به این سوئیت نقل مکان کنم"}
+{"id": "v5-iper-154", "kind": "remark", "label": "sentence", "intents": [], "text": "دیشب نتایج فینال پخش شد و فصل اولش به پایان رسید"}
+{"id": "v5-iper-155", "kind": "remark", "label": "sentence", "intents": [], "text": "شیرین بابت اینکه گاهی اوقات حس خدا بودن بهت دست میده"}
+{"id": "v5-iper-156", "kind": "remark", "label": "sentence", "intents": [], "text": "شاید این یه نعمتیه که خود خدا به نویسنده‌ها هدیه کرده که یه گوشه‌ی کوچیکی از قدرتش رو بچشن"}
+{"id": "v5-iper-157", "kind": "remark", "label": "sentence", "intents": [], "text": "همیشه آرزو داشتم یک روز دختردار شوم"}
+{"id": "v5-iper-158", "kind": "remark", "label": "sentence", "intents": [], "text": "میترسم مرور این همه اتفاق به تنهایی مرا از پا در آورد"}
+{"id": "v5-iper-159", "kind": "remark", "label": "sentence", "intents": [], "text": "میسپرم بهش کارای تمیز در بیاره"}
+{"id": "v5-iper-160", "kind": "remark", "label": "sentence", "intents": [], "text": "فیزیکدانان معتقدند «فیزیک یعنی علم زیبای زندگی»"}
+{"id": "v5-iper-161", "kind": "remark", "label": "sentence", "intents": [], "text": "حرفت رو تا حدودی قبول دارم"}
+{"id": "v5-iper-162", "kind": "remark", "label": "sentence", "intents": [], "text": "عشق اگر دوطرفه باشه قشنگه و می‌رسونتت به حال خوب"}
+{"id": "v5-iper-163", "kind": "remark", "label": "sentence", "intents": [], "text": "آرامشی که هنوز رنگ و بوی زندگی دارد"}
+{"id": "v5-iper-164", "kind": "remark", "label": "sentence", "intents": [], "text": "نقل است که یکی از او وصیت خواست"}
+{"id": "v5-iper-165", "kind": "remark", "label": "sentence", "intents": [], "text": "من اون چندسالی که بیشتر تو فاز غم و غصه بودم، هوای ابری و بارون رو دوست داشتم"}
+{"id": "v5-iper-166", "kind": "remark", "label": "sentence", "intents": [], "text": "به بی سوادیمون بخاطر غلط نوشتن کلمات نخند"}
+{"id": "v5-iper-167", "kind": "remark", "label": "sentence", "intents": [], "text": "ذهنم درگیره تا همین الان هم بیمارستان بودم"}
+{"id": "v5-iper-168", "kind": "remark", "label": "sentence", "intents": [], "text": "میبریم میدیم کسانی که به نظرمون مستحق‌ترن"}
+{"id": "v5-iper-169", "kind": "remark", "label": "sentence", "intents": [], "text": "چون ممکن است قلبم از حرکت بیوفتد و ذهنم دچار فراموشی شود"}
+{"id": "v5-iper-170", "kind": "remark", "label": "sentence", "intents": [], "text": "من نظرم نسبت به عشق خیلی محافظه‌کارانه‌س"}
+{"id": "v5-iper-171", "kind": "remark", "label": "sentence", "intents": [], "text": "من چای هل‌دار دم می‌کنم و تو شومینه را روشن می‌کنی و دو تا پتو می‌آوری"}
+{"id": "v5-iper-172", "kind": "remark", "label": "sentence", "intents": [], "text": "خداوند دیوانه‌ها رو بیشتر دوست داره"}
+{"id": "v5-iper-173", "kind": "remark", "label": "sentence", "intents": [], "text": "زندگی که بدون این چیزا نمی‌شه آخه"}
+{"id": "v5-iper-174", "kind": "remark", "label": "sentence", "intents": [], "text": "بچه‌های کار سال‌هاست نسلشان منقرض شده"}
+{"id": "v5-iper-175", "kind": "remark", "label": "sentence", "intents": [], "text": "همه خانه و شغل خوب دارند و دیگر نیازی نیست هیچ بچه‌ای برای تأمین مخارج زندگی کار کند"}
+{"id": "v5-iper-176", "kind": "remark", "label": "sentence", "intents": [], "text": "در قصه‌های قدیمی این روابط به خوبی وجود نداشت؛ برخلاف داستان‌های امروزی که پیرنگ قوی دارن و نویسنده حساب‌شده‌تر می‌نویسه"}
+{"id": "v5-iper-177", "kind": "remark", "label": "sentence", "intents": [], "text": "باهاشون یه وقت‌هایی رفیق هم میشیم"}
+{"id": "v5-iper-178", "kind": "remark", "label": "sentence", "intents": [], "text": "حالا این وسط اگر به هر دلیلی مجبور به سکوت باشیم، همه‌چیز سخت‌تر می‌شود"}
+{"id": "v5-iper-179", "kind": "remark", "label": "sentence", "intents": [], "text": "البته نام برده سنش بیشتر از ۲۴ سال بوده"}
+{"id": "v5-iper-180", "kind": "remark", "label": "sentence", "intents": [], "text": "تا همین چند سال قبل انواع و اقسام توپ فوتبال وجود داشت در شکل و شمایل مختلف"}
+{"id": "v5-iper-181", "kind": "remark", "label": "sentence", "intents": [], "text": "البته ازین دید نگاه کردنم جالبه"}
+{"id": "v5-iper-182", "kind": "remark", "label": "sentence", "intents": [], "text": "به من نگو آرام باش، نگو نگران نباش من مدتهاست قوی بوده‌ام"}
+{"id": "v5-iper-183", "kind": "remark", "label": "sentence", "intents": [], "text": "اگه چیزی مجبورمون کنه مقابلش جبهه میگیریم"}
+{"id": "v5-iper-184", "kind": "remark", "label": "sentence", "intents": [], "text": "فکر کن همین الان یا هر لحظه که بخوای هم می‌تونی برگردی"}
+{"id": "v5-iper-185", "kind": "remark", "label": "sentence", "intents": [], "text": "بعد اون قدیما سه برابر الان مظلومانه‌طور بودم"}
+{"id": "v5-iper-186", "kind": "remark", "label": "sentence", "intents": [], "text": "کافی است به سایت مراجعه کنید و در آن ثبت‌نام کنید"}
+{"id": "v5-iper-187", "kind": "remark", "label": "sentence", "intents": [], "text": "من به این فکر می‌کنم که اگر فریاد نزنم امشب سکته خواهم کرد"}
+{"id": "v5-iper-188", "kind": "remark", "label": "sentence", "intents": [], "text": "برایم قابل درک نیست که چطور ساکنین شهر یزد و شهر میبد اینقدر با هم مهربان‌اند"}
+{"id": "v5-iper-189", "kind": "remark", "label": "sentence", "intents": [], "text": "من تایید نمیکنم کار هیچ مردی رو"}
+{"id": "v5-iper-190", "kind": "remark", "label": "sentence", "intents": [], "text": "تمام این مسائل رو می‌دونیم اما باز هم راه خودمن رو ادامه میدیم"}
+{"id": "v5-iper-191", "kind": "remark", "label": "sentence", "intents": [], "text": "شاید از توی شیشه بیرون را نگاه می‌کردی، یا فقط چشم‌هایت را بسته بودی"}
+{"id": "v5-iper-192", "kind": "remark", "label": "sentence", "intents": [], "text": "مادربزرگ می‌گوید: «جوان‌های الان از ما پیرزن‌ها و پیرمرد‌ها هم خسته‌ترند!»"}
+{"id": "v5-iper-193", "kind": "remark", "label": "sentence", "intents": [], "text": "برا من فوتبال و موسیقی این حکم رو داره"}
+{"id": "v5-iper-194", "kind": "remark", "label": "sentence", "intents": [], "text": "هیچ خفته‌ای از خواب بیدار نشود و آب از آب تکان نخورد"}
+{"id": "v5-iper-195", "kind": "remark", "label": "sentence", "intents": [], "text": "شاید اگر الان می‌خواستم بخونمش دیگه حوصله‌ام نمی‌شد"}
+{"id": "v5-iper-196", "kind": "remark", "label": "sentence", "intents": [], "text": "جلسه که تمام می‌شود باز جمعیت به طرف استاد هجوم می‌آورند"}
+{"id": "v5-iper-197", "kind": "remark", "label": "sentence", "intents": [], "text": "ما با هیچ کس هیچ فرقی نداریم و نمازمان را اول وقت می‌خوانیم"}
+{"id": "v5-iper-198", "kind": "remark", "label": "sentence", "intents": [], "text": "دیوانه‌ها تقویم‌هاشان فرق دارد"}
+{"id": "v5-iper-199", "kind": "remark", "label": "sentence", "intents": [], "text": "میگم خوب شد فرانسه نرفتی، همه سلام علیک‌ها با بغل و روبوسیه"}
+{"id": "v5-iper-200", "kind": "remark", "label": "sentence", "intents": [], "text": "اینطوری جسارت بیشتری پیدا میکنی و هدفت برات جدی‌تر میشه"}
+{"id": "v5-iper-201", "kind": "remark", "label": "sentence", "intents": [], "text": "ولی متأسفانه خیلی زود خوابش می‌برد"}
+{"id": "v5-iper-202", "kind": "remark", "label": "sentence", "intents": [], "text": "اما دلم هوای مادرم رو کرده بود"}
+{"id": "v5-iper-203", "kind": "remark", "label": "sentence", "intents": [], "text": "یکی از قالب‌های عرفان با تغییرات جزئی فراوان"}
+{"id": "v5-iper-204", "kind": "remark", "label": "sentence", "intents": [], "text": "چه فرقی داره وقتی تهش فقط به یکی کاپ میدن و بقیه رو با دسته گل و شیرینی میفرستن خونه"}
+{"id": "v5-iper-205", "kind": "remark", "label": "sentence", "intents": [], "text": "صدای زنگولۀ بزها و گوسفندها احاطۀ‌مان کرده"}
+{"id": "v5-iper-206", "kind": "remark", "label": "sentence", "intents": [], "text": "یه مدت کامنت‌های عجیب زیاد ارسال می‌شد"}
+{"id": "v5-iper-207", "kind": "remark", "label": "sentence", "intents": [], "text": "آن‌ها حسابی سرشان توی حساب و کتاب و دودوتا چهارتا است"}
+{"id": "v5-iper-208", "kind": "remark", "label": "sentence", "intents": [], "text": "مدام باهم قهر می‌کنند و برای اینکه پول‌های بابای فوت‌شده‌شان را به چنگ بیاورند، سر همدیگر را می‌شکنند"}
+{"id": "v5-iper-209", "kind": "remark", "label": "sentence", "intents": [], "text": "لیوان یه بارمصرفو نگه‌داشتم هنوز"}
+{"id": "v5-iper-210", "kind": "remark", "label": "sentence", "intents": [], "text": "بنا بر تجربه وقتی هدف و برنامه‌ای نباشد حتی اگر مسیر درست هم باشد راه به ترکستان خواهد برد"}
+{"id": "v5-iper-211", "kind": "remark", "label": "sentence", "intents": [], "text": "جزئیات هم همینطور و پیامی که داره به مخاطب میده"}
+{"id": "v5-iper-212", "kind": "remark", "label": "sentence", "intents": [], "text": "بره را بغل کردم و گفتم: دو دقیقه بنشین"}
+{"id": "v5-iper-213", "kind": "remark", "label": "sentence", "intents": [], "text": "از این موجودات نفرت انگیزی بودم که دست به خاک میزنن طلا میشه"}
+{"id": "v5-iper-214", "kind": "remark", "label": "sentence", "intents": [], "text": "اما نکات مثبتش اون حسی بود که از این جمله ایجاد میشد"}
+{"id": "v5-iper-215", "kind": "remark", "label": "sentence", "intents": [], "text": "بچه‌ها بهم می‌خندیدن که مو ندارم"}
+{"id": "v5-iper-216", "kind": "remark", "label": "sentence", "intents": [], "text": "بعد به سمت سکوی هوادارا رفتم و شادی پس از لایی انجام دادم و داداشم رو هم به آغوش کشیدم"}
+{"id": "v5-iper-217", "kind": "remark", "label": "sentence", "intents": [], "text": "بعد نمیخوام کتاب امانت زیاد دستم بمونه"}
+{"id": "v5-iper-218", "kind": "remark", "label": "sentence", "intents": [], "text": "با حرفهایشان، روح دیگران را منجمد میکنند"}
+{"id": "v5-iper-219", "kind": "remark", "label": "sentence", "intents": [], "text": "این پست مخاطب خاص داره"}
+{"id": "v5-iper-220", "kind": "remark", "label": "sentence", "intents": [], "text": "الان شما به من گفتین صراحت زیادی به خرج دادی"}
+{"id": "v5-iper-221", "kind": "remark", "label": "sentence", "intents": [], "text": "تاریکی لب‌هایش را چسباند به گوش او و سخنرانی زهرآگینش را ادامه داد"}
+{"id": "v5-iper-222", "kind": "remark", "label": "sentence", "intents": [], "text": "مرد‌های ساختمون هیچ کار نمیکنن"}
+{"id": "v5-iper-223", "kind": "remark", "label": "sentence", "intents": [], "text": "ضمن اینکه از خودم و هرچه انسان مثل خودم هست بدم میاد"}
+{"id": "v5-iper-224", "kind": "remark", "label": "sentence", "intents": [], "text": "تهش میبینم نمیشه منتشرش کنم، اما حالم بهتر شده"}
+{"id": "v5-iper-225", "kind": "remark", "label": "sentence", "intents": [], "text": "اون پولی که میدید و اون وسیله‌ای که برای دوست ‌پسر یا دخترتون می‌گیرید حرامه"}
+{"id": "v5-iper-226", "kind": "remark", "label": "sentence", "intents": [], "text": "هم خویش را به آغوش می‌کشد و هم دیگری را"}
+{"id": "v5-iper-227", "kind": "remark", "label": "sentence", "intents": [], "text": "من دیدم به میمونها سیگار میدادند"}
+{"id": "v5-iper-228", "kind": "remark", "label": "sentence", "intents": [], "text": "یک مثال خوب از رمان‌های شخصیت‌‌محور می‌تونه رمان «بیگانه اثر آلبر کامو» باشه"}
+{"id": "v5-iper-229", "kind": "remark", "label": "sentence", "intents": [], "text": "موند و سرنوشتش رو خودش باز تعریف کرد"}
+{"id": "v5-iper-230", "kind": "remark", "label": "sentence", "intents": [], "text": "یک مسجد قدیمی، درست وسط شهر، پیش نیامده بود این وقت روز مسجد جامع را تجربه کنم"}
+{"id": "v5-iper-231", "kind": "remark", "label": "sentence", "intents": [], "text": "از یک جایی به بعد حس کردم با چادر حال بهتری دارم"}
+{"id": "v5-iper-232", "kind": "remark", "label": "sentence", "intents": [], "text": "میدانی من هنوز هم با انگیزه زندگی میکردم"}
+{"id": "v5-iper-233", "kind": "remark", "label": "sentence", "intents": [], "text": "البته حتی مزۀ سیر رو ترچیح میدم توی ذهنم نیارم"}
+{"id": "v5-iper-234", "kind": "remark", "label": "sentence", "intents": [], "text": "چه من بخوام از اون حق مورد زور واقع شده‌م استفاده کنم، چه نخوام"}
+{"id": "v5-iper-235", "kind": "remark", "label": "sentence", "intents": [], "text": "بگویم تا بدانی سبزه‌ام بی تو سبز نشد"}
+{"id": "v5-iper-236", "kind": "remark", "label": "sentence", "intents": [], "text": "با اینکه اذیت شدم و خیلی طول کشید بفهمم چرا اما خوبیش این بود که بزرگ شدم"}
+{"id": "v5-iper-237", "kind": "remark", "label": "sentence", "intents": [], "text": "هرچه که هست نگاهش عمق و حزن را توامان دارد"}
+{"id": "v5-iper-238", "kind": "remark", "label": "sentence", "intents": [], "text": "اینطور وقت‌ها هم همیشه مغزم می‌شه دفتر ۲۰۰ برگ تمام سفید"}
+{"id": "v5-iper-239", "kind": "remark", "label": "sentence", "intents": [], "text": "یعنی می‌دونم قراره از چی بنویسم ولی نمی‌دونم چطوری بنویسم"}
+{"id": "v5-iper-240", "kind": "remark", "label": "sentence", "intents": [], "text": "حالا اصلا طرف قد یه بندانگشت بود و بقچه‌پیچ"}
+{"id": "v5-iper-241", "kind": "remark", "label": "sentence", "intents": [], "text": "ولی مشکل اینجاست که نمی‌تواند یک واقعیت داستانی باشد"}
+{"id": "v5-iper-242", "kind": "remark", "label": "sentence", "intents": [], "text": "در این پست اشاره کردم که یکی از مهم‌ترین چالش‌هام اینجا اینه که چطور به زبون اینا مودب باشم"}
+{"id": "v5-iper-243", "kind": "remark", "label": "sentence", "intents": [], "text": "انگار همهٔ سلول‌های بدنم از شوق روی زمین بند نمی‌شدند و منتظر بودند تا پرده از رخ دلبر بیندازم"}
+{"id": "v5-iper-244", "kind": "remark", "label": "sentence", "intents": [], "text": "یعنی اساسا به عنوان یک اصل پذیرفته‌ام که هیچ چیز قرار نیست تغییر کند"}
+{"id": "v5-iper-245", "kind": "remark", "label": "sentence", "intents": [], "text": "شما به دل نگیر برادر من"}
+{"id": "v5-iper-246", "kind": "remark", "label": "sentence", "intents": [], "text": "حالا ما هر چقدر میخوایم اونو تو وجودمون بکشیم ولی بازم گوشه‌ای از ذهنمون اینه که اون داره زندگی میکنه"}
+{"id": "v5-iper-247", "kind": "remark", "label": "sentence", "intents": [], "text": "به قول گروس عبدالملکیان: هیچ چیز مثل مرگ تازه نیست"}
+{"id": "v5-iper-248", "kind": "remark", "label": "sentence", "intents": [], "text": "البته هنوز هم نه دلیل آن حمله را می‌دانم و نه اصلا قصدم صحبت کردن از آن است"}
+{"id": "v5-iper-249", "kind": "remark", "label": "sentence", "intents": [], "text": "شمعدانی دومی که گلدار بود، گاهی مریض بود و گاهی نه"}
+{"id": "v5-iper-250", "kind": "remark", "label": "sentence", "intents": [], "text": "دوست دارم بالای تختم چراغ ریسه‌ای آویزان کنم و شمع‌های عطری بخرم"}
+{"id": "v5-iper-251", "kind": "remark", "label": "sentence", "intents": [], "text": "البته وسط آن جریان سرخ‌رنگ تا نه، ده سالگی همان دوچرخۀ شمارۀ بیست را داشتم"}
+{"id": "v5-iper-252", "kind": "remark", "label": "sentence", "intents": [], "text": "این داستان ادامه می‌یابد تا زمان اذان"}
+{"id": "v5-iper-253", "kind": "remark", "label": "sentence", "intents": [], "text": "مثل لحظه‌ای که دلت تنگ شد و دلتنگ می‌شدم"}
+{"id": "v5-iper-254", "kind": "remark", "label": "sentence", "intents": [], "text": "سوم اینکه کسی حق نداشت تفریحات منو کپی کنه"}
+{"id": "v5-iper-255", "kind": "remark", "label": "sentence", "intents": [], "text": "هرکسی برحسب اندیشۀ خودش می‌نوشته"}
+{"id": "v5-iper-256", "kind": "remark", "label": "sentence", "intents": [], "text": "چه نقل قول خوبی، پس می‌شه گفت باید از دوست داشتن به عشق رسید"}
+{"id": "v5-iper-257", "kind": "remark", "label": "sentence", "intents": [], "text": "هنوز امتحان زبانمو نداده بودم"}
+{"id": "v5-iper-258", "kind": "remark", "label": "sentence", "intents": [], "text": "بلندگوی سمت راست هندزفری رو گذاشتم توی گوشم و شروع کردم به قدم زدن"}
+{"id": "v5-iper-259", "kind": "remark", "label": "sentence", "intents": [], "text": "از قبل خبر داشت که چه وقتایی این‌طوری می‌شم"}
+{"id": "v5-iper-260", "kind": "remark", "label": "sentence", "intents": [], "text": "دوسال است که من بخش اعظم زندگی‌ام در شهر دیگری می‌گذرد و تابه‌حال دوبار رفتم سراغش"}
+{"id": "v5-iper-261", "kind": "remark", "label": "sentence", "intents": [], "text": "آخرش همه چیز ختم به حکم دل شد"}
+{"id": "v5-iper-262", "kind": "remark", "label": "sentence", "intents": [], "text": "رفت و من و فلانی ماندیم توی حیاط"}
+{"id": "v5-iper-263", "kind": "remark", "label": "sentence", "intents": [], "text": "یه دونه قرص صبحونه از توی یخچال میکشم بیرون و شروع میکنم به جویدنش"}
+{"id": "v5-iper-264", "kind": "remark", "label": "sentence", "intents": [], "text": "پول خیلیم با ارزشه و رزق خداست و از راه حلال باید بری دنبالش چون مثله جهاد میمونه"}
+{"id": "v5-iper-265", "kind": "remark", "label": "sentence", "intents": [], "text": "اصلا بذار همه از یاد ببرن وجودت رو"}
+{"id": "v5-iper-266", "kind": "remark", "label": "sentence", "intents": [], "text": "اگه مطلع باشه دیگه مشکلایی که الان می‌بینی توی جامعه داریم رو کمتر خواهیم داشت"}
+{"id": "v5-iper-267", "kind": "remark", "label": "sentence", "intents": [], "text": "در گوشۀ میخانه هم ما را تو پیدا می‌کنی"}
+{"id": "v5-iper-268", "kind": "remark", "label": "sentence", "intents": [], "text": "از آزمایشگاه بیرون آمدیم و با تاکسی دربست به سمت خانه رفتیم"}
+{"id": "v5-iper-269", "kind": "remark", "label": "sentence", "intents": [], "text": "انگار اونجا فهمیدم این پوشش چه تبعیض بزرگیه برای ما خانوم‌ها"}
+{"id": "v5-iper-270", "kind": "remark", "label": "sentence", "intents": [], "text": "سعی می‌کنم بیشتر برایت وقت بگذارم و گردش‌های پیشنهادی حامد را بپیچانم"}
+{"id": "v5-iper-271", "kind": "remark", "label": "sentence", "intents": [], "text": "از این جهت که تو خسته بودی و راه دراز بود و قصد رنجش تو رو نداشتم پیکی نفرستادم"}
+{"id": "v5-iper-272", "kind": "remark", "label": "sentence", "intents": [], "text": "حافظه زیاد خوبی ندارم پس لابد اتفاق آنچنانی در این ترم رخ نداده که بتواند در ذهنم ماندگار شود"}
+{"id": "v5-iper-273", "kind": "remark", "label": "sentence", "intents": [], "text": "ما هم چون مظلومیم فقط نگاهشان می‌کنیم"}
+{"id": "v5-iper-274", "kind": "remark", "label": "sentence", "intents": [], "text": "مدیونید فکر کنید با پرتاب کوسن و بالش بحثشان را نابود می‌کنیم"}
+{"id": "v5-iper-275", "kind": "remark", "label": "sentence", "intents": [], "text": "احتمالا دارم دیوانه می‌شوم و خودم خبر ندارم"}
+{"id": "v5-iper-276", "kind": "remark", "label": "sentence", "intents": [], "text": "ابتدا به ساکن این مساله پیش اومد که گونی پیاز‌ها گم شده بود"}
+{"id": "v5-iper-277", "kind": "remark", "label": "sentence", "intents": [], "text": "شکر بابت این لحظه که بازهم کنار همیم و داریم نو شدن سال رو جشن می‌گیریم"}
+{"id": "v5-iper-278", "kind": "remark", "label": "sentence", "intents": [], "text": "توی یک دنیای وارونه می‌شد امروز از خیلی چیزها نوشت"}
+{"id": "v5-iper-279", "kind": "remark", "label": "sentence", "intents": [], "text": "راجع به ویژگی‌های شوهر ایدئال بگو"}
+{"id": "v5-iper-280", "kind": "remark", "label": "sentence", "intents": [], "text": "بیشتر از پنج سال بود سوار دوچرخه نشده بودم"}
+{"id": "v5-iper-281", "kind": "remark", "label": "sentence", "intents": [], "text": "عنوان رو که دیدم یاد آلبومی افتادم به اسم گذاشتن و رفتن پیوسته"}
+{"id": "v5-iper-282", "kind": "remark", "label": "sentence", "intents": [], "text": "خانم‌های چادری هم مورد توهین قرار میگیرن که باز هم از اون دسته کم نیستن"}
+{"id": "v5-iper-283", "kind": "remark", "label": "sentence", "intents": [], "text": "سعی می‌کنم واسه کسی درد نباشم ولی با این حال اگه با حرف‌هام کسی رو ناراحت کردم معذرت می‌خوام"}
+{"id": "v5-iper-284", "kind": "remark", "label": "sentence", "intents": [], "text": "من ۱۰ ساله که نوشابه نمی‌خورم"}
+{"id": "v5-iper-285", "kind": "remark", "label": "sentence", "intents": [], "text": "من نمی‌تونم ببینم یکی از مهم‌ترین‌های زندگیم دیگه اون آدم سابق نیست"}
+{"id": "v5-iper-286", "kind": "remark", "label": "sentence", "intents": [], "text": "یکیش اینه ول کنم بذارم برم"}
+{"id": "v5-iper-287", "kind": "remark", "label": "sentence", "intents": [], "text": "بگذارید در سکوت، بمیرم با این مصیبت"}
+{"id": "v5-iper-288", "kind": "remark", "label": "sentence", "intents": [], "text": "ببخشید که اینقدر رک و راست حرف زدم"}
+{"id": "v5-iper-289", "kind": "remark", "label": "sentence", "intents": [], "text": "اینجوری به قضیه نگاه کنیم هیچ متن و شعر ادبی و عاشقانه‌ای نباید نوشته شه"}
+{"id": "v5-iper-290", "kind": "remark", "label": "sentence", "intents": [], "text": "اصلش اینه که دولت باید پول بده به صداسیما صدا سیما بده به باشگاه‌ها به خاطر حق پخش"}
+{"id": "v5-iper-291", "kind": "remark", "label": "sentence", "intents": [], "text": "نیم‌فاصله رو توی نوشته‌هات رعایت کنی خیلی جذاب‌تر به نظر می‌رسن"}
+{"id": "v5-iper-292", "kind": "remark", "label": "sentence", "intents": [], "text": "نباید فکر کنیم فقط ماییم که اینجوری شدیم"}
+{"id": "v5-iper-293", "kind": "remark", "label": "sentence", "intents": [], "text": "باز هم درد دلی بود با شما دوستای عزیز"}
+{"id": "v5-iper-294", "kind": "remark", "label": "sentence", "intents": [], "text": "از اون سمت هم سیستم مدیریت باشگاه هر روز یک الم‌شنگه تازه راه می‌انداخت"}
+{"id": "v5-iper-295", "kind": "remark", "label": "sentence", "intents": [], "text": "روستاهای شمال هم از دست مهاجرین تهرانی و اصفهانی جان سالم به در نبرده"}
+{"id": "v5-iper-296", "kind": "remark", "label": "sentence", "intents": [], "text": "و ذوق‌مرگ می‌شوی آن زمان که همین آقا داداش دوست‌داشتنی هدفونش را می‌گذارد روی گوش‌هایت و می‌گوید گوش کن"}
+{"id": "v5-iper-297", "kind": "remark", "label": "sentence", "intents": [], "text": "گاهی هم سرم با کتاب و فوتبال و موسیقی گرم است"}
+{"id": "v5-iper-298", "kind": "remark", "label": "sentence", "intents": [], "text": "البته این دیفالت مغزمه، هر وقت کرم دیگه‌ای نباشه اینو پلی میکنه"}
+{"id": "v5-iper-299", "kind": "remark", "label": "sentence", "intents": [], "text": "برای اینکه ماهیت علوم انسانی هم دقیقا مثل ماهیت علوم فنیه"}
+{"id": "v5-iper-300", "kind": "remark", "label": "sentence", "intents": [], "text": "مردی که به جای اینکه بال پرواز آدم رو بچینه، عوضش خودش بشه بال پرواز طرف مقابلش"}
+{"id": "v5-iper-301", "kind": "remark", "label": "sentence", "intents": [], "text": "عصیان من‌های درونم بود از دست من"}
+{"id": "v5-iper-302", "kind": "remark", "label": "sentence", "intents": [], "text": "همیشه و در همه حال خودتون باشین"}
+{"id": "v5-iper-303", "kind": "remark", "label": "sentence", "intents": [], "text": "وی زن و بچه‌اش را خیلی دوست دارد"}
+{"id": "v5-iper-304", "kind": "remark", "label": "sentence", "intents": [], "text": "مسیر روزای عصبانیت من بود، از خواجو که بیای سمت سی و سه پل اینارو رد میکنی"}
+{"id": "v5-iper-305", "kind": "remark", "label": "sentence", "intents": [], "text": "می‌چرخیدند و هی تلاش می‌کردند و هی نمی‌شد"}
+{"id": "v5-iper-306", "kind": "remark", "label": "sentence", "intents": [], "text": "آدمی برای گذر از روزهای دشوار به احساسات خالص و کودکانه‌اش نیاز دارد اما نمی‌تواند تا ابد کودک بماند"}
+{"id": "v5-iper-307", "kind": "remark", "label": "sentence", "intents": [], "text": "عکس باشه یا نقاشی فرقی نمیکنه"}
+{"id": "v5-iper-308", "kind": "remark", "label": "sentence", "intents": [], "text": "یکی دو روز پیش داشتم از خراب شدن کیا می‌نالیدم"}
+{"id": "v5-iper-309", "kind": "remark", "label": "sentence", "intents": [], "text": "من هم هفتهٔ اولی که از خونه دور شدم دنیا تیره و تار شده بود برام"}
+{"id": "v5-iper-310", "kind": "remark", "label": "sentence", "intents": [], "text": "یعنی میگم قرار نیست با جهان بینی بقیه درست و غلطت رو حساب کنی"}
+{"id": "v5-iper-311", "kind": "remark", "label": "sentence", "intents": [], "text": "گل می‌داد، نصف برگهایش میریخت، ساقه‌اش سفت و چوبی میشد و قلمه‌هایش هم قهر می‌کردند"}
+{"id": "v5-iper-312", "kind": "remark", "label": "sentence", "intents": [], "text": "همیشه به بیخیالی در خانواده شهرت داشته و همین ویژگی باعث تولد رویاهای بی‌مرز در ذهنش شده است"}
+{"id": "v5-iper-313", "kind": "remark", "label": "sentence", "intents": [], "text": "ولی امید دارم که ببینند و بدانند که چقدر دوستشان داشتم"}
+{"id": "v5-iper-314", "kind": "remark", "label": "sentence", "intents": [], "text": "علاقه خودمم همین رشته هست و احترام زیادی هم برای طبیبا قائلم"}
+{"id": "v5-iper-315", "kind": "remark", "label": "sentence", "intents": [], "text": "نکته جالب‌ترش اینکه من اون موقع نه سینوزیت داشتم، نه سرمایی بودم"}
+{"id": "v5-iper-316", "kind": "remark", "label": "sentence", "intents": [], "text": "همین شد که به هفته نکشیده دیگر خبری از همان دوچرخۀ زردرنگ با لاستیک‌های ساب‌رفته نشد"}
+{"id": "v5-iper-317", "kind": "remark", "label": "sentence", "intents": [], "text": "چهارده، پانزده سالم بود که وحید دوچرخه‌اش را یک هفته‌ای خانۀ ما جا گذاشت"}
+{"id": "v5-iper-318", "kind": "remark", "label": "sentence", "intents": [], "text": "حتی اگر ده بار دیگه هم پرسپولیس بره فینال و قهرمان بشه مثل اینبار نیست"}
+{"id": "v5-iper-319", "kind": "remark", "label": "sentence", "intents": [], "text": "حتی اگر نباشه باز میگه عشق‌بازی می‌کنم با نام او"}
+{"id": "v5-iper-320", "kind": "remark", "label": "sentence", "intents": [], "text": "هرچقدر هم قشنگ باشه به قشنگی دنیایی که شما به تصویر کشیدید نیست"}
+{"id": "v5-iper-321", "kind": "remark", "label": "sentence", "intents": [], "text": "منم با پدرم همین کارو می‌کنم همیشه کاملا هم آگاهانه"}
+{"id": "v5-iper-322", "kind": "remark", "label": "sentence", "intents": [], "text": "چون پذیرفتم هر آدمی تا یه جایی باهاته"}
+{"id": "v5-iper-323", "kind": "remark", "label": "sentence", "intents": [], "text": "اون شب چون خیلی خسته و خواب‌آلوده بودم جون نداشتم برم سراغ دفتر قلم یا گوشی"}
+{"id": "v5-iper-324", "kind": "remark", "label": "sentence", "intents": [], "text": "یاد گرفتم کوه‌ها را یکنواخت رنگ‌آمیزی کنم"}
+{"id": "v5-iper-325", "kind": "remark", "label": "sentence", "intents": [], "text": "آن وقت یکهو می‌بیند موهای کنار شقیقه‌هاش سفید شده"}
+{"id": "v5-iper-326", "kind": "remark", "label": "sentence", "intents": [], "text": "بعد در سال ۱۳۵۲ وزیر بهایی آموزش و پرورش، ورود دختران چادری به دبیرستان رو ممنوع کرد"}
+{"id": "v5-iper-327", "kind": "remark", "label": "sentence", "intents": [], "text": "پاشیم بریم نوبلی اسکاری سیمرغی چیزی بگیریم شاید بازم بیاد"}
+{"id": "v5-iper-328", "kind": "remark", "label": "sentence", "intents": [], "text": "این روزها، در سال دو هزار و چند میلادی، جهان و مسافران خودخواهش، نوع جدیدی از مرگ‌ها را تجربه میکنند"}
+{"id": "v5-iper-329", "kind": "remark", "label": "sentence", "intents": [], "text": "بگو حاج خانم اون دیس زرشک پلو با مرغ رو بیاره"}
+{"id": "v5-iper-330", "kind": "remark", "label": "sentence", "intents": [], "text": "اما نرفتی و باز هم کوبهٔ در را کوبیدی"}
+{"id": "v5-iper-331", "kind": "remark", "label": "sentence", "intents": [], "text": "اینکه ما نان بپزیم و همسایه‌مان حتی نان برای خوردن نداشته باشد گناه است"}
+{"id": "v5-iper-332", "kind": "remark", "label": "sentence", "intents": [], "text": "امیدوارم بتونم بهش پایبند بمونم و کمکم کنه دوباره نوشتنم رو غلتک بیفته"}
+{"id": "v5-iper-333", "kind": "remark", "label": "sentence", "intents": [], "text": "هرکسی جرئت حضور در این مراسم را ندارد"}
+{"id": "v5-iper-334", "kind": "remark", "label": "sentence", "intents": [], "text": "اگر این تواضع و صمیمانه دوست داشتن دوطرفه باشه که دیگه عالی می‌شه"}
+{"id": "v5-iper-335", "kind": "remark", "label": "sentence", "intents": [], "text": "تو بشینی کنار شومینه و همچنان بلرزی و من برات پتو بیارم"}
+{"id": "v5-iper-336", "kind": "remark", "label": "sentence", "intents": [], "text": "گوشی رو آوردم پایین و با دستم صورتشو ناز کردم و گفتم: «مرسیییی عزیزم.» یه ایستگاه مونده بود تا برسیم"}
+{"id": "v5-iper-337", "kind": "remark", "label": "sentence", "intents": [], "text": "متاسفانه همچنان موضوع لابی‌گری جدی گرفته نمیشه"}
+{"id": "v5-iper-338", "kind": "remark", "label": "sentence", "intents": [], "text": "از قضا با دعای مادر نیرو می‌گیرد و یخ‌های پسر شروع می‌کنند به آب شدن"}
+{"id": "v5-iper-339", "kind": "remark", "label": "sentence", "intents": [], "text": "تگرگ میاد و اینجا چون کوه نزدیکشه زمستوناش سرده"}
+{"id": "v5-iper-340", "kind": "remark", "label": "sentence", "intents": [], "text": "فقط معیارای مهمت برات پررنگ باشه"}
+{"id": "v5-iper-341", "kind": "remark", "label": "sentence", "intents": [], "text": "توی سوپر مارکت‌ها پیدا نمی‌شه ما از نون فانتزی سر میدون می‌خریدیم"}
+{"id": "v5-iper-342", "kind": "remark", "label": "sentence", "intents": [], "text": "درخواست من از پروردگارم، می‌دانم درخواست بزرگی‌ست"}
+{"id": "v5-iper-343", "kind": "remark", "label": "sentence", "intents": [], "text": "لبخندی تحویل پسر داد و نگاهش را چرخاند به سمت دیوار"}
+{"id": "v5-iper-344", "kind": "remark", "label": "sentence", "intents": [], "text": "همین که بدونیم ممکنه چیزی که می‌خوایم اونقدرا هم عجیب و جذاب نباشه باعث می‌شه کمتر شوکه بشیم"}
+{"id": "v5-iper-345", "kind": "remark", "label": "sentence", "intents": [], "text": "لبخند کمه واسه این همه مهربونی باید اشک شوق ریخت"}
+{"id": "v5-iper-346", "kind": "remark", "label": "sentence", "intents": [], "text": "به نظر می‌رسید تمام مردم آفریقا باید از صعود غنا به دور بعد خوشحال باشن"}
+{"id": "v5-iper-347", "kind": "remark", "label": "sentence", "intents": [], "text": "الانم با خوشی و خرمی در کنار هم زندگی میکنن"}
+{"id": "v5-iper-348", "kind": "remark", "label": "sentence", "intents": [], "text": "اون کسایی هم که میزنن زیر قول و قراراشون عاشق نبودن"}
+{"id": "v5-iper-349", "kind": "remark", "label": "sentence", "intents": [], "text": "پست امشب برای شماست، برای توست، برای تویی که دلت گوش می‌خواهد برای حرف‌زدن اما نداری"}
+{"id": "v5-iper-350", "kind": "remark", "label": "sentence", "intents": [], "text": "دل ‌و جرئت به خرج داده بودم و خم شده بودم سمتت"}
+{"id": "v5-iper-351", "kind": "remark", "label": "sentence", "intents": [], "text": "لابه‌لای همین تجربه‌ها بود که فهمیدم حفظ چیزهایی که موجب سکون و سبکی درونم می‌شود چقدر مهم و حیاتیست"}
+{"id": "v5-iper-352", "kind": "remark", "label": "sentence", "intents": [], "text": "اونجا که پاتوق خودمه"}
+{"id": "v5-iper-353", "kind": "remark", "label": "sentence", "intents": [], "text": "از اول دنبال آدمای جالب و دوست داشتنی گشت"}
+{"id": "v5-iper-354", "kind": "remark", "label": "sentence", "intents": [], "text": "همان عصاره‌ای که باعث می‌شود شما به پیروزی نزدیک و نزدیک‌تر شوید"}
+{"id": "v5-iper-355", "kind": "remark", "label": "sentence", "intents": [], "text": "تا یه مدت، همین دوستم ازم دفاع میکرد"}
+{"id": "v5-iper-356", "kind": "remark", "label": "sentence", "intents": [], "text": "میگویم همین الان، باید نهار بروم خانه"}
+{"id": "v5-iper-357", "kind": "remark", "label": "sentence", "intents": [], "text": "سرمای لعنتی درد را تا مغز استخوان نفوذ میدهد"}
+{"id": "v5-iper-358", "kind": "remark", "label": "sentence", "intents": [], "text": "دنیا رو بگردن، آدم‌ها رو ببینن"}
+{"id": "v5-iper-359", "kind": "remark", "label": "sentence", "intents": [], "text": "دوست دارد حال بدش برای خودش باشد و حال خوبش را با رفقای جانش قسمت کند"}
+{"id": "v5-iper-360", "kind": "remark", "label": "sentence", "intents": [], "text": "یه صخره خوش دست پیدا کردیم روش سکنی گزیدیم و بساط نهارمونو گستردیم"}
+{"id": "v5-iper-361", "kind": "remark", "label": "sentence", "intents": [], "text": "من ماهی یکی دو تا کتاب می‌خریدم سال‌های اخیر ولی الان دیگه بیخیال شدم و می‌رم کتابخونه"}
+{"id": "v5-iper-362", "kind": "remark", "label": "sentence", "intents": [], "text": "اما در نهایت در رده‌بندی به سوئد باختند و چهارم شدند"}
+{"id": "v5-iper-363", "kind": "remark", "label": "sentence", "intents": [], "text": "ولیکن در این برهه حساس کنونی نقش پیراهن زردها بسیار مهم است"}
+{"id": "v5-iper-364", "kind": "remark", "label": "sentence", "intents": [], "text": "هر کی هم اعتراض کنه از دید این دسته به غرب وصله و میخواد «انقلابمون» رو سرنگون کنه"}
+{"id": "v5-iper-365", "kind": "remark", "label": "sentence", "intents": [], "text": "مثل همیشه چندین بار منو را بالا و پایین می‌کنیم و آخرش می‌شود همان همیشگی"}
+{"id": "v5-iper-366", "kind": "remark", "label": "sentence", "intents": [], "text": "حالا در برابر یک کشوری که هیچکس تلفظ درست نامش را هم نمی‌دانست شکست خورد"}
+{"id": "v5-iper-367", "kind": "remark", "label": "sentence", "intents": [], "text": "یه امروزو داشتم مثه بچه خوبی از سحر درس میخوندم داداشم نت وصل کرد نمیزارن که من ترقی کنم"}
+{"id": "v5-iper-368", "kind": "remark", "label": "sentence", "intents": [], "text": "روزهای اول و هفته‌های اول کفری بودم و فقط فحش می‌دادم"}
+{"id": "v5-iper-369", "kind": "remark", "label": "sentence", "intents": [], "text": "قلبا همه چیز را قبول داشتم اما برایم خیلی مهم نبود"}
+{"id": "v5-iper-370", "kind": "remark", "label": "sentence", "intents": [], "text": "مشکلم اینه می‌گن سلام به معنای تسلیم یا همچین چیزیه"}
+{"id": "v5-iper-371", "kind": "remark", "label": "sentence", "intents": [], "text": "ولی این خوب‌تر همیشه بود فک کنم ب نسبت"}
+{"id": "v5-iper-372", "kind": "remark", "label": "sentence", "intents": [], "text": "دختر به پسری علاقه‌مند میشه که قطع نخاع از گردنه"}
+{"id": "v5-iper-373", "kind": "remark", "label": "sentence", "intents": [], "text": "این زخم‌ها کم‌کم تو را از دنیای کودکانه دور می‌کنند، و اگر دور نشوی، دست کم خیلی نزدیک هم نمی‌مانی"}
+{"id": "v5-iper-374", "kind": "remark", "label": "sentence", "intents": [], "text": "بهتره خوب بگذره تا این که فقط بگذره"}
+{"id": "v5-iper-375", "kind": "remark", "label": "sentence", "intents": [], "text": "فلان رفیق که فکر میکنی تا آخر عمر نگهش میداری بگذارد برود خارج"}
+{"id": "v5-iper-376", "kind": "remark", "label": "sentence", "intents": [], "text": "واسه خودم لاک نارنجی و زرشکی خریدم"}
+{"id": "v5-iper-377", "kind": "remark", "label": "sentence", "intents": [], "text": "کاری که بر میاد اینه یه تبسم همیشگی درست کنی برای خودت"}
+{"id": "v5-iper-378", "kind": "remark", "label": "sentence", "intents": [], "text": "امروز به اتفاق خانواده رفته بودیم امام‌زاده برای زیارت"}
+{"id": "v5-iper-379", "kind": "remark", "label": "sentence", "intents": [], "text": "ولی خیلی دوست دارم که سال ۲۰۲۰ زودتر بیاد و تموم بشه"}
+{"id": "v5-iper-380", "kind": "remark", "label": "sentence", "intents": [], "text": "رویینه دژ همان است که تا قبل از من کسی جرئت نزدیک شدن به اون رو نداشت"}
+{"id": "v5-iper-381", "kind": "remark", "label": "sentence", "intents": [], "text": "جوانه‌های عطش و انگیزه‌های کثیف را تقویت و به رشدشان کمک میکنیم"}
+{"id": "v5-iper-382", "kind": "remark", "label": "sentence", "intents": [], "text": "انتظار همچین جوابی داشتم از شما"}
+{"id": "v5-iper-383", "kind": "remark", "label": "sentence", "intents": [], "text": "یک‌ کافی شاپ نقلی و جمع و جور، در طبقه‌ی دوم یک ساختمان مدرن؛ پاتوقی دنج برای خلوت‌های تنهایی‌ام"}
+{"id": "v5-iper-384", "kind": "remark", "label": "sentence", "intents": [], "text": "بقیه آدما عکس‌های مامان رو میذاشتن تو کیف پول و بک گراند گوشی و روی میز توالتشون"}
+{"id": "v5-iper-385", "kind": "remark", "label": "sentence", "intents": [], "text": "برای من این درنگ در حال حاضر اتفاق افتاده"}
+{"id": "v5-iper-386", "kind": "remark", "label": "sentence", "intents": [], "text": "به این فکر کردم که هیچ کجای فضای مجازی خونه‌باغ و هیچ آدم دنیای مجازی برایم خانواده‌ام نمی‌شود"}

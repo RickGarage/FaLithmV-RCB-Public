@@ -7,6 +7,7 @@ from falithmv.fa_text import L, tokens
 from falithmv.intent import model
 
 _KEY = re.compile(r"هوا(?:یش|ش)?\b|آب ?و ?هوا|\bهوای?\b|دمای?\b|\bباران|\bبرف\b|چند درجه")
+_TAKE_UMBRELLA = re.compile(r"(?:لازمه|لازم است|باید|نیازه|بهتره|میخواد) .*چتر .*(?:بردارم|ببرم|بیارم)|چتر (?:لازم(?:ه|ه؟)?|بردارم|ببرم|میخواد|نیازه)")
 _LOOKS = re.compile(r"(?:بارونی|بارانی|برفی|آفتابی|ابری|طوفانی|مه آلود|یخبندون)(?:ه| است| هست)?(?: |$)")
 _NOISE = {"آبوهوای", "آبوهوا", "هوا", "هوای", "دما", "دمای", "آب", "و", "امروز", "الان", "اکنون", "فردا", "چطور", "است",
           "چگونه", "چقدر", "چه", "چند", "درجه", "در", "توی", "تو", "شهر", "هست", "چیست", "آیا",
@@ -44,13 +45,15 @@ class Weather(BaseAlgorithm):
             return 0.0                                                # «در آب و هوای ...» inside a long story
         if ctx.evidence.best == "knowledge" and ctx.evidence.p >= 0.5 and ctx.evidence.of("weather") < 0.15:
             return 0.0                                                # «بارون چطور درست میشه», «آب تو چند درجه می‌جوشه»
+        if _TAKE_UMBRELLA.search(ctx.plain):
+            return 0.88
         told = ctx.kind == "statement" and _PAST.search(ctx.plain)     # «دیروز هوا خوب بود رفتیم بیرون» چیزی نمی‌پرسد
         if ctx.kind != "statement" and _LOOKS.search(ctx.plain):
             return 0.88
         return 0.88 if _KEY.search(ctx.flat) and not told else 0.0
 
     def accepts(self, ctx):
-        return ctx.kind != "statement" or bool(_KEY.search(ctx.flat))
+        return ctx.kind != "statement" or bool(_KEY.search(ctx.flat) or _TAKE_UMBRELLA.search(ctx.plain))
 
     @staticmethod
     def _city(ctx):

@@ -47,6 +47,25 @@ def to_jalali(gy, gm, gd):
     return jy, jm, jd
 
 
+_ORDINAL = {"اول": 1, "یکم": 1, "دوم": 2, "سوم": 3, "چهارم": 4, "پنجم": 5, "ششم": 6, "شیشم": 6, "هفتم": 7, "هشتم": 8, "نهم": 9, "دهم": 10, "یازدهم": 11, "دوازدهم": 12, "سیزدهم": 13, "چهاردهم": 14, "پونزدهم": 15, "پانزدهم": 15,
+            "شونزدهم": 16, "شانزدهم": 16, "هفدهم": 17, "هجدهم": 18, "نوزدهم": 19, "بیستم": 20, "سی ام": 30, "یک": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, "شش": 6, "هفت": 7, "هشت": 8, "نه": 9, "ده": 10, "بیست": 20, "سی": 30}
+_NAMED = re.compile(rf"(?<![آ-ی\d])(?:(?P<n>\d{{1,2}}) ?(?:ام|م)?|(?:(?P<t>بیست|سی) و )?(?P<o>{'|'.join(sorted(_ORDINAL, key=len, reverse=True))})) (?P<m>{'|'.join(MONTHS)})(?: ?ماه)?(?: (?:سال )?(?P<y>1[34]\d\d))?(?![آ-ی])")
+
+
+def named_day(now, t):
+    """The day «بیست و سوم خرداد» is, this year unless «سال بعد» or a year is said; None without such a date."""
+    m = _NAMED.search(t)
+    if not m:
+        return None
+    d = int(m.group("n")) if m.group("n") else {"بیست": 20, "سی": 30}.get(m.group("t"), 0) + _ORDINAL[m.group("o")]
+    year = to_jalali(now.year, now.month, now.day)[0]
+    year = int(m.group("y")) if m.group("y") else year + (1 if re.search(r"سال (?:بعد|دیگه|آینده)", t) else -1 if re.search(r"پارسال|سال (?:قبل|پیش|گذشته)", t) else 0)
+    month = MONTHS.index(m.group("m")) + 1
+    first = now.replace(year=year + 621, month=3, day=19)          # 1 Farvardin is one of the next days
+    guess = first + timedelta(days=(month - 1) * 31 - max(0, month - 7) + d - 3)
+    return next((x for x in (guess + timedelta(days=i) for i in range(8)) if tuple(to_jalali(x.year, x.month, x.day)) == (year, month, d)), None)
+
+
 class DateTimeAlgo(BaseAlgorithm):
     number = 3
     name = "datetime"
@@ -66,6 +85,9 @@ class DateTimeAlgo(BaseAlgorithm):
     @staticmethod
     def _day(now, t):
         """(روزِ خواسته‌شده، نامِ آن) برای «فردا»، «سه روز دیگه» و «جمعه‌ی بعد»؛ پیش‌فرض امروز."""
+        day = named_day(now, t.replace("\u200c", " "))
+        if day:
+            return day, _NAMED.search(t.replace("\u200c", " ")).group().strip()
         for rx, d in _SHIFT:
             m = rx.search(t)
             if m:
@@ -95,6 +117,11 @@ class DateTimeAlgo(BaseAlgorithm):
     def run(self, ctx):
         now = datetime.now(TEHRAN)
         t = ctx.flat
+        m = re.search(r"امروز (?:که )?((?:یک|دو|سه|چهار|پنج)?[\u200c ]?شنبه|جمعه)[\u200c ]?(?:است|هست|ه|س|ست|بود|نبود|نیست)?(?: ?(?:مگه|دیگه|یا نه|درسته))*[؟?!. ]*$", t)
+        if m and not re.search(r"چند ?شنبه", t):                    # «مگه امروز جمعه نبود؟» asks for yes or no
+            w = WEEKDAYS[now.weekday()]
+            same = re.sub(r"[\u200c ]", "", m.group(1)) == re.sub(r"[\u200c ]", "", w)
+            return Result(ctx.say("day_yes" if same else "day_no", f"{'بله' if same else 'نه'}، امروز {w} است.", w=w), data={"key": "clock:day", "iso": now.isoformat(timespec="seconds")})
         want_time, want_date = bool(_TIME.search(t)), bool(_DATE.search(t))
         if not (want_time or want_date):
             want_time = bool(_CLOCK.search(t)) and not re.search(r"روز|شنبه|جمعه", t)
