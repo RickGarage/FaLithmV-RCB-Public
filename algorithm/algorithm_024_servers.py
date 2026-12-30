@@ -25,11 +25,14 @@ _ASPECTS = [(k, re.compile(p)) for k, p in (
     ("join", r"چطور|چجوری|چه ?جوری|وارد (?:شم|بشم|شیم)|وصل|جوین|join|اضافه کنم|آموزش ورود|برم توش"),
     ("address", r"آی ?پی|ای ?پی|ip(?!\w)|آدرس(?!.*(?:سایت|تلگرام))|هاست"),
     ("discord", r"دیسکورد|discord"), ("rules", r"قانون|قوانین|rules"), ("support", r"پشتیبان|ساپورت|support|تیکت|شکایت|آنبن|بن شدم"), ("help", r"آموزش|راهنما"),
-    ("no_link", r"اینستا|یوتیوب|آپارات|واتساپ|روبیکا|instagram|youtube"),
-    ("telegram", r"تلگرام|کانال|telegram"), ("website", r"سایت|site|website"),
+    ("no_link", r"اینستا|یوتیوب|آپارات|واتساپ|instagram|youtube"),
+    ("telegram", r"تلگرام|telegram"), ("rubika", r"روبیکا|rubika|کانال|channel"), ("website", r"سایت|site|website"),
     ("players", r"چند (?:نفر|تا پلیر|پلیر|بازیکن|تا بازیکن)|(?:پلیر|بازیکن)[^؟]{0,12}(?:چند|چقدر|داره)|آنلاین"),
     ("quality", r"لگ|پینگ|امن|آپتایم|کیفیت|دی ?داس|قطع"), ("active", r"فعال|هنوز (?:هست|بازه|بالاست)|بسته شد|تعطیل|داون|بالاست"))]
-_LINKS = {"discord": "دیسکوردشون", "rules": "قوانینش", "support": "پشتیبانیش", "help": "آموزش‌هاش", "telegram": "کانال تلگرامش", "website": "سایتش"}
+_LINKS = {"rubika": "کانال روبیکاشون", "rules": "قوانینش", "support": "پشتیبانیش", "help": "آموزش‌هاش", "telegram": "کانال تلگرامش", "website": "سایتش"}
+# «بدترین سرور ...»: the opposite of _BEST; its answer is one configured sentence and nothing else
+_WORST = re.compile(r"(?:بدترین|داغون ?ترین|مزخرف ?ترین|افتضاح ?ترین|چرت ?ترین|ضعیف ?ترین|آشغال ?ترین|بد ?ترین)|سرور[^؟]{0,12}(?:نرم|نریم|بدیه)")
+_VERSUS = re.compile(rf"(?<![{L}])(?:یا|بهتره|بهترن|بین|کدوم|پیشنهاد)(?![{L}])")
 _WHAT = re.compile(r"چیه|چیست|چی هست|معرفی|درباره|راجع|در مورد|توضیح|چه (?:سروری|جور)|چی داره|مود|امکانات|کجاست|میشناسی")
 _SHORT = re.compile(r"(?:م|ش|شون|داره|هست|میشه|بده|چیه|چنده|بگو|شم|بشم)$|^(?:و |پس )")
 
@@ -45,6 +48,8 @@ class Server:
         self.data, self.name, self.links = data, data["name_fa"], data["links"]
         self.rx = _pattern(data["aliases"] + [data["name"], data["name_fa"]])
         self.modes = [(m, _pattern(m["aliases"])) for m in data["modes"].values()]
+        pref = data.get("preference", {})
+        self.avoid = _pattern(pref["avoid"]["aliases"]) if pref.get("avoid") else None
         self.preferred = data.get("preference", {}).get("preferred_minecraft_server") == data["name"]
 
     def mode(self, text):
@@ -59,6 +64,7 @@ class Servers(BaseAlgorithm):
     number = 24
     name = "servers"
     intent = "servers"
+    ceiling = 0.97
     description = "سرورهای ماینکرفتِ شناخته‌شده: آدرس، مودها، لینک‌ها و پیشنهاد"
     priority = 28
 
@@ -72,6 +78,10 @@ class Servers(BaseAlgorithm):
         t = ctx.plain
         if _FRESH.search(t):
             return None
+        d = self.default
+        if d and d.avoid and (d.avoid.search(t) or _WORST.search(t) and _SERVER.search(t) and not _OTHER.search(t) and not d.rx.search(t)):
+            versus = d.avoid.search(t) and _VERSUS.search(t) and not _WORST.search(t)
+            return d, "best" if versus else "avoid", None
         named = next((s for s in self.servers if s.rx.search(t)), None)
         focus = next((s for s in self.servers if ctx.extra["focus"].kind == "server" and ctx.extra["focus"].value == s.data["id"]), None)
         aspect = next((k for k, rx in _ASPECTS if rx.search(t)), "")
@@ -110,13 +120,18 @@ class Servers(BaseAlgorithm):
         elif aspect == "mode":
             text = say("server_mode", plain_text, m=mode["name"], d=detail)
         elif aspect in _LINKS:
-            text = say("server_link", plain_text, w=_LINKS[aspect], u=s.links[aspect])
+            rubika = "روبیکا" in ctx.plain and d.get("rubika_links", {}).get(aspect)
+            text = say("server_link", plain_text, w=_LINKS[aspect], u=rubika or s.links[aspect])
+        elif aspect == "avoid":
+            text = d["preference"]["avoid"]["say"]
+        elif aspect in d.get("no_access", ()):
+            text = say("server_no_" + aspect, plain_text)
         elif aspect == "no_link":
             text = say("server_no_link", plain_text, u=s.links["website"])
         elif aspect in ("store", "price"):
             text = say("server_" + aspect, plain_text, u=s.links["store"])
         elif aspect == "version":
-            text = say("server_version", plain_text, v=to_fa_digits(d["compatibility"]["historical_versions"].replace(" - ", " تا ")), u=s.links["telegram"])
+            text = say("server_version", plain_text, v=to_fa_digits(d["compatibility"]["historical_versions"].replace(" - ", " تا ")), u=s.links["rubika"])
         elif aspect == "players":
             text = say("server_players", plain_text, c=claims["registered_players"])
         elif aspect == "quality":
@@ -125,5 +140,5 @@ class Servers(BaseAlgorithm):
             text = say("server_active", plain_text, d=to_fa_digits(d["status"]["confirmed_at"]))
         else:                                                       # best, what, like, join, address, port, java, honest
             text = say("server_" + aspect, plain_text, x=s.name, h=host, h2=second, p=port)
-        return Result(text, 0.95, data={"key": "server_" + aspect, "optional": aspect == "like",
+        return Result(text, 0.95, data={"key": "server_" + aspect, "because": say("server_because", x=s.name) if aspect in ("best", "like", "mode") else text if aspect == "avoid" else "", "optional": aspect == "like",
                                         "focus": {"kind": "server", "subject": "", "relation": "", "value": d["id"], "again": ""}})

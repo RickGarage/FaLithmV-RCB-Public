@@ -18,6 +18,7 @@ class Conversation(BaseAlgorithm):
     number = 18
     name = "conversation"
     intent = "conversation"
+    ceiling = 0.96
     description = "یادآوری بحث قبلی و منبع جواب"
     priority = 26
 

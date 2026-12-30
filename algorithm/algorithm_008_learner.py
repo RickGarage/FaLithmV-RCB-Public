@@ -11,6 +11,7 @@ class Learner(BaseAlgorithm):
     number = 8
     name = "learner"
     intent = "learn"
+    ceiling = 0.92
     slow = True
     description = "مطالعه‌ی یک موضوع و ذخیره‌ی دانسته‌ها"
     priority = 18

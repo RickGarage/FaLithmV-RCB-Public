@@ -3,6 +3,7 @@
 import re
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import plain
+from falithmv.situations import situation, valence
 from rcb.persona import detect_tone
 
 _CRISIS = re.compile(r"خودکشی|خودمو بکشم|نمیخوام زنده|میخوام بمیرم|به زندگیم پایان|آسیب بزنم به خودم|به خودم آسیب")
@@ -28,6 +29,7 @@ class Emotion(BaseAlgorithm):
     number = 9
     name = "emotion"
     intent = "emotion"
+    ceiling = 0.99
     description = "همدلی متناسب با حال پیام"
     priority = 16
 
@@ -56,5 +58,10 @@ class Emotion(BaseAlgorithm):
 
     def run(self, ctx):
         key = self._key(ctx) or ctx.facet("emotion")
+        s = situation(ctx.plain) if ctx.chat and key in ("sad", "angry", "happy", "anxious", "tired", "sleepless", "sick", "bored") else None
+        if s and (key != "sick" or s["id"] == "body_ache"):       # what happened is known, so the answer is about that and not only about the mood
+            options = s.get("bad" if key in ("sad", "angry") else valence(ctx.plain)) or s["react"]
+            return Result(options[ctx.chat.pick(s["id"] + ":" + key, options)], 0.8,
+                          data={"emotion": key, "key": "emotion:" + key, "focus": {"mood": key}, "topic": s["id"], "because": s["why"][0]})
         name = ctx.chat.first_name() if ctx.chat else None
         return Result(ctx.say(key, _DEFAULT[key], name=name), 0.8, data={"emotion": key, "key": "emotion:" + key, "focus": {"mood": key}})

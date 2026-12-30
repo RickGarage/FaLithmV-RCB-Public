@@ -102,6 +102,7 @@ class BaseAlgorithm:
         slow      : شبکه یا کارِ طولانی دارد؛ هسته چنین بخش‌هایی را موازی اجرا می‌کند
         companion : به‌جای رقابت، کنارِ الگوریتمِ برنده اجرا می‌شود (ctx.primary پاسخِ اوست)
 
+        ceiling   : بیشترین امتیازی که match می‌تواند بدهد؛ وقتی قانونِ مطمئن‌تری جمله را شناخته، این الگوریتم سنجیده نمی‌شود
         claim_max : سقفِ امتیازی که مدلِ نیت، بدون هیچ قانونی، می‌تواند به الگوریتم بدهد
 
     چرخه‌ی عمر:
@@ -120,6 +121,7 @@ class BaseAlgorithm:
     slow: bool = False
     companion: bool = False
     claim_max: float = 0.85
+    ceiling: float = 1.0
 
     def __init__(self, core):
         self.core = core

@@ -34,11 +34,14 @@ class Weather(BaseAlgorithm):
     number = 4
     name = "weather"
     intent = "weather"
+    ceiling = 0.88
     slow = True
     description = "آب‌وهوای شهرها"
     priority = 12
 
     def match(self, ctx):
+        if ctx.kind == "statement" and len(ctx.plain.split()) > 14 and not _LOOKS.search(ctx.plain):
+            return 0.0                                                # «در آب و هوای ...» inside a long story
         told = ctx.kind == "statement" and _PAST.search(ctx.plain)     # «دیروز هوا خوب بود رفتیم بیرون» چیزی نمی‌پرسد
         if ctx.kind != "statement" and _LOOKS.search(ctx.plain):
             return 0.88

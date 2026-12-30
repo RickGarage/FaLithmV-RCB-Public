@@ -51,6 +51,7 @@ class DateTimeAlgo(BaseAlgorithm):
     number = 3
     name = "datetime"
     intent = "datetime"
+    ceiling = 0.9
     description = "ساعت و تاریخ امروز"
     priority = 15
 

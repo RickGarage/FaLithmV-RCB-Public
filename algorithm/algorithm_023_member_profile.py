@@ -46,6 +46,7 @@ class MemberProfile(BaseAlgorithm):
     number = 23
     name = "member_profile"
     intent = "member_profile"
+    ceiling = 0.96
     description = "نظر درباره‌ی رفتارِ اعضا در همان گروه، با شواهد"
     priority = 25
 

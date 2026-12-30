@@ -68,18 +68,24 @@ def second_person(text):
     return re.sub(rf"(?<=[{L}]{{2}})م$", "ی", text)
 
 
+def yours(noun):
+    """«سگ» -> «سگت», «گربه» -> «گربه‌ت»."""
+    return noun + ("\u200cت" if noun.endswith("ه") else "ت")
+
+
 def phrase(f, table=_PHRASE):
     kind = base(f.kind)
     value = second_person(f.value) if kind in ("goal", "habit") else f.value
     if kind == "trait":
         value = re.sub("ی$", "", value)
-    return table.get(kind, "{}").format(value, is_=copula(value), k=f.thing)
+    return table.get(kind, "{}").replace("{k}ت", yours(f.thing) if ":" in f.kind else "").format(value, is_=copula(value), k=f.thing)
 
 
 class UserRecall(BaseAlgorithm):
     number = 15
     name = "user_recall"
     intent = "user_recall"
+    ceiling = 0.97
     description = "بازیابیِ امنِ حافظه‌ی همان کاربر در همان گفتگو"
     priority = 21
 
@@ -164,7 +170,10 @@ class UserRecall(BaseAlgorithm):
                 return Result(chat.say("recall_vulgar" if VULGAR.search(plain(noun) + " ") else "recall_missing"), 0.5, data={"missing": kinds[0]})
             focus = {"kind": "fact", "subject": "", "relation": facts[0].kind, "value": facts[0].value}
             text = chat.join([f.value + ("شه" if base(f.kind) == "pet_age" else "") for f in facts])
-            return Result(chat.say("recall_name" if way == "name" and len(facts) == 1 else "recall_value", x=text), facts[0].confidence, data={"focus": focus})
+            thing = facts[0].thing if len(facts) == 1 else ""
+            if way == "name" and thing:                         # «اسم سگت اپکسه.»: whose name it is stays clear
+                return Result(chat.say("recall_name", x=text, k=yours(thing)), facts[0].confidence, data={"focus": focus})
+            return Result(chat.say("recall_value", x=text), facts[0].confidence, data={"focus": focus})
         if x.get("found"):
             return Result(chat.say("you_said", x=chat.join([phrase(f) for f in x["found"]])))
         if not key:

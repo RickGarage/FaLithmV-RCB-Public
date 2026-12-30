@@ -11,6 +11,7 @@ class Memory(BaseAlgorithm):
     intent = "knowledge"
     description = "پاسخ از دانسته‌های قبلی (کش، حقایق، تکه‌های ذخیره‌شده)"
     priority = 5
+    ceiling = 0.85                # یک جستجو در پایگاه‌داده است؛ فقط وقتی قانونِ مطمئنی نبوده
 
     @staticmethod
     def _valid(q, value, text) -> bool:

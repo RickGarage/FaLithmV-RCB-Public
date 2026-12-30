@@ -172,6 +172,40 @@ Behavior is measured on a simulated group with clear-cut members. Nobody compare
 Computing one uncached member profile took {now['uncached_profile_ms']} ms at most."""
 
 
+
+def dialogue(now):
+    """Section 21: whole conversations, next to the same file run on the code of 9255e6d."""
+    was = json.loads((HERE / "results" / "dialogue-baseline.json").read_text(encoding="utf-8"))
+    areas = [k for k, v in now["dev"].items() if isinstance(v, dict) and k != "all"]
+    pair = lambda split, area, key: f"{p(was[split][area][key])} → {p(now[split][area][key])}"                  # noqa: E731
+    split = lambda key, show=str: tuple(f"{show(was[s][key])} → {show(now[s][key])}" if key in was[s] else f"not measured → {show(now[s][key])}" for s in ("dev", "held"))   # noqa: E731
+    o, n = was["others"], now["others"]
+    return f"""## 21. Conversations with context
+
+Before (commit 9255e6d) → now. Scenes of several messages; a reply passes when it names what the conversation is about, searches only when it should,
+and is not a stock phrase. **The scenes and the accepted words were written by the author of the code.** Failures of the dev part were read and fixed,
+so it is a regression check; failures of the held part were only counted, never read.
+
+{table(("Area", "Dev", "Held"), [(a, *(pair(s, a, "passed") for s in ("dev", "held"))) for a in ["all"] + areas])}
+
+{table(("Check", "Dev", "Held"), [("Searched although it should not", *(pair(s, "all", "unwanted_search_rate") for s in ("dev", "held"))),
+                                  ("Searched when it should", *(pair(s, "all", "wanted_search_rate") for s in ("dev", "held"))),
+                                  ("Distinct replies", *split("distinct_reply_rate", p)), ("CPU per message, P50 ms", *split("cpu_ms_p50")), ("CPU per message, P95 ms", *split("cpu_ms_p95")),
+                                  ("Algorithms asked per part of a message", *split("algorithms_scored_per_segment"))])}
+
+{n["n"]} single messages written by other people (blind part of v3), without any context:
+
+{table(("Check", "Result"), [("Searched the web", f"{p(o['search_rate'])} → {p(n['search_rate'])}"), ("Neutral stock reaction", f"{p(o['stock_phrase_rate'])} → {p(n['stock_phrase_rate'])}"),
+                             ("Most common reply", f"{p(o['most_common_reply_share'])} → {p(n['most_common_reply_share'])}"), ("Distinct replies", f"{p(o['distinct_reply_rate'])} → {p(n['distinct_reply_rate'])}")])}
+
+What this shows, and what it does not:
+
+- The unneeded searches are gone, and follow-ups are answered from the conversation.
+- Most lines of strangers without context still get a neutral reaction. This did **not** get better. Fewer distinct replies are partly the other side of
+  fewer searches: every failed search quoted the message and so counted as distinct.
+- The older sets of sections 17 and 19 expect a web search for statements such as «نور از سیاهچاله فرار می‌کند». The bot no longer looks up statements, so some
+  of those numbers fell. The labels were left as they are."""
+
 def write(data):
     base = json.loads((HERE / "results" / "baseline.json").read_text(encoding="utf-8"))
     env, r = data["environment"], data["results"]
@@ -311,7 +345,7 @@ Peak memory: {perf['peak_rss_mb']} MB for the whole benchmark process (baseline 
 - Search providers were unreachable from the test machine, so live web answers are unmeasured.
 - The topic lexicon and emotion patterns are fixed word lists; slang outside them is missed.
 - Tuning on held-out failures would invalidate them. Write a new held-out set (and raise `DATASET_VERSION`) before doing so.""",
-             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"])]
+             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"]), dialogue(r["dialogue"])]
     (HERE / "REPORT.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
 

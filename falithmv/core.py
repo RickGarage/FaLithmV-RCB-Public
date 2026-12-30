@@ -16,10 +16,12 @@ from .base import BaseAlgorithm, Context, Result
 from .config import Config
 from .db import Database
 from .fa_text import attach_is, fix_typos, formalize, greeting_reply, normalize, plain, split_greeting, to_fa_digits
-from .followup import Focus, asks_again, is_dependent, resolve
+from .followup import Focus, Resolution, asks_again, bare_act, is_dependent, resolve
 from .intent import model
 from .latin import to_persian
 from .miner import Miner
+from .situations import about_speaker
+from .need import MINE, YOURS, bare_search, could_be_looked_up
 from .plugins import BUILT_IN, Approvals, Sandbox, sandboxed_algorithm
 from .qa import question_key
 from .research import Researcher
@@ -29,6 +31,7 @@ from .web import WebClient, domain_of
 VERSION = "1.1.0"
 MIN_SCORE = 0.1                 # زیر این امتیاز، الگوریتم نامربوط است و اجرا نمی‌شود
 CERTAIN = 0.95                  # قانون‌های این‌قدر مطمئن (بحران، حریم خصوصی، حافظه) با آمار زیر سؤال نمی‌روند
+SETTLED = 0.9                   # یک قانون جمله را می‌شناسد؛ الگوریتم‌هایی که سقفِ امتیازشان پایین‌تر است دیگر سنجیده نمی‌شوند
 CLAIM = 0.4                     # کمترین احتمالِ مدلِ نیت برای وارد کردنِ یک الگوریتم به رقابت
 LIKELY = 0.35                   # زیر CLAIM ولی با فاصله‌ی روشن از بقیه: بهتر از «نفهمیدم»، ضعیف‌تر از هر قانون
 CONFLICT = 0.85                 # مدل این‌قدر به نیتِ دیگری مطمئن است و قانون را بی‌اساس می‌داند
@@ -52,6 +55,7 @@ class FaLithmV:
         self.skipped = {}          # {file: why an external algorithm is not running}
         self.sandbox = Sandbox()
         self.load_errors = []
+        self.work = {"messages": 0, "segments": 0, "scored": 0, "run": 0, "web": 0}     # how much was done; see benchmarks/dialogue.py
         self.health = {}           # {n: {"runs","failures","streak","total_ms","open_until"}}
         self._health_lock = threading.Lock()
         self._pool = ThreadPoolExecutor(max_workers=max(1, self.cfg.segment_workers), thread_name_prefix="segment")
@@ -129,7 +133,7 @@ class FaLithmV:
         """(متنِ نرمال، سلام، بخش‌ها). هیچ الگوریتمی اجرا نمی‌شود."""
         norm = fix_typos(attach_is(normalize(to_persian(text)), model().vocabulary), model().vocabulary)
         greeting, rest = split_greeting(norm)
-        segs = [Segment(rest, "request")] if asks_again(rest) else segment(rest)
+        segs = [Segment(rest, "request")] if asks_again(rest) else [Segment(rest, "question")] if bare_act(rest) else segment(rest)
         useful = [s for s in segs if s.kind != "filler"] or segs[:1]
         for i in range(len(useful) - 1, 0, -1):          # «ساعتت چنده؟ نه یعنی ساعت الان چنده»: جمله‌ی اصلاح‌شده کنار می‌رود
             fixed = _CORRECTION.sub("", useful[i].text)
@@ -155,6 +159,7 @@ class FaLithmV:
     def ask(self, text: str, chat=None) -> dict:
         """یک پیام با هر تعداد نیت -> یک خروجیِ ساخت‌یافته با حفظِ ترتیبِ اصلی."""
         t0 = time.perf_counter()
+        self.work["messages"] += 1
         norm, greeting, segs, overflow = self.plan(text)
         greeting_only = bool(greeting) and not segs
         if not segs:
@@ -178,7 +183,9 @@ class FaLithmV:
 
     def _prepare(self, raw, seg, greeting, greeting_only, chat, focus):
         """ارجاع‌ها را حل می‌کند و نامزدها را امتیاز می‌دهد."""
-        res = resolve(seg.text, focus)
+        searched = bare_search(seg.text) and chat and chat.last_question()          # «سرچ کن»: about the question before it
+        act = "" if searched else bare_act(seg.text)
+        res = Resolution(searched, True) if searched else Resolution(seg.text, unresolved=True) if act else resolve(seg.text, focus)
         formal = formalize(res.text)
         ctx = Context(self, raw, res.text, res.text, formal, greeting, greeting_only, chat=chat, kind=seg.kind)
         if ctx.kind == "question" and "؟" not in seg.text and ctx.evidence.best == "statement" and ctx.evidence.p >= CERTAINLY_SAID:
@@ -187,14 +194,23 @@ class FaLithmV:
         about_us = ctx.evidence.best in ("social", "identity", "chitchat", "emotion") and ctx.evidence.p >= 0.6
         # «تقصیر اون بود» tells something; only a question or a wish needs to know who «اون» is
         told = ctx.kind == "statement" and VERB_RX.search(plain(seg.text).split()[-1] if seg.text.split() else "") and "؟" not in seg.text
-        unresolved = res.unresolved and not (seg.kind == "social" or about_us or told)
-        ctx.extra.update(focus=focus, unresolved=unresolved, original=seg.text, rules=set())
+        unresolved = res.unresolved and not (seg.kind in ("social", "statement") and "؟" not in seg.text or about_us or told) or bool(act)
+        ctx.extra.update(focus=focus, unresolved=unresolved, act=act, search=bool(searched), original=seg.text, rules=set())
         if res.changed:
             ctx.step(f"ارجاع حل شد: «{seg.text}» → «{res.text}»")
-        cands = []
-        for algo in self:
-            if algo.companion or not self._available(algo):
-                continue
+        self.work["segments"] += 1
+        ordered = [a for a in sorted(self.algos.values(), key=lambda a: (-a.ceiling, a.number)) if not a.companion and self._available(a)]
+        return ctx, self._candidates(ctx, ordered)
+
+    def _candidates(self, ctx, ordered):
+        """الگوریتم‌های مناسب، بهترین اول. آن‌هایی که به‌خاطر یک قانونِ مطمئن سنجیده نشدند در ``unscored`` می‌مانند."""
+        cands, best = [], 0.0
+        ctx.extra["unscored"] = []
+        for n, algo in enumerate(ordered):
+            if best >= SETTLED and algo.ceiling < best:           # a rule already knows this sentence; memory lookups and fallbacks cannot win
+                ctx.extra["unscored"] = ordered[n:]
+                break
+            self.work["scored"] += 1
             try:
                 score = float(algo.match(ctx) or 0.0)
             except Exception as e:
@@ -204,12 +220,13 @@ class FaLithmV:
             if score >= CLAIM:
                 ctx.extra["rules"].add(algo.intent)
             score = self._weigh(algo, score, ctx)
+            best = max(best, score)
             if score >= MIN_SCORE:
                 cands.append((score, algo.priority, -algo.number, algo))
         cands.sort(key=lambda c: c[:3], reverse=True)
         ctx.step("نامزدها: " + ", ".join(f"{c[3].number}({c[0]:.2f})" for c in cands[:5]))
         ctx.extra["scores"] = {c[3].number: c[0] for c in cands}
-        return ctx, [c[3] for c in cands]
+        return [c[3] for c in cands]
 
     def _weigh(self, algo, rule, ctx) -> float:
         """شواهدِ قانون و شواهدِ آماری را یکی می‌کند.
@@ -221,6 +238,8 @@ class FaLithmV:
         if rule >= CERTAIN or not ctx.plain or ctx.extra["unresolved"] or algo.intent not in ev.intents:
             return rule
         p = ev.of(algo.intent)
+        if algo.intent in ("social", "emotion") and ctx.kind == "statement" and len(ctx.plain.split()) > 4 and not (YOURS.search(ctx.plain) or about_speaker(ctx.plain) or MINE.search(ctx.plain)):
+            return rule                                          # a long remark about others is not a thank-you and not somebody's own mood
         if p < 0.85 and (len(ctx.plain.split()) == 1 or _BARE_OBJECT.match(ctx.plain)):
             # «ریاضی» تنها، جوابِ یک سؤال است نه درخواست؛ «چی رو؟» هم چیزی برای فهمیدن ندارد
             return rule
@@ -234,6 +253,8 @@ class FaLithmV:
 
     def _run(self, algo, ctx):
         ctx.algo = algo
+        self.work["run"] += 1
+        self.work["web"] += algo.slow and algo.intent == "knowledge"
         t = time.perf_counter()
         try:
             r = algo.run(ctx)
@@ -264,8 +285,12 @@ class FaLithmV:
             if r.status == "ok":
                 break
             ctx.step(f"الگوریتم {algo.number} جواب مطمئنی نداد؛ سراغ نامزد بعدی")
+        if res is None and ctx.extra["unscored"]:                 # the sure one stepped back («بله یا نه؟» was not answered): ask the others
+            return self._execute(ctx, self._candidates(ctx, ctx.extra["unscored"]))
         if res is None:
-            res = Result(ctx.say("clarify", "متوجه منظورتان نشدم."), confidence=0.0, status="no_answer")
+            # a real question nobody here can answer: say so and leave the search to the person who asks
+            asks = "" if ctx.extra["unresolved"] or not ctx.q.keywords else "cannot_tell" if could_be_looked_up(ctx) else "dont_know" if ctx.kind == "question" else ""
+            res = Result(ctx.say(asks or "clarify", "متوجه منظورتان نشدم."), confidence=0.0, status="no_answer", data={"key": asks or "clarify"})
 
         ctx.primary = res
         helpers = []
@@ -338,6 +363,11 @@ class FaLithmV:
                  and not (s["data"].get("optional") and real)]
         if any(s["data"].get("emotion") in _MOODS for s in shown):     # «یه چی بگو، خیلی حالم گرفته»: no joke unless one was asked for
             shown = [s for s in shown if s["data"].get("key") != "joke" or re.search(r"جوک|لطیفه|بخند", s["text"])]
+        keys = [s["data"].get("key") for s in shown]
+        if len(shown) > 1:                        # one short reaction is enough, and «I did not get that» is not worth saying next to an answer
+            first = next((s for s in shown if s["data"].get("topic")), None) or next((s for s in shown if s["data"].get("key") == "react"), None)
+            silent = {"clarify"} | ({"dont_know"} if "cannot_tell" in keys else set()) if any(k not in ("clarify", "dont_know", "cannot_tell") for k in keys) else set()
+            shown = [s for s in shown if s["data"].get("key") not in silent and (s["data"].get("key") != "react" or s is first and "cannot_tell" not in keys)] or shown[:1]
         moods = [s for s in shown if s["data"].get("emotion")]
         if len(moods) > 1:                        # «عالیه، باز نت قطع شد»: one reaction, to the mood that matters most
             keep = min(moods, key=lambda s: (_MOODS + (s["data"]["emotion"],)).index(s["data"]["emotion"]))
@@ -374,5 +404,8 @@ class FaLithmV:
                        "pages_read": sum(s["search"]["pages_read"] for s in done)},
             "learned": {"saved_chunks": sum(s["learned"] for s in done), "db": self.db.stats()},
             "segments": done, "overflow": overflow,
+            # what the answer was about and why, so that «چرا؟» and «منظورت چیه؟» can be answered later
+            "said": {"intent": (shown[-1] if shown else main)["intent"], "key": str((shown[-1] if shown else main)["data"].get("key") or ""),
+                     "because": str((shown[-1] if shown else main)["data"].get("because") or ""), "mean": str((shown[-1] if shown else main)["data"].get("mean") or "")},
             "focus": self._carry(focus, done),
         }

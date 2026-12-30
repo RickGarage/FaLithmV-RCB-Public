@@ -7,7 +7,7 @@ import re
 from dataclasses import asdict, dataclass
 from typing import Optional
 
-from .fa_text import L, ZWNJ, plain, tokens
+from .fa_text import L, ZWNJ, STOP, plain, tokens
 from .intent import evidence
 from .segmenter import ATTR
 
@@ -42,7 +42,40 @@ _SCALE = re.compile(r"^(?:حالا |بعد |خب )?(?P<op>نصف|دو برابر
 _LEAD_PREP = re.compile(r"^(?:و |پس |حالا )?(?:برای|واسه|تو|توی|در) (?=\S+ (?:چی|چطوره?)$)")
 _DEPENDENT = re.compile(rf"(?<![{L}])(?:این|اینو|اون|اونو|اینا|اونا|اون یکی|کدومش|کدومشون|همین|همون)(?![{L}])")
 _WHAT_IS_IT = re.compile(r"^(?:این|اون|اینا|همین)(?: دیگه)? (?P<end>چیه|چیست|یعنی چی|کیه|کجاست|چی هست)$")
-_BARE = re.compile(r"^(?:چرا|کجاست|کجاس|چیه|چی|کیه|کی|چطور|چطوری|چجوری|چنده|چقدره|یعنی چی|واقعا|کدوم|کدومه|کدومش بهتره|چیکار کنم)$")
+_BARE = re.compile(r"^(?:چرا|کجاست|کجاس|چیه|چی|کیه|کی|چطور|چطوری|چجوری|چنده|چقدره|یعنی چی|کدوم|کدومه|کدومش بهتره|چیکار کنم)$")
+
+
+# ---- «چرا اینطوری شد؟», «منظورت چیه؟», «خب بعدش چی؟»: sentences that carry a function and no topic of their own.
+# What decides is that nothing but light words is left, not the exact phrase.
+_LIGHT = {plain(w).replace(" ", "") for w in STOP} | set(
+    "این اون اینو اونو اینا اونا همین همون اینطوری اینجوری اینجور اینطور اینگونه اونجوری اونطوری انقدر اینقدر اونقدر انقد شد شده میشه نمیشه نشد بشه نشه شم بشم بود بوده نبود هست نیست باشه نباشه "
+    "کنم کنیم بکنم بکنیم کرد کردی کردم کنه کنن میکنه میکنم نمیکنه حل حلش درست درستش چیکارش کار کاری خب حالا پس بعد بعدش بعدا دیگه الان یعنی همش همیشه همه باز بازم من تو ما مگه آخه اخه باید نباید بهش بهم بهت به ازش "
+    "بگم بگو بده بدم مشکل مشکلش مشکلو قضیه ماجرا موضوع رو را و هم که اگه اگر نظرت بنظرت راستی ولی اما آره اره نه خوب بهتر بهتره زودتر واقعا دقیقا اصلا چی چه چرا چطور چطوری چجوری چیکار چکار کجا "
+    "کجاش کجای منظورت منظور حرفت حرف گفتی میگی گفتن میگن دلیلش دلیل واسه برای علتش علت چیه چیست چیکارکنم اول آخرش آخر رفیق داداش بابا فالیتم حق داره دارم دارن کیه کی مقصر مقصرم تقصیر تقصیره پیش میاد میاد جواب نداد اتفاقا".split())
+_ACTS = [(k, re.compile(p)) for k, p in (
+    ("mean", r"منظور(?:ت|تون)?(?: از این| از اون)?(?: حرف(?:ت)?)? ?(?:چی|چیه|چی بود|چیست|رو بگو)|^(?:این |اون |همین )?یعنی چی|چی (?:میگی|گفتی|داری میگی)|حرفت (?:یعنی چی|چی بود)|^یعنی (?:چی|چه)$"),
+    ("say", r"(?:چی|چه)(?: \S+)? بگم"),
+    ("if", r"^اگه? .*(?:چی|چیکار کنم|چکار کنم)$|^اگر .*(?:چی|چیکار کنم)$"),
+    ("right", r"حق (?:داره|دارم|داشت|داشتم|با کیه)|مقصر|تقصیر"),
+    ("next", r"بعد(?:ش|شم|ا)?(?: دیگه)? (?:چی|چیکار|چکار|باید چی)|^(?:خب |و )?بعد(?:ش)?$|قدم بعدی|مرحله ?ی? بعد"),
+    ("fix", r"چطور|چجوری|چه ?جوری|چیکار|چکار|چی ?کار|چه کار|راه ?حل|باید چی"),
+    ("why", r"چرا|واسه چی|برای چی|دلیل(?:ش)? چی|علت(?:ش)? چی|چی باعث"))]
+_IF_BODY = re.compile(r"^(?:اگه|اگر) ")
+
+
+def bare_act(text: str) -> str:
+    """mean | say | if | right | next | fix | why for a sentence without a topic of its own, "" otherwise."""
+    q = plain(text).strip(" ؟!.،,؛")
+    q = re.sub(r"^(?:(?:خب|راستی|حالا|پس|ولی|آخه|اخه|و) )+(?=\S)", "", q)
+    if len(q.split()) > 8 or _AGAIN.match(q):
+        return ""
+    act = next((k for k, rx in _ACTS if rx.search(q)), "")
+    if act == "fix" and not re.search(r"کن|حل|درست|باید|راه|بشه|بدم|بگم", q):
+        return ""                                         # «چطوری؟» asks how somebody is
+    if not act or act == "mean":                          # «منظورت از الگوریتم چیه» is still about what was said
+        return act if len(q.split()) <= 6 else ""
+    words = q.split()
+    return act if all(w in _LIGHT for w in words) or act == "if" and _IF_BODY.match(q) and len(words) <= 6 else ""
 
 
 @dataclass
@@ -163,5 +196,5 @@ def asks_again(text: str) -> bool:
 
 def is_dependent(text: str) -> bool:
     """Does this segment only make sense together with an earlier one?"""
-    return (resolve(text, Focus()).unresolved or resolve(text, Focus("x", "capital", "y", "z", "knowledge", again="x")).changed
+    return bool(bare_act(text)) or (resolve(text, Focus()).unresolved or resolve(text, Focus("x", "capital", "y", "z", "knowledge", again="x")).changed
             or resolve(text, Focus(kind="calc", value="1")).changed or resolve(text, Focus(kind="weather", city="x")).changed)

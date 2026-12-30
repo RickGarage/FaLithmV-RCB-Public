@@ -15,6 +15,7 @@ class GroupInfo(BaseAlgorithm):
     number = 16
     name = "group_info"
     intent = "group_info"
+    ceiling = 0.95
     description = "نام و مشخصات گروه فعلی"
     priority = 25
 

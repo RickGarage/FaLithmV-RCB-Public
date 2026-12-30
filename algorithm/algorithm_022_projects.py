@@ -16,6 +16,7 @@ class Projects(BaseAlgorithm):
     number = 22
     name = "projects"
     intent = "projects"
+    ceiling = 0.97
     description = "دنبال کردنِ پروژه‌های خودِ کاربر"
     priority = 23
 

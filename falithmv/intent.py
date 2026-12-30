@@ -50,10 +50,7 @@ class IntentModel:
 
     def score(self, f: list) -> dict:
         k, w = len(self.labels), self.weights
-        s = [0] * k
-        for i in f:
-            row = w[i * k:i * k + k]
-            s = [a + b for a, b in zip(s, row)]
+        s = [sum(column) for column in zip(*[w[i * k:i * k + k] for i in f])] or [0] * k        # integers: the same result in any order
         v = self.scale / math.sqrt(len(f) or 1)
         m = max(s)
         e = [math.exp((a - m) * v) for a in s]

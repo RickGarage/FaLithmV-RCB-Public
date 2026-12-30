@@ -46,6 +46,7 @@ class Recommend(BaseAlgorithm):
     number = 10
     name = "recommend"
     intent = "recommend"
+    ceiling = 0.91
     description = "پیشنهاد فیلم، کتاب، بازی و موسیقی"
     priority = 13
 

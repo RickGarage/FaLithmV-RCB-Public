@@ -38,6 +38,7 @@ class GroupInsightAlgo(BaseAlgorithm):
     number = 17
     name = "group_insight"
     intent = "group_insight"
+    ceiling = 0.94
     description = "موضوع‌ها، جو و تعامل‌های دیدنیِ همان گروه"
     priority = 24
 

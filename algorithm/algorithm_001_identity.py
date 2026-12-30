@@ -16,6 +16,7 @@ class Identity(BaseAlgorithm):
     number = 1
     name = "identity"
     intent = "identity"
+    ceiling = 0.95
     description = "معرفی هسته"
     priority = 10
 

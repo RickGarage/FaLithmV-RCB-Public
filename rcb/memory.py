@@ -10,17 +10,25 @@
 Reads go through ``Store.scoped``: SQLite repeats the same check (rcb/scoped.py). Writes are small closures
 whose chat and sender are fixed here, so no object an algorithm holds leads to the unrestricted store.
 """
+import json
+import re
 import time
 from dataclasses import dataclass, replace
 
 from falithmv.fa_text import STOP, plain, stem, tokens
-from falithmv.followup import Focus
+from falithmv.followup import Focus, bare_act
 from falithmv.segmenter import classify
 
 from .behavior import BehaviorProfiler, Profile, learned_style, signals
 from .facts import PersonalFactMemory
 from .insight import SENSITIVE, GroupInsight, topics_of
 from .projects import UserProjectTracker
+
+
+_COMMON = {stem(plain(w)) for w in STOP} | {stem(w) for w in "قراره کجا کجاست میریم بریم برم داریم دارم میشه هستن گفته گفتن میگه الان امروز حالا فالیتم چطوره چرا".split()}
+
+
+_INTRO = re.compile(r"^(?:سلام |من |اسمم |اسم من )+\S+(?: هستم| ام)?$")
 
 
 @dataclass(frozen=True)
@@ -133,6 +141,46 @@ class ChatView:
     def history(self, limit=30, mine=False):
         """Earlier messages of THIS chat, newest first."""
         return self._db.recent(self._who.chat_id, limit, self._who.sender_id if mine else None, self._upto)
+
+    def last_question(self):
+        """The question this person asked before the current message."""
+        return next((m["text"] for m in self.history(8, mine=True) if classify(m["text"]) == "question" and not bare_act(m["text"])), "")
+
+    def said_before(self, limit=6, window=1800.0):
+        """What this person told in the current conversation, newest first."""
+        rows = [self.replied] if self.replied and self.replied["role"] == "user" else []
+        return [m["text"] for m in rows + self.history(limit, mine=True) if self.now - m["ts"] <= window]
+
+    def last_reply(self, window=1800.0):
+        """The bot's own last message to this person: {"text", "said"}; the replied one when they point at it."""
+        if self.replied and self.replied["role"] == "bot":
+            return {"text": self.replied["text"], "said": self.replied["meta"].get("said") or {}}
+        rows = self.history(12)
+        mine = {m["message_id"] for m in rows if m["sender_id"] == self._who.sender_id}
+        for m in rows:
+            if m["role"] == "bot" and self.now - m["ts"] <= window and (not self.is_group or m["reply_to"] in mine):
+                return {"text": m["text"], "said": (json.loads(m["meta"] or "{}") if isinstance(m["meta"], str) else m["meta"]).get("said") or {}}
+        return None
+
+    def heard(self, words, limit=60, window=86400.0, least=2, member=None):
+        """(sender, text) of the latest message of this chat that shares the content of a question; None when it is not clear."""
+        content = lambda t: {stem(plain(w)) for w in tokens(t) if len(plain(w)) >= 3} - _COMMON                 # noqa: E731
+        wanted, best = content(words) - {stem(plain(w)) for w in (self.alias(member) or "").split()}, (0, None)
+        for m in self.history(limit) if wanted or member else ():
+            text = m["text"]
+            if m["role"] != "user" or self.now - m["ts"] > window or len(text) > 200 or len(text.split()) < 3 or _INTRO.search(plain(text)) or SENSITIVE.search(plain(text)) \
+                    or member and m["sender_id"] != member or classify(text) == "question":
+                continue
+            if not member and plain(text).strip(" ؟?!.") == plain(words).strip(" ؟?!."):
+                continue
+            n = len(wanted & content(text))
+            if n > best[0] or member and best[1] is None:
+                best = n, (m["sender_id"], text)
+        return best[1] if best[1] and (member or best[0] >= least) else None
+
+    def others_said(self, window=1800.0):
+        """The latest things other members wrote, newest first."""
+        return [m["text"] for m in self.history(8) if m["role"] == "user" and m["sender_id"] != self._who.sender_id and self.now - m["ts"] <= window] if self.is_group else []
 
     def my_topics(self):
         return self._insight.topics(self._who.chat_id, self.now, self._who.sender_id) if self.is_group else []

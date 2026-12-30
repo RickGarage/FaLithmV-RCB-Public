@@ -14,6 +14,7 @@ from typing import Optional, Protocol
 
 from falithmv import FaLithmV
 from falithmv.fa_text import plain
+from falithmv.need import YOURS
 
 from .batching import Batcher
 from .behavior import BehaviorProfiler, StyleLearner, signals
@@ -26,7 +27,7 @@ from .logs import Redactor, event
 from .memory import ChatView, Principal
 from .participation import ABOUT_MEMBERS, Participation
 from .persona import Voice, detect_tone, informalize
-from .profile import extract_all
+from .profile import NAMES, extract_all
 from .projects import UserProjectTracker, read
 from .store import Store
 
@@ -251,6 +252,8 @@ class Runtime:
         if name and name not in NOT_NAME:
             return True
         first = p.split()[0] if p.split() else ""
+        if first in NAMES and YOURS.search(p[len(first):]):          # «سمیرا داری مشقاتو ...»: a member the bot has not met yet
+            return True
         if len(first) < 2 or not self.insight.find_member(msg.chat_id, first):
             return False
         return all(intent not in ABOUT_MEMBERS for _, intent, _ in self._route(msg))     # «علی درباره چی حرف می‌زنه؟» is about him
@@ -261,6 +264,8 @@ class Runtime:
         out = []
         for ctx, cands in self.engine.preview(msg.text, who):
             intent = cands[0].intent if cands else ""
+            if intent == "chitchat" and intent not in ctx.extra["rules"] and ctx.kind == "question":
+                intent = ""                                   # nothing but a passing reaction to offer: not worth joining in for
             # nobody asked the bot: a statistical guess is not enough to interrupt people, a matching rule is
             out.append((ctx.kind, intent if intent == "knowledge" or intent in ctx.extra["rules"] else "unsure", bool(ctx.q.pattern)))
         return out
@@ -365,7 +370,7 @@ class Runtime:
             if result:
                 self.store.set_focus(chat_id, sender_id, {"focus": focus, "pending": pending, "age": age}, now)
             if sent:
-                self.store.add_message(chat_id, sent, BOT, BOT, now, reply, messages[-1].message_id, {"focus": focus})
+                self.store.add_message(chat_id, sent, BOT, BOT, now, reply, messages[-1].message_id, {"focus": focus, "said": result.get("said") or {}})
         event(log, logging.INFO, "reply", messages=len(messages), segments=len(result.get("segments", ())),
               algorithms=",".join(str(a) for a in result.get("algorithms_used", ())), status=result.get("status", "failed"),
               think_ms=round(think), delivered=bool(sent))

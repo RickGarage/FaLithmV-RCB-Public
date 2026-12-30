@@ -19,6 +19,7 @@ python -m benchmarks.report                 # renders REPORT.md again from the s
 | `naturalness` | robotic patterns in whole conversations (proxies, separate from intent accuracy) |
 | `independent` | benchmark v2: other authors, blind split; see [its README](datasets/v2/README.md) |
 | `chat` | benchmark v3: informal chat, group scenes, long messages, attacks; see [its README](datasets/v3/README.md) |
+| `dialogue` | conversations with context: memory, follow-ups, small talk, servers, and how often the web is searched; see [its README](datasets/v4/README.md) |
 | `performance` | latency, concurrency, database, recovery |
 | `rubika` | IDKRubika against a local mock API |
 

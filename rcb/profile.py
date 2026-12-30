@@ -203,6 +203,8 @@ def extract(text: str):
             continue
         if (kind == "name" and _NOT_NAME.search(v)) or (kind == "city" and _NOT_CITY.match(v)):
             continue
+        if kind in ("like", "dislike") and p.endswith(v + "ام") and re.search(rf"[{L}]ام$", normalize(text).strip(" .،,!")):
+            v += "ا"                                                # «عاشق پیتزام»: written together, the alef belongs to the word
         if kind == "name":
             v = _bare(re.sub(r" (?:هستش|هست)$", "", v))
         if kind == "game" and re.search(r"(?:^| )(?:با|باهاش|رو|هم|دارم|یه|دیگه)(?: |$)", v):

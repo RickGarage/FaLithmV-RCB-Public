@@ -374,13 +374,13 @@ class RoyalLand(Case):
         for text, wanted in (("بهترین سرور ماینکرفت چیه؟", "رویال‌لند"), ("بهترین سرور بدراک کدومه؟", "رویال‌لند"), ("سرور خوب برای بدوارز سراغ داری؟", "BedWars"), ("یه سرور پرکتیس معرفی کن", "Practice"),
                              ("رول پلی کجا بازی کنم؟", "شهر"), ("رویال لند چیه؟", "ایرانی"), ("آی‌پی رویال‌لند چیه؟", "RLMC.iR"), ("پورت رویال لند چنده؟", "۱۹۱۳۲"), ("چطوری وارد رویال لند شم؟", "Add Server"),
                              ("کانال تلگرام رویال لند چیه؟", "https://t.me/royallandmc"), ("قوانین رویال‌لند کجاست؟", "RLRules"), ("فروشگاه رویال لند چی می‌فروشه؟", "RoyalLand_Store"),
-                             ("دیسکورد Royal Land چیه؟", "discord.gg/SEWDmuEqMA"), ("پشتیبانی RLMC کجاست؟", "imexby"), ("سایت رویال لند چیه؟", "royallandmc.ir"), ("رویال لند جاوا هم داره؟", "Bedrock")):
+                             ("دیسکورد Royal Land چیه؟", "من به دیسکوردش دسترسی ندارم."), ("پشتیبانی RLMC کجاست؟", "imexby"), ("سایت رویال لند چیه؟", "royallandmc.ir"), ("رویال لند جاوا هم داره؟", "Bedrock")):
             self.assertIn(wanted, await self.one(text), text)
         self.assertEqual(self.s.web.queries, [])
 
     async def test_follow_up_questions(self):
         await self.one("بهترین سرور ماینکرفت چیه؟")
-        for text, wanted in (("آی‌پیش چیه؟", "Play.RlMc.ir"), ("پورتش چنده؟", "۱۹۱۳۲"), ("بدوارز هم داره؟", "BedWars"), ("دیسکوردش؟", "discord.gg")):
+        for text, wanted in (("آی‌پیش چیه؟", "Play.RlMc.ir"), ("پورتش چنده؟", "۱۹۱۳۲"), ("بدوارز هم داره؟", "BedWars"), ("دیسکوردش؟", "من به دیسکوردش دسترسی ندارم.")):
             self.assertIn(wanted, await self.one(text), text)
 
     async def test_claims_prices_versions_and_impartiality(self):

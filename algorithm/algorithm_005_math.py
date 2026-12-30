@@ -94,6 +94,7 @@ class Calc(BaseAlgorithm):
     number = 5
     name = "calculator"
     intent = "calc"
+    ceiling = 0.9
     description = "محاسبات ریاضی"
     priority = 14
 
