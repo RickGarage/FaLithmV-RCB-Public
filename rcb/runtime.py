@@ -14,7 +14,7 @@ from typing import Optional, Protocol
 
 from falithmv import FaLithmV
 from falithmv.fa_text import plain
-from falithmv.need import YOURS
+from falithmv.need import is_yours
 
 from .batching import Batcher
 from .behavior import BehaviorProfiler, StyleLearner, signals
@@ -252,7 +252,7 @@ class Runtime:
         if name and name not in NOT_NAME:
             return True
         first = p.split()[0] if p.split() else ""
-        if first in NAMES and YOURS.search(p[len(first):]):          # «سمیرا داری مشقاتو ...»: a member the bot has not met yet
+        if first in NAMES and is_yours(p[len(first):]):          # «سمیرا داری مشقاتو ...»: a member the bot has not met yet
             return True
         if len(first) < 2 or not self.insight.find_member(msg.chat_id, first):
             return False

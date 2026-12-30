@@ -22,6 +22,7 @@ from falithmv.segmenter import classify
 from .behavior import BehaviorProfiler, Profile, learned_style, signals
 from .facts import PersonalFactMemory
 from .insight import SENSITIVE, GroupInsight, topics_of
+from .profile import NAMES
 from .projects import UserProjectTracker
 
 
@@ -272,6 +273,10 @@ class ChatView:
 
     def my_alias(self):
         return self.alias(self._who.sender_id)
+
+    @staticmethod
+    def is_first_name(word):
+        return word in NAMES
 
     def is_me(self, member):
         return member == self._who.sender_id

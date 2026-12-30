@@ -4,7 +4,7 @@ import re
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import L, plain
 from falithmv.core import CLAIM
-from falithmv.need import ASKS, MINE, YOURS, asks_definition
+from falithmv.need import ASKS, MINE, asks_definition, is_yours
 from falithmv.situations import about_speaker, mirror, notion, situation, valence
 from rcb.behavior import signals
 from rcb.insight import SENSITIVE
@@ -162,7 +162,7 @@ class Chitchat(BaseAlgorithm):
         chat, t = ctx.chat, ctx.segment
         n, mine = len(t.split()), bool(MINE.search(ctx.plain)) or about_speaker(t)
         # a word like «کنکور» in a remark to or about others is no reason to wish them luck
-        s = situation(t) if n <= 5 or n <= 25 and mine and not YOURS.search(ctx.plain) else None
+        s = situation(t) if n <= 5 or n <= 25 and mine and not is_yours(ctx.plain) else None
         mood = valence(t) if n <= 8 or mine else ""
         if s:
             options = s.get(mood) or s["react"]

@@ -69,5 +69,7 @@
  "dialogue.held.all.passed": {"min": 0.8},
  "dialogue.held.all.unwanted_search_rate": {"max": 0.05},
  "dialogue.held.server.passed": {"min": 1.0},
- "dialogue.others.search_rate": {"max": 0.08}
+ "dialogue.others.search_rate": {"max": 0.08},
+ "dialogue.routing.fact.search_rate": {"min": 0.85},
+ "dialogue.routing.everyday.search_rate": {"max": 0.1}
 }

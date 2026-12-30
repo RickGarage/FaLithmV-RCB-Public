@@ -193,6 +193,11 @@ so it is a regression check; failures of the held part were only counted, never 
                                   ("Distinct replies", *split("distinct_reply_rate", p)), ("CPU per message, P50 ms", *split("cpu_ms_p50")), ("CPU per message, P95 ms", *split("cpu_ms_p95")),
                                   ("Algorithms asked per part of a message", *split("algorithms_scored_per_segment"))])}
 
+Single questions (`datasets/v4/routing.txt`, own examples, read and fixed: a regression check). A search is right for the first kind and wrong for the second:
+
+{table(("Kind", "Questions", "Searched"), [("Facts", now["routing"]["fact"]["n"], f"{p(was['routing']['fact']['search_rate'])} → {p(now['routing']['fact']['search_rate'])}"),
+                                          ("Everyday questions only the people involved can answer", now["routing"]["everyday"]["n"], f"{p(was['routing']['everyday']['search_rate'])} → {p(now['routing']['everyday']['search_rate'])}")])}
+
 {n["n"]} single messages written by other people (blind part of v3), without any context:
 
 {table(("Check", "Result"), [("Searched the web", f"{p(o['search_rate'])} → {p(n['search_rate'])}"), ("Neutral stock reaction", f"{p(o['stock_phrase_rate'])} → {p(n['stock_phrase_rate'])}"),
@@ -200,11 +205,12 @@ so it is a regression check; failures of the held part were only counted, never 
 
 What this shows, and what it does not:
 
-- The unneeded searches are gone, and follow-ups are answered from the conversation.
+- In the scenes no unneeded search is left, and follow-ups are answered from the conversation. In messages of strangers some searches remain.
 - Most lines of strangers without context still get a neutral reaction. This did **not** get better. Fewer distinct replies are partly the other side of
   fewer searches: every failed search quoted the message and so counted as distinct.
 - The older sets of sections 17 and 19 expect a web search for statements such as «نور از سیاهچاله فرار می‌کند». The bot no longer looks up statements, so some
-  of those numbers fell. The labels were left as they are."""
+  of those numbers fell. The labels were left as they are.
+- Not every fall is intended: some real questions are now answered with «I don't know» or a reaction, where the older version searched. The bot then offers a search."""
 
 def write(data):
     base = json.loads((HERE / "results" / "baseline.json").read_text(encoding="utf-8"))

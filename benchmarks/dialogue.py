@@ -101,6 +101,20 @@ async def others(limit=400):
             "most_common_reply_share": round(replies.most_common(1)[0][1] / n, 4), "distinct_reply_rate": round(len(replies) / n, 4)}
 
 
+async def routing():
+    """Single questions: which ones are looked up?"""
+    from benchmarks.harness import Sim
+    n, searched = Counter(), Counter()
+    async with Sim() as sim:
+        for i, line in enumerate(x for x in (DATA.parent / "routing.txt").read_text(encoding="utf-8").splitlines() if not x.startswith("#")):
+            kind, text = line.split("|")
+            sim.web.queries.clear()
+            await sim.ask(f"b0ROUTING{i:07d}", f"u0ROUTING{i:07d}", text)
+            n[kind] += 1
+            searched[kind] += bool(sim.web.queries)
+    return {k: {"n": n[k], "searched": searched[k], "search_rate": round(searched[k] / n[k], 4)} for k in n}
+
+
 def summary(rows, show):
     out, share = {}, lambda x, n: round(x / n, 4) if n else None                                       # noqa: E731
     for area in ["all"] + sorted({r["area"] for r in rows}):
@@ -124,6 +138,7 @@ async def run():
         out[split]["algorithms_run_per_message"] = round(sum(v for k, v in algos.items() if k.startswith("run:")) / max(1, sum(len(s["turns"]) for s in scenes(split))), 2)
         if algos.get("messages"):
             out[split]["algorithms_scored_per_segment"] = round(algos["scored"] / algos["segments"], 2)
+    out["routing"] = await routing()
     out["others"] = await others()
     return out
 

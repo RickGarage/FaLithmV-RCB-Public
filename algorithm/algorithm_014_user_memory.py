@@ -42,7 +42,7 @@ class UserMemory(BaseAlgorithm):
             return 1.0
         if any(rx.search(ctx.plain) for rx in (_FORGET, _NAME_NO, _NAME_OK, _PROFILE_NO, _PROFILE_OK)) or _FORGET_ONE.match(ctx.plain):
             return 0.97
-        if ctx.chat.focus.kind == "fact" and _TAKE_BACK.search(ctx.plain) and ctx.chat.memory.recall(ctx.chat.focus.relation, 1):
+        if ctx.chat.focus.kind == "fact" and ctx.raw_is_segment and _TAKE_BACK.search(ctx.plain) and ctx.chat.memory.recall(ctx.chat.focus.relation, 1):
             return 0.98
         m = _FORGET_THING.match(ctx.plain) or (None if ctx.chat.is_group else _SHARE.match(ctx.plain))
         if m and self._stored(ctx.chat, m.group("k")):
@@ -73,7 +73,7 @@ class UserMemory(BaseAlgorithm):
             return None                                  # حرفِ دیگری زده؛ نوبتِ الگوریتم بعدی
         if _FORGET.search(ctx.plain):
             return Result(chat.say("forget_confirm"), data={"pending": "forget"})
-        if chat.focus.kind == "fact" and _TAKE_BACK.search(ctx.plain) and chat.memory.forget(chat.focus.relation):
+        if chat.focus.kind == "fact" and ctx.raw_is_segment and _TAKE_BACK.search(ctx.plain) and chat.memory.forget(chat.focus.relation):
             return Result(chat.say("taken_back"), data={"deleted": True, "focus": {"kind": "", "subject": "", "relation": "", "value": ""}})
         m = _FORGET_THING.match(ctx.plain)
         if m and self._stored(chat, m.group("k")):

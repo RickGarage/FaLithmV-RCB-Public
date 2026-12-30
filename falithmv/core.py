@@ -21,7 +21,7 @@ from .intent import model
 from .latin import to_persian
 from .miner import Miner
 from .situations import about_speaker
-from .need import MINE, YOURS, bare_search, could_be_looked_up
+from .need import MINE, about_a_thing, is_yours, bare_search, could_be_looked_up, without_aside
 from .plugins import BUILT_IN, Approvals, Sandbox, sandboxed_algorithm
 from .qa import question_key
 from .research import Researcher
@@ -183,9 +183,12 @@ class FaLithmV:
 
     def _prepare(self, raw, seg, greeting, greeting_only, chat, focus):
         """ارجاع‌ها را حل می‌کند و نامزدها را امتیاز می‌دهد."""
-        searched = bare_search(seg.text) and chat and chat.last_question()          # «سرچ کن»: about the question before it
+        searched = bare_search(seg.text) and chat and without_aside(chat.last_question())          # «سرچ کن»: about the question before it
         act = "" if searched else bare_act(seg.text)
-        res = Resolution(searched, True) if searched else Resolution(seg.text, unresolved=True) if act else resolve(seg.text, focus)
+        res = Resolution(searched, True) if searched else Resolution(seg.text, unresolved=True) if act else resolve(without_aside(seg.text), focus)
+        if not res.changed and plain(raw).strip(" ؟?!.") == "و " + plain(seg.text).strip(" ؟?!."):     # «و روسیه؟»: the «و» is the reference
+            joined = resolve("و " + seg.text, focus)
+            res = joined if joined.changed else res
         formal = formalize(res.text)
         ctx = Context(self, raw, res.text, res.text, formal, greeting, greeting_only, chat=chat, kind=seg.kind)
         if ctx.kind == "question" and "؟" not in seg.text and ctx.evidence.best == "statement" and ctx.evidence.p >= CERTAINLY_SAID:
@@ -238,7 +241,9 @@ class FaLithmV:
         if rule >= CERTAIN or not ctx.plain or ctx.extra["unresolved"] or algo.intent not in ev.intents:
             return rule
         p = ev.of(algo.intent)
-        if algo.intent in ("social", "emotion") and ctx.kind == "statement" and len(ctx.plain.split()) > 4 and not (YOURS.search(ctx.plain) or about_speaker(ctx.plain) or MINE.search(ctx.plain)):
+        if algo.intent == "identity" and rule < 0.35 and about_a_thing(ctx):
+            return rule                                          # «ستون چیه» is about a thing, not about the bot
+        if algo.intent in ("social", "emotion") and ctx.kind == "statement" and len(ctx.plain.split()) > 4 and not (is_yours(ctx.plain) or about_speaker(ctx.plain) or MINE.search(ctx.plain)):
             return rule                                          # a long remark about others is not a thank-you and not somebody's own mood
         if p < 0.85 and (len(ctx.plain.split()) == 1 or _BARE_OBJECT.match(ctx.plain)):
             # «ریاضی» تنها، جوابِ یک سؤال است نه درخواست؛ «چی رو؟» هم چیزی برای فهمیدن ندارد

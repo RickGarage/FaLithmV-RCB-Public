@@ -6,7 +6,8 @@ everybody, can be looked up outside, and does not hang on this conversation. «I
 """
 import re
 
-from .fa_text import L, plain, tokens
+from .fa_text import L, ZWNJ, plain, tokens
+from .intent import evidence, model
 from .segmenter import VERB_RX
 
 _B, _E = rf"(?<![{L}])", rf"(?![{L}])"
@@ -20,28 +21,70 @@ _STRIP = re.compile(rf"{_B}(?:لطفا |برو |میشه |برام |واسم )*(
 # who the sentence is about: the speaker, the bot, or something only this conversation knows
 MINE = re.compile(rf"{_B}(?:من|منو|منم|ما|خودم|خودمون|برام|واسم|بهم|ازم|باهام|برای من|مال من){_E}|{_B}ن?(?:می|ب)[{L}]{{2,}}(?:م|یم){_E}|{_B}(?:کنم|کنیم|بشم|بشیم|شم|بدم|دارم|برم|بریم|شدم|کردم|زدم|رفتم|گفتم|بودم){_E}")
 # «تو مصر با چی خرید میکنن»: «تو» is «in» when others do the verb. «خورشید», «سفید», «زیتون» carry no ending
-YOURS = re.compile(rf"{_B}(?:تو(?! [{L}]+ (?:.* )?ن?می[{L}]+ن(?![{L}]))|تورو|بهت|ازت|خودت|باهات|هستی|بودی|داری|نداری|شدی|کردی|گفتی|نظرت|حالت|دلت|منظورت|شما|ن?می(?!آید|گوید|اید)[{L}]{{2,}}(?:ی|ید|ین)|(?!زیتون|نیوتون|پلوتون|فوتون|پروتون|کتون|ستون|مارتون)[{L}]{{2,}}تون|(?:هست|نیست|دار|ندار|کرد|گفت|رفت|بود|داد|خواست|زد|اومد|آماده ?ا)ید|باشید|باشین){_E}")
+YOURS = re.compile(rf"{_B}(?:تو(?! [{L}]+ (?:.* )?ن?می[{L}]+ن(?![{L}])| (?:چند|چه|کدوم)(?![{L}])| [{L}]+ (?:به|با) چه(?![{L}]))|تورو|بهت|ازت|خودت|باهات|هستی|بودی|داری|نداری|شدی|کردی|گفتی|نظرت|حالت|دلت|منظورت|شما|ن?می(?!آید|گوید|اید)(?:[{L}]{{2,}}ی|[{L}]+(?:ید|ین)|(?:د|ر|ش|ز|گ)ی)|(?:هست|نیست|دار|ندار|کرد|گفت|رفت|بود|داد|خواست|زد|اومد|آماده ?ا)ید|باشید|باشین){_E}")
 HERE = re.compile(rf"{_B}(?:(?:این|اون)(?! [{L}]+ که (?:می ?گن|می ?گید|معروف))|اینو|اونو|اینا|اونا|همین|همون|اینجا|اونجا|اینطوری|اینجوری|اینجور|اونجوری|بهش|ازش|باهاش|براش|واسش|حلش|درستش|بقیه|انگار|کسی هست|کسی میدونه|کی میدونه|از کجا معلوم){_E}")
 ASKS = re.compile(rf"؟|\?|{_B}(?:چی|چیه|چیست|چه|کی|کیه|کیست|کجا|کجاست|کجاس|چرا|چطور|چطوری|چجوری|چگونه|چند|چنده|چندمه|چقدر|چقدره|کدوم|کدام|کدومه|آیا|بگو|توضیح بده|تعریف کن|معنی|درباره|راجع به|در مورد)")
 OPINION = re.compile(rf"نظرت|{_B}(?:به ?نظرم|بنظرم|بنظرت|حیف|خفن|خوشگل|زشت|باحال|حق داره){_E}")
+_SOMEBODY = re.compile(rf"^[{L}]+ (?:(?:دی)?روز|دیشب|امروز|الان|چی|چند|چندم|چقدر|کجا|کجاست|کی|چرا|چطور|چطوره){_E}")
+# «تو ژاپن به چه زبونی حرف می‌زنن»: «تو» is «in»
+_IN_PLACE = re.compile(rf"^(?:تو|توی|در) [{L}]+ (?:.* )?(?:چه|چی|چند) .*ن?می ?[{L}]+ن(?:د)?$")
+_WHERE = re.compile(rf"^(?P<x>[{L}]+(?: [{L}]+){{0,2}}) (?:کجاست|کجاس|کجای دنیاست)$")
+_YOUR_THING = re.compile(rf"{_B}([{L}]{{2,}})تون{_E}")
 _HOWTO = re.compile(r"^(?:چطور|چطوری|چجوری|چگونه|چه ?جوری|از کجا|کجا) (?:میشه|می ?توان|میتونم|میتوانم|باید|می ?توانم)")
 
 # «فتوسنتز چیه»: the form alone says what is wanted, so an unknown word is no reason to doubt it
+_ASIDE = re.compile(rf"^این (?P<x>[{L}]+(?: [{L}]+)?) (?:که|ک) (?:همه )?(?:می ?گن|می ?گید|می ?گویند) (?P<end>چیه|چیست|چی هست|یعنی چی)(?: (?:اصن|اصلا|دیگه|حالا))?$")
 _DEFINE = re.compile(rf"^(?P<x>[{L}]+(?: [{L}]+){{0,2}}) (?:چیه|چیست|یعنی چی|یعنی چه|چی هست)$")
-_VAGUE = re.compile(rf"{_B}(?:اسم|شغل|کار|کارت|مشکل|برنامه|قضیه|داستان|ماجرا|موضوع|خبر|فاز|جریان|دلیل|هدف|بحث|حرف|نقشه|تکلیف|حال|حس|منظور|یه|یک|اینا|بعدی|ادامه|آخرش|فرق|نتیجه|جواب|سوال|الان|امروز|فردا|دیگه|که|هدیه|کادو|شام|ناهار){_E}")
+_VAGUE = re.compile(rf"{_B}(?:اسم|شغل|کار|کارت|مشکل|برنامه|قضیه|داستان|ماجرا|موضوع|خبر|فاز|جریان|دلیل|هدف|بحث|حرف|نقشه|تکلیف|حال|حس|منظور|یه|یک|اینا|بعدی|ادامه|آخرش|فرق|نتیجه|جواب|سوال|الان|امروز|فردا|دیگه|که|هدیه|کادو|شام|ناهار|کلید|سوییچ|گوشی|کیف|شارژر|مهمونی|جلسه|کلاس|قرار|بازی|بچه ها|بقیه){_E}")
 # «دلفین ماهیه یا پستاندار»: which of two kinds something is. «این خوشمزه‌تره یا اون» is taste
 _WHICH_KIND = re.compile(rf"^(?P<x>[{L}]+) (?P<k>[{L}]{{2,}})ه یا [{L}]+$")
+
+# «لطفا ... را به من بگو», «آیا می‌توانی ... را برایم توضیح دهی»: how it is asked for, not what is asked for
+_FRAME = re.compile(rf"{_B}(?:لطفا|(?:یه ?کم|یکم|کمی)(?= (?:درباره|در مورد|راجع))|(?:آیا )?(?:می ?توانی|می ?تونی|می ?شه|می ?شود)(?= .*(?:توضیح|بگو|بگی|بده))|(?:را |رو )?(?:به من|برای من|برایم|برام|بهم)(?: (?:بگو|بده|بگی|بگید|بدهید|بدید))?|"
+                    rf"(?:را |رو )?توضیح (?:بده|دهی|بدی|دهید|بدید)|بگو(?: ببینم)?|(?:را |رو )?من (?:را |رو )?کمک کن|من(?= .*نیاز دارم)|(?:را |رو )(?:پیدا|چک|توصیف) کن|نیاز دارم|می ?خوام بدونم|می ?خواهم بدانم){_E}")
+_ABOUT = re.compile(rf"{_B}(?:اطلاعات(?:ی)?|جز[ئی]یات|توصیف(?:ی)?|تعریف|معنی|معنای|خبرهای|درباره|راجع به|در مورد){_E}")
+# «آمازون طولانی‌تر است یا نیل» can be measured, «پیتزا بهتره یا برگر» cannot
+_MEASURED = re.compile(rf"{_B}(?:طولانی|بلند|کوتاه|بزرگ|کوچیک|کوچک|سنگین|سبک|سریع|زود|دیر|قدیمی|دور|نزدیک|عمیق|پرجمعیت|گرم|سرد|داغ) ?تر(?:ه|ی|ین)?{_E}")
+# one thing with one checkable property: «پارک جمشیدیه کجاست», «قد علی دایی چقدره», «آیا فلانی متاهل است»
+_PROPERTY = re.compile(r"^(?:\S+ ){1,5}(?:کجاست|کجاس|چقدره|چقدر است|کدام است|کدومه|چند است)$|^آیا (?:\S+ ){1,6}(?:است|هست|باشه|می ?شود|می ?شه)$|^(?:کدام|چند تا) (?:\S+ ){1,6}\S+$")
+
+
+def is_yours(text: str) -> bool:
+    """Is the person who is spoken to part of the sentence? «کتابتون» is, «پایتون» is a word of its own."""
+    known = model().vocabulary
+    return bool(YOURS.search(text)) or any(m.group(1) in known and m.group() not in known for m in _YOUR_THING.finditer(text))
+
+
+def has_owner(words: str) -> bool:
+    """«گوشیم», «برنامه‌ات», «مهارت‌هات»: somebody's own thing. «لیتیم» only ends like one."""
+    m = re.search(rf"([{L}]{{2,}}?)(?:ها|ا)?[متش]$", words)
+    known = model().vocabulary
+    return bool(re.search(rf"[{L}]{{3,}}ها[متش]$", words)) or bool(m) and any(x in known for x in (m.group(1), m.group(1) + "ه", words.split()[-1][:-1]))
+
+
+def without_aside(text: str) -> str:
+    """«این لینوکس که میگن چیه اصن» asks the same as «لینوکس چیه»."""
+    m = _ASIDE.match(text.replace(ZWNJ, "").strip(" ؟!."))
+    return f"{m.group('x')} {m.group('end')}" if m else text
 
 
 def asks_definition(ctx) -> bool:
     t = ctx.plain
-    if MINE.search(t) or YOURS.search(t) or OPINION.search(t) or HERE.search(t) or _VAGUE.search(t):
+    if MINE.search(t) or is_yours(t) or OPINION.search(t) or HERE.search(t) or _VAGUE.search(t):
         return False
-    m = _DEFINE.match(re.sub(rf"^این |{_E} که (?:می ?گن|می ?گید){_E}| (?:اصن|اصلا|دیگه|حالا)$", "", t))
+    m = _DEFINE.match(t)
     if m:                                                      # «گوشیم چیه»: something of theirs, unless the model knows better
-        return not re.search(r"[متش]$", m.group("x")) or ctx.evidence.of("knowledge") >= 0.3
+        return not has_owner(m.group("x")) or ctx.evidence.of("knowledge") >= 0.3
     m = _WHICH_KIND.match(t)
     return bool(m) and not re.search(r"تر$|^(?:خوب|بد|خوشمز|قشنگ|باحال)", m.group("k")) and ctx.evidence.of("knowledge") >= 0.35
+
+
+def about_a_thing(ctx) -> bool:
+    """The form of the sentence says that it asks about the world and not about the bot."""
+    return asks_definition(ctx) or bool(_IN_PLACE.match(ctx.plain)) and not HERE.search(ctx.plain) and not MINE.search(ctx.plain)
+
+
+_TELLS = {"بود", "نبود", "میگن", "است", "نیست", "نداشت", "بگیره", "رفته", "رد"}
 
 
 def asks_search(text: str) -> bool:
@@ -67,27 +110,45 @@ def web_need(ctx) -> str:
         return ""
     if ctx.extra.get("search") or EXPLICIT.search(t):
         return "asked"
+    if ctx.chat and _SOMEBODY.match(t) and ctx.chat.is_first_name(t.split()[0]):      # «علی کجا زندگی میکنه»: no encyclopedia knows their Ali
+        return ""
     knows = ev.of("knowledge")
+    bare = re.sub(r"\s+", " ", _FRAME.sub(" ", t)).strip()
+    if bare != t and tokens(bare):
+        told, t, known = True, bare, evidence(bare).of("knowledge")
+        knows = max(knows, known)
+    else:
+        told = False
     if q.pattern:                                             # «پایتخت ژاپن», «جمعیت ایران»: one checkable value
-        return "" if MINE.search(t) or YOURS.search(t) or ev.best == "statement" and ev.p >= 0.8 else "fact"
-    if asks_definition(ctx):
+        return "" if MINE.search(t) or is_yours(t) or ev.best == "statement" and ev.p >= 0.8 else "fact"
+    if about_a_thing(ctx):
         return "fact"
-    if OPINION.search(t) or YOURS.search(t) or HERE.search(t) or re.search(rf"{_B}یا{_E}", t) and knows < 0.85:
+    m = _WHERE.match(t)                                       # «فیجی کجاست»: a name, «کلید کجاست»: a thing of theirs
+    if m and knows >= 0.15 and not (MINE.search(t) or is_yours(t) or HERE.search(t) or _VAGUE.search(t) or has_owner(m.group("x"))) \
+            and any(w not in model().vocabulary for w in m.group("x").split()) and not (ctx.chat and ctx.chat.find_member(m.group("x"))):
+        return "fact"
+    if ev.everyday >= 0.35 or _DEFINE.match(t) and _VAGUE.search(t):
+        return ""                                             # only the people involved can know
+    if not (MINE.search(t) or is_yours(t) or OPINION.search(t) or HERE.search(t) or _VAGUE.search(t)) and knows >= 0.22 and \
+            (told and _ABOUT.search(ctx.plain) or _PROPERTY.match(t) and knows >= ev.p - 0.02):
+        return "fact"
+    if re.search(rf"{_B}یا{_E}", t) and _MEASURED.search(t) and ev.best == "knowledge" and knows >= 0.4 and not (MINE.search(t) or is_yours(t) or OPINION.search(t) or HERE.search(t)):
+        return "fact"
+    if OPINION.search(t) or is_yours(t) or HERE.search(t) or re.search(rf"{_B}یا{_E}", t) and knows < 0.85:
         return ""
     asks = bool(ASKS.search(ctx.segment) or ASKS.search(t))
-    last = (tokens(t) or [""])[-1]
-    if not asks and (knows < 0.8 and len(ctx.raw.split()) > 12 or (VERB_RX.search(last) or set(t.split()) & {"بود", "نبود", "میگن", "است", "نیست"}) and last not in ("شده", "شدهی")):
+    if not asks and not told and (knows < 0.8 and len(ctx.raw.split()) > 12 or any((VERB_RX.search(w) or w in _TELLS) and w not in ("شده", "شدهی") for w in t.split())):
         return ""                                             # a clause with a verb and no question word tells something, whatever the model thinks
     if knows < 0.8 and len(ctx.raw.split()) > 40 and "؟" not in ctx.segment:
         return ""                                             # one clause of a long story
     if ctx.kind == "statement" or not asks:
         # «رود نیل», «قانون جاذبه‌ی نیوتن»: a bare name is a question, somebody's remark is not
         return "fact" if ev.best == "knowledge" and knows >= 0.6 and len(t.split()) <= 7 and not MINE.search(t) and not re.match(r"(?:نه|نخیر|آره|اره|بله|الکی|حیف|واقعا)[\s،,]", t) else ""
-    if MINE.search(t):
-        return "fact" if _HOWTO.match(t) and knows >= 0.8 else ""
-    return "fact" if ev.best == "knowledge" and knows >= 0.5 else ""
+    if MINE.search(t):                                         # «کدام اقیانوس به قاره‌ی ما می‌رسد»: everybody, not the two of us
+        return "fact" if knows >= 0.8 and (_HOWTO.match(t) or not re.search(rf"{_B}(?:من|منو|منم|خودم)|م{_E}", t.replace("کدام", ""))) else ""
+    return "fact" if (ev.best == "knowledge" or told) and knows >= 0.5 else ""
 
 
 def could_be_looked_up(ctx) -> bool:
     """A question left without an answer: is offering a search sensible, or is it simply something nobody can look up?"""
-    return bool(ASKS.search(ctx.segment)) and not (YOURS.search(ctx.plain) or OPINION.search(ctx.plain) or HERE.search(ctx.plain)) and ctx.evidence.of("knowledge") >= 0.2
+    return bool(ASKS.search(ctx.segment)) and not (is_yours(ctx.plain) or OPINION.search(ctx.plain) or HERE.search(ctx.plain)) and ctx.evidence.of("knowledge") >= 0.2

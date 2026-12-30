@@ -4,6 +4,7 @@ import unittest
 
 from benchmarks.harness import Sim
 from falithmv.followup import bare_act
+from falithmv.need import is_yours
 from falithmv.situations import about_speaker, mirror
 from rcb.profile import extract_all
 
@@ -37,6 +38,36 @@ class Dialogue(unittest.IsolatedAsyncioTestCase):
             before = len(self.s.web.queries)
             self.assertIn(wanted, await self.say(text), text)
             self.assertGreater(len(self.s.web.queries), before, text)
+
+    async def test_a_word_ending_like_a_suffix_is_not_about_the_bot(self):
+        for text in ("پایتون چیه؟", "این لینوکس که میگن چیه اصن"):
+            self.s.web.queries.clear()
+            self.assertTrue(await self.say(text), text)
+            self.assertTrue(self.s.web.queries, text)
+            self.assertNotIn("میگ", " ".join(self.s.web.queries))
+        self.assertFalse(is_yours("ستون چیه"))
+        self.assertTrue(is_yours("کتابتون کجاست"))
+
+    async def test_orders_it_cannot_carry_out_are_not_acknowledged(self):
+        for text in ("چراغو خاموش کن قربونت", "درو ببند", "گروه رو ببند"):
+            self.assertRegex(await self.say(text), "نمی‌تونم|برنمیاد|خودت", text)
+        self.assertEqual(self.s.web.queries, [])
+
+    async def test_own_things_are_not_searched(self):
+        for text in ("برنامه‌ات چیه؟", "مهارت‌هات چیه؟", "قضیه چیه؟", "علی چند سالشه؟"):
+            self.assertTrue(await self.say(text), text)
+        self.assertEqual(self.s.web.queries, [])
+
+    async def test_and_another_one(self):
+        await self.say("واحد پول ترکیه چیه؟")
+        self.assertIn("روبل", await self.say("و روسیه؟"))
+
+    async def test_correction_without_repeating_what(self):
+        await self.say("گربه‌م اسمش ملوسه")
+        self.assertIn("برفی", await self.say("اشتباه گفتم، اسمش برفیه"))
+        reply = await self.say("اسم گربه‌م چیه؟")
+        self.assertIn("برفی", reply)
+        self.assertNotIn("ملوس", reply)
 
     async def test_search_on_request_uses_the_question_before(self):
         await self.say("این لینوکس که میگن چیه اصن")

@@ -50,8 +50,8 @@
    "stock_phrase_rate": 0.4545
   },
   "distinct_reply_rate": 0.8451,
-  "cpu_ms_p50": 5.26,
-  "cpu_ms_p95": 9.69,
+  "cpu_ms_p50": 5.03,
+  "cpu_ms_p95": 10.97,
   "failures": [
    {
     "area": "memory",
@@ -188,7 +188,7 @@
    {
     "area": "followup",
     "text": "چند ساعت بخونم خوبه؟",
-    "reply": "الان ۲۱:۳۷ شده، به وقت تهران.",
+    "reply": "الان ۲۲:۳۱ شده، به وقت تهران.",
     "searched": false
    },
    {
@@ -419,16 +419,28 @@
    "stock_phrase_rate": 0.1667
   },
   "distinct_reply_rate": 0.8281,
-  "cpu_ms_p50": 5.29,
-  "cpu_ms_p95": 8.54,
+  "cpu_ms_p50": 5.59,
+  "cpu_ms_p95": 7.77,
   "algorithms_run_per_message": 0.89
+ },
+ "routing": {
+  "fact": {
+   "n": 83,
+   "searched": 74,
+   "search_rate": 0.8916
+  },
+  "everyday": {
+   "n": 30,
+   "searched": 22,
+   "search_rate": 0.7333
+  }
  },
  "others": {
   "n": 800,
   "searched": 188,
   "search_rate": 0.235,
-  "stock_phrase_rate": 0.7375,
-  "most_common_reply_share": 0.0563,
-  "distinct_reply_rate": 0.41
+  "stock_phrase_rate": 0.7312,
+  "most_common_reply_share": 0.045,
+  "distinct_reply_rate": 0.405
  }
 }

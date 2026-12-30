@@ -143,6 +143,8 @@ def _split_plain_flow(piece: str) -> List[str]:
 
 def _split_soft(piece: str) -> List[str]:
     """Commas and «و» between two clauses that can both stand alone."""
+    if len(_distribute(piece)) > 1:                 # «پایتخت مصر، چین و عراق کجاست»: one question about three
+        return [piece]
     for m in re.finditer(r"\s*[،,]\s*(?:و\s+)?|\s+و\s+", piece):
         left, right = piece[:m.start()], piece[m.end():]
         if not left.strip() or any(c in piece[max(0, m.start() - 9):m.end() + 9] for c in _COMPOUND):

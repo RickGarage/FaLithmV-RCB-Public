@@ -42,6 +42,8 @@ class Weather(BaseAlgorithm):
     def match(self, ctx):
         if ctx.kind == "statement" and len(ctx.plain.split()) > 14 and not _LOOKS.search(ctx.plain):
             return 0.0                                                # «در آب و هوای ...» inside a long story
+        if ctx.evidence.best == "knowledge" and ctx.evidence.p >= 0.5 and ctx.evidence.of("weather") < 0.15:
+            return 0.0                                                # «بارون چطور درست میشه», «آب تو چند درجه می‌جوشه»
         told = ctx.kind == "statement" and _PAST.search(ctx.plain)     # «دیروز هوا خوب بود رفتیم بیرون» چیزی نمی‌پرسد
         if ctx.kind != "statement" and _LOOKS.search(ctx.plain):
             return 0.88
