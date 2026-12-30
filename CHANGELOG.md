@@ -14,10 +14,18 @@ This project follows [Semantic Versioning](https://semver.org).
 - Questions and recommendations about the Minecraft server RoyalLand from a local file. The recommendation is a setting, and the bot says so when asked.
 - Answers adapt to people who write briefly, in detail or jokingly.
 - Settings: `RCB_MEMBER_PROFILES`, `RCB_PROJECT_FOLLOWUPS`, `RCB_PROFILE_DAYS`, `RCB_PROFILE_HALF_LIFE`, `RCB_PROFILE_PRELIMINARY`, `RCB_PROFILE_STABLE`, `RCB_BEHAVIOR_WEIGHTS`.
-- Algorithms 22 to 24, a `social` benchmark and 52 tests.
+- Follow-ups such as «چرا؟», «چطور حلش کنم؟» and «منظورت چیه؟» are answered from the conversation (algorithm 25).
+- RoyalLand's Rubika channels in the server file, and an answer for the server the bot advises against.
+- «سرچ کن» searches for the question before it.
+- Algorithms 22 to 25, `social` and `dialogue` benchmarks and 71 tests.
 
 ### Changed
 
+- **Web search is the last resort.** Small talk, opinions, statements, follow-ups and questions only the people involved can answer are no longer searched.
+  Some real questions are therefore no longer looked up on their own; the bot offers to search instead. See the numbers in the README.
+- Opinions, jokes and remarks get an answer about what was said. The bot asks back less often.
+- The intent model knows everyday questions and more forms of factual ones.
+- An algorithm that clearly knows a sentence ends the scoring; the others are not asked.
 - The bot no longer refuses to give an opinion about a member.
 - Members of a group can ask about facts that someone told that group openly.
 - Swearing and rude jokes are treated as talk, not as search questions.
@@ -27,6 +35,8 @@ This project follows [Semantic Versioning](https://semver.org).
 
 - «آدرس سرور … رو بده» was refused as a request for private data.
 - Answers such as «نه، سیاه بود» were searched on the web.
+- Orders it cannot carry out, such as «چراغو خاموش کن», could be acknowledged with «قبول».
+- «عاشق پیتزام» was stored as «پیتز».
 
 ### Upgrading
 

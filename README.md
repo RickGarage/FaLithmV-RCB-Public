@@ -5,7 +5,7 @@
 **A Persian conversational bot for [Rubika](https://rubika.ir) that talks like a member of the group, not like a command menu.**
 
 FaLithmV-RCB (Rubika Chat Bot) answers informal Persian messages in groups and private chats. It splits a message into its separate questions,
-picks an algorithm for each one, searches the web when it does not know the answer, and sends one natural reply.
+picks an algorithm for each one, answers from the conversation and its own memory first, and sends one reply. The web is the last resort.
 
 It is a rule-based engine, not a language model. It needs no AI service, no API key other than the Rubika bot token, and one Python package.
 
@@ -109,8 +109,9 @@ flowchart TD
 2. The gateway removes dangerous parts or rejects the message. Later steps only see the cleaned text.
 3. The bot decides if it should speak. It always answers when it is named or replied to.
 4. Messages that one person sends quickly are joined into one turn, in order.
-5. The engine splits the turn, links follow-ups to earlier subjects and scores every algorithm for every part. A small statistical model
-   (word and letter patterns, about 380 KB, no extra package) weighs in when the rules are unsure.
+5. The engine splits the turn and links follow-ups to earlier subjects and earlier messages. For every part it asks the algorithms, the most certain
+   ones first, and stops as soon as one of them clearly knows the sentence. A small statistical model (word and letter patterns, about 390 KB, no extra
+   package) weighs in when the rules are unsure.
 6. Slow parts, such as web research, run at the same time. A failing algorithm affects only its own part.
 7. The answers are merged, checked for secrets and sent to the chat the message came from.
 
@@ -216,7 +217,11 @@ message, and never about a private project in a group. `RCB_PROJECT_FOLLOWUPS=fa
 
 ## 🌐 Web research
 
-When the bot does not know an answer, it searches Wikipedia, DuckDuckGo and Bing, reads several pages, compares the answers and says so when they
+The bot searches only when a sentence asks for something an encyclopedia could know, or when you ask for it («سرچ کن»). Small talk, opinions, statements,
+follow-ups and questions about you or the group are answered from the conversation or the memory. If the bot has no answer and is not sure that
+searching makes sense, it says so and offers to search.
+
+To look something up, it searches Wikipedia, DuckDuckGo and Bing, reads several pages, compares the answers and says so when they
 disagree. Weather comes from Open-Meteo. None of them needs an API key.
 
 - `RCB_SEARCH_PROVIDERS` chooses the search sites, and `RCB_SEARCH_BUDGET` limits the time per question to 25 seconds.
@@ -225,10 +230,11 @@ disagree. Weather comes from Open-Meteo. None of them needs an API key.
 
 ### Minecraft servers
 
-Questions about the Minecraft server RoyalLand (address, port, modes, links, joining) are answered from
+Questions about the Minecraft server RoyalLand (address, port, modes, Rubika channel, links, joining) are answered from
 [`knowledge/servers/royalland.json`](knowledge/servers/royalland.json) without a search. The file marks where each fact comes from; statements of the
 server about itself are repeated as such. **The bot recommends this server because it is configured to**, and says so when someone asks whether that is impartial.
-To change it, edit or delete the file. A server file without a `preference` is used for answers but not for recommendations.
+The file also names the server the bot advises against and the platforms it has no information about, such as Discord.
+To change any of this, edit or delete the file. A server file without a `preference` is used for answers but not for recommendations.
 
 ## 🛡️ Security
 
@@ -297,6 +303,7 @@ All settings are environment variables or lines in `.env`. [`.env.example`](.env
 | 16–18 | group_info, group_insight, conversation | group facts, group estimates, earlier discussion |
 | 19–21 | verification, onboarding, limits | notes on source conflicts, private-chat hint, says so when asked to control a device |
 | 22–24 | projects, member_profile, servers | a person's projects, opinions about members, known Minecraft servers |
+| 25 | context | «چرا؟», «چطور حلش کنم؟», «منظورت چیه؟»: follow-ups answered from the conversation, never from the web |
 
 ### Write your own
 
@@ -351,18 +358,30 @@ python -m benchmarks.run
 The tests run offline; the benchmark downloads some texts from GitHub once. Neither needs a token. See
 [`benchmarks/README.md`](benchmarks/README.md) for single categories, quality gates and the baseline.
 
-Share of intents recognised. «Before» is an earlier development version. Version 1.1.0 did not change these numbers:
+Conversations with context, before and after the conversation layer of version 1.1.0:
+
+| Check | Before | Now |
+|---|---|---|
+| follow-ups, memory, small talk and server questions answered fittingly; unread half, 64 messages by the author | 23.4% | 90.6% |
+| the same messages: searched without need | 22.6% | 0% |
+| 800 messages by strangers without any context: searched | 23.5% | 6.0% |
+| the same 800: only a neutral reaction such as «عجب.» | 73.1% | 74.1% |
+
+Share of intents recognised in single messages. The same layer made these numbers **worse**:
 
 | Messages | Before | Now |
 |---|---|---|
-| **blind**, single requests by other authors (659) | 56.9% | 79.8% |
-| **blind**, informal messages by the author | 74.8% | 82.0% |
-| **blind**, five informal questions in one message (40) | 72.5% | 78.5% |
-| **blind**, fifteen informal questions in one message (40) | 68.8% | 77.3% |
+| **blind**, single requests by other authors (659) | 79.8% | 73.1% |
+| **blind**, informal messages by the author | 82.0% | 80.2% |
+| **blind**, five informal questions in one message (40) | 78.5% | 74.0% |
+| **blind**, fifteen informal questions in one message (40) | 77.3% | 72.0% |
 | **blind**, questions in group scenes, right algorithm and content | 57.6% | 57.6% |
 
-Messages that come out completely right are rarer: 25% with five questions, 5% with ten, none with fifteen. Almost all of that loss comes from
-misreading single questions, not from splitting. On the development sets the same numbers are 85% or higher, which only shows what was practised.
+Part of this is intended: the labels expect a web search for plain statements such as «اقیانوس آرام بزرگترین است», which the bot now treats as talk. Another
+part is a real loss: some questions that the older version looked up now get «I don't know» with an offer to search. How large each part is was not measured.
+
+Messages that come out completely right are rarer: 20% with five questions, 2.5% with ten, none with fifteen. Almost all of that loss comes from
+misreading single questions, not from splitting. On the development sets the numbers are clearly higher, which only shows what was practised.
 
 These numbers measure routing. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.
 
@@ -374,13 +393,13 @@ Measured with `python main.py --profile` and the benchmarks on a 2-core server (
 
 | Item | Value |
 |---|---|
-| CPU per message | about 3 to 3.5 ms; roughly 10 to 20% more than version 1.0.0 on the same machine |
-| Throughput | about 250 to 280 messages per second, on one core |
-| Memory | 36 MB loaded; 48 MB after 4,800 messages of 300 people |
-| 24,000 messages in 60 chats over 60 simulated days | memory grows from 49 to 52 MB; CPU per message stays between 3.9 and 4.7 ms |
-| `chats.db` after these 60 days | 9.4 MB; growth slows down after 14 days, when old messages are deleted |
+| CPU per message | about 4 ms; it was about 3 ms before the conversation layer, on the same machine |
+| Throughput | about 230 messages per second, on one core |
+| Memory | 37 MB loaded; 49 MB after 4,800 messages of 300 people |
+| 24,000 messages in 60 chats over 60 simulated days | memory grows from 51 to 54 MB; CPU per message stays between 3.9 and 4.3 ms |
+| `chats.db` after these 60 days | 9.8 MB; growth slows down after 14 days, when old messages are deleted |
 
-No part dominates; splitting messages and the security gateway take 11 to 12% each. Not measured on a small board such as a Raspberry Pi.
+No part dominates; splitting messages and the security gateway take about 10% each. Not measured on a small board such as a Raspberry Pi.
 In practice the web search is the slow part, up to `RCB_SEARCH_BUDGET` seconds, and messages wait `RCB_BATCH_WINDOW` seconds on purpose.
 
 On a small machine, first lower `RCB_HISTORY_MESSAGES` (database size) and `RCB_SEARCH_BUDGET` (waiting time). More `RCB_CONCURRENCY` helps only
@@ -402,7 +421,8 @@ when many people wait for web answers, because Python uses one core for the rest
 ## ⚠️ Limitations
 
 - It is not a language model. Creative writing, long reasoning and unusual wording are beyond it.
-- About one in five intents in new messages is misread. Long messages with ten or more questions rarely come out perfect.
+- About one in four intents in new messages is misread.
+- Remarks without a clear subject mostly get a short neutral reaction. In messages of strangers this was three of four. Long messages with ten or more questions rarely come out perfect.
 - In group scenes it had not seen before, about four in ten questions got a wrong or missing answer.
 - Opinions about members rest on word lists and were tested on simulated groups only. Nobody has compared them with what real members think.
 - Facts are learned from common sentence forms. An unusual wording is not remembered, and a name ending in «ه» may be stored without it.
