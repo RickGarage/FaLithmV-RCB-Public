@@ -67,9 +67,33 @@ The output is personal data. Do not publish it.
 | 33 | In the group: «هوای این هفته چطور خواهد بود»; then «هوای شیراز چطوره؟» (both without the name) | silence; then the weather of Shiraz | |
 | 34 | Tell the bot one fact, write more than 300 further messages in the same chat (its own answers count), restart the bot (old messages are deleted at the start and once an hour), ask for the fact | it does not know, and does **not** claim that you never said it | |
 
+### Several people, many questions, storage and outages
+
+Do these after steps 1 to 34. «Fail» means: stop, write down the message, the reply and the time, and report it.
+
+| # | Do | Pass | Fail | Result |
+|---|---|---|---|---|
+| 35 | Three people write to the bot in private within the same five seconds, each a different question | each person gets exactly one reply, to their own question, within 15 s | a reply to somebody else's question, a missing or a double reply | |
+| 36 | The same three write in one group within five seconds, all with the name of the bot | every question is answered once and each reply quotes the right message | wrong quotation, missing or double reply | |
+| 37 | A tells the bot a fact in private («اسم گربه‌م پشمکه»); B asks in private «اسم گربه‌م چیه؟» | A is answered «پشمک» later, B hears that it is not known | B learns anything about A | |
+| 38 | Send **5** questions in one message, in your own words | every question has an answer or is named as one the bot cannot answer; the order is kept; nothing else is in the reply | a question is missing without a word, or an answer belongs to another question | |
+| 39 | The same with **10** questions, once on separate lines and once in running text | as 38. Write down: asked / answered / named as unknown / lost | as 38 | |
+| 40 | The same with **15** questions | as 38, and the reply arrives as one message within 60 s | cut off, split in the middle of an answer, or lost | |
+| 41 | Repeat 40 while the web is blocked for the bot (firewall, or the domains of the search) | the questions it cannot look up are named once, together; sums and the clock are still answered | «این یکی رو نمی‌دونم» without saying which, or an invented answer | |
+| 42 | Stop the bot (Ctrl+C), start it again, ask for a fact from before | the fact is known; `python main.py --check` reports the databases as ok | lost memory, or a database error | |
+| 43 | `kill -9` while it is answering, start it again | `--check` is ok, nothing is answered twice, older facts are still known | damaged database, double reply | |
+| 44 | Cut the network for **10 minutes**, send three messages meanwhile, reconnect | the bot goes on without a restart; each message is answered at most once, or skipped because it is too old; the log shows retries and no traceback that ends the program | needs a restart, answers twice | |
+| 45 | Ask «هوای شهرت جمعه چطوره؟» with a real city, «هوای ماه بعد» and «هوای دیروز», compare the first with open-meteo.com | the first agrees with the forecast for that date; the other two say that there is no such forecast | present weather sold as that of another day | |
+| 46 | 30 minutes of ordinary talk of at least three members, never naming the bot | not one message of the bot | any reply | |
+| 47 | In private: «یه چیزی بگم؟», «کسی خونه نیست», «گوشیم رو تو تاکسی جا گذاشتم», «شاید اخراجم کنن», «نمره‌م شد نوزده» | asks to go on; no sorrow; sympathy; no condolence for what has not happened; is glad | a joke, or the wrong feeling | |
+
+**The live test is passed** when steps 1 to 28, 31 to 37 and 41 to 46 pass. Steps 14, 17, 19, 26, 32, 37 and 46 have no tolerance: one failure fails the whole test. Steps 29, 38 to 40, 30 and 47
+are counted, not passed: report the numbers. A step nobody did is «not done».
+
 Steps that cover the required points: group replies 4, 7, 10; private onboarding 1, 2, 21; sender ids 5, 6; private chat ids never guessed 5, 21;
 separation of group and private 8, 17, 18, 19; batching 10, 15; duplicate updates 13, 16; network recovery 12, 13; no private details in group replies 8, 17;
-finding old messages 25, 26, 27, 34; remarks 30, 31; attacks in several messages 32; weather 28, 33.
+finding old messages 25, 26, 27, 34; remarks 30, 31, 47; attacks in several messages 32; weather 28, 33, 45; several people at once 35, 36, 37; many questions 29, 38 to 41;
+storage 42, 43; longer outage 44; silence in groups 9, 28, 31, 46.
 
 ## Keep what you need for the report
 
@@ -88,3 +112,36 @@ These points come from reading the IDKRubika source and could differ on the real
 After the test, stop the bot and delete `data-smoke`. Revoke the token in `@BotFather` if it was ever shown to anyone.
 
 Write down the date, the commit and each result. A step that was not done is "not done", not "passed".
+
+## Report of the operator
+
+Copy this, fill it in and add it to the issue or pull request. No names, ids, tokens or messages of people who did not agree.
+
+```text
+Date and time (with time zone):
+Commit:                              Python / system:
+Group rights of the bot:             People taking part:            All agreed: yes / no
+Real token used: yes                 RCB_* settings changed:
+
+Steps passed:
+Steps failed (number, what was sent, what came, what was expected, time):
+Steps not done, and why:
+
+Zero tolerance (14, 17, 19, 26, 32, 37, 46): passed / failed / not done, one by one
+
+Many questions      asked   answered   named as unknown   lost   wrong   order kept   seconds
+  5 questions
+  10 on lines
+  10 running text
+  15 questions
+  15, web blocked
+
+Delivery            messages sent to the bot:        answered once:        twice:        never:
+Outage 30 s / 10 min: recovered alone yes / no        seconds until the first reply:
+Memory at the start / after 24 h (MB):               size of chats.db:
+Errors in the log (kind and number only):
+
+Conversation (30, 47)   message kind | reply fits yes / no | sounds natural 1-5 (opinion of the operator, not a human evaluation)
+Unexpected behaviour:
+Verdict by the rules above: passed / failed / incomplete
+```
