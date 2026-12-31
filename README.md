@@ -421,10 +421,10 @@ Measured with `python main.py --profile` and the benchmarks on a 2-core server (
 
 | Item | Value |
 |---|---|
-| CPU per message | 4.1 to 4.6 ms; it was about 3 ms before the conversation layer, on the same machine |
+| CPU per message | 4.1 to 4.5 ms; it was about 3 ms before the conversation layer, on the same machine |
 | Throughput | about 215 messages per second, on one core |
 | Memory | 37 MB loaded; 49 MB after 4,800 messages of 300 people |
-| 24,000 messages in 60 chats over 60 simulated days | memory grows from 51 to 54 MB; CPU per message stays between 3.9 and 4.3 ms |
+| 24,000 messages in 60 chats over 60 simulated days | memory grows from 52 to 54 MB; CPU per message stays between 4.1 and 4.5 ms |
 | `chats.db` after these 60 days | 9.8 MB; growth slows down after 14 days, when old messages are deleted |
 
 No part dominates; splitting messages and the security gateway take about 10% each. Not measured on a small board such as a Raspberry Pi.
