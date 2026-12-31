@@ -59,6 +59,7 @@ class ChatView:
         self._forget_user = lambda: (store.forget_user(who.sender_id), self._profiler.forget(who.sender_id))
         self.now = time.time() if now is None else now
         self.is_group, self.tone, self.replied = who.is_group, tone, replied
+        self._kept = settings.history_messages          # looks back as far as messages are kept at all
         self.memory = PersonalFactMemory(store, who, settings.memory_days, self.now, message_id)
         self.projects = UserProjectTracker(store, who, settings.memory_days, self.now, message_id, settings.project_followups)
         state = db.get_focus(who.chat_id, who.sender_id, self.now, settings.focus_minutes * 60)
@@ -189,7 +190,7 @@ class ChatView:
         """(query, [text]) of this person's own earlier messages in this chat that answer a question about them; (None, []) for other questions."""
         if question not in self._found:
             query = recollect.asked(question, kind)
-            rows = [m for m in self.history(300, mine=True) if not self.is_group or not SENSITIVE.search(plain(m["text"]))] if query else []
+            rows = [m for m in self.history(self._kept, mine=True) if not self.is_group or not SENSITIVE.search(plain(m["text"]))] if query else []
             self._found[question] = query, recollect.find(query, rows, self.now) if query else []
         return self._found[question]
 
