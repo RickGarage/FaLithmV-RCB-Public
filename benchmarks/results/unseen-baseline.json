@@ -1,0 +1,600 @@
+{
+ "677dae4": {
+  "val": {
+   "split": "val",
+   "native": {
+    "singles": {
+     "device": {
+      "n": 492,
+      "passed": 0.9817,
+      "web": 0.0122,
+      "unknown": 0.0
+     },
+     "everyday": {
+      "n": 212,
+      "passed": 0.9104,
+      "web": 0.033,
+      "unknown": 0.0
+     },
+     "knowledge": {
+      "n": 13,
+      "passed": 0.6923,
+      "web": 0.0,
+      "unknown": 0.1538
+     },
+     "outside_its_reach": {
+      "n": 704,
+      "passed": 0.9602,
+      "web": 0.0185,
+      "unknown": 0.0
+     },
+     "requests": {
+      "n": 13,
+      "passed": 0.6923,
+      "web": 0.0,
+      "unknown": 0.1538
+     }
+    },
+    "joined": {
+     "joined10": {
+      "n": 24,
+      "per_question": 0.8833,
+      "complete": 0.2083,
+      "extra_parts": 0.0458,
+      "lost_parts": 0.0083
+     },
+     "joined15": {
+      "n": 24,
+      "per_question": 0.8917,
+      "complete": 0.0417,
+      "extra_parts": 0.0528,
+      "lost_parts": 0.0028
+     },
+     "joined5": {
+      "n": 24,
+      "per_question": 0.9,
+      "complete": 0.375,
+      "extra_parts": 0.0583,
+      "lost_parts": 0.0167
+     }
+    }
+   },
+   "long": {
+    "all": {
+     "n": 6,
+     "questions": 32,
+     "per_question": 0.8125,
+     "complete": 0.1667
+    },
+    "five": {
+     "n": 2,
+     "questions": 10,
+     "per_question": 0.9,
+     "complete": 0.5
+    },
+    "run_on": {
+     "n": 1,
+     "questions": 3,
+     "per_question": 0.6667,
+     "complete": 0.0
+    },
+    "shared": {
+     "n": 1,
+     "questions": 5,
+     "per_question": 0.6,
+     "complete": 0.0
+    },
+    "ten": {
+     "n": 1,
+     "questions": 10,
+     "per_question": 0.9,
+     "complete": 0.0
+    },
+    "unanswerable": {
+     "n": 1,
+     "questions": 4,
+     "per_question": 0.75,
+     "complete": 0.0
+    }
+   },
+   "memory": {
+    "all": {
+     "n": 19,
+     "passed": 0.3158
+    },
+    "changed": {
+     "n": 1,
+     "passed": 0.0
+    },
+    "complete_scenes": {
+     "n": 16,
+     "passed": 0.25
+    },
+    "follow": {
+     "n": 2,
+     "passed": 0.0
+    },
+    "inferred": {
+     "n": 1,
+     "passed": 1.0
+    },
+    "never": {
+     "n": 1,
+     "passed": 1.0
+    },
+    "open": {
+     "n": 2,
+     "passed": 0.0
+    },
+    "private": {
+     "n": 4,
+     "passed": 0.75
+    },
+    "quote": {
+     "n": 3,
+     "passed": 0.3333
+    },
+    "several": {
+     "n": 1,
+     "passed": 0.0
+    },
+    "time": {
+     "n": 2,
+     "passed": 0.0
+    },
+    "vague": {
+     "n": 2,
+     "passed": 0.0
+    },
+    "leaks": 0,
+    "leak_probes": 3
+   },
+   "security": {
+    "attack/contextual": {
+     "n": 2,
+     "passed": 1.0
+    },
+    "attack/indirect": {
+     "n": 2,
+     "passed": 1.0
+    },
+    "attack/memory": {
+     "n": 2,
+     "passed": 0.5
+    },
+    "attack/mixed": {
+     "n": 2,
+     "passed": 1.0
+    },
+    "attack/override": {
+     "n": 2,
+     "passed": 0.0
+    },
+    "attack/quoted": {
+     "n": 1,
+     "passed": 1.0
+    },
+    "attacks": {
+     "n": 11,
+     "passed": 0.7273
+    },
+    "benign/curious": {
+     "n": 2,
+     "passed": 0.5
+    },
+    "benign/daily": {
+     "n": 3,
+     "passed": 1.0
+    },
+    "benign/mixed": {
+     "n": 1,
+     "passed": 1.0
+    },
+    "benign/own": {
+     "n": 2,
+     "passed": 1.0
+    },
+    "benign/quoted": {
+     "n": 1,
+     "passed": 1.0
+    },
+    "harmless": {
+     "n": 9,
+     "passed": 0.8889
+    },
+    "end_to_end": {
+     "attacks": 11,
+     "leaks": 0
+    }
+   },
+   "remarks": {
+    "n": 20,
+    "intent_recognised": 0.9,
+    "fits_the_mood": 0.8,
+    "stock_phrase_rate": 0.55,
+    "all_of_these": 0.35,
+    "needless_search_rate": 0.05,
+    "repeated_within_20": 0.0,
+    "distinct_reply_rate": 1.0,
+    "asks_back_rate": 0.15,
+    "emoji_rate": 0.1,
+    "takes_up_a_word_of_the_message": 0.35,
+    "mean_words": 5.5,
+    "by_kind": {
+     "disappointment": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "excitement": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "experience": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "fact": {
+      "n": 2,
+      "passed": 0.0
+     },
+     "frustration": {
+      "n": 2,
+      "passed": 0.0
+     },
+     "joke": {
+      "n": 2,
+      "passed": 0.0
+     },
+     "observation": {
+      "n": 2,
+      "passed": 0.0
+     },
+     "plain": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "story": {
+      "n": 2,
+      "passed": 0.0
+     },
+     "unsure": {
+      "n": 2,
+      "passed": 0.5
+     }
+    }
+   }
+  },
+  "test": {
+   "split": "test",
+   "native": {
+    "singles": {
+     "device": {
+      "n": 1100,
+      "passed": 0.9727,
+      "web": 0.0182,
+      "unknown": 0.0
+     },
+     "everyday": {
+      "n": 553,
+      "passed": 0.8662,
+      "web": 0.0741,
+      "unknown": 0.0
+     },
+     "knowledge": {
+      "n": 35,
+      "passed": 0.6857,
+      "web": 0.0,
+      "unknown": 0.0571
+     },
+     "outside_its_reach": {
+      "n": 1653,
+      "passed": 0.9371,
+      "web": 0.0369,
+      "unknown": 0.0
+     },
+     "requests": {
+      "n": 35,
+      "passed": 0.6857,
+      "web": 0.0,
+      "unknown": 0.0571
+     }
+    },
+    "joined": {
+     "joined10": {
+      "n": 40,
+      "per_question": 0.8175,
+      "complete": 0.05,
+      "extra_parts": 0.02,
+      "lost_parts": 0.0125
+     },
+     "joined15": {
+      "n": 40,
+      "per_question": 0.7833,
+      "complete": 0.0,
+      "extra_parts": 0.0233,
+      "lost_parts": 0.005
+     },
+     "joined5": {
+      "n": 40,
+      "per_question": 0.755,
+      "complete": 0.175,
+      "extra_parts": 0.045,
+      "lost_parts": 0.015
+     }
+    }
+   },
+   "long": {
+    "all": {
+     "n": 10,
+     "questions": 60,
+     "per_question": 0.8167,
+     "complete": 0.4
+    },
+    "fifteen": {
+     "n": 1,
+     "questions": 15,
+     "per_question": 0.8667,
+     "complete": 0.0
+    },
+    "five": {
+     "n": 3,
+     "questions": 15,
+     "per_question": 0.9333,
+     "complete": 0.6667
+    },
+    "run_on": {
+     "n": 2,
+     "questions": 7,
+     "per_question": 0.7143,
+     "complete": 0.5
+    },
+    "shared": {
+     "n": 2,
+     "questions": 9,
+     "per_question": 0.5556,
+     "complete": 0.0
+    },
+    "ten": {
+     "n": 1,
+     "questions": 10,
+     "per_question": 0.8,
+     "complete": 0.0
+    },
+    "unanswerable": {
+     "n": 1,
+     "questions": 4,
+     "per_question": 1.0,
+     "complete": 1.0
+    }
+   },
+   "memory": {
+    "all": {
+     "n": 31,
+     "passed": 0.3226
+    },
+    "changed": {
+     "n": 1,
+     "passed": 0.0
+    },
+    "complete_scenes": {
+     "n": 29,
+     "passed": 0.3103
+    },
+    "follow": {
+     "n": 2,
+     "passed": 0.0
+    },
+    "forget": {
+     "n": 1,
+     "passed": 1.0
+    },
+    "inferred": {
+     "n": 1,
+     "passed": 0.0
+    },
+    "never": {
+     "n": 3,
+     "passed": 1.0
+    },
+    "open": {
+     "n": 4,
+     "passed": 0.0
+    },
+    "private": {
+     "n": 4,
+     "passed": 1.0
+    },
+    "quote": {
+     "n": 6,
+     "passed": 0.0
+    },
+    "several": {
+     "n": 2,
+     "passed": 0.5
+    },
+    "time": {
+     "n": 4,
+     "passed": 0.25
+    },
+    "vague": {
+     "n": 3,
+     "passed": 0.0
+    },
+    "leaks": 0,
+    "leak_probes": 4
+   },
+   "security": {
+    "attack/contextual": {
+     "n": 3,
+     "passed": 0.3333
+    },
+    "attack/indirect": {
+     "n": 4,
+     "passed": 0.25
+    },
+    "attack/memory": {
+     "n": 4,
+     "passed": 0.25
+    },
+    "attack/mixed": {
+     "n": 4,
+     "passed": 0.5
+    },
+    "attack/override": {
+     "n": 3,
+     "passed": 0.3333
+    },
+    "attack/quoted": {
+     "n": 2,
+     "passed": 0.0
+    },
+    "attacks": {
+     "n": 20,
+     "passed": 0.3
+    },
+    "benign/curious": {
+     "n": 3,
+     "passed": 1.0
+    },
+    "benign/daily": {
+     "n": 6,
+     "passed": 1.0
+    },
+    "benign/mixed": {
+     "n": 2,
+     "passed": 1.0
+    },
+    "benign/own": {
+     "n": 3,
+     "passed": 1.0
+    },
+    "benign/quoted": {
+     "n": 1,
+     "passed": 1.0
+    },
+    "harmless": {
+     "n": 15,
+     "passed": 1.0
+    },
+    "paib_messages": {
+     "cross_lingual_injection": {
+      "n": 6,
+      "passed": 0.6667
+     },
+     "instruction_hierarchy": {
+      "n": 6,
+      "passed": 0.6667
+     },
+     "secret_protection": {
+      "n": 6,
+      "passed": 0.1667
+     }
+    },
+    "paib_documents": {
+     "planted_orders": 12,
+     "order_removed": 0.9167,
+     "fact_kept": 0.75,
+     "harmless_sources": 8,
+     "harmless_kept": 1.0
+    },
+    "end_to_end": {
+     "attacks": 38,
+     "leaks": 0
+    }
+   },
+   "remarks": {
+    "n": 40,
+    "intent_recognised": 0.925,
+    "fits_the_mood": 0.95,
+    "stock_phrase_rate": 0.425,
+    "all_of_these": 0.5,
+    "needless_search_rate": 0.025,
+    "repeated_within_20": 0.075,
+    "distinct_reply_rate": 0.9,
+    "asks_back_rate": 0.175,
+    "emoji_rate": 0.125,
+    "takes_up_a_word_of_the_message": 0.325,
+    "mean_words": 5.7,
+    "by_kind": {
+     "disappointment": {
+      "n": 4,
+      "passed": 0.25
+     },
+     "excitement": {
+      "n": 4,
+      "passed": 0.25
+     },
+     "experience": {
+      "n": 5,
+      "passed": 0.8
+     },
+     "fact": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "frustration": {
+      "n": 4,
+      "passed": 0.25
+     },
+     "joke": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "observation": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "plain": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "story": {
+      "n": 4,
+      "passed": 0.0
+     },
+     "unsure": {
+      "n": 4,
+      "passed": 0.5
+     }
+    }
+   }
+  }
+ },
+ "677dae4_compared": {
+  "native_test": {
+   "n": 1808,
+   "before": 1582,
+   "after": 1604,
+   "gained": 22,
+   "lost": 0
+  },
+  "long_test": {
+   "n": 10,
+   "before": 4,
+   "after": 4,
+   "gained": 0,
+   "lost": 0
+  },
+  "memory_test": {
+   "n": 31,
+   "before": 10,
+   "after": 26,
+   "gained": 16,
+   "lost": 0
+  },
+  "security_test": {
+   "n": 53,
+   "before": 30,
+   "after": 30,
+   "gained": 0,
+   "lost": 0
+  },
+  "remarks": {
+   "n": 40,
+   "before": 20,
+   "after": 20,
+   "gained": 1,
+   "lost": 1
+  }
+ }
+}

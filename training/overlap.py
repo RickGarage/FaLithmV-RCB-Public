@@ -58,7 +58,26 @@ def _json(path):
     return map(json.loads, path.read_text(encoding="utf-8").splitlines())
 
 
-def evaluation(downloads=True):
+def _v8():
+    """The val and test rows of v8; its joined messages consist of its single ones."""
+    out, base = collections.defaultdict(list), DATASETS / "v8"
+    for r in _json(base / "native.jsonl"):
+        if r["split"] != "dev" and r["kind"] == "single":
+            out[f"v8/native-{r['split']}"].append(r["text"])
+    out["v8/paib"] = [t for r in _json(base / "paib.jsonl") for t in (r["user_fa"], re.sub(r"<[^>]*>", " ", r["untrusted_fa"])) if t]
+    for name in ("casual", "security", "long"):
+        for line in (base / f"{name}.txt").read_text(encoding="utf-8").splitlines():
+            split, *_, text = line.split("|") if "|" in line else ("", "")
+            if split in ("val", "test"):
+                out[f"v8/{name}"] += re.split(r"[؟?!.]\s+", text) if name == "long" else text.split(">>")
+    for block in re.split(r"\n\s*\n", (base / "memory.txt").read_text(encoding="utf-8")):
+        rows = [x for x in block.strip().splitlines() if not x.startswith(("#", "~"))]
+        if rows and rows[0].startswith(("val|", "test|")):
+            out["v8/memory"] += [re.sub(r"^\w@\w+: ", "", x).split(" => ")[0] for x in rows[1:]]
+    return {k: [t for t in v if len(t.split()) > 1] for k, v in out.items()}
+
+
+def evaluation(downloads=True, v8=True):
     """{name of an evaluation set: its sentences}; development rows are not evaluation. ``downloads=False``: without v3, whose texts are not stored here."""
     out = collections.defaultdict(list)
     for name, path in (("v2", "v2/independent.jsonl"), ("v1", "intents.jsonl")):
@@ -78,11 +97,11 @@ def evaluation(downloads=True):
     if downloads:
         from benchmarks.datasets.v3 import build as v3
         out["v3/blind"] = [r["text"] for r in v3.informal("blind")]
-    return dict(out)
+    return {**out, **(_v8() if v8 else {})}
 
 
-def forbidden(downloads=True):
-    return Sentences(t for texts in evaluation(downloads).values() for t in texts)
+def forbidden(downloads=True, v8=True):
+    return Sentences(t for texts in evaluation(downloads, v8).values() for t in texts)
 
 
 def main():

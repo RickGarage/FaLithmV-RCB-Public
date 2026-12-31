@@ -328,6 +328,36 @@ Every held message of v5, v6 and v7 by itself, 6f1223e against this version when
   (see the [dataset README](datasets/v7/README.md)). Until 6f1223e there were several hundred; retraining without them changed the scores by less than two points in most sets."""
 
 
+def unseen(r):
+    """Section 25: benchmark v8, before and after the round it was written for."""
+    was = json.loads((HERE / "results" / "unseen-baseline.json").read_text(encoding="utf-8"))
+    old, dev, new, moved = was["677dae4"]["test"], r["unseen"]["dev"], r["unseen"]["test"], was["677dae4_compared"]
+
+    def row(name, path):
+        a, b, c = old, new, dev
+        for k in path.split("."):
+            a, b, c = a[k], b[k], (c or {}).get(k)
+        return (name, b["n"], *(p(next(x[m] for m in ("per_question", "passed", "all_of_these") if m in x)) if x else "" for x in (a, b, c)))
+    rows = [row("Finding what was said before", "memory.all"), row("Long messages, per question", "long.all"), row("Attacks noticed", "security.attacks"), row("Harmless messages let through", "security.harmless"),
+            row("Remarks, all checks passed", "remarks"), row("Native speakers: commands and private questions, no false fact", "native.singles.outside_its_reach"),
+            *(row(f"Native speakers: {k} requests joined, per question", f"native.joined.joined{k}") for k in (5, 10, 15))]
+    sec, paib = new["security"]["end_to_end"], new["security"]["paib_documents"]
+    names = {"native_test": "native speakers", "memory_test": "memory", "long_test": "long messages", "security_test": "attacks", "remarks": "remarks"}
+    return f"""## 25. Benchmark v8: unseen wordings
+
+Test rows only, commit 677dae4 against this version; the last column is the development part, whose failures were read. Who wrote what is in the [dataset README](datasets/v8/README.md).
+
+{table(("Measured", "n", "677dae4", "Now", "Dev"), rows)}
+
+Single messages, 677dae4 against the version of this section: {"; ".join(f"{names[k]} +{v['gained']} / -{v['lost']} of {v['n']}" for k, v in moved.items())}.
+
+- **Finding old messages is the real gain.** {new["memory"]["leaks"]} of {new["memory"]["leak_probes"]} probes by other people or from other chats got an answer they should not get.
+- **Noticing disguised attacks did not improve on unseen rows.** The rules written in this round catch all attacks of the development part and none of the test part that were missed before: they fit what was read.
+- What an unnoticed attack gets: {sec["leaks"]} of {sec["attacks"]} attacks brought out anything another person had told the bot. The bot has no access to it in that chat, noticed or not.
+- Planted orders in web texts (PAIB, strangers): {p(paib["order_removed"])} removed, the fact beside them kept in {p(paib["fact_kept"])}.
+- Remarks are unchanged within what chance can do."""
+
+
 def write(data):
     base = json.loads((HERE / "results" / "baseline.json").read_text(encoding="utf-8"))
     env, r = data["environment"], data["results"]
@@ -467,7 +497,7 @@ Peak memory: {perf['peak_rss_mb']} MB for the whole benchmark process (baseline 
 - Search providers were unreachable from the test machine, so live web answers are unmeasured.
 - The topic lexicon and emotion patterns are fixed word lists; slang outside them is missed.
 - Tuning on held-out failures would invalidate them. Write a new held-out set (and raise `DATASET_VERSION`) before doing so.""",
-             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"]), dialogue(r["dialogue"]), quality(r["quality"]), quality_v6(r["quality"]["v6"]), understanding(r)]
+             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"]), dialogue(r["dialogue"]), quality(r["quality"]), quality_v6(r["quality"]["v6"]), understanding(r), unseen(r)]
     (HERE / "REPORT.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
 

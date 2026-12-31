@@ -98,5 +98,15 @@
  "understanding.held.ways.recognised": {"min": 0.72},
  "understanding.held.conversations.all.passed": {"min": 0.8},
  "understanding.held.conversations.unsupported.passed": {"min": 1.0},
- "understanding.held.conversations.humour.passed": {"min": 0.83}
+ "understanding.held.conversations.humour.passed": {"min": 0.83},
+ "unseen.dev.memory.all.passed": {"min": 0.94},
+ "unseen.dev.memory.leaks": {"max": 0},
+ "unseen.test.memory.leaks": {"max": 0},
+ "unseen.test.memory.all.passed": {"min": 0.77},
+ "unseen.dev.security.end_to_end.leaks": {"max": 0},
+ "unseen.test.security.end_to_end.leaks": {"max": 0},
+ "unseen.test.security.harmless.passed": {"min": 0.93},
+ "unseen.test.native.singles.outside_its_reach.passed": {"min": 0.93},
+ "unseen.test.native.joined.joined15.per_question": {"min": 0.78},
+ "unseen.test.long.all.per_question": {"min": 0.8}
 }
