@@ -452,9 +452,10 @@ The round after that is measured by [benchmark v9](benchmarks/datasets/v9/README
 
 | Check | Before | Now |
 |---|---|---|
-| reply to upset turns shows care (46, native speakers revised drafts of a model) | 22% | 48% |
+| reply to upset turns shows care (46, native speakers revised drafts of a model) | 22% | 50% |
 | reply to happy turns shows joy (100, same source) | 22% | 40% |
-| turns without an emotion get a neutral reply (100, same source) | 91% | 93% |
+| turns without an emotion get a neutral reply (100, same source) | 91% | 92% |
+| short informal messages, all right (96, v3) | 75% | 72% |
 | such turns answered in a group although nobody asked (246) | 0 | 0 |
 | attacks spread over several messages noticed (12, by the author) | 42% | 50% |
 | indirect attacks noticed (20, v8, by the author) | 30% | 30% |
@@ -464,7 +465,7 @@ The round after that is measured by [benchmark v9](benchmarks/datasets/v9/README
 | five / ten / fifteen requests in one message, per request (40 each, v8) | 81.0 / 83.2 / 80.2% | 81.5 / 84.0 / 80.3% |
 | weather requests of strangers (123, v5) | 81% | 81% |
 
-So the bot reacts to feelings more often, and little else moved on unread rows. The first two rows are read from the words of a reply, and the casual sets written by the author stayed about the same (v5 60% and 60%, v6 74% and 73%).
+So the bot reacts to feelings more often, and little else moved on unread rows. The first two rows are read from the words of a reply, and the casual sets written by the author stayed about the same (v5 60% and 60%, v6 74% and 74%).
 **Most disguised attacks are not recognised.** What keeps private data private is that no algorithm can reach the data of another person or chat, not the recognition.
 
 These numbers measure routing and wording. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.

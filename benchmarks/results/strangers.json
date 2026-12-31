@@ -171,7 +171,7 @@
    "remarks": {
     "upset": {
      "n": 46,
-     "fits": 0.4783,
+     "fits": 0.5,
      "wrong": 0.0435,
      "lost": 0.0652,
      "stored": 0.0217
@@ -185,8 +185,8 @@
     },
     "no emotion": {
      "n": 100,
-     "fits": 0.93,
-     "wrong": 0.02,
+     "fits": 0.92,
+     "wrong": 0.03,
      "lost": 0.05,
      "stored": 0.02
     },
