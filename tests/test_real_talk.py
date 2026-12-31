@@ -56,6 +56,16 @@ class Replies(unittest.IsolatedAsyncioTestCase):
             with self.subTest(text=text):
                 self.assertTrue((await self.one(text))[1])
 
+    async def test_a_name_with_a_superlative_is_looked_up(self):
+        for text in ("نام بزرگترین اقیانوس کره زمین", "بهترین ساندویچ خانگی", "مفهوم هش در بلاکچین", "بزرگترین سیاهچاله شناخته شده"):
+            with self.subTest(text=text):
+                self.assertTrue((await self.one(text))[1])
+
+    async def test_a_short_feeling_is_heard_even_misspelled(self):
+        for text in ("خیلی ناراهتم", "دمغم حسابی", "بی‌کسی", "پوکیدم از خستگی"):
+            with self.subTest(text=text):
+                self.assertRegex((await self.one(text))[0], CARE)
+
     async def test_a_relative_is_not_what_the_speaker_is(self):
         self.assertNotIn("خواهر هستی", (await self.one("بچه خواهرم برای اولین بار اسممو صدا زد"))[0])
 

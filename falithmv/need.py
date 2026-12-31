@@ -178,11 +178,12 @@ def without_request(text: str) -> str:
     return rest if tokens(rest) else text
 
 
-_REMARK = re.compile(rf"{_B}(?:فقط|انقدر|اینقدر|خیلی|همیشه|همش|الان|دیگه|هنوز|تازه|باز|بازم|واقعا|معمولا|حتما|شاید){_E}|{_B}ن?می[{L}]{{2,}}(?:م|ی|ه|د|یم|ید|ین|ن){_E}|{_B}(?:ن?ب)[{L}]{{2,}}(?:ید|ین){_E}")
+_REMARK = re.compile(rf"{_B}(?:فقط|انقدر|اینقدر|خیلی|همیشه|همش|الان|دیگه|هنوز|تازه|بازم|واقعا|معمولا|حتما|شاید){_E}|{_B}ن?می[{L}]{{2,}}(?:م|ی|ه|د|یم|ید|ین|ن){_E}"
+                     rf"|{_B}ن?ب[{L}]{{2,}}ید{_E}|{_B}ن?(?:بکن|بزن|بخور|بذار|بگیر|ببین|بیا|بر|بگ|بد|بخون|بمون|باش|بشین)ین{_E}")      # not «بهترین», «بلاکچین»
 
 # a wish, an order or a list that is asked for, whatever verb it has: «می‌خوام آخرین اخبار رو بدونم», «بلندترین کوه‌ها کدامند»
 _WANTED = re.compile(rf"{_B}(?:کدام\S*|کدوم\S*|لطفا|می ?خوا(?:م|هم|یم|هیم)|می ?تو(?:نی|انی|نید|انید)|کن|کنید|بده|بدید|بدهید|بدین|بگو\S*|بگید|نشون\S*|نشان\S*|بیار\S*|بیاور\S*|بیاب\S*|بخون|بخوان|اطلاع)"
-                     rf"{_E}|{_B}(?:اخبار|خبرها|سرخط|دستور پخت|قیمت|نرخ){_E}")
+                     rf"{_E}|{_B}(?:اخبار|خبرها|سرخط|دستور پخت|قیمت|نرخ|نام|اسم|مفهوم){_E}|^(?:چیزی|کسی|جایی) که ")
 
 
 def tells(t: str) -> bool:
@@ -196,6 +197,8 @@ def tells(t: str) -> bool:
 def is_said(t: str) -> bool:
     """«پولشه» = «پولش» + «ه»: the last word says «is»."""
     last, known = (t.strip(" .!،").split() or [""])[-1], model().vocabulary
+    if last in ("شده", "بوده", "نشده"):                        # «بزرگترین سیاهچاله شناخته شده» is a name with a participle
+        return False
     return last.endswith("ه") and len(last) > 3 and last not in known and last[:-1] in known or last.endswith("شه") and len(last) > 4 and last[:-2] in known      # «پولشه» = «پولش» + «ه»
 
 

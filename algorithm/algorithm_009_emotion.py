@@ -79,8 +79,8 @@ class Emotion(BaseAlgorithm):
             return False                                         # «دل تو دلم نیست» is no sorrow
         if ctx.kind == "statement" and ctx.facet("emotion") in ("sad", "anxious", "angry", "tired") and not self._key(ctx):
             felt = appraise(ctx.segment)
-            if felt in ("relief", "soothed", "regret", "joy", "delight", "eager", "grief", "trouble") or _MISSES_YOU.search(ctx.plain) or not felt and ctx.evidence.p < 0.9:
-                return False                                     # the model alone is a guess; comfort nobody needs is worse than a nod
+            if felt in ("relief", "soothed", "regret", "joy", "delight", "eager", "grief", "trouble") or _MISSES_YOU.search(ctx.plain) or not felt and ctx.evidence.p < 0.9 and len(ctx.plain.split()) > 4:
+                return False                                     # about a longer remark the model alone is a guess; «دمغم حسابی» or «بی‌کسی» says little else
         if ctx.kind == "question" and ctx.chat and ctx.chat.recollect(ctx.segment, ctx.kind)[1]:
             return False                                         # «داداشم کجا رفته؟»: they told it earlier and want to hear it, not to be comforted
         return not _SORRY.match(plain(ctx.raw)) and not (ctx.chat and ctx.facet("emotion") == "happy" and not self._key(ctx) and valence(ctx.plain) != "good" and ctx.evidence.p < 0.9)
