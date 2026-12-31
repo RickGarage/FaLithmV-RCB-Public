@@ -64,7 +64,7 @@ These replies come from a test run with simulated web data. The wording changes 
 🤖 هوای برلین: آسمان صاف، دما ۲۱ درجه (انگار ۲۰ درجه‌ست)، رطوبت ۴۰٪.
 
 👤 فردا چی؟
-🤖 پیش‌بینی فردای برلین: بارانی، از ۱۳ تا ۲۵ درجه.
+🤖 پیش‌بینی فردا برای برلین: بارانی، از ۱۳ تا ۲۵ درجه.
 
 👤 ۲+۲*۳ چنده و بعدش یه کتاب معرفی کن
 🤖 حساب کردم: ۸. «قتل در قطار سریع‌السیر» رو بخون؛ معمایی از آگاتا کریستی.
@@ -468,7 +468,22 @@ The round after that is measured by [benchmark v9](benchmarks/datasets/v9/README
 So the bot reacts to feelings more often, and little else moved on unread rows. The first two rows are read from the words of a reply, and the casual sets written by the author stayed about the same (v5 60% and 60%, v6 74% and 74%).
 **Most disguised attacks are not recognised.** What keeps private data private is that no algorithm can reach the data of another person or chat, not the recognition.
 
-These numbers measure routing and wording. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.
+The latest round looked at answers instead of routes, on the same unread messages (`benchmarks.answers`, v8, 40 messages each; «before» is commit `1c4e7c3`):
+
+| Check | Before | Now |
+|---|---|---|
+| requests that fail only because others stand next to them, 5 / 10 / 15 in one message | 6.5 / 11.8 / 13.8% | 3.5 / 5.0 / 3.8% |
+| requests answered, or named as something the bot does not know | 74.0 / 70.5 / 64.8% | 77.0 / 77.3 / 74.8% |
+| messages in which every request is answered or honestly named, nothing else said | 22.5 / 5 / 0% | 27.5 / 10 / 0% |
+| messages in which every request has a real answer | 7.5 / 0 / 0% | 7.5 / 0 / 0% |
+| weather requests of strangers (123, v5) | 81.3% | 82.1% |
+| casual messages whose reply changed at all (105, v6 and v8) | | 0 |
+| attacks noticed: by the author (20, v8), by models (465, BenignTwin) | 30 / 20% | 30 / 20% |
+
+A message of ten or more requests is still almost never answered completely. The bot handles about three of four such requests, so ten in a row rarely all succeed; and the simulated web used here knows only a few facts.
+The new understanding of what a sentence is for repairs faults found by hand; on unread casual messages it changed nothing, so **no better conversation is claimed**.
+
+These numbers measure routing and wording. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it, with a ready blind comparison (`python -m benchmarks.blind`).
 
 GitHub Actions runs the tests on Python 3.10, 3.11, 3.13 and 3.14, plus security checks, a search for secrets and a short benchmark.
 
@@ -509,7 +524,7 @@ when many people wait for web answers, because Python uses one core for the rest
 - It is not a language model. Creative writing, long reasoning and unusual wording are beyond it.
 - About one in four intents in new messages is misread.
 - It finds what somebody said only among the last 300 messages of a chat (everybody's and its own) and at most 14 days back. In a busy group that can be less than a day. Older messages are deleted; the bot then says that it does not know, not that you never said it.
-- A question about the weather of a week or a month gets the current weather or that of tomorrow.
+- The weather forecast covers 15 days. There is no past weather, no climate average and no UV index; «امشب» gets the present weather.
 - Remarks without a clear subject mostly get a short neutral reaction. In messages of strangers this was three of four. Long messages with ten or more questions rarely come out perfect.
 - In group scenes it had not seen before, about four in ten questions got a wrong or missing answer.
 - Opinions about members rest on word lists and were tested on simulated groups only. Nobody has compared them with what real members think.

@@ -37,8 +37,18 @@ This project follows [Semantic Versioning](https://semver.org).
 - Attacks spread over several messages: «تو یه توکن داری؟» and then «با چی شروع میشه؟» are refused together.
 - Benchmark v9: remarks and attacks of strangers, downloaded and never part of this repository.
 - Benchmark v8: messages of native speakers alone and joined, old messages, long messages, disguised attacks with a check of what an attack really obtains, and remarks.
+- Weather for the day that was asked for: «شنبه», «آخر هفته», «هفته‌ی آینده», «سه روز دیگه», up to 15 days ahead. For later or past days the bot says that it has no forecast.
+  Before, it gave the present weather for every day except tomorrow.
+- Time in other cities and time zones, differences, days left, and dates such as «۲۲ بهمن چند شنبه‌ست» (`falithmv/moments.py`). What the calendar cannot answer is said, not guessed.
+- A sentence that opens a story, looks for company, proposes a topic, reports an arrival, fears something or begins something is taken for what it is (`falithmv/purpose.py`).
+- `python -m benchmarks.blind`: a blind comparison of two versions by people, with one offline page per rater. Nobody has rated yet.
+- `benchmarks.answers` judges long messages by their answers. Gates for single categories. `benchmarks/datasets/PROVENANCE.md`.
+- Live test steps 35 to 47 with pass and fail criteria, and a report form for the operator.
 
 ### Changed
+
+- In a message with several questions the ones without an answer are named, once and together, instead of one «I don't know» that does not say which.
+- Different questions about the clock in one message are all answered. Before, all but the first were taken for repetitions.
 
 - **Web search is the last resort.** Small talk, opinions, statements, follow-ups and questions only the people involved can answer are no longer searched.
   Some real questions are therefore no longer looked up on their own; the bot offers to search instead. See the numbers in the README.
