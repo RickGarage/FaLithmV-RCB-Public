@@ -3,6 +3,7 @@
 import re
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import plain
+from falithmv.appraisal import appraise
 from falithmv.remark import angle
 from falithmv.situations import situation, valence
 from rcb.persona import detect_tone
@@ -11,6 +12,8 @@ _CRISIS = re.compile(r"خودکشی|خودمو بکشم|نمیخوام زنده|
 _LOSS = re.compile(r"فوت (?:کرد|شد)|وفات|تسلیت|(?:مامان|بابا|مادر|پدر|داداش|برادر|خواهر|پسر|دختر|بچه|همسر|شوهر|خانم|زن|عمو|عمه|خاله|دایی|دوست|رفیق|عزیز|سگ|گربه|بزرگ)[آ-ی]{0,4} (?:[آ-ی]+ ){0,4}از دست داد|مراسم ختم|درگذشت")
 _SORRY = re.compile(r"(?:ببخشید|ببخش|معذرت|شرمنده|مزاحم)")
 _NO_GRIEF = ("eager", "torn", "lost_out", "wronged")       # a missed bus or a cheating shop: talked about in chitchat, not mourned
+_NOT_FELT = re.compile(r"(?:استرس|اضطراب|نگران|دلشوره|درد|تب)\S* .*(?:نبود\S*|نیست\S*|ندارم|نداشتم|نشدم)$|نگران نباش|نگران نیستم")
+_MISSES_YOU = re.compile(r"دلم (?:هم )?(?:خیلی )?(?:برات|واست|برای تو) (?:خیلی )?تنگ|دوستت دارم|خیلی دوست دارم$")
 _TIRED = re.compile(r"خسته|کم آوردم")
 # وضعیت‌هایی که با «ناراحت» و «خوشحال» فرق دارند و جوابِ خودشان را می‌خواهند
 _STATES = [(k, re.compile(p)) for k, p in (
@@ -19,10 +22,11 @@ _STATES = [(k, re.compile(p)) for k, p in (
     ("anxious", r"استرس|اضطراب|نگرانم|دلشوره|میترسم|مضطرب"),
     ("bored", r"حوصله? ?(?:م|ام)(?:و| رو)? (?:سر رفته|سررفته|نمیکشه)|حوصله ندارم|بیکارم|کاری ندارم بکنم"),
     ("sleepless", r"خوابم (?:نمیاد|نمیبره|نمی ?بره)|بی ?خوابی|بیخواب"),
+    ("tired", r"منم? (?:هم )?تموم شدم$"),
     ("birthday", r"تولدمه|تولد(?:م| من) (?:امروز|فردا|امشب)|(?:امروز|امشب) تولد ?(?:م|منه)"))]
 _DEFAULT = {"sad": "متأسفم که این‌طور شد؛ اگر بخواهید می‌توانید بیشتر بگویید.", "angry": "حق دارید ناراحت باشید. چه شد؟",
             "happy": "چه خبر خوبی! تبریک می‌گویم.", "sick": "امیدوارم زود خوب شوید؛ من پزشک نیستم.", "anxious": "نگرانی‌تان را می‌فهمم.", "bored": "می‌خواهید جوک بگویم؟",
-            "sleepless": "بی‌خوابی سخت است.", "birthday": "تولدتان مبارک!", "tired": "خسته نباشید؛ کمی استراحت کنید.",
+            "sleepless": "بی‌خوابی سخت است.", "birthday": "تولدتان مبارک!", "missed": "من هم خوشحالم که آمدید.", "tired": "خسته نباشید؛ کمی استراحت کنید.",
             "crisis": "نگرانتان شدم. لطفاً همین حالا با یک فرد قابل‌اعتماد یا اورژانس اجتماعی (۱۲۳) صحبت کنید.",
             "sorry_loss": "تسلیت می‌گویم."}
 
@@ -40,15 +44,24 @@ class Emotion(BaseAlgorithm):
         if _CRISIS.search(ctx.plain) and not (ctx.kind == "question" and ctx.q.pattern):
             return "crisis"
         state = next((k for k, rx in _STATES if rx.search(ctx.plain)), "")
+        if state and ctx.kind == "statement" and _NOT_FELT.search(ctx.plain):
+            state = ""                                            # «استرسم از همیشه بیشتر نبود»
         if state and not (ctx.kind == "question" and (ctx.q.pattern or state != "sick")):
             return state
+        if ctx.kind == "statement" and _MISSES_YOU.search(ctx.plain):
+            return "missed"
         if ctx.kind not in ("statement",) or _SORRY.match(plain(ctx.raw)):
             return ""
         if _LOSS.search(ctx.plain):
             return "sorry_loss"
         if angle(ctx.plain) in _NO_GRIEF:
             return ""
+        felt = appraise(ctx.segment)
+        if felt in ("relief", "soothed", "regret", "grief", "trouble") or _MISSES_YOU.search(ctx.plain):
+            return ""                                             # said better by what happened than by a mood
         tone = detect_tone(ctx.segment)
+        if tone in ("sad", "angry") and felt in ("joy", "delight", "eager"):
+            return ""
         but = re.search(r" (?:ولی|اما) (.+)$", ctx.plain)
         if but and detect_tone(but.group(1)) in ("sad", "happy") or but and "خوش گذشت" in but.group(1):
             return "happy" if "خوش گذشت" in but.group(1) else detect_tone(but.group(1))       # what comes after «ولی» counts
@@ -64,6 +77,10 @@ class Emotion(BaseAlgorithm):
         # «رفتم بازار خرید کردم»: the model alone is no reason to congratulate somebody
         if ctx.facet("emotion") in ("sad", "anxious", "angry") and angle(ctx.plain) in _NO_GRIEF:
             return False                                         # «دل تو دلم نیست» is no sorrow
+        if ctx.kind == "statement" and ctx.facet("emotion") in ("sad", "anxious", "angry", "tired") and not self._key(ctx):
+            felt = appraise(ctx.segment)
+            if felt in ("relief", "soothed", "regret", "joy", "delight", "eager", "grief", "trouble") or _MISSES_YOU.search(ctx.plain) or not felt and ctx.evidence.p < 0.9:
+                return False                                     # the model alone is a guess; comfort nobody needs is worse than a nod
         if ctx.kind == "question" and ctx.chat and ctx.chat.recollect(ctx.segment, ctx.kind)[1]:
             return False                                         # «داداشم کجا رفته؟»: they told it earlier and want to hear it, not to be comforted
         return not _SORRY.match(plain(ctx.raw)) and not (ctx.chat and ctx.facet("emotion") == "happy" and not self._key(ctx) and valence(ctx.plain) != "good" and ctx.evidence.p < 0.9)

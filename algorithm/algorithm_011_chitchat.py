@@ -4,8 +4,9 @@ import re
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import L, plain
 from falithmv.core import CLAIM
-from falithmv.need import ASKS, MINE, _ORIGIN, asks_definition, is_yours
+from falithmv.need import ASKS, MINE, _ORIGIN, asks_definition, is_yours, web_need
 from falithmv.remark import angle, tone
+from falithmv.appraisal import admires, appraise
 from falithmv.situations import MINE_ENDING, about_speaker, mirror, notion, situation, valence
 from rcb.behavior import signals
 from rcb.insight import SENSITIVE
@@ -89,6 +90,10 @@ def _kind_of_remark(ctx, t):
     return "react_view" if _VIEW_WORDS.search(ctx.plain) else "react_story" if _STORY.search(ctx.plain) else "react"
 
 
+_UPSETS = ("grief", "trouble", "nuisance", "letdown", "dislike")
+_NEGATED = re.compile(rf"(?<![{L}])(?:نیست[{L}]*|نبود[{L}]*|نشد[{L}]*|ندار[{L}]*|نداشت[{L}]*)(?![{L}])")
+
+
 class Chitchat(BaseAlgorithm):
     number = 11
     name = "chitchat"
@@ -139,7 +144,7 @@ class Chitchat(BaseAlgorithm):
             return 0.92 if key in dict(_BANTER) or key in _TONE_FIRST else 0.85
         # جمله‌ی خبری را در وب جستجو نمی‌کنیم؛ حرفِ آدم‌ها پرسش نیست
         said = ctx.kind == "statement" or not ASKS.search(ctx.segment) or ctx.kind == "question" and ctx.evidence.best == "statement" and "؟" not in ctx.segment
-        return 0.3 if said and not ctx.q.pattern else 0.0
+        return 0.3 if said and (not ctx.q.pattern or not ASKS.search(ctx.segment) and not web_need(ctx)) else 0.0      # «فقط دنبال پولشه» only looks like a question about money
 
     def accepts(self, ctx):
         if _ORIGIN.match(ctx.plain):                           # «نفت از کجا میاد» sounds like «اهل کجایی» to the model
@@ -185,14 +190,21 @@ class Chitchat(BaseAlgorithm):
         n, mine = len(t.split()), bool(MINE.search(ctx.plain)) or about_speaker(t)
         # a word like «کنکور» in a remark to or about others is no reason to wish them luck
         s = situation(t) if n <= 5 or n <= 25 and mine and not is_yours(ctx.plain) else None
-        mood = valence(t) if n <= 8 or mine else ""
-        if s:
+        felt = "" if is_yours(ctx.plain) and "دلم" not in ctx.plain or _LAUGH.search(ctx.raw) else appraise(ctx.raw if n <= 24 and len(ctx.raw.split()) <= 24 else t)
+        if felt == "grief" or felt == "trouble" and not s:
+            return chat.say(felt), {"key": felt}
+        mood = "bad" if felt in _UPSETS else "good" if felt in ("joy", "delight", "eager") else "" if felt else valence(t) if n <= 8 or mine else ""
+        if mood == "bad" and not felt and _NEGATED.search(ctx.plain):
+            mood = ""
+        if s and not (felt in ("" if "مشکل" in ctx.plain else "letdown", "dislike", "joy", "delight", "eager", "relief") and mood not in s):      # the advice for a subject is no answer to a feeling
             options = s.get(mood) or s["react"]
             return options[chat.pick(s["id"] + ":" + (mood if mood in s else "react"), options)], {"topic": s["id"], "because": s["why"][0]}
         seen = "" if _LAUGH.search(ctx.raw) or is_yours(ctx.plain) else angle(ctx.raw if len(ctx.raw.split()) <= 24 else t, ctx.raw)
         if seen:
             return chat.say(seen), {"key": seen}
-        m = mirror(t) if ctx.raw_is_segment else ""
+        if felt:
+            return chat.say(felt), {"key": felt}
+        m = mirror(t) if ctx.raw_is_segment and (n <= 5 or chat.pick("parrot", ("yes", "no")) == 0) else ""      # a long sentence said back every time is a parrot
         if mood == "good" and not MINE.search(ctx.plain) or mood and len(t.split()) > 14:
             mood = mood if mood == "bad" and len(t.split()) <= 14 else "nice" if len(t.split()) <= 14 else ""
         if m:
@@ -212,6 +224,8 @@ class Chitchat(BaseAlgorithm):
             key = "react"
         if key == "praise" and not self._key(ctx) and ctx.kind == "statement" and _DESCRIBES.match(ctx.plain) and not is_yours(ctx.plain):
             key = "react"                                        # «فیل‌ها حافظه‌ی خوبی دارن» praises the elephants
+        if key == "opinion" and ctx.kind == "statement" and admires(ctx.segment):
+            key = "react"
         mood = ctx.extra["focus"].mood
         if _WHAT_NOW.search(ctx.plain):
             key = "advice"

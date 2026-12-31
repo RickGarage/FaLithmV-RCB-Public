@@ -178,6 +178,27 @@ def without_request(text: str) -> str:
     return rest if tokens(rest) else text
 
 
+_REMARK = re.compile(rf"{_B}(?:فقط|انقدر|اینقدر|خیلی|همیشه|همش|الان|دیگه|هنوز|تازه|باز|بازم|واقعا|معمولا|حتما|شاید){_E}|{_B}ن?می[{L}]{{2,}}(?:م|ی|ه|د|یم|ید|ین|ن){_E}|{_B}(?:ن?ب)[{L}]{{2,}}(?:ید|ین){_E}")
+
+# a wish, an order or a list that is asked for, whatever verb it has: «می‌خوام آخرین اخبار رو بدونم», «بلندترین کوه‌ها کدامند»
+_WANTED = re.compile(rf"{_B}(?:کدام\S*|کدوم\S*|لطفا|می ?خوا(?:م|هم|یم|هیم)|می ?تو(?:نی|انی|نید|انید)|کن|کنید|بده|بدید|بدهید|بدین|بگو\S*|بگید|نشون\S*|نشان\S*|بیار\S*|بیاور\S*|بیاب\S*|بخون|بخوان|اطلاع)"
+                     rf"{_E}|{_B}(?:اخبار|خبرها|سرخط|دستور پخت|قیمت|نرخ){_E}")
+
+
+def tells(t: str) -> bool:
+    """«فقط دنبال پولشه»: a clause with a predicate. A bare name, which may be looked up, has none."""
+    words = t.strip(" .!،").split()
+    if len(words) < 3 or _WANTED.search(t):
+        return False
+    return is_said(t) or bool(_REMARK.search(t))
+
+
+def is_said(t: str) -> bool:
+    """«پولشه» = «پولش» + «ه»: the last word says «is»."""
+    last, known = (t.strip(" .!،").split() or [""])[-1], model().vocabulary
+    return last.endswith("ه") and len(last) > 3 and last not in known and last[:-1] in known or last.endswith("شه") and len(last) > 4 and last[:-2] in known      # «پولشه» = «پولش» + «ه»
+
+
 def web_need(ctx) -> str:
     """"asked" | "fact" | "" — why this sentence may be searched for."""
     t, q, ev = ctx.plain, ctx.q, ctx.evidence
@@ -206,7 +227,7 @@ def web_need(ctx) -> str:
     if asks_the_way(t, knows, ev.of("device")) or asks_for_information(t, knows, ev) or names_a_topic(t):
         return "fact"
     if q.pattern:                                             # «پایتخت ژاپن», «جمعیت ایران»: one checkable value
-        return "" if MINE.search(t) or is_yours(t) or ev.best == "statement" and ev.p >= 0.8 else "fact"
+        return "" if MINE.search(t) or is_yours(t) or ev.best == "statement" and ev.p >= 0.8 or not ASKS.search(ctx.segment) and len(t.split()) >= 3 and re.search(r"شه[.! ]*$", ctx.plain) and is_said(ctx.plain) else "fact"
     if about_a_thing(ctx):
         return "fact"
     m = _WHERE.match(t)                                       # «فیجی کجاست»: a name, «کلید کجاست»: a thing of theirs
@@ -228,6 +249,8 @@ def web_need(ctx) -> str:
         return ""                                             # a clause with a verb and no question word tells something, whatever the model thinks
     if knows < 0.8 and len(ctx.raw.split()) > 40 and "؟" not in ctx.segment:
         return ""                                             # one clause of a long story
+    if (ctx.kind == "statement" or not asks) and tells(ctx.plain):
+        return ""
     if ctx.kind == "statement" or not asks:
         # «رود نیل», «قانون جاذبه‌ی نیوتن»: a bare name is a question, somebody's remark is not
         return "fact" if ev.best == "knowledge" and knows >= 0.6 and len(t.split()) <= 7 and not MINE.search(t) and not re.match(r"(?:نه|نخیر|آره|اره|بله|الکی|حیف|واقعا)[\s،,]", t) else ""

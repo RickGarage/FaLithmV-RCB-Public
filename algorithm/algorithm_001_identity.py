@@ -32,6 +32,10 @@ class Identity(BaseAlgorithm):
     def accepts(self, ctx):
         if re.match(r"^(?:(?:داری|الان|حالا|تو|خودت) )*(?:چه ?(?:کار|غلط)\S*|چیکار\S*|مشغول|سرگرم)(?: (?:داری|چی|چه کاری|الان|حالا)){1,3} (?:می ?کنی|هستی)(?: (?:الان|حالا))?[ ؟?]*$", ctx.plain):
             return False                                       # what it is doing now, not what it can do
+        if ctx.kind == "thanks" and "؟" not in ctx.segment:
+            return False
+        if ctx.kind == "statement" and ctx.evidence.p < 0.6 and not any(re.search(rx, ctx.flat) for rx in (_SKILL, _MAKER, _PAT)):
+            return False                                       # «این کارت من», «ممنونم که این کار رو می‌کنی»: said, not asked
         if _THEMSELVES.search(ctx.plain):
             return False
         return not re.match(r"^(?:الان |داری )?چه ?کار(?:ی|ها|ا)? (?:داری )?می ?کنی(?: الان)?[ ؟]*$", ctx.flat)          # «چیکار می‌کنی؟» is small talk

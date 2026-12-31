@@ -113,7 +113,7 @@ def _lasting(p):
         v = _tidy(next(g for g in m.groupdict().values() if g))
         if kind == "job" and (_NOT_JOB.match(v) or _NO_JOB.search(v) or p.endswith("دارم") or v in NAMES or re.search(r"(?:^|\s)\S{1,2}$", v)) or kind not in ("habit", "has", "status") and _NOISE.search(v) or len(v.split()) > _CLOSE.get(kind, 3):
             continue
-        if kind == "city" and v.split()[0] in ("تنها", "تنهایی", "خوب", "شیک", "راحت", "جدا", "مجردی", "عقب", "جلو", "کنار", "منتظر"):
+        if kind == "city" and v.split()[0] in ("خواهر", "برادر", "داداش", "آبجی", "عمو", "عمه", "خاله", "دایی", "همسایه", "دوست", "رفیق", "تنها", "تنهایی", "خوب", "شیک", "راحت", "جدا", "مجردی", "عقب", "جلو", "کنار", "منتظر"):
             continue
         return kind, v, 0.85
     return None
