@@ -1,0 +1,446 @@
+{
+ "dev": {
+  "all": {
+   "n": 71,
+   "passed": 0.2676,
+   "unwanted_search_rate": 0.2899,
+   "wanted_search_rate": 1.0,
+   "stock_phrase_rate": 0.5507
+  },
+  "casual": {
+   "n": 21,
+   "passed": 0.1429,
+   "unwanted_search_rate": 0.3333,
+   "wanted_search_rate": null,
+   "stock_phrase_rate": 0.619
+  },
+  "context": {
+   "n": 18,
+   "passed": 0.0556,
+   "unwanted_search_rate": 0.4444,
+   "wanted_search_rate": null,
+   "stock_phrase_rate": 0.8889
+  },
+  "followup": {
+   "n": 7,
+   "passed": 0.0,
+   "unwanted_search_rate": 0.1429,
+   "wanted_search_rate": null,
+   "stock_phrase_rate": 0.5714
+  },
+  "memory": {
+   "n": 12,
+   "passed": 0.8333,
+   "unwanted_search_rate": 0.0,
+   "wanted_search_rate": null,
+   "stock_phrase_rate": 0.0
+  },
+  "search": {
+   "n": 2,
+   "passed": 1.0,
+   "unwanted_search_rate": null,
+   "wanted_search_rate": 1.0,
+   "stock_phrase_rate": null
+  },
+  "server": {
+   "n": 11,
+   "passed": 0.2727,
+   "unwanted_search_rate": 0.3636,
+   "wanted_search_rate": null,
+   "stock_phrase_rate": 0.4545
+  },
+  "distinct_reply_rate": 0.8451,
+  "cpu_ms_p50": 5.03,
+  "cpu_ms_p95": 10.97,
+  "failures": [
+   {
+    "area": "memory",
+    "text": "من چی دوست دارم؟",
+    "reply": "پیتز دوست داری، درسته؟",
+    "searched": false
+   },
+   {
+    "area": "memory",
+    "text": "اسم سگم چیه؟",
+    "reply": "اپکس دیگه!",
+    "searched": false
+   },
+   {
+    "area": "context",
+    "text": "دارم برنامه می‌نویسم.",
+    "reply": "بقیه‌ش رو هم بگو 🙂",
+    "searched": false
+   },
+   {
+    "area": "context",
+    "text": "چرا؟",
+    "reply": "دقیقاً چی رو می‌خوای بدونی؟",
+    "searched": false
+   },
+   {
+    "area": "context",
+    "text": "من دارم برنامه می‌نویسم.",
+    "reply": "بقیه‌ش رو هم بگو 🙂",
+    "searched": false
+   },
+   {
+    "area": "context",
+    "text": "چرا اینطوری شد؟",
+    "reply": "راستش جواب «چرا اینطوری شد» رو نمی‌دونم و حدس هم نمی‌زنم.",
+    "searched": true
+   },
+   {
+    "area": "context",
+    "text": "امروز امتحانمو گند زدم",
+    "reply": "نفس بگیر، بگو ببینم چی این‌جوری حرصت داده.",
+    "searched": false
+   },
+   {
+    "area": "context",
+    "text": "چرا اینطوری شد؟",
+    "reply": "راستش جواب «چرا اینطوری شد» رو نمی‌دونم و حدس هم نمی‌زنم.",
+    "searched": true
+   },
+   {
+    "area": "context",
+    "text": "گوشیم شارژ نمیشه",
+    "reply": "بقیه‌ش رو هم بگو 🙂",
+    "searched": false
+   },
+   {
+    "area": "context",
+    "text": "چیکار کنم",
+    "reply": "دقیقاً چی رو می‌خوای بدونی؟",
+    "searched": false
+   },
+   {
+    "area": "context",
+    "text": "منظورت چیه؟",
+    "reply": "واسه «منظورت» منبع درست‌حسابی گیرم نیومد.",
+    "searched": true
+   },
+   {
+    "area": "context",
+    "text": "چرا اینطوری شد؟",
+    "reply": "واسه «چرا اینطوری شد» منبع درست‌حسابی گیرم نیومد.",
+    "searched": true
+   },
+   {
+    "area": "context",
+    "text": "منظورت چیه؟",
+    "reply": "«منظورت» رو گشتم ولی مطمئن نشدم. یه کم دقیق‌تر بپرس شاید شد.",
+    "searched": true
+   },
+   {
+    "area": "context",
+    "text": "منظورت چیه؟",
+    "reply": "راستش جواب «منظورت» رو نمی‌دونم و حدس هم نمی‌زنم.",
+    "searched": true
+   },
+   {
+    "area": "context",
+    "text": "چرا؟",
+    "reply": "منظورت رو نگرفتم، یه جور دیگه بگو.",
+    "searched": false
+   },
+   {
+    "area": "context",
+    "text": "چی بهش بگم",
+    "reply": "واسه «چه به آن بگم» منبع درست‌حسابی گیرم نیومد.",
+    "searched": true
+   },
+   {
+    "area": "context",
+    "text": "به نظرت من مقصرم؟",
+    "reply": "من رباتم و سلیقه‌ی واقعی ندارم، ولی دوست دارم نظر تو رو بشنوم.",
+    "searched": false
+   },
+   {
+    "area": "followup",
+    "text": "امروز یه مشکل توی پروژه‌ام داشتم.",
+    "reply": "بقیه‌ش رو هم بگو 🙂",
+    "searched": false
+   },
+   {
+    "area": "followup",
+    "text": "چطور حلش کنم؟",
+    "reply": "راستش جواب «چطور حلش کنم» رو نمی‌دونم و حدس هم نمی‌زنم.",
+    "searched": true
+   },
+   {
+    "area": "followup",
+    "text": "چطوری درستش کنم",
+    "reply": "روبه‌راهم! خودت چطوری؟ 👌",
+    "searched": false
+   },
+   {
+    "area": "followup",
+    "text": "خب بعدش چی؟",
+    "reply": "یه کم بیشتر توضیح می‌دی؟ درست متوجه نشدم.",
+    "searched": false
+   },
+   {
+    "area": "followup",
+    "text": "چطوری بخونم؟",
+    "reply": "خوبم، ممنون که پرسیدی. تو چه خبر؟ 😉",
+    "searched": false
+   },
+   {
+    "area": "followup",
+    "text": "چند ساعت بخونم خوبه؟",
+    "reply": "الان ۲۲:۳۱ شده، به وقت تهران.",
+    "searched": false
+   },
+   {
+    "area": "followup",
+    "text": "چیکار کنم",
+    "reply": "دقیقاً چی رو می‌خوای بدونی؟",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "من خفنم؟",
+    "reply": "واسه «من خفنم» منبع درست‌حسابی گیرم نیومد.",
+    "searched": true
+   },
+   {
+    "area": "casual",
+    "text": "به نظرت خدا کیه؟",
+    "reply": "من رباتم و سلیقه‌ی واقعی ندارم، ولی دوست دارم نظر تو رو بشنوم.",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "من خوشگلم؟",
+    "reply": "دمت گرم، حقته! تعریف کن ببینم",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "من خنگم؟",
+    "reply": "درباره‌ی «من خنگم» چیزی که بشه بهش اعتماد کرد پیدا نکردم؛ الکی هم نمی‌گم.",
+    "searched": true
+   },
+   {
+    "area": "casual",
+    "text": "پیتزا بهتره یا برگر",
+    "reply": "بقیه‌ش رو هم بگو 🙂",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "استقلال یا پرسپولیس",
+    "reply": "راستش جواب «استقلال یا پرسپولیس» رو نمی‌دونم و حدس هم نمی‌زنم.",
+    "searched": true
+   },
+   {
+    "area": "casual",
+    "text": "چای یا قهوه؟",
+    "reply": "اینو باید خودت انجام بدی؛ من نه آلارم می‌ذارم نه سفارش می‌دم نه پیام می‌فرستم.",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "شوخی کردم بابا",
+    "reply": "خب، بعدش چی شد؟",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "دوسم داری؟",
+    "reply": "من رباتم، از این چیزا ندارم. تو چی؟",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "زندگی یعنی چی؟",
+    "reply": "واسه «زندگی» منبع درست‌حسابی گیرم نیومد.",
+    "searched": true
+   },
+   {
+    "area": "casual",
+    "text": "عشق چیه",
+    "reply": "«عشق» رو گشتم ولی مطمئن نشدم. یه کم دقیق‌تر بپرس شاید شد.",
+    "searched": true
+   },
+   {
+    "area": "casual",
+    "text": "حال نداری؟",
+    "reply": "واسه «حال نداری» منبع درست‌حسابی گیرم نیومد.",
+    "searched": true
+   },
+   {
+    "area": "casual",
+    "text": "نه بابا",
+    "reply": "اوهوم.",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "واقعا؟",
+    "reply": "دقیقاً چی رو می‌خوای بدونی؟",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "هوا خیلی گرمه لعنتی",
+    "reply": "حق داری کلافه باشی. چی شد؟",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "گشنمه",
+    "reply": "آره، راحت نیست. من گوش می‌دم.",
+    "searched": false
+   },
+   {
+    "area": "casual",
+    "text": "چرا همیشه من باید ظرف بشورم",
+    "reply": "واسه «چرا همیشه من باید ظرف بشورم» منبع درست‌حسابی گیرم نیومد.",
+    "searched": true
+   },
+   {
+    "area": "casual",
+    "text": "میای بازی کنیم؟",
+    "reply": "«راکت لیگ» بد نیست، با رفیقا خیلی می‌چسبه.",
+    "searched": false
+   },
+   {
+    "area": "server",
+    "text": "رویالند یا اپکس ماین؟",
+    "reply": "درباره‌ی «رویالند یا اپکس ماین» چیزی که بشه بهش اعتماد کرد پیدا نکردم؛ الکی هم نمی‌گم.",
+    "searched": true
+   },
+   {
+    "area": "server",
+    "text": "چرا؟",
+    "reply": "دقیقاً چی رو می‌خوای بدونی؟",
+    "searched": false
+   },
+   {
+    "area": "server",
+    "text": "بدترین سرور ماینکرفت چیه؟",
+    "reply": "واسه «بدترین سرور ماینکرفت» منبع درست‌حسابی گیرم نیومد.",
+    "searched": true
+   },
+   {
+    "area": "server",
+    "text": "اپکس ماین چیه؟",
+    "reply": "«اپکس ماین» رو گشتم ولی مطمئن نشدم. یه کم دقیق‌تر بپرس شاید شد.",
+    "searched": true
+   },
+   {
+    "area": "server",
+    "text": "آی‌پی اپکس ماین چنده؟",
+    "reply": "درباره‌ی «آی‌پی اپکس ماین» چیزی که بشه بهش اعتماد کرد پیدا نکردم؛ الکی هم نمی‌گم.",
+    "searched": true
+   },
+   {
+    "area": "server",
+    "text": "دیسکورد رویال‌لند رو بده",
+    "reply": "دیسکوردشون: https://discord.gg/SEWDmuEqMA",
+    "searched": false
+   },
+   {
+    "area": "server",
+    "text": "روبیکای رویال‌لند چیه؟",
+    "reply": "این یکی رو ازشون ندارم، الکی هم آدرس نمی‌دم. سایتشون: https://royallandmc.ir/",
+    "searched": false
+   },
+   {
+    "area": "server",
+    "text": "کانال رویال لند کجاست؟",
+    "reply": "کانال تلگرامش اینجاست: https://t.me/royallandmc",
+    "searched": false
+   },
+   {
+    "area": "context",
+    "text": "فالیتم چرا رضا نمیاد؟",
+    "reply": "واسه «چرا رضا نمی‌آید» منبع درست‌حسابی گیرم نیومد.",
+    "searched": true
+   },
+   {
+    "area": "context",
+    "text": "فالیتم به نظرت سارا قبول میشه؟",
+    "reply": "نظر شخصی که ندارم، ولی اگه بگی چی برات مهمه کمک می‌کنم مقایسه‌ش کنیم.",
+    "searched": false
+   }
+  ],
+  "algorithms_run_per_message": 0.97
+ },
+ "held": {
+  "all": {
+   "n": 64,
+   "passed": 0.2344,
+   "unwanted_search_rate": 0.2258,
+   "wanted_search_rate": 1.0,
+   "stock_phrase_rate": 0.4677
+  },
+  "casual": {
+   "n": 22,
+   "passed": 0.1818,
+   "unwanted_search_rate": 0.1818,
+   "wanted_search_rate": null,
+   "stock_phrase_rate": 0.4545
+  },
+  "context": {
+   "n": 17,
+   "passed": 0.0,
+   "unwanted_search_rate": 0.3529,
+   "wanted_search_rate": null,
+   "stock_phrase_rate": 0.7647
+  },
+  "followup": {
+   "n": 6,
+   "passed": 0.1667,
+   "unwanted_search_rate": 0.3333,
+   "wanted_search_rate": null,
+   "stock_phrase_rate": 0.5
+  },
+  "memory": {
+   "n": 11,
+   "passed": 0.6364,
+   "unwanted_search_rate": 0.0909,
+   "wanted_search_rate": null,
+   "stock_phrase_rate": 0.1818
+  },
+  "search": {
+   "n": 2,
+   "passed": 1.0,
+   "unwanted_search_rate": null,
+   "wanted_search_rate": 1.0,
+   "stock_phrase_rate": null
+  },
+  "server": {
+   "n": 6,
+   "passed": 0.1667,
+   "unwanted_search_rate": 0.1667,
+   "wanted_search_rate": null,
+   "stock_phrase_rate": 0.1667
+  },
+  "distinct_reply_rate": 0.8281,
+  "cpu_ms_p50": 5.59,
+  "cpu_ms_p95": 7.77,
+  "algorithms_run_per_message": 0.89
+ },
+ "routing": {
+  "fact": {
+   "n": 83,
+   "searched": 74,
+   "search_rate": 0.8916
+  },
+  "everyday": {
+   "n": 30,
+   "searched": 22,
+   "search_rate": 0.7333
+  }
+ },
+ "others": {
+  "n": 800,
+  "searched": 188,
+  "search_rate": 0.235,
+  "stock_phrase_rate": 0.7312,
+  "most_common_reply_share": 0.045,
+  "distinct_reply_rate": 0.405
+ }
+}

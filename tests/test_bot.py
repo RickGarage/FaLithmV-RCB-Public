@@ -380,7 +380,7 @@ class Startup(unittest.TestCase):
     def test_check(self):
         r = self.run_main("--check")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("algorithms: 21", r.stdout)
+        self.assertIn("algorithms: 26", r.stdout)
 
     def test_missing_token_and_bad_value(self):
         self.assertEqual(self.run_main(env={"RUBIKA_TOKEN": ""}).returncode, 2)
@@ -390,6 +390,14 @@ class Startup(unittest.TestCase):
         with self.assertRaises(ConfigError):
             Settings(mode="carrier-pigeon")
 
+    def test_the_check_finds_what_would_stop_the_start(self):
+        for env in ({"RCB_MODE": "webhook"}, {"RUBIKA_API_BASE": "botapi.rubika.ir"}, {"RCB_HUMOR": "nan"}):
+            with self.subTest(env=env):
+                r = self.run_main("--check", env=env)
+                self.assertEqual(r.returncode, 2)
+                self.assertIn(next(iter(env)).replace("RCB_MODE", "RCB_WEBHOOK_URL"), r.stderr)
+        self.assertIn("gogle", self.run_main("--check", env={"RCB_SEARCH_PROVIDERS": "wikipedia,gogle"}).stdout)
+
     def test_terminal_chat(self):
         r = self.run_main("--chat", env={"RCB_WEB_SEARCH": "false"}, stdin="۲+۲ چنده؟\n")
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -397,7 +405,7 @@ class Startup(unittest.TestCase):
 
     def test_env_example_documents_every_variable(self):
         import re
-        used = set(re.findall(r'_env\("(\w+)"', (ROOT / "rcb/config.py").read_text()))
+        used = set(re.findall(r'_(?:env|numbers|weights)\("(\w+)"', (ROOT / "rcb/config.py").read_text()))
         documented = set(re.findall(r"^#?\s*(\w+)=", (ROOT / ".env.example").read_text(encoding="utf-8"), re.M))
         self.assertEqual(used, documented)
 

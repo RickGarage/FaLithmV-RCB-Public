@@ -5,6 +5,8 @@ from pathlib import Path
 
 from falithmv.config import Config as EngineConfig
 
+from .behavior import parse_weights
+
 ROOT = Path(__file__).resolve().parent.parent
 _TRUE = {"1", "true", "yes", "on"}
 _FALSE = {"0", "false", "no", "off"}
@@ -39,9 +41,26 @@ def _env(name, default, kind=str, low=None, high=None):
         value = kind(raw)
     except ValueError:
         raise ConfigError(f"{name} must be a valid {kind.__name__}") from None
-    if (low is not None and value < low) or (high is not None and value > high):
+    if (low is not None and not value >= low) or (high is not None and not value <= high):       # «not >=» also catches nan
         raise ConfigError(f"{name} must be between {low} and {high}")
     return value
+
+
+def _numbers(name, default) -> tuple:
+    """«30,5,3» with as many positive numbers as the default has."""
+    raw = os.environ.get(name, "").strip()
+    parts = [p.strip() for p in raw.split(",")] if raw else []
+    if raw and (len(parts) != len(default) or not all(p.isascii() and p.isdigit() and int(p) > 0 for p in parts)):
+        raise ConfigError(f"{name} must be {len(default)} positive numbers like {','.join(map(str, default))}")
+    return tuple(map(int, parts)) or default
+
+
+def _weights(name):
+    raw = os.environ.get(name, "").strip()
+    try:
+        return parse_weights(raw) if raw else None
+    except ValueError as e:
+        raise ConfigError(f"{name}: {e}") from None
 
 
 @dataclass
@@ -89,6 +108,13 @@ class Settings:
     max_memories: int = 60                    # per member and scope
     focus_minutes: int = 20
     learn_groups: bool = True
+    member_profiles: bool = True              # how members behave in a group, counted per group (needs learn_groups)
+    project_followups: bool = True            # «پروژه‌ت به کجا رسید؟», at most once a day per person and once a week per project
+    profile_days: int = 30                    # rolling observation window
+    profile_half_life: float = 14.0           # days after which an observation counts half
+    profile_preliminary: tuple = (10, 2)      # substantive messages, sessions for a first impression
+    profile_stable: tuple = (30, 5, 3)        # substantive messages, sessions, days for a dependable one
+    behavior_weights: dict = None             # dimension -> {signal: weight}, see rcb/behavior.py
     half_life_days: float = 21.0
     backup: bool = True
 
@@ -106,6 +132,8 @@ class Settings:
             raise ConfigError("RCB_MODE must be polling or webhook")
         if self.participation not in ("quiet", "balanced", "active"):
             raise ConfigError("RCB_PARTICIPATION must be quiet, balanced or active")
+        if not self.api_base.startswith(("https://", "http://")):
+            raise ConfigError("RUBIKA_API_BASE must be an address that starts with https://")
 
     @property
     def db_path(self) -> Path:
@@ -142,7 +170,11 @@ class Settings:
             history_days=_env("RCB_HISTORY_DAYS", d.history_days, int, 1, 365),
             memory_days=_env("RCB_MEMORY_DAYS", d.memory_days, int, 1, 3650),
             max_memories=_env("RCB_MAX_MEMORIES", d.max_memories, int, 5, 1000),
-            learn_groups=_env("RCB_LEARN_GROUPS", d.learn_groups, bool), backup=_env("RCB_BACKUP", d.backup, bool),
+            learn_groups=_env("RCB_LEARN_GROUPS", d.learn_groups, bool), member_profiles=_env("RCB_MEMBER_PROFILES", d.member_profiles, bool),
+            project_followups=_env("RCB_PROJECT_FOLLOWUPS", d.project_followups, bool),
+            profile_days=_env("RCB_PROFILE_DAYS", d.profile_days, int, 3, 90), profile_half_life=_env("RCB_PROFILE_HALF_LIFE", d.profile_half_life, float, 1, 365),
+            profile_preliminary=_numbers("RCB_PROFILE_PRELIMINARY", d.profile_preliminary), profile_stable=_numbers("RCB_PROFILE_STABLE", d.profile_stable),
+            behavior_weights=_weights("RCB_BEHAVIOR_WEIGHTS"), backup=_env("RCB_BACKUP", d.backup, bool),
             max_input_chars=_env("RCB_MAX_INPUT_CHARS", d.max_input_chars, int, 100, 20000),
             flood_messages=_env("RCB_FLOOD_MESSAGES", d.flood_messages, int, 2, 1000),
             flood_seconds=_env("RCB_FLOOD_SECONDS", d.flood_seconds, float, 1, 600),

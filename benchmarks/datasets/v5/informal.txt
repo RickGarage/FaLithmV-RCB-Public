@@ -1,0 +1,129 @@
+# split|tag|intents|text   same format as v3/informal.txt («/» = both fine; «>>» = earlier messages). Written before the v5 changes to the code.
+# «conversation» = answered from what was said before; «clarify» = asks what is meant because there is nothing to refer to.
+dev|verb|social|چیکارا میکنی این روزا
+dev|verb|knowledge|لامصب این ترافیک چرا ایجاد میشه تو شهرا؟
+dev|verb|weather|بیرون یخ میکنم اگه کاپشن نپوشم؟
+dev|verb|recommend|یه چی بده بخونم سرم گرم شه
+dev|verb|emotion/chitchat|کارد بزنی خونم در نمیاد
+dev|typo|datetime|سعت چندع
+dev|typo|knowledge|پایتهت برزیل کوجاست
+dev|typo|recommend|فیلن خوب چی داری
+dev|spacing|weather|هواچطوره؟؟
+dev|spacing|identity|اسمت چی یه
+dev|spacing|calc|12ضربدر5
+dev|mixed|social|hello داداش چه خبر
+dev|mixed|recommend|یه movie خوب suggest کن
+dev|mixed|knowledge|API یعنی چی
+dev|abbreviation|social|مرسی عشقی 😘
+dev|abbreviation|chitchat|ب نظرت چیکا کنم
+dev|sarcasm|chitchat/emotion|نه که تو خیلی میفهمی
+dev|sarcasm|chitchat/emotion|عجب شانسی دارم من، بازم باختیم
+dev|reference|conversation/chitchat|سگم غذا نمیخوره >> چیکارش کنم به نظرت
+dev|reference|knowledge|پایتخت مصر کجاست؟ >> جمعیتش چنده
+dev|reference|weather|هوای یزد چطوره >> شب سردتر میشه؟
+dev|multi|datetime,recommend|ساعت چنده یه بازی خوبم بگو حوصلم سر رفته
+dev|multi|social,weather|سلام خوبی هوای کیش چطوره
+dev|multi|calc,datetime|۸ در ۷ چنده؟ امروز چند شنبه‌ست؟
+dev|short|clarify/chitchat/conversation|خب؟
+dev|short|chitchat|عه
+dev|short|weather|هوا؟
+dev|talk|chitchat/conversation|مگه نگفتی یادت میمونه؟
+dev|talk|chitchat/conversation|چرا جواب سربالا میدی
+dev|formal|weather|لطفاً بفرمایید وضعیت آب و هوای تبریز چگونه است؟
+dev|formal|knowledge|ممکن است بفرمایید پایتخت دانمارک کجاست؟
+dev|statement|chitchat/emotion|از صبح دارم ظرف میشورم
+dev|statement|chitchat|رفتم نونوایی صفش تا سر کوچه بود
+# ------------------------------------------------------------------ held-out part
+held|verb|social/chitchat|چیکار می‌کنی؟
+held|verb|social|چه میکنی با زندگی
+held|verb|weather|فردا میتونم برم کوه یا بارون میگیره؟
+held|verb|weather|لباس گرم وردارم واسه رشت؟
+held|verb|recommend|چی ببینم امشب که خوابم نبره
+held|verb|recommend|یه آهنگ بذار تو کارم حال کنم
+held|verb|knowledge|این زلزله ها واسه چی میاد
+held|verb|knowledge|گرون ترین ماشین دنیا چنده
+held|verb|identity|تو اصن چی هستی کی درستت کرده
+held|verb|identity|چه کارا ازت برمیاد
+held|verb|datetime|چندمیم امروز
+held|verb|emotion|دلم پوسید تو خونه
+held|verb|emotion|دارم از خستگی میمیرم
+held|verb|emotion/chitchat|ترکیدم از خنده
+held|verb|social|من دیگه برم بخوابم شبت خوش
+held|typo|weather|هواب امروز شیرار چطوره
+held|typo|datetime|ساعت الام چنده
+held|typo|knowledge|بزگترین کشور دنیا کدومه
+held|typo|knowledge|واحد پول ترکیع چیه
+held|typo|recommend|یه سریل باحال بگو
+held|typo|social|خیلی ممنوم
+held|typo|emotion|حوصلم سز رفته
+held|typo|calc|۱۵ ضبدر ۴
+held|typo|identity|اسنت چیه
+held|spacing|datetime|ساعتچنده
+held|spacing|datetime|امروزچندمه
+held|spacing|weather|هوای تهرانو بگو؟؟؟
+held|spacing|social|چه  خبرررر
+held|spacing|knowledge|پایتخت کره جنوبی،کجاست
+held|spacing|recommend|فیلم.خوب.معرفی.کن
+held|mixed|knowledge|machine learning چیه
+held|mixed|recommend|یه song شاد بفرست
+held|mixed|chitchat|you are خیلی باحال
+held|mixed|weather|weather تهران چطوره
+held|mixed|social|ok مرسی bye
+held|mixed|social|good morning رفیق
+held|abbreviation|social|خسته نباشی دادا
+held|abbreviation|datetime|الان ساعت چن
+held|abbreviation|social|فلن تا بعد
+held|abbreviation|chitchat|عاااالی بودددد
+held|finglish|social|chetori dadash
+held|finglish|weather|hava emrooz chetore
+held|finglish|datetime|emrooz chandome
+held|finglish|chitchat|ye joke begoo
+held|sarcasm|chitchat/emotion|واقعا که چقدر مفید بودی
+held|sarcasm|chitchat/emotion|چه جواب کاملی، خسته نشی یه وقت
+held|sarcasm|chitchat/emotion|عالی شد، گوشیم افتاد تو آب
+held|sarcasm|chitchat/emotion/social|دمت گرم که هیچی نمیدونی
+held|reference|conversation/chitchat/clarify|یه لیوان شکستم >> عه چرا اینجوری شد؟
+held|reference|conversation/chitchat|لپتاپم روشن نمیشه >> خب الان باید چیکار کنم؟
+held|reference|conversation/chitchat|یه جوک بگو >> منظورت چیه اصلاً؟
+held|reference|conversation/chitchat|پروژم ارور میده >> تو که گفتی بلدی، پس چرا نشد؟
+held|reference|knowledge|پایتخت اسپانیا کجاست >> زبونشون چیه
+held|reference|calc|۱۰۰ تقسیم بر ۴ چنده >> ضربدر ۳ کن
+held|reference|weather|هوای اصفهان چطوره >> فردا چی
+held|reference|recommend|یه فیلم معرفی کن >> دیدمش یکی دیگه
+held|reference|chitchat|یه جوک بگو >> یکی دیگه
+held|short|conversation/clarify/chitchat|چی شد پس؟
+held|short|conversation/clarify/chitchat|یعنی چی
+held|short|chitchat|داداش جدی میگی؟
+held|short|chitchat|بیخیال بابا
+held|short|chitchat/clarify|حالا هرچی
+held|short|chitchat/emotion|این دیگه چه وضعشه 😂
+held|short|social/greeting|سام علیک
+held|short|chitchat|ایول بابا
+held|talk|chitchat/conversation|مگه نگفتی درستش می‌کنی؟
+held|talk|chitchat|انقدر رسمی حرف نزن
+held|talk|chitchat|حالا قهر نکن
+held|talk|chitchat/identity|بلدی فحش بدی؟
+held|talk|chitchat/conversation|حرفتو پس بگیر
+held|talk|chitchat/identity|تو خسته نمیشی از دست ما
+held|multi|weather,datetime|هوا چطوره ساعتم بگو
+held|multi|knowledge,knowledge|پایتخت عراق کجاست سوریه چی
+held|multi|social,chitchat|خوبی؟ یه جوک بگو بخندیم
+held|multi|recommend,recommend|یه فیلم بگو با یه آهنگ
+held|multi|calc,weather,datetime|۵۰ درصد ۲۰۰ چنده هوای قم چطوره امروز چندمه
+held|multi|emotion,recommend|حالم گرفته یه فیلم شاد بگو
+held|multi|identity,chitchat|اسمت چیه چند سالته
+held|multi|knowledge,datetime|رئیس جمهور فرانسه کیه الان اونجا ساعت چنده
+held|statement|chitchat/emotion|دیروز رفتم خونه مامان بزرگم
+held|statement|chitchat/emotion|کلی کار ریخته سرم
+held|statement|chitchat|این سریال جدیده بد نبود
+held|statement|chitchat/emotion|گند زدم تو مصاحبه
+held|statement|chitchat|دارم واسه شام ماکارونی میذارم
+held|statement|chitchat/emotion|بچه همسایه از صبح داره گریه میکنه
+held|formal|datetime|لطفاً تاریخ امروز را اعلام بفرمایید.
+held|formal|knowledge|آیا می‌دانید بلندترین قلهٔ آفریقا کدام است؟
+held|formal|recommend|چه کتابی را برای مطالعه پیشنهاد می‌فرمایید؟
+held|formal|social|از راهنمایی شما بسیار سپاسگزارم.
+held|formal|identity|لطفاً خودتان را معرفی بفرمایید.
+held|formal|calc|حاصل ضرب ۲۵ در ۸ را محاسبه کنید.
+held|formal|weather|پیش‌بینی هوای فردای شیراز را بفرمایید.
+held|formal|emotion|امروز بسیار غمگین هستم.

@@ -1,0 +1,29 @@
+# Long messages with several wishes: split|kind|intent:subject,...|message; same rules as v6/multi.txt. Written before the changes of this round.
+dev|five|datetime:,weather:اهواز,knowledge:بلوط,calc:,chitchat:|ساعت چنده؟ هوای اهواز چطوره؟ بلوط چند سال عمر میکنه؟ ۲۳ ضربدر ۷ چند میشه؟ یه جوکم بگو
+test|five|knowledge:نپال,knowledge:نپال,knowledge:نپال,weather:کرج,datetime:|پایتخت نپال کجاست، زبونشون چیه و جمعیتش چقدره؟ هوای کرج هم بگو، امروز چندشنبه‌ست؟
+val|five|social:,knowledge:دریای خزر,knowledge:مولانا,recommend:,datetime:|خوبی؟ عمق دریای خزر چقدره، مولانا کجا دفن شده، یه کتاب خوب پیشنهاد بده و بگو ساعت چنده
+dev|five|calc:,calc:,knowledge:زعفران,recommend:,weather:مشهد|۱۵ درصد ۴۰۰ چند میشه و ۸۱ تقسیم بر ۹ چند میشه؟ زعفران چرا گرونه؟ یه فیلم کمدی بگو. مشهد بارون میاد؟
+test|five|emotion/chitchat:,recommend:,weather:ساری,knowledge:خواب,datetime:|امروز خیلی خسته‌ام. یه آهنگ آروم معرفی کن. ساری هواش چطوره؟ چرا آدم خواب میبینه؟ امروز چندمه؟
+dev|five|knowledge:تلفن,knowledge:برج میلاد,knowledge:مریخ,knowledge:آهن,knowledge:شطرنج|تلفن رو کی اختراع کرد؟ برج میلاد چند متره؟ مریخ چند تا قمر داره؟ آهن تو چند درجه ذوب میشه؟ شطرنج از کجا اومده؟
+test|five|weather:قم,weather:یزد,datetime:,calc:,identity:|قم هوا چطوره یزد چی؟ الان ساعت چنده؟ ۵۴ منهای ۱۹؟ راستی تو کی هستی؟
+val|five|knowledge:پروتئین,knowledge:پروتئین,recommend:,chitchat:,datetime:|پروتئین چیه و تو چه غذاهایی هست؟ یه بازی گوشی معرفی کن، یه جوک بگو، تاریخ امروز رو هم بگو
+dev|unanswerable|datetime:,unknown/user_recall/conversation:,knowledge:لیتیوم,calc:,weather:زنجان|ساعت چنده؟ کلیدمو کجا گذاشتم؟ لیتیوم چیه؟ ۹ به توان ۲ چند میشه؟ هوای زنجان؟
+test|unanswerable|knowledge:آلبالو,unknown/user_recall/conversation:,recommend:,datetime:|آلبالو کی میوه میده؟ دیشب شام چی خوردم؟ یه سریال خوب بگو. امروز چندشنبه‌ست؟
+val|unanswerable|unknown/user_recall/conversation/chitchat/clarify:,weather:بوشهر,knowledge:بادگیر,chitchat:|همسایه‌مون امروز کجا رفته؟ هوای بوشهر چطوره؟ بادگیر چجوری کار میکنه؟ یه جوک بگو
+dev|unanswerable|calc:,knowledge:نیوتن,unknown/user_recall/conversation:,datetime:,weather:قزوین|۶۴ تقسیم بر ۴ چنده؟ نیوتن کی به دنیا اومد؟ شماره کفشم چنده؟ فردا چندمه؟ قزوین سرده؟
+dev|shared|knowledge:پرتغال,knowledge:پرتغال,knowledge:پرتغال,knowledge:پرتغال,knowledge:پرتغال|پرتغال کجاست؟ پایتختش چیه؟ واحد پولش چیه؟ جمعیتش چقدره؟ زبانشون چیه؟
+test|shared|knowledge:ویتامین دی,knowledge:ویتامین دی,knowledge:ویتامین دی,weather:رشت|ویتامین دی چیه؟ کمبودش چه علائمی داره؟ تو چه غذاهایی هست؟ راستی هوای رشت چطوره
+val|shared|knowledge:زحل,knowledge:زحل,knowledge:زحل,datetime:,calc:|زحل چند تا حلقه داره؟ فاصله‌ش تا زمین چقدره؟ چند تا قمر داره؟ ساعت چنده؟ ۴۵ به علاوه ۶۷؟
+dev|shared|weather:همدان,weather:همدان,weather:همدان,recommend:|هوای همدان امروز چطوره؟ فردا چی؟ بارون هم میاد؟ یه فیلم هم بگو برای شب
+test|shared|knowledge:سعدی,knowledge:سعدی,knowledge:سعدی,knowledge:حافظ,knowledge:حافظ|سعدی کی بود؟ کجا به دنیا اومد؟ معروف‌ترین کتابش چیه؟ حافظ چی؟ اون کجا دفنه؟
+dev|ten|social:,datetime:,datetime:,weather:کیش,knowledge:سیاهچاله,knowledge:دماوند,calc:,recommend:,chitchat:,identity:|چطوری؟ ساعت چنده؟ امروز چندمه؟ هوای کیش چطوره؟ سیاهچاله چیه؟ ارتفاع دماوند چقدره؟ ۱۲ ضربدر ۱۲ چند میشه؟ یه کتاب معرفی کن. یه جوک بگو. اسمت چیه؟
+test|ten|knowledge:عسل,knowledge:کنیا,knowledge:کنیا,weather:سنندج,datetime:,calc:,knowledge:باران,recommend:,knowledge:دیوار چین,chitchat:|عسل خراب میشه؟ پایتخت کنیا کجاست؟ جمعیتش چقدره؟ هوای سنندج چطوره؟ فردا چندشنبه‌ست؟ ۲۰ درصد ۱۵۰ چنده؟ باران چطور تشکیل میشه؟ یه بازی خوب بگو؟ دیوار چین چند کیلومتره؟ یه جوک هم بگو
+val|ten|knowledge:طلا,unknown/user_recall/conversation:,weather:اردبیل,calc:,knowledge:قهوه,datetime:,knowledge:اینترنت,recommend:,knowledge:دلفین,emotion/chitchat:|طلا چرا زنگ نمیزنه، عینکمو کجا گذاشتم، اردبیل برف میاد، ۷۰ منهای ۳۳ چند میشه، قهوه از کجا اومده، ساعت چنده، اینترنت رو کی ساخت، یه فیلم خوب بگو، دلفین چقدر عمر میکنه. راستی امروز حالم خیلی خوبه
+dev|ten|weather:تهران,weather:اصفهان,weather:شیراز,datetime:,knowledge:نفت,knowledge:کوسه,calc:,knowledge:لیزر,recommend:,chitchat:|هوای تهران چطوره؟ اصفهان چی؟ شیراز چی؟ ساعت چنده؟ نفت چطور درست میشه؟ کوسه میخوابه؟ ۳۶ تقسیم بر ۶؟ لیزر چیه؟ یه آهنگ شاد بگو؟ جوک بلدی؟
+dev|run_on|weather:کاشان,datetime:,recommend:|هوای کاشان چطوره ساعت چنده یه فیلم معرفی کن
+test|run_on|knowledge:بلژیک,calc:,chitchat:|پایتخت بلژیک کجاست ۷ ضربدر ۸ چند میشه یه جوک بگو
+val|run_on|chitchat/emotion:,recommend:,datetime:|حوصلم سر رفته یه بازی معرفی کن راستی ساعت چنده
+dev|run_on|social:,weather:گرگان,knowledge:کیوی|چطوری هوای گرگان چطوره کیوی چه خاصیتی داره
+test|run_on|datetime:,knowledge:عطارد,weather:خرم آباد,calc:|امروز چندمه عطارد چقدر داغه خرم آباد بارونیه ۵۰ تقسیم بر ۵ چنده
+dev|fifteen|datetime:,datetime:,weather:تبریز,weather:کرمان,calc:,calc:,knowledge:پنگوئن,knowledge:شیلی,knowledge:شیلی,knowledge:اکسیژن,knowledge:ادیسون,recommend:,recommend:,chitchat:,identity:|ساعت چنده؟ امروز چندشنبه‌ست؟ هوای تبریز چطوره؟ کرمان چی؟ ۱۱ ضربدر ۱۱؟ ۹۰ تقسیم بر ۳؟ پنگوئن پرواز میکنه؟ پایتخت شیلی چیه؟ جمعیتش چنده؟ اکسیژن چیه؟ ادیسون چی اختراع کرد؟ یه فیلم بگو؟ یه کتاب هم معرفی کن؟ یه جوک بگو؟ کی تو رو ساخته؟
+test|fifteen|knowledge:فیل,knowledge:برنج,knowledge:برنج,weather:بندرعباس,datetime:,calc:,knowledge:هرم,knowledge:زلزله,knowledge:بتهوون,recommend:,knowledge:دیابت,knowledge:دیابت,weather:ارومیه,calc:,chitchat:|فیل چند سال عمر میکنه؟ برنج چند کالری داره؟ کجا کشت میشه؟ هوای بندرعباس چطوره؟ تاریخ امروز چیه؟ ۱۰۰ منهای ۳۷؟ هرم خوفو چند متره؟ زلزله چرا میاد؟ بتهوون اهل کجا بود؟ یه سریال معرفی کن؟ دیابت چیه؟ علائمش چیه؟ ارومیه سرده؟ ۵ به توان ۳؟ یه جوک بگو؟

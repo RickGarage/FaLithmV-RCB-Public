@@ -7,6 +7,7 @@ __pycache__/
 # secrets and runtime data
 .env
 data/
+data-*/
 offsets/
 *.db
 *.db-wal
@@ -15,3 +16,4 @@ offsets/
 benchmarks/results/partial.json
 benchmarks/datasets/v2/.cache/
 benchmarks/datasets/v3/.cache/
+benchmarks/datasets/v5/.cache/

@@ -69,7 +69,7 @@ def formalize(text: str) -> str:
 
 def plain(text: str) -> str:
     """نسخه‌ی تطبیق: نرمال، بدون نیم‌فاصله، «می رم» و «می‌رم» هر دو «میرم»."""
-    t = normalize(text).replace(ZWNJ, "").lower()
+    t = normalize(text).replace(ZWNJ, "").replace("ؤ", "و").lower()
     return re.sub(rf"(?<![{L}])(ن?می) (?=[{L}])", r"\1", t)
 
 
@@ -103,6 +103,29 @@ def fix_typos(text: str, known=frozenset()) -> str:
         hits = [t for t in TRIGGERS if len(t) >= 4 and _near(bare, t)]
         return hits[0] if len(hits) == 1 else w
     return re.sub(rf"[{L}{ZWNJ}]+", fix, text)
+
+
+_GLUED = re.compile(rf"(?<![{L}{ZWNJ}])([{L}]{{2,}}?)(چطوره|چطور|چنده|چیه|چیست|کجاست|کیه|چقدره|چندمه)(?=[؟!\s]|$)")
+_SHORT = set("هوا حال اسم وضع دما قیمت نرخ سن این اون دلار طلا سکه عید".split())
+_BORROWED = {"movie": "فیلم", "film": "فیلم", "suggest": "پیشنهاد", "recommend": "پیشنهاد", "song": "آهنگ", "music": "آهنگ", "book": "کتاب", "game": "بازی", "weather": "هوا", "joke": "جوک", "time": "ساعت", "food": "غذا"}
+
+
+# the first letter of these is typed without its madd more often than not
+_MADD = re.compile(rf"(?<![{L}{ZWNJ}])ا(?!قامت|دمین|مارات|دما)(?=(?:سمون|سمان|هنگ|درس|ینده|مار|زاد|لمان|شپز|موزش|خرین|دم|قا|فتاب|تیش|رامش|شنا|سیا|مریکا|سون|بان|ذر)(?:[{L}{ZWNJ}]{{0,4}})(?![{L}{ZWNJ}])|(?:ره|ب|خر)(?![{L}{ZWNJ}]))")
+_ADDRESSED = "داداش|حاجی|داش|دادا|رفیق|عزیزم|مشتی|گلم|آبجی|جیگر"
+
+
+def unglue(text: str, known) -> str:
+    """«هواچطوره», «سعت چندع», «یه movie خوب suggest کن»: words run together, slipped on the keyboard, or borrowed for the moment."""
+    text = _MADD.sub("آ", text)
+    text = re.sub(rf"(?<![{L}{ZWNJ}])چن(?![{L}{ZWNJ}])", "چند", text)
+    # «هواا چطورهه»: the last letter was held too long
+    text = re.sub(rf"(?<![{L}{ZWNJ}])([{L}]*([{L}]))\2+(?![{L}{ZWNJ}])", lambda m: m.group(1) if m.group() not in known and (m.group(1) in known or m.group(1) in _COL) else m.group(), text)
+    text = _GLUED.sub(lambda m: f"{m.group(1)} {m.group(2)}" if m.group() not in known and (m.group(1) in known or m.group(1) in _SHORT) else m.group(), text)
+    text = re.sub(rf"(?<![{L}{ZWNJ}])([{L}]{{2,}})[عغ](?![{L}{ZWNJ}])", lambda m: m.group(1) + "ه" if m.group() not in known and m.group(1) + "ه" in _COL else m.group(), text)
+    if len(re.findall(rf"[{L}]{{2,}}", text)) >= 2:
+        text = re.sub(r"(?<![A-Za-z./@#])([A-Za-z]{4,9})(?![A-Za-z./@])", lambda m: _BORROWED.get(m.group(1).lower(), m.group()), text)
+    return re.sub(r"(?<!\S)(?:سعت|ساهت|ساغت|سات|ساعتت?)(?= ?(?:چند|چنده|چن)(?!\S))", "ساعت", text)
 
 
 def attach_is(text: str, known) -> str:

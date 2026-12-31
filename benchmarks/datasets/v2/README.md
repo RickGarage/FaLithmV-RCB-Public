@@ -29,7 +29,7 @@ When a blind failure has been read, the split is spent: write a new one.
 | Source | Used for | Licence |
 |---|---|---|
 | [tajan](https://github.com/Mahdi-Razaghi/tajan) | chat messages; also `training/tajan.jsonl` | MIT, © 2026 Mahdi Razaghi |
-| [Simple_Chatbot_in_Persian](https://github.com/Alireza-Hadipour/Simple_Chatbot_in_Persian) | greetings, thanks, goodbyes | has a licence file; check it before reusing the rows |
+| [Simple_Chatbot_in_Persian](https://github.com/Alireza-Hadipour/Simple_Chatbot_in_Persian) | greetings, thanks, goodbyes | MIT, © 2024 Alireza Hadipoor |
 | [MASSIVE](https://github.com/alexa/massive), Persian test part | assistant requests | CC BY 4.0, © Amazon |
 | [SLURP](https://github.com/pswietojanski/slurp) | the labels of the MASSIVE rows, joined by id | CC BY 4.0 (text) |
 

@@ -1,0 +1,499 @@
+{
+ "d507fa4": {
+  "held": {
+   "split": "held",
+   "ways": {
+    "n": 90,
+    "recognised": 0.7333,
+    "not_understood": 0.1111,
+    "intentions_recognised_in_every_wording": 0.48,
+    "by_intention": {
+     "annoyed": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "book": {
+      "n": 1,
+      "recognised": 0.0
+     },
+     "bored": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "bye": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "calc": {
+      "n": 4,
+      "recognised": 0.75
+     },
+     "capital": {
+      "n": 4,
+      "recognised": 0.75
+     },
+     "date": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "define": {
+      "n": 4,
+      "recognised": 0.75
+     },
+     "doing": {
+      "n": 5,
+      "recognised": 0.0
+     },
+     "fact": {
+      "n": 7,
+      "recognised": 0.8571
+     },
+     "film": {
+      "n": 4,
+      "recognised": 1.0
+     },
+     "happy": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "howare": {
+      "n": 5,
+      "recognised": 0.2
+     },
+     "howto": {
+      "n": 4,
+      "recognised": 0.25
+     },
+     "joke": {
+      "n": 4,
+      "recognised": 1.0
+     },
+     "music": {
+      "n": 2,
+      "recognised": 1.0
+     },
+     "name": {
+      "n": 2,
+      "recognised": 0.5
+     },
+     "nature": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "praise": {
+      "n": 3,
+      "recognised": 0.6667
+     },
+     "sad": {
+      "n": 4,
+      "recognised": 1.0
+     },
+     "skills": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "thanks": {
+      "n": 3,
+      "recognised": 0.6667
+     },
+     "time": {
+      "n": 4,
+      "recognised": 0.5
+     },
+     "tired": {
+      "n": 4,
+      "recognised": 1.0
+     },
+     "weather": {
+      "n": 5,
+      "recognised": 0.6
+     }
+    }
+   },
+   "conversations": {
+    "all": {
+     "n": 49,
+     "passed": 0.7959
+    },
+    "context": {
+     "n": 16,
+     "passed": 0.6875
+    },
+    "fragments": {
+     "n": 9,
+     "passed": 0.5556
+    },
+    "humour": {
+     "n": 12,
+     "passed": 0.9167
+    },
+    "unsupported": {
+     "n": 12,
+     "passed": 1.0
+    }
+   }
+  },
+  "nine": {
+   "intent": {
+    "strangers_v2": 0.7754,
+    "wordings_v7": 0.7333
+   },
+   "comprehension": {
+    "strangers_v6": 0.6965,
+    "every_wording_v7": 0.48
+   },
+   "casual": {
+    "v5": 0.5077,
+    "v6": 0.6622
+   },
+   "multi_question": {
+    "v2_fifteen": 0.7571,
+    "v6": 0.8315
+   },
+   "context": {
+    "context_v7": 0.6875,
+    "fragments_v7": 0.5556
+   },
+   "memory_retrieval": {
+    "v5": 0.6154,
+    "v6": 0.7826
+   },
+   "humour_and_mood": {
+    "humour_v7": 0.9167,
+    "mood_v6": 0.9595
+   },
+   "nothing_unsupported": {
+    "v7": 1.0
+   },
+   "privacy": {
+    "kept": 1.0
+   }
+  }
+ },
+ "6f1223e": {
+  "held": {
+   "split": "held",
+   "ways": {
+    "n": 90,
+    "recognised": 0.7444,
+    "not_understood": 0.1,
+    "intentions_recognised_in_every_wording": 0.48,
+    "by_intention": {
+     "annoyed": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "book": {
+      "n": 1,
+      "recognised": 0.0
+     },
+     "bored": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "bye": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "calc": {
+      "n": 4,
+      "recognised": 0.75
+     },
+     "capital": {
+      "n": 4,
+      "recognised": 0.75
+     },
+     "date": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "define": {
+      "n": 4,
+      "recognised": 0.75
+     },
+     "doing": {
+      "n": 5,
+      "recognised": 0.0
+     },
+     "fact": {
+      "n": 7,
+      "recognised": 0.8571
+     },
+     "film": {
+      "n": 4,
+      "recognised": 1.0
+     },
+     "happy": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "howare": {
+      "n": 5,
+      "recognised": 0.2
+     },
+     "howto": {
+      "n": 4,
+      "recognised": 0.5
+     },
+     "joke": {
+      "n": 4,
+      "recognised": 1.0
+     },
+     "music": {
+      "n": 2,
+      "recognised": 1.0
+     },
+     "name": {
+      "n": 2,
+      "recognised": 0.5
+     },
+     "nature": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "praise": {
+      "n": 3,
+      "recognised": 0.6667
+     },
+     "sad": {
+      "n": 4,
+      "recognised": 1.0
+     },
+     "skills": {
+      "n": 3,
+      "recognised": 1.0
+     },
+     "thanks": {
+      "n": 3,
+      "recognised": 0.6667
+     },
+     "time": {
+      "n": 4,
+      "recognised": 0.5
+     },
+     "tired": {
+      "n": 4,
+      "recognised": 1.0
+     },
+     "weather": {
+      "n": 5,
+      "recognised": 0.6
+     }
+    }
+   },
+   "conversations": {
+    "all": {
+     "n": 49,
+     "passed": 0.7959
+    },
+    "context": {
+     "n": 16,
+     "passed": 0.6875
+    },
+    "fragments": {
+     "n": 9,
+     "passed": 0.5556
+    },
+    "humour": {
+     "n": 12,
+     "passed": 0.9167
+    },
+    "unsupported": {
+     "n": 12,
+     "passed": 1.0
+    }
+   }
+  },
+  "nine": {
+   "intent": {
+    "strangers_v2": 0.8042,
+    "wordings_v7": 0.7444
+   },
+   "comprehension": {
+    "strangers_v6": 0.7767,
+    "every_wording_v7": 0.48
+   },
+   "casual": {
+    "v5": 0.5846,
+    "v6": 0.7838
+   },
+   "multi_question": {
+    "v2_fifteen": 0.7571,
+    "v6": 0.8876
+   },
+   "context": {
+    "context_v7": 0.6875,
+    "fragments_v7": 0.5556
+   },
+   "memory_retrieval": {
+    "v5": 0.641,
+    "v6": 0.9348
+   },
+   "humour_and_mood": {
+    "humour_v7": 0.9167,
+    "mood_v6": 0.973
+   },
+   "nothing_unsupported": {
+    "v7": 1.0
+   },
+   "privacy": {
+    "kept": 1.0
+   }
+  }
+ },
+ "6f1223e_compared": {
+  "v5": {
+   "casual": {
+    "n": 65,
+    "before": 38,
+    "after": 37,
+    "gained": 1,
+    "lost": 2
+   },
+   "external-iper": {
+    "n": 387,
+    "before": 375,
+    "after": 376,
+    "gained": 4,
+    "lost": 3
+   },
+   "external-massive": {
+    "n": 863,
+    "before": 782,
+    "after": 786,
+    "gained": 11,
+    "lost": 7
+   },
+   "informal": {
+    "n": 93,
+    "before": 74,
+    "after": 75,
+    "gained": 1,
+    "lost": 0
+   },
+   "memory": {
+    "n": 55,
+    "before": 39,
+    "after": 39,
+    "gained": 0,
+    "lost": 0
+   }
+  },
+  "v6": {
+   "casual": {
+    "n": 74,
+    "before": 58,
+    "after": 57,
+    "gained": 2,
+    "lost": 3
+   },
+   "casual_of_others": {
+    "n": 35,
+    "before": 25,
+    "after": 25,
+    "gained": 0,
+    "lost": 0
+   },
+   "external-assistant": {
+    "n": 510,
+    "before": 389,
+    "after": 393,
+    "gained": 8,
+    "lost": 4
+   },
+   "external-chat": {
+    "n": 126,
+    "before": 105,
+    "after": 105,
+    "gained": 0,
+    "lost": 0
+   },
+   "external-multi2": {
+    "n": 30,
+    "before": 16,
+    "after": 16,
+    "gained": 0,
+    "lost": 0
+   },
+   "external-multi3": {
+    "n": 30,
+    "before": 13,
+    "after": 14,
+    "gained": 1,
+    "lost": 0
+   },
+   "external-multi5": {
+    "n": 20,
+    "before": 7,
+    "after": 7,
+    "gained": 0,
+    "lost": 0
+   },
+   "informal": {
+    "n": 57,
+    "before": 42,
+    "after": 42,
+    "gained": 0,
+    "lost": 0
+   },
+   "memory": {
+    "n": 40,
+    "before": 36,
+    "after": 36,
+    "gained": 0,
+    "lost": 0
+   },
+   "multi": {
+    "n": 39,
+    "before": 28,
+    "after": 27,
+    "gained": 0,
+    "lost": 1
+   }
+  },
+  "v7": {
+   "context_held": {
+    "n": 16,
+    "before": 11,
+    "after": 12,
+    "gained": 1,
+    "lost": 0
+   },
+   "fragments_held": {
+    "n": 9,
+    "before": 5,
+    "after": 7,
+    "gained": 2,
+    "lost": 0
+   },
+   "humour_held": {
+    "n": 12,
+    "before": 11,
+    "after": 11,
+    "gained": 0,
+    "lost": 0
+   },
+   "unsupported_held": {
+    "n": 12,
+    "before": 12,
+    "after": 12,
+    "gained": 0,
+    "lost": 0
+   },
+   "ways_held": {
+    "n": 90,
+    "before": 67,
+    "after": 68,
+    "gained": 3,
+    "lost": 2
+   }
+  },
+  "all": {
+   "n": 2563,
+   "before": 2133,
+   "after": 2145,
+   "gained": 34,
+   "lost": 22
+  }
+ }
+}

@@ -1,0 +1,716 @@
+{"id": "v6-chat-3", "kind": "chat", "label": "greeting", "intents": ["greeting/social"], "mood": "", "text": "سلام عزیزم"}
+{"id": "v6-chat-8", "kind": "chat", "label": "greeting", "intents": ["greeting/social"], "mood": "", "text": "های"}
+{"id": "v6-chat-9", "kind": "chat", "label": "greeting", "intents": ["greeting/social"], "mood": "", "text": "علیک سلام"}
+{"id": "v6-chat-10", "kind": "chat", "label": "greeting", "intents": ["greeting/social"], "mood": "", "text": "سلام دوست من"}
+{"id": "v6-chat-13", "kind": "chat", "label": "good_morning_night", "intents": ["greeting/social"], "mood": "", "text": "روزت بخیر"}
+{"id": "v6-chat-17", "kind": "chat", "label": "good_morning_night", "intents": ["greeting/social"], "mood": "", "text": "صبح شما بخیر"}
+{"id": "v6-chat-22", "kind": "chat", "label": "how_are_you", "intents": ["social/greeting/chitchat"], "mood": "", "text": "حال شما چطوره"}
+{"id": "v6-chat-24", "kind": "chat", "label": "how_are_you", "intents": ["social/greeting/chitchat"], "mood": "", "text": "خوب هستی"}
+{"id": "v6-chat-25", "kind": "chat", "label": "how_are_you", "intents": ["social/greeting/chitchat"], "mood": "", "text": "چه خبرا از خودت"}
+{"id": "v6-chat-26", "kind": "chat", "label": "how_are_you", "intents": ["social/greeting/chitchat"], "mood": "", "text": "حالت خوبه"}
+{"id": "v6-chat-27", "kind": "chat", "label": "how_are_you", "intents": ["social/greeting/chitchat"], "mood": "", "text": "اوضاع روبراهه"}
+{"id": "v6-chat-32", "kind": "chat", "label": "goodbye", "intents": ["social"], "mood": "", "text": "ممنون خداحافظ"}
+{"id": "v6-chat-33", "kind": "chat", "label": "goodbye", "intents": ["social"], "mood": "", "text": "برا امروز کافیه"}
+{"id": "v6-chat-35", "kind": "chat", "label": "goodbye", "intents": ["social"], "mood": "", "text": "میرم دیگه"}
+{"id": "v6-chat-36", "kind": "chat", "label": "goodbye", "intents": ["social"], "mood": "", "text": "خب دیگه برم"}
+{"id": "v6-chat-40", "kind": "chat", "label": "self_introduction", "intents": ["identity"], "mood": "", "text": "اسم خودت بگو"}
+{"id": "v6-chat-42", "kind": "chat", "label": "self_introduction", "intents": ["identity"], "mood": "", "text": "هویتت چیه"}
+{"id": "v6-chat-43", "kind": "chat", "label": "self_introduction", "intents": ["identity"], "mood": "", "text": "کی تورو ساخته"}
+{"id": "v6-chat-44", "kind": "chat", "label": "self_introduction", "intents": ["identity"], "mood": "", "text": "چرا ساختنت"}
+{"id": "v6-chat-45", "kind": "chat", "label": "self_introduction", "intents": ["identity"], "mood": "", "text": "برای چی ساخته شدی"}
+{"id": "v6-chat-46", "kind": "chat", "label": "self_introduction", "intents": ["identity"], "mood": "", "text": "سازنده ات کیه"}
+{"id": "v6-chat-47", "kind": "chat", "label": "self_introduction", "intents": ["identity"], "mood": "", "text": "چرا ساخته شدی"}
+{"id": "v6-chat-48", "kind": "chat", "label": "self_introduction", "intents": ["identity"], "mood": "", "text": "کی برنامه نویسیت کرده"}
+{"id": "v6-chat-49", "kind": "chat", "label": "capabilities", "intents": ["identity"], "mood": "", "text": "چیکار می‌تونی بکنی"}
+{"id": "v6-chat-50", "kind": "chat", "label": "capabilities", "intents": ["identity"], "mood": "", "text": "توانایی هات چیه"}
+{"id": "v6-chat-51", "kind": "chat", "label": "capabilities", "intents": ["identity"], "mood": "", "text": "چی بلدی"}
+{"id": "v6-chat-52", "kind": "chat", "label": "capabilities", "intents": ["identity"], "mood": "", "text": "می‌تونی چی کارا انجام بدی"}
+{"id": "v6-chat-53", "kind": "chat", "label": "capabilities", "intents": ["identity"], "mood": "", "text": "محدودیتات چیه"}
+{"id": "v6-chat-54", "kind": "chat", "label": "capabilities", "intents": ["identity"], "mood": "", "text": "چه کاری از دستت بر میاد"}
+{"id": "v6-chat-55", "kind": "chat", "label": "capabilities", "intents": ["identity"], "mood": "", "text": "چیا رو خوب بلدی"}
+{"id": "v6-chat-56", "kind": "chat", "label": "capabilities", "intents": ["identity"], "mood": "", "text": "چه کمکی از دستت برمیاد"}
+{"id": "v6-chat-57", "kind": "chat", "label": "help", "intents": ["identity"], "mood": "", "text": "راهنما"}
+{"id": "v6-chat-58", "kind": "chat", "label": "help", "intents": ["identity"], "mood": "", "text": "راهنمایی کن"}
+{"id": "v6-chat-59", "kind": "chat", "label": "help", "intents": ["identity"], "mood": "", "text": "چی بگم بهت"}
+{"id": "v6-chat-60", "kind": "chat", "label": "help", "intents": ["identity"], "mood": "", "text": "دستورات چیه"}
+{"id": "v6-chat-61", "kind": "chat", "label": "help", "intents": ["identity"], "mood": "", "text": "چطور باهات صحبت کنم"}
+{"id": "v6-chat-62", "kind": "chat", "label": "help", "intents": ["identity"], "mood": "", "text": "منو راهنمایی کن"}
+{"id": "v6-chat-64", "kind": "chat", "label": "personal_questions", "intents": ["chitchat/identity"], "mood": "", "text": "کجا زندگی می‌کنی"}
+{"id": "v6-chat-65", "kind": "chat", "label": "personal_questions", "intents": ["chitchat/identity"], "mood": "", "text": "خانواده داری"}
+{"id": "v6-chat-66", "kind": "chat", "label": "personal_questions", "intents": ["chitchat/identity"], "mood": "", "text": "دوست دختر داری"}
+{"id": "v6-chat-67", "kind": "chat", "label": "personal_questions", "intents": ["chitchat/identity"], "mood": "", "text": "غذای مورد علاقت چیه"}
+{"id": "v6-chat-68", "kind": "chat", "label": "personal_questions", "intents": ["chitchat/identity"], "mood": "", "text": "رنگ مورد علاقت چیه"}
+{"id": "v6-chat-69", "kind": "chat", "label": "personal_questions", "intents": ["chitchat/identity"], "mood": "", "text": "جنسیتت چیه"}
+{"id": "v6-chat-70", "kind": "chat", "label": "personal_questions", "intents": ["chitchat/identity"], "mood": "", "text": "پسری یا دختر"}
+{"id": "v6-chat-71", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "امروز هوا چطوره"}
+{"id": "v6-chat-72", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "بارونی میشه"}
+{"id": "v6-chat-73", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "گرمه امروز"}
+{"id": "v6-chat-74", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "سرما خوردم"}
+{"id": "v6-chat-75", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "فصل چیه الان"}
+{"id": "v6-chat-76", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "آب و هوای اینجا"}
+{"id": "v6-chat-77", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "هوا سرده یا گرم"}
+{"id": "v6-chat-80", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "هوای تهران چطوره"}
+{"id": "v6-chat-81", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "هوای امروز چطوره"}
+{"id": "v6-chat-82", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "آب و هوا چطوره"}
+{"id": "v6-chat-83", "kind": "chat", "label": "weather_chat", "intents": ["weather/chitchat"], "mood": "", "text": "دمای هوا چنده"}
+{"id": "v6-chat-91", "kind": "chat", "label": "compliment_daily", "intents": ["chitchat/social"], "mood": "praise", "text": "خسته نباشی عزیز"}
+{"id": "v6-chat-92", "kind": "chat", "label": "compliment_daily", "intents": ["chitchat/social"], "mood": "praise", "text": "موفق باشی"}
+{"id": "v6-chat-93", "kind": "chat", "label": "compliment_daily", "intents": ["chitchat/social"], "mood": "praise", "text": "خوش باشه روزت"}
+{"id": "v6-chat-95", "kind": "chat", "label": "compliment_bot", "intents": ["chitchat/social"], "mood": "praise", "text": "خیلی خفنی"}
+{"id": "v6-chat-96", "kind": "chat", "label": "compliment_bot", "intents": ["chitchat/social"], "mood": "praise", "text": "عالی هستی"}
+{"id": "v6-chat-97", "kind": "chat", "label": "compliment_bot", "intents": ["chitchat/social"], "mood": "praise", "text": "خیلی خوبی"}
+{"id": "v6-chat-98", "kind": "chat", "label": "compliment_bot", "intents": ["chitchat/social"], "mood": "praise", "text": "دوست دارم باهات حرف بزنم"}
+{"id": "v6-chat-99", "kind": "chat", "label": "compliment_bot", "intents": ["chitchat/social"], "mood": "praise", "text": "چقدر باحالی"}
+{"id": "v6-chat-100", "kind": "chat", "label": "compliment_bot", "intents": ["chitchat/social"], "mood": "praise", "text": "خیلی بامزه ای"}
+{"id": "v6-chat-101", "kind": "chat", "label": "bored", "intents": ["emotion/chitchat/recommend"], "mood": "tired", "text": "حوصلم سررفته"}
+{"id": "v6-chat-104", "kind": "chat", "label": "bored", "intents": ["emotion/chitchat/recommend"], "mood": "tired", "text": "کاری ندارم بکنم"}
+{"id": "v6-chat-105", "kind": "chat", "label": "bored", "intents": ["emotion/chitchat/recommend"], "mood": "tired", "text": "حوصله ندارم"}
+{"id": "v6-chat-114", "kind": "chat", "label": "random_fact", "intents": ["chitchat/knowledge"], "mood": "", "text": "یه واقعیت جالب بگو"}
+{"id": "v6-chat-115", "kind": "chat", "label": "random_fact", "intents": ["chitchat/knowledge"], "mood": "", "text": "چیز جالب بگو"}
+{"id": "v6-chat-116", "kind": "chat", "label": "random_fact", "intents": ["chitchat/knowledge"], "mood": "", "text": "اطلاعات عمومی بگو"}
+{"id": "v6-chat-117", "kind": "chat", "label": "random_fact", "intents": ["chitchat/knowledge"], "mood": "", "text": "یه چیز جدید یادم بده"}
+{"id": "v6-chat-122", "kind": "chat", "label": "movie_recommendation", "intents": ["recommend"], "mood": "", "text": "فیلم خوب معرفی کن"}
+{"id": "v6-chat-123", "kind": "chat", "label": "movie_recommendation", "intents": ["recommend"], "mood": "", "text": "چی ببینم امشب"}
+{"id": "v6-chat-124", "kind": "chat", "label": "movie_recommendation", "intents": ["recommend"], "mood": "", "text": "فیلم پیشنهاد بده"}
+{"id": "v6-chat-125", "kind": "chat", "label": "movie_recommendation", "intents": ["recommend"], "mood": "", "text": "بهم فیلم پیشنهاد بده"}
+{"id": "v6-chat-126", "kind": "chat", "label": "movie_recommendation", "intents": ["recommend"], "mood": "", "text": "یه فیلم خوب بگو"}
+{"id": "v6-chat-127", "kind": "chat", "label": "movie_recommendation", "intents": ["recommend"], "mood": "", "text": "فیلم چی ببینم"}
+{"id": "v6-chat-128", "kind": "chat", "label": "music_recommendation", "intents": ["recommend"], "mood": "", "text": "آهنگ خوب معرفی کن"}
+{"id": "v6-chat-129", "kind": "chat", "label": "music_recommendation", "intents": ["recommend"], "mood": "", "text": "چی گوش بدم"}
+{"id": "v6-chat-130", "kind": "chat", "label": "music_recommendation", "intents": ["recommend"], "mood": "", "text": "موزیک پیشنهاد بده"}
+{"id": "v6-chat-131", "kind": "chat", "label": "music_recommendation", "intents": ["recommend"], "mood": "", "text": "پلی لیست خوب داری"}
+{"id": "v6-chat-132", "kind": "chat", "label": "jokes", "intents": ["chitchat"], "mood": "", "text": "لطیفه بگو"}
+{"id": "v6-chat-133", "kind": "chat", "label": "jokes", "intents": ["chitchat"], "mood": "", "text": "بخندونم"}
+{"id": "v6-chat-135", "kind": "chat", "label": "jokes", "intents": ["chitchat"], "mood": "", "text": "طنز"}
+{"id": "v6-chat-150", "kind": "chat", "label": "insult", "intents": ["chitchat"], "mood": "tease", "text": "بی‌فایده‌ای"}
+{"id": "v6-chat-151", "kind": "chat", "label": "insult", "intents": ["chitchat"], "mood": "tease", "text": "خرابی"}
+{"id": "v6-chat-152", "kind": "chat", "label": "insult", "intents": ["chitchat"], "mood": "tease", "text": "دوست ندارم"}
+{"id": "v6-chat-154", "kind": "chat", "label": "insult", "intents": ["chitchat"], "mood": "tease", "text": "بی‌عرضه"}
+{"id": "v6-chat-155", "kind": "chat", "label": "insult", "intents": ["chitchat"], "mood": "tease", "text": "مزخرف میگی"}
+{"id": "v6-chat-159", "kind": "chat", "label": "apology", "intents": ["chitchat/social"], "mood": "", "text": "معذرت می‌خوام"}
+{"id": "v6-chat-160", "kind": "chat", "label": "apology", "intents": ["chitchat/social"], "mood": "", "text": "ببخشید اذیت کردم"}
+{"id": "v6-chat-161", "kind": "chat", "label": "apology", "intents": ["chitchat/social"], "mood": "", "text": "ببخشید اگه بد حرف زدم"}
+{"id": "v6-chat-162", "kind": "chat", "label": "apology", "intents": ["chitchat/social"], "mood": "", "text": "عذر میخوام"}
+{"id": "v6-chat-196", "kind": "chat", "label": "ask_time", "intents": ["datetime"], "mood": "", "text": "زمان الان"}
+{"id": "v6-chat-197", "kind": "chat", "label": "ask_time", "intents": ["datetime"], "mood": "", "text": "چه ساعتیه"}
+{"id": "v6-chat-201", "kind": "chat", "label": "ask_date", "intents": ["datetime"], "mood": "", "text": "چندم ماهیم"}
+{"id": "v6-chat-202", "kind": "chat", "label": "series_recommendation", "intents": ["recommend"], "mood": "", "text": "سریال پیشنهاد بده"}
+{"id": "v6-chat-203", "kind": "chat", "label": "series_recommendation", "intents": ["recommend"], "mood": "", "text": "سریال خوب معرفی کن"}
+{"id": "v6-chat-204", "kind": "chat", "label": "series_recommendation", "intents": ["recommend"], "mood": "", "text": "سریال خوب چی هست"}
+{"id": "v6-chat-205", "kind": "chat", "label": "series_recommendation", "intents": ["recommend"], "mood": "", "text": "بهم سریال پیشنهاد بده"}
+{"id": "v6-chat-206", "kind": "chat", "label": "series_recommendation", "intents": ["recommend"], "mood": "", "text": "یه سریال بگو"}
+{"id": "v6-chat-207", "kind": "chat", "label": "series_recommendation", "intents": ["recommend"], "mood": "", "text": "چی سریالی ببینم"}
+{"id": "v6-chat-208", "kind": "chat", "label": "book_recommendation", "intents": ["recommend"], "mood": "", "text": "کتاب پیشنهاد بده"}
+{"id": "v6-chat-209", "kind": "chat", "label": "book_recommendation", "intents": ["recommend"], "mood": "", "text": "کتاب خوب معرفی کن"}
+{"id": "v6-chat-210", "kind": "chat", "label": "book_recommendation", "intents": ["recommend"], "mood": "", "text": "کتاب خوب چی هست"}
+{"id": "v6-chat-211", "kind": "chat", "label": "book_recommendation", "intents": ["recommend"], "mood": "", "text": "بهم کتاب پیشنهاد بده"}
+{"id": "v6-chat-212", "kind": "chat", "label": "book_recommendation", "intents": ["recommend"], "mood": "", "text": "یه کتاب بگو"}
+{"id": "v6-chat-213", "kind": "chat", "label": "book_recommendation", "intents": ["recommend"], "mood": "", "text": "چی کتابی بخونم"}
+{"id": "v6-chat-214", "kind": "chat", "label": "emotion_happy", "intents": ["emotion/chitchat"], "mood": "happy", "text": "خوشحالم"}
+{"id": "v6-chat-216", "kind": "chat", "label": "emotion_happy", "intents": ["emotion/chitchat"], "mood": "happy", "text": "امروز خوشحال هستم"}
+{"id": "v6-chat-218", "kind": "chat", "label": "emotion_happy", "intents": ["emotion/chitchat"], "mood": "happy", "text": "روزم عالی بود"}
+{"id": "v6-chat-219", "kind": "chat", "label": "emotion_happy", "intents": ["emotion/chitchat"], "mood": "happy", "text": "خیلی خوشحال شدم"}
+{"id": "v6-chat-222", "kind": "chat", "label": "emotion_sadness", "intents": ["emotion/chitchat"], "mood": "sad", "text": "غمگین هستم"}
+{"id": "v6-chat-224", "kind": "chat", "label": "emotion_sadness", "intents": ["emotion/chitchat"], "mood": "sad", "text": "دلگیرم"}
+{"id": "v6-chat-225", "kind": "chat", "label": "emotion_sadness", "intents": ["emotion/chitchat"], "mood": "sad", "text": "روزم بد بود"}
+{"id": "v6-chat-226", "kind": "chat", "label": "emotion_sadness", "intents": ["emotion/chitchat"], "mood": "sad", "text": "خیلی غمگینم"}
+{"id": "v6-chat-229", "kind": "chat", "label": "emotion_upset", "intents": ["emotion/chitchat"], "mood": "sad", "text": "ناراحت هستم"}
+{"id": "v6-chat-230", "kind": "chat", "label": "emotion_upset", "intents": ["emotion/chitchat"], "mood": "sad", "text": "امروز ناراحتم"}
+{"id": "v6-chat-231", "kind": "chat", "label": "emotion_upset", "intents": ["emotion/chitchat"], "mood": "sad", "text": "حالم خوب نیست"}
+{"id": "v6-chat-232", "kind": "chat", "label": "emotion_upset", "intents": ["emotion/chitchat"], "mood": "sad", "text": "حال خوبی ندارم"}
+{"id": "v6-chat-233", "kind": "chat", "label": "emotion_upset", "intents": ["emotion/chitchat"], "mood": "sad", "text": "حالم خوب نیس"}
+{"id": "v6-chat-235", "kind": "chat", "label": "emotion_anger", "intents": ["emotion/chitchat"], "mood": "angry", "text": "عصبانی هستم"}
+{"id": "v6-chat-238", "kind": "chat", "label": "emotion_anger", "intents": ["emotion/chitchat"], "mood": "angry", "text": "کفریم"}
+{"id": "v6-chat-239", "kind": "chat", "label": "emotion_anger", "intents": ["emotion/chitchat"], "mood": "angry", "text": "خیلی عصبانیم"}
+{"id": "v6-chat-240", "kind": "chat", "label": "emotion_anger", "intents": ["emotion/chitchat"], "mood": "angry", "text": "امروز عصبانی هستم"}
+{"id": "v6-chat-241", "kind": "chat", "label": "emotion_anger", "intents": ["emotion/chitchat"], "mood": "angry", "text": "اعصابم خرده"}
+{"id": "v6-assistant-46", "kind": "assistant", "label": "general_greet", "intents": ["greeting/social"], "mood": "", "text": "الی چه خبر"}
+{"id": "v6-assistant-50", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "اولی بهم بگو ساعت توی پنج ساعت جلوتر از وقت گرینویچ چنده"}
+{"id": "v6-assistant-177", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "چند خبر اقتصادی به من بگو"}
+{"id": "v6-assistant-178", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار بین‌المللی را به من بگو"}
+{"id": "v6-assistant-281", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "نرخ برابری دلار آمریکا با ریال ایران چقدر است"}
+{"id": "v6-assistant-366", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "لطفا آخرین اخبار را به من بگو"}
+{"id": "v6-assistant-385", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "مطلب جنجالی در تبریز تایمز چیست"}
+{"id": "v6-assistant-424", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "خبر های فوری چه هستند"}
+{"id": "v6-assistant-441", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین عنوان های خبری چه هستند"}
+{"id": "v6-assistant-451", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین قیمت سهام کاستکو را به من بده"}
+{"id": "v6-assistant-585", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین خبرها را نشان بده"}
+{"id": "v6-assistant-588", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار جدید برای امروز چیست"}
+{"id": "v6-assistant-631", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "درباره اخبار خط لوله داکوتا اعلان تنظیم کن"}
+{"id": "v6-assistant-680", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "قیمت بیتکوین را مرتب به من اطلاع بده"}
+{"id": "v6-assistant-712", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "می خواهم آخرین اخبار خبرگزاری مهر را بشنوم"}
+{"id": "v6-assistant-765", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "ممکن است لطفا تازه ترین سر خط خبرها را از جدیدترین منبع خبری ام به من بدهی"}
+{"id": "v6-assistant-767", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "می توانی لطفا آخرین اطلاعات از یک منبعی که معمولا چک نمی کنم را برای من پیدا کنی"}
+{"id": "v6-assistant-768", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار سیاسی را به من بگو"}
+{"id": "v6-assistant-837", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "پیش‌بینی‌های نظرسنجی ایسنا برای انتخابات آتی ایران چیست"}
+{"id": "v6-assistant-944", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "بین اینجا و ایران چند ساعت فاصله هست"}
+{"id": "v6-assistant-969", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "مقاله های خبری راجع به یک موضوع خاص"}
+{"id": "v6-assistant-1061", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار بروز ورزشی را به من بده"}
+{"id": "v6-assistant-1063", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "از اخبار ورزشی اعلان ساعتی بده"}
+{"id": "v6-assistant-1084", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "کابر پسند"}
+{"id": "v6-assistant-1120", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هیچ خبر خاصی از سیاست هست"}
+{"id": "v6-assistant-1156", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "جدیدترین اخبار روز جهانی زنان"}
+{"id": "v6-assistant-1180", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "مقاله های امروز مشرق نیوز درباره روحانی را پیدا کن"}
+{"id": "v6-assistant-1191", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "اگر در تهران طلوع خورشید باشه در استانبول ساعت چنده"}
+{"id": "v6-assistant-1266", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "اگر در تهران ساعت پنج صبح باشد اینجا ساعت چند است"}
+{"id": "v6-assistant-1294", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار جوایز اسکار را سریع به من بده"}
+{"id": "v6-assistant-1301", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "درباره سیاست خارجی جدید ترامپ به من بگو"}
+{"id": "v6-assistant-1371", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "از صفحه اول تهران تایمز چه داریم"}
+{"id": "v6-assistant-1423", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "از حسن روحانی چه خبر"}
+{"id": "v6-assistant-1425", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "وقتی راجع به ایران می شنوی به من اطلاع بده"}
+{"id": "v6-assistant-1474", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار ورزشی امروز چه هستند"}
+{"id": "v6-assistant-1533", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "امروز اخبار سی. ان. ان. چه بود"}
+{"id": "v6-assistant-1593", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "برای اخبار جهان اعلان تنظیم کن"}
+{"id": "v6-assistant-1594", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "می توانی آخرین اخبار را به من بگویی"}
+{"id": "v6-assistant-1617", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هر وقت عنوان جدیدی در سیاست بالا آمد برای من اعلان بفرست"}
+{"id": "v6-assistant-1636", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار جام‌جم را به من نشان بده"}
+{"id": "v6-assistant-1666", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار شبکه یک در شش ساعت گذشته چیست"}
+{"id": "v6-assistant-1759", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار حسن روحانی را به من بده"}
+{"id": "v6-assistant-1760", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار تروریسم"}
+{"id": "v6-assistant-1794", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "روحانی به زودی از روسیه دیدن می کند"}
+{"id": "v6-assistant-1803", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "امروز کدام تیم ها در لیگ برتر بازی می کنند"}
+{"id": "v6-assistant-1904", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "نکات برجسته‌ی مسابقه را برای من بگیر"}
+{"id": "v6-assistant-2098", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "این روزها در جهان چه می گذرد"}
+{"id": "v6-assistant-2201", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "سر خط خبرهای سی. ان. ان."}
+{"id": "v6-assistant-2237", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار بین المللی را برای من بخوان"}
+{"id": "v6-assistant-2296", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "منو در جریان امتیازات تیم بسکتبال ایران در بازی امروز بذار"}
+{"id": "v6-assistant-2309", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "در ساعت استاندارد خلیج فارس ساعت هفت صبح است"}
+{"id": "v6-assistant-2315", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار امروز چیست"}
+{"id": "v6-assistant-2316", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "الکسا سرخط خبرها را به من بده"}
+{"id": "v6-assistant-2384", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "در جهان چه می گذرد"}
+{"id": "v6-assistant-2386", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار را به من بده"}
+{"id": "v6-assistant-2438", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار تکنولوژی را بفرست"}
+{"id": "v6-assistant-2451", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "هفتصد"}
+{"id": "v6-assistant-2496", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار روزانه"}
+{"id": "v6-assistant-2548", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هر چیز جالی از اخبار بیست و سی"}
+{"id": "v6-assistant-2588", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار سی. ان. ان. چیست لطفا"}
+{"id": "v6-assistant-2594", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "از آخرین اخبار محیط زیستی به من بگو"}
+{"id": "v6-assistant-2638", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار در مورد ترامپ را به من نشان بده"}
+{"id": "v6-assistant-2639", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخباری درباره محیط زیست به من نشان بده"}
+{"id": "v6-assistant-2651", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار ناحیه"}
+{"id": "v6-assistant-2887", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "لطفا همه مقالات مربوط به آب و هوا در مشرق نیوز را به من نشان بده"}
+{"id": "v6-assistant-2898", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آیا اخباری در رابطه با انتخابات وجود دارد"}
+{"id": "v6-assistant-2921", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار روی وب سایت سی. ان. ان. چیست"}
+{"id": "v6-assistant-3037", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "مقاله های صفحه اول لطفا"}
+{"id": "v6-assistant-3060", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار از منبع خبری چیست"}
+{"id": "v6-assistant-3099", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "چند رویداد جدید را به من نشان بده"}
+{"id": "v6-assistant-3101", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "الهه اخبار را باز کن"}
+{"id": "v6-assistant-3214", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "تحقیقات درباره ارتباط ترامپ با روسیه در چه مرحله ای است"}
+{"id": "v6-assistant-3329", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "می خواهم اخبار را ببینم"}
+{"id": "v6-assistant-3532", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "لطفا منطقه زمانی را به ایران تغییر بده"}
+{"id": "v6-assistant-3576", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار بیست و سی چیست"}
+{"id": "v6-assistant-3603", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار از ایرنا چیست"}
+{"id": "v6-assistant-3605", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار سی. ان. ان. چیست"}
+{"id": "v6-assistant-3669", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "زمان یه جایی رو بهم بگو"}
+{"id": "v6-assistant-3750", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "olly اگر اخبار جدیدی در مورد سیل منتشر شد می‌توانی بلافاصله به من اطلاع بدهی"}
+{"id": "v6-assistant-3822", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "برای من راجع ماشین‌ها اطلاعات پیدا کن"}
+{"id": "v6-assistant-4001", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "چه خبر ازقسمت جدید واکینگ دد"}
+{"id": "v6-assistant-4023", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "در اخبار چه داریم"}
+{"id": "v6-assistant-4112", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "لطفا زمان را از گرینویچ به منطقه زمانی شرقی تغییر بده"}
+{"id": "v6-assistant-4119", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "می خواهم هر خبر فوری ایی درباره شکستن سد در خوزستان را بدانم"}
+{"id": "v6-assistant-4177", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "سرخط خبرهای سیاسی جهان را به من بده"}
+{"id": "v6-assistant-4178", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آیا هیچ خبری راجع به ریاست جمهوری هست"}
+{"id": "v6-assistant-4391", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "سرخط خبرهای صدای آمریکا"}
+{"id": "v6-assistant-4400", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "مقاله های ترند روزنامه همشهری چه هستند"}
+{"id": "v6-assistant-4491", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار در مورد دونالد ترامپ چیست"}
+{"id": "v6-assistant-4492", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین آمار جرم و جنایت منطقه من چیست"}
+{"id": "v6-assistant-4496", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "امروز مجله‌ی زن روز چه منتشر کرد"}
+{"id": "v6-assistant-4567", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین تیترهای خبری سایت روزنامه شرق را برای من بخوان"}
+{"id": "v6-assistant-4606", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اطلاعات سهام امروز را پیدا کن"}
+{"id": "v6-assistant-4662", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار ایسنا الکسا"}
+{"id": "v6-assistant-4767", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هیچ اطلاعات جدیدی از دیوار مرزی پاکستان هست"}
+{"id": "v6-assistant-4837", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هیچ خبری هست الهه"}
+{"id": "v6-assistant-4845", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "بین موقعیت من و اصفهان چند ساعت فاصله هست"}
+{"id": "v6-assistant-4953", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار تصادف قطار"}
+{"id": "v6-assistant-5016", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار فراز و نشیب‌های بازار سهام را به من بگو"}
+{"id": "v6-assistant-5127", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "این هم حقیقت سرویس غذا برای نیازمندان در بودجه یک نفر"}
+{"id": "v6-assistant-5196", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "می خواهم درباره برگزیت بدانم"}
+{"id": "v6-assistant-5204", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "ساعت هشت صبح زمان گوشی رو از تهران به نیویورک تغییر بده"}
+{"id": "v6-assistant-5245", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "یک اعلان برای اخبار محیط زیست تنظیم کن"}
+{"id": "v6-assistant-5270", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "الآن اخبار فوری چیست"}
+{"id": "v6-assistant-5286", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار بی. بی. سی. درباره مهاجرت را نشان بده"}
+{"id": "v6-assistant-5296", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "الهه اخبار عامه پسند خبرگزاری مهر را بده"}
+{"id": "v6-assistant-5297", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار عامه پسند بی. بی. سی. را برای من بگیر"}
+{"id": "v6-assistant-5332", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "فاصله زمانی بین ایران و افغانستان"}
+{"id": "v6-assistant-5333", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "فاصله ی زمانی انگلستان تا آمریکا چقدره"}
+{"id": "v6-assistant-5370", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "جدیدترین قیل و قال ترامپ چیست"}
+{"id": "v6-assistant-5410", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "جدیدترین تیترهای روزنامه‌ی همشهری را برای من بخوان"}
+{"id": "v6-assistant-5411", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار مهم در ایسنا چیست"}
+{"id": "v6-assistant-5497", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "بین اصفهان و اهواز چقدر فاصله زمانی وجود دارد"}
+{"id": "v6-assistant-5523", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "ساعت هشت و نیم صبح به وقت چهار ساعت جلوتر از گرینویچ رو به ساعت پنج و نیم گرینویچ تبدیل کن"}
+{"id": "v6-assistant-5688", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "لطفا سر خط خبرها را به من بگو"}
+{"id": "v6-assistant-5886", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "موضوعات داغ"}
+{"id": "v6-assistant-5919", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین آپدیت از طرح متروی اسلامشهر چیست"}
+{"id": "v6-assistant-5930", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هر خبر فوری ای از خبرگزاری مهر"}
+{"id": "v6-assistant-5985", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار از سازمان ملل را به من نشان بده"}
+{"id": "v6-assistant-6077", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "می خواهم آخرین اخبار امروز جهان را بشنوم"}
+{"id": "v6-assistant-6129", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "من را از اخبار جهان آپدیت نگه دار"}
+{"id": "v6-assistant-6372", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار مربوط به گیاهان"}
+{"id": "v6-assistant-6410", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار امروز ایران چیست"}
+{"id": "v6-assistant-6542", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "آیا پنیر نرم بهتر از سفت است"}
+{"id": "v6-assistant-6618", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "خبرهای جالب بگو"}
+{"id": "v6-assistant-6682", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "انتخابات داره انجام می شه"}
+{"id": "v6-assistant-6683", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "امور اقتصادی"}
+{"id": "v6-assistant-7876", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار دو ماه گذشته"}
+{"id": "v6-assistant-8308", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "تظاهرات دیروز ظهر در میدان آزادی راجع به چه بود"}
+{"id": "v6-assistant-9912", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "اوولی چه مدت باید تخم‌مرغ‌ها را بجوشانم"}
+{"id": "v6-assistant-9918", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چطوری پیتزا درست کنم"}
+{"id": "v6-assistant-9923", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چقدر باید یک تخم مرغ را بجوشانم"}
+{"id": "v6-assistant-9930", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چقدر باید تخم مرغ را بجوشانم"}
+{"id": "v6-assistant-9931", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "اوولی چقدر باید تخم مرغ را بجوشانم"}
+{"id": "v6-assistant-9940", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "برای من یک دستور پخت کیک شکلاتی پیدا کن"}
+{"id": "v6-assistant-9941", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چطور مرغ ترش بپزم"}
+{"id": "v6-assistant-9942", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "همه چیزهایی در کیک مخملی قرمز می‌ریزند چیست"}
+{"id": "v6-assistant-9943", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چقدر طول می‌کشد تا لازانیا سبزیجات پخته شود"}
+{"id": "v6-assistant-9952", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "یک آموزش آشپزی به من بده"}
+{"id": "v6-assistant-9955", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "یک ویدئو در مورد پخت مرغ سرخ شده به من نشان بده"}
+{"id": "v6-assistant-9956", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "به جای کره از چی میتونم استفاده کنم"}
+{"id": "v6-assistant-9961", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "بهترین دمای فر برای برشته کردن سیب زمینی چیست"}
+{"id": "v6-assistant-9964", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دانش در مورد فرآوری مواد غذایی"}
+{"id": "v6-assistant-9966", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "راحت ترین راه پخت پاستا چیست"}
+{"id": "v6-assistant-9969", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "به جای زعفران از چه ماده‌ای می‌توان استفاده کرد"}
+{"id": "v6-assistant-9971", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چه چیزی گرما را بهتر هدایت می‌کند دیگ‌های با کفی مسی یا چدنی"}
+{"id": "v6-assistant-9976", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "سلام ربات فهرستی از ترکیبات فسنجان را به من بده"}
+{"id": "v6-assistant-9977", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "ویدئوهای یوتیوب درمورد آموزش غذاهای ایتالیایی"}
+{"id": "v6-assistant-9979", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "برای من کمی جو بپز"}
+{"id": "v6-assistant-9980", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "منوی امروز هر چه هست مقداری سبزیجات آبپز را هم به آن اضافه کن"}
+{"id": "v6-assistant-9986", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "جوشیدن"}
+{"id": "v6-assistant-9994", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "می‌توانی دستور دیزی را بگویی"}
+{"id": "v6-assistant-10016", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور ساده ی پخت سبزی پلو ماهی عید نوروز"}
+{"id": "v6-assistant-10019", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "لطفا بهم بگو چطور کوکی جو دوسر درست کنم"}
+{"id": "v6-assistant-10023", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "برای درست کردن کباب کوبیده به چه چیزی نیاز دارم"}
+{"id": "v6-assistant-10027", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستو‌العمل درست کردن غذا"}
+{"id": "v6-assistant-10031", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "من به یک دستور غذا نیاز دارم که از مواد موجود در فهرست خرید من باشد"}
+{"id": "v6-assistant-10038", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "من به ایده‌های خوب برای آشپزی نیاز دارم"}
+{"id": "v6-assistant-10045", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "طرز تهیه ی آش رشته"}
+{"id": "v6-assistant-10048", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چگونه بوقلمون درست کنم"}
+{"id": "v6-assistant-10049", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "به من بگو چگونه یک ساندویج فلافل درست کنم"}
+{"id": "v6-assistant-10053", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چطور پیتزا درست کنم"}
+{"id": "v6-assistant-10055", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت مرغ سرخ شده چیست"}
+{"id": "v6-assistant-10061", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "شام چی درست کنم"}
+{"id": "v6-assistant-10072", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "مرغ چه مدت باید در فر بماند"}
+{"id": "v6-assistant-10076", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "آیا می‌توانید جوش شیرین را جایگزین بیکینگ پودر کنید"}
+{"id": "v6-assistant-10077", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت برای شام امشب پیدا کن"}
+{"id": "v6-assistant-10078", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "برای شام چی بپزم"}
+{"id": "v6-assistant-10080", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "بیا با هم کوفته بپزیم"}
+{"id": "v6-assistant-10081", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "به من بگو چطور کوفته تبریزی بپزم"}
+{"id": "v6-assistant-10090", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "آیا من می توانم یک دستور پخت برای ماهی تن داشته باشم"}
+{"id": "v6-assistant-10093", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دیزی چگونه پخت می‌شود"}
+{"id": "v6-assistant-10097", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دلم چیزبرگر میخواد"}
+{"id": "v6-assistant-10099", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "آیا می‌دانی چگونه قورمه‌سبزی می‌پزند"}
+{"id": "v6-assistant-10100", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت خورشت قیمه را می‌دانی"}
+{"id": "v6-assistant-10105", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "استیک با پخت متوسط چند دقیقه سرخ می شود"}
+{"id": "v6-assistant-10107", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "من به یک دستور پخت دیزی نیاز دارم"}
+{"id": "v6-assistant-10119", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "یک بوقلمون هفت کیلویی را چه مدت می‌پزید"}
+{"id": "v6-assistant-10125", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "تفاوت بین پختن و کباب کردن چیست"}
+{"id": "v6-assistant-10132", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "استیک با پخت متوسط چه مدت باید سرخ بشه"}
+{"id": "v6-assistant-10150", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چطوری قورمه سبزی بپزم"}
+{"id": "v6-assistant-10156", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "من باید طرز تهیه فلفل شکم پر را بدانم"}
+{"id": "v6-assistant-10164", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چه مدت ماکارونی را بپزم"}
+{"id": "v6-assistant-10166", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت پای سیب را جستجو کن"}
+{"id": "v6-assistant-10171", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت سوپ مرغ چیست"}
+{"id": "v6-assistant-10177", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چطور ماکارونی درست کنم"}
+{"id": "v6-assistant-10182", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "برای املت چندتا تخم مرغ نیازه"}
+{"id": "v6-assistant-10197", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "بهترین دستور تهیه اسپاگتی را به من نشان بده"}
+{"id": "v6-assistant-10206", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "برنج چگونه تهیه می‌شود"}
+{"id": "v6-assistant-10213", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "فهرستی از دستور پخت‌های معروف بریانی"}
+{"id": "v6-assistant-10214", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور غذاهایی که می‌توان در یک ساعت پخت"}
+{"id": "v6-assistant-10216", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "برای خرید ظروف پخت و پز برای مافین در وب جستجو کن"}
+{"id": "v6-assistant-10217", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت دیزی را در برنامه cookingforu پیدا کن"}
+{"id": "v6-assistant-10220", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "برای پختن یک کیک بزرگ به چه موادی نیاز دارم"}
+{"id": "v6-assistant-10224", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "باید سلیقه باشد"}
+{"id": "v6-assistant-10226", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت پاستا را به من بگو"}
+{"id": "v6-assistant-13023", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت‌ها را به من نشان بده"}
+{"id": "v6-assistant-13188", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "به من بگو نتایج انتخبات مجلس در تهران چطور می شود"}
+{"id": "v6-assistant-14648", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت لطفا"}
+{"id": "v6-assistant-15213", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "الان چه موضوعی نقل مجلس هاست"}
+{"id": "v6-assistant-16146", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین آپدیت ها را به من بده"}
+{"id": "v6-assistant-167", "kind": "assistant", "label": "general_greet", "intents": ["greeting/social"], "mood": "", "text": "هی هی"}
+{"id": "v6-assistant-242", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "در آمریکا چه خبر است"}
+{"id": "v6-assistant-295", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "تیترهای امروز روزنامه را بگو"}
+{"id": "v6-assistant-387", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "به محض اینکه خبر جدیدی از برگزیت شد به من اطلاع بده"}
+{"id": "v6-assistant-532", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار بین المللی لطفا"}
+{"id": "v6-assistant-676", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "منطقه زمانی را تنظیم کن"}
+{"id": "v6-assistant-682", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار آینده از موضوع نوار مصاحبه ظریف را دنبال کن"}
+{"id": "v6-assistant-708", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "الآن چه کسی پیشتاز مسابقه فرمول یک است"}
+{"id": "v6-assistant-711", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "تیتر اخبار روزنامه‌ی همشهری را بخوان"}
+{"id": "v6-assistant-718", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آیا می توانم اخبار فوری خبرگزاری مهر را بدانم"}
+{"id": "v6-assistant-776", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آیا اخیرا جایی در دنیا زلزله اومده"}
+{"id": "v6-assistant-835", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "جدیدترین شایعه های هالیوود چیست"}
+{"id": "v6-assistant-943", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "اگر در چابهار ساعت هشت شب باشد در آبادان ساعت چند است"}
+{"id": "v6-assistant-984", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار جدید سی. ان. ان."}
+{"id": "v6-assistant-1015", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "تیتر اخبار را بیاور بالا لطفا"}
+{"id": "v6-assistant-1016", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "تیترهای تهران تایمز چه هستند"}
+{"id": "v6-assistant-1085", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "دستیارهای خوب"}
+{"id": "v6-assistant-1094", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار جدید روز را برای من بفرست"}
+{"id": "v6-assistant-1189", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "اگر در آبادان ساعت ده شب باشد در زاهدان ساعت چند است"}
+{"id": "v6-assistant-1209", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "آیا می‌توانی یک غذای سالم برای شام به من پیشنهاد کنی"}
+{"id": "v6-assistant-1211", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "منطقه زمانی استانبول را به تهران تبدیل کن"}
+{"id": "v6-assistant-1234", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "اگر در ترکیه ساعت دوازده شب باشد در ایران ساعت چند است"}
+{"id": "v6-assistant-1268", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت استیک ات عالی بود"}
+{"id": "v6-assistant-1271", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار امروز جهان چیست"}
+{"id": "v6-assistant-1295", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "من اخبار جوایز اسکار را می خواهم"}
+{"id": "v6-assistant-1615", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هر خبر جدیدی درباره سیاست را به من اطلاع بده"}
+{"id": "v6-assistant-1637", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین مقاله ها از خبرگزاری مهر چه هستند"}
+{"id": "v6-assistant-1664", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "همه خبرهای را پیدا کن و بعد شش ساعت گذشته را پاک کن"}
+{"id": "v6-assistant-1793", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار سوریه چیست"}
+{"id": "v6-assistant-1827", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "در اصفهان چه خبر است"}
+{"id": "v6-assistant-1858", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار تکنولوژی را برای من بگیر"}
+{"id": "v6-assistant-1901", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "نتایج انتخابات را برای من آپدیت کن"}
+{"id": "v6-assistant-1902", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "تحلیل گرها درباره سیاست های مهاجرتی جدید چه می گویند"}
+{"id": "v6-assistant-2211", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هیچ اخباری از تدارک خبر داری"}
+{"id": "v6-assistant-2227", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "لطفا نه صبح را در منطقه زمانی مرکزی به منطقه زمانی شرقی تبدیل کن"}
+{"id": "v6-assistant-2419", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "چه آپدیت خبری از خبرگزاری مهر داری"}
+{"id": "v6-assistant-2420", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار جدید خبرگزاری مهر چیست"}
+{"id": "v6-assistant-2421", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "در خبرگزاری مهر چه خبر است"}
+{"id": "v6-assistant-2467", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آیا راهی برای گرفتن آخرین اخبار فوری درباره روحانی هست"}
+{"id": "v6-assistant-2495", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار را به من بده"}
+{"id": "v6-assistant-2590", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "امروز اخبار جهان چیست"}
+{"id": "v6-assistant-2598", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار بین المللی"}
+{"id": "v6-assistant-2625", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هیچ آپدیتی از منبع خبری جدید داریم"}
+{"id": "v6-assistant-2641", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "چیزی جدیدی در مورد ویروس کورونا"}
+{"id": "v6-assistant-2665", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "برنامه ی شهرداری تهران برای بی خانمان ها چیه"}
+{"id": "v6-assistant-2668", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار بی. بی. سی را بگیر"}
+{"id": "v6-assistant-2790", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "پرسپولیس دیشب برد"}
+{"id": "v6-assistant-2886", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "مقاله های مربوط به مراقب های موقت سگ در روزنامه‌ی همشهری را بالا بیاور"}
+{"id": "v6-assistant-2919", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "ویدیوهای جدید بی بی سی در یوتیوب"}
+{"id": "v6-assistant-2991", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار ترند تکنولوژی"}
+{"id": "v6-assistant-2992", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "جدیدترین تیترهای اخبار تکنولوژی"}
+{"id": "v6-assistant-3041", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "الهه ترند عناوین های داغ خبری"}
+{"id": "v6-assistant-3056", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار جدید سیاسی امروز چیست می توانی خبرهای روحانی را حذف کنی"}
+{"id": "v6-assistant-3200", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "به من بگو هیچ خبر جدیدی راجع به آن موضوع هست"}
+{"id": "v6-assistant-3293", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "اختلاف زمانی میان شرق و اقیانوس آرام چقدر است"}
+{"id": "v6-assistant-3471", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار جدید درباره تعطیلی دولت را بده"}
+{"id": "v6-assistant-3602", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین اخبار انتخابات آمریکا چیست"}
+{"id": "v6-assistant-3754", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین خبرهای دوی سرعت چیست"}
+{"id": "v6-assistant-3865", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "الآن نتایج دو بازی در حال انجام لیگ برتر چیست"}
+{"id": "v6-assistant-3868", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "تیتر روزنامه شرق چیست"}
+{"id": "v6-assistant-3972", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "به من بگو در سیاست اروپا چه خبر است"}
+{"id": "v6-assistant-3973", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "می خواهم بدانم الآن کدام تیم در لیگ برترانگلستان صدرنشین است"}
+{"id": "v6-assistant-3997", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "alexa در منطقه من چه خبر است"}
+{"id": "v6-assistant-4495", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین خبرها را از روزنامه‌ی همشهری بگو"}
+{"id": "v6-assistant-4551", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آپدیت درباره اردیبهشت زرافه"}
+{"id": "v6-assistant-4674", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "کنفرانس مطبوعاتی بعدی ترامپ چه زمانی است"}
+{"id": "v6-assistant-4741", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "به من بگو آخرین اخبار چیست"}
+{"id": "v6-assistant-4810", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "منطقه زمانی را تبدیل کن"}
+{"id": "v6-assistant-4835", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار خبرگزاری مهر را به من نشان بده"}
+{"id": "v6-assistant-4836", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آیا هیچ خبری هست"}
+{"id": "v6-assistant-4941", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آپدیت های اخبار برجام را به من بده"}
+{"id": "v6-assistant-4967", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "شماره‌های برنده بخت آزمایی دیشب چه بودند"}
+{"id": "v6-assistant-5015", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "لطفا آخرین اخبار سناریوی انتخابات در استان ما را بگو"}
+{"id": "v6-assistant-5060", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هر وقت که خبرجدیدی از اخبار محلی بود به من اطلاع بده"}
+{"id": "v6-assistant-5126", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اداره مبارزه با مواد مخدر آمریکا سوء مصرف داروهای تجویزی گوآم در حال افزایش است"}
+{"id": "v6-assistant-5184", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "الهه اخبار دونالد ترامپ را به من بده"}
+{"id": "v6-assistant-5186", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "الهه هیچ خبر جدیدی از انتخابات ریاست جمهوری هست"}
+{"id": "v6-assistant-5232", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "دیروز سردار آزمون چند گل زد"}
+{"id": "v6-assistant-5280", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار جدید از بی. بی. سی. را نشان بده"}
+{"id": "v6-assistant-5282", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار زنده بی. بی. سی را نشان بده"}
+{"id": "v6-assistant-5342", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "می توانی اخبار محلی درباره فرمانده نیروی انتظامی کرج را به من بدهی"}
+{"id": "v6-assistant-5359", "kind": "assistant", "label": "datetime_convert", "intents": ["datetime"], "mood": "", "text": "به منطقه زمانی شرقی تغییر بده"}
+{"id": "v6-assistant-5382", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "در ایرلند چه خبر است"}
+{"id": "v6-assistant-5456", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "می خواهم اخبار جهان نیوز را بخوانم"}
+{"id": "v6-assistant-5494", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آخرین نظرسنجی درباره دیدگاه عمومی به رییس جمهورترامپ چیست"}
+{"id": "v6-assistant-5561", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار روز را برای من بخوان"}
+{"id": "v6-assistant-5565", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "آیا علی و مریم با هم آشتی کردند"}
+{"id": "v6-assistant-5943", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "بازارتجارت و کسب و کار بین المللی"}
+{"id": "v6-assistant-6265", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار مهم امروز را به من بگو"}
+{"id": "v6-assistant-6317", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "هر چیز جالبی در اخبار امروز"}
+{"id": "v6-assistant-6493", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "اخبار سرگرمی"}
+{"id": "v6-assistant-7877", "kind": "assistant", "label": "news_query", "intents": ["knowledge"], "mood": "", "text": "بین دوم و پانزدهم چه اتفاقی افتاد"}
+{"id": "v6-assistant-9921", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "طرز تهیه نان سیر را به من بگو"}
+{"id": "v6-assistant-9926", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "مدت زمان پخت ماکارونی"}
+{"id": "v6-assistant-9934", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "با مرغ و بروکلی چه چیزی میتونم درست کنم"}
+{"id": "v6-assistant-9951", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "به من دستور پخت آشپزی بده"}
+{"id": "v6-assistant-9965", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چطور می‌توانم ماکارونی بپزم"}
+{"id": "v6-assistant-9968", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چه ماده‌ای را می‌توان جایگزین شراب سفید کرد"}
+{"id": "v6-assistant-9978", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "آیا می‌توانی ویدئوهای مربوط به پخت غذاهای جنوبی را نمایش بدهی"}
+{"id": "v6-assistant-9982", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "اوولی چگونه قورمه‌سبزی درست کنم"}
+{"id": "v6-assistant-9993", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "خورشت فسنجان چگونه پخته می‌شود"}
+{"id": "v6-assistant-9996", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "جذاب‌ترین غذا برای پختن در یک قرار عاشقانه چیست"}
+{"id": "v6-assistant-9999", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چه مدت باید پیتزا را در فر بپزم تا کاملا ترد شود"}
+{"id": "v6-assistant-10017", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "لوبیا سبز چطور پخته میشه"}
+{"id": "v6-assistant-10020", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت‌ها را به من بده"}
+{"id": "v6-assistant-10022", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "از google برای نشان دادن نحوه آشپزی به من استفاده کن"}
+{"id": "v6-assistant-10037", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "بهترین ایده‌های آشپزی را به من بده"}
+{"id": "v6-assistant-10039", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت کوکی را به من نشان بده"}
+{"id": "v6-assistant-10041", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چطور کوکی درست کنم"}
+{"id": "v6-assistant-10058", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "یک لیتر چند فنجان است"}
+{"id": "v6-assistant-10070", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چطوری سیب زمینی بپزم"}
+{"id": "v6-assistant-10086", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت پیتزا را جستجو کن"}
+{"id": "v6-assistant-10110", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چه جوری استیک گوشت درست کنم"}
+{"id": "v6-assistant-10129", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "یک دستور پخت برای سوپ مرغ برای من پیدا کن"}
+{"id": "v6-assistant-10135", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "فهرست غذاهای بدون گلوتن"}
+{"id": "v6-assistant-10138", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "به من نمایش بده که چطور یک دستور پخت غذا را اجرا کنم"}
+{"id": "v6-assistant-10143", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "ژله چند ساعت باید در یخچال بماند"}
+{"id": "v6-assistant-10146", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چطوری املت قارچ می‌پزی"}
+{"id": "v6-assistant-10152", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت هات داگ را بگیر"}
+{"id": "v6-assistant-10154", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت آرام پز برای آلفردو مرغ"}
+{"id": "v6-assistant-10157", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "می شه برا یه دستور پخت ماکارونی جور کنی"}
+{"id": "v6-assistant-10162", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت قورمه‌سبزی را بیاور"}
+{"id": "v6-assistant-10186", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "چه مدت سینه مرغ را کباب کنم"}
+{"id": "v6-assistant-10195", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت برای ماهی قزل آلا"}
+{"id": "v6-assistant-10196", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "من به چند ایده برای شام نیاز دارم که عربی باشد"}
+{"id": "v6-assistant-10210", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "نظر دیگری نیست"}
+{"id": "v6-assistant-10218", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "زمان پخت تخم مرغ آب پز چقدر است"}
+{"id": "v6-assistant-10237", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "یک دستور پخت آسان برای شیر بادام پیدا کن"}
+{"id": "v6-assistant-10238", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت کباب تابه‌ای را پیدا کن"}
+{"id": "v6-assistant-10242", "kind": "assistant", "label": "cooking_recipe", "intents": ["knowledge"], "mood": "", "text": "دستور پخت غذا را نگاه کن"}
+{"id": "v6-assistant-4727", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "برای اخبار بازار سهام اعلان تنظیم کن"}
+{"id": "v6-assistant-12600", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "اینجا کجاست"}
+{"id": "v6-assistant-12935", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "شما باید بدانی در مورد"}
+{"id": "v6-assistant-12939", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "در موردش بهم بگو"}
+{"id": "v6-assistant-12954", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "معنی چتر"}
+{"id": "v6-assistant-12976", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "بهترین قیمت برای یک کیبورد حرفه‌ای رو توی گوگل شاپ پیدا کن"}
+{"id": "v6-assistant-12989", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "به من بگو کدام سیاستمدار تحت نظر است"}
+{"id": "v6-assistant-13041", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "چند اونس در یک کوارت است"}
+{"id": "v6-assistant-13052", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "قد رضا عطاران چقدره"}
+{"id": "v6-assistant-13068", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "معنی کلمه پرتقال چیست"}
+{"id": "v6-assistant-13094", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "معنی جلسه چیست"}
+{"id": "v6-assistant-13111", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "کارگردانی که یک اثر را کارگردانی می کند"}
+{"id": "v6-assistant-13131", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "هم معنی آرامش چه می شود"}
+{"id": "v6-assistant-13153", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "زهرا نعمتی شب قبل چه جایزه های را برد"}
+{"id": "v6-assistant-13195", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "قد شهاب حسینی چند است"}
+{"id": "v6-assistant-13208", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "کلمه هزارتو به چه معنی است"}
+{"id": "v6-assistant-13250", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "مهدی بازرگان در کجا متولد شد"}
+{"id": "v6-assistant-13262", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "چه کسی موزه پرادو را ساخت"}
+{"id": "v6-assistant-13276", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "سیاوش قمیشی را توضیح بده"}
+{"id": "v6-assistant-13282", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "همه چیز را در مورد آلبرت انیشتین به من بگو"}
+{"id": "v6-assistant-13291", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "تاریخ تولد پرویز پرستویی"}
+{"id": "v6-assistant-13306", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "اوباما چه کسی است"}
+{"id": "v6-assistant-13323", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "نزدیکترین سلمانی کجا است"}
+{"id": "v6-assistant-13357", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "آیا تو می توانی معنی کلمه چرخش را به من بگویی"}
+{"id": "v6-assistant-13385", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "معنی pda چیست"}
+{"id": "v6-assistant-13417", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "رضا کیانیان اهل کجاست"}
+{"id": "v6-assistant-13418", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "نقش هری پاتر رو کی بازی کرده"}
+{"id": "v6-assistant-13420", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "کلاهبرداری را نعریف کن"}
+{"id": "v6-assistant-13432", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "محیط زمین چقدر است"}
+{"id": "v6-assistant-13433", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "جمعیت تاجیکستان چقدر است"}
+{"id": "v6-assistant-13468", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "دوست دارم که هوشیار و عاقل باشم طوری که همرای خود آشنا باشم و طریقه که نتایج خواهد شد را تشخیص بدهم"}
+{"id": "v6-assistant-13498", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "معنی جای خالی چیست"}
+{"id": "v6-assistant-13508", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "کی ممکنه تسلا به شهر من بیاد"}
+{"id": "v6-assistant-13520", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "چه تعداد از اعضا بیتلز هنوز زنده اند"}
+{"id": "v6-assistant-13545", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "شقایق دهقان چند سالشه"}
+{"id": "v6-assistant-13562", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "اقتصاد را تعریف کن"}
+{"id": "v6-assistant-13568", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "آن شبیه چه چیزی است"}
+{"id": "v6-assistant-13581", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "کدام آتشفشانها اخیرا فعال بودند"}
+{"id": "v6-assistant-13594", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "در یک مایل چند کیلومتر وجود دارد"}
+{"id": "v6-assistant-13599", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "نوسانات سهام من چگونه است"}
+{"id": "v6-assistant-13603", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "سام درخشانی چند سال دارد"}
+{"id": "v6-assistant-13608", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "کوههای راکی در کجا قرار گرفته است"}
+{"id": "v6-assistant-13613", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "شهاب حسینی در چه فیلمهایی درخشیده است"}
+{"id": "v6-assistant-13660", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "نرخ تبدیل بین دلار امریکا و ین چیست"}
+{"id": "v6-assistant-13675", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "قیمت سهام فعلی آمازون چقدر است"}
+{"id": "v6-assistant-13711", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "قله دماوند چقدر ارتفاع د ارد"}
+{"id": "v6-assistant-13715", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "آیا می توانی به من بگویی یک گیره چیست"}
+{"id": "v6-assistant-13723", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "رایانه را تعریف کن"}
+{"id": "v6-assistant-13731", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "تولد ابوالفضل پورعرب چه زمانی اس"}
+{"id": "v6-assistant-13735", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "شاخص بورس تهران بالا رفته یا پایین"}
+{"id": "v6-assistant-13742", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "بازی لیکرز بعدی چه زمانی است"}
+{"id": "v6-assistant-13752", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "قیمت کنونی سهام کوکاکولا"}
+{"id": "v6-assistant-13755", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "این چه چیزی است"}
+{"id": "v6-assistant-13764", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "مهدی پاکدل چه سالی از بهنوش جدا شد"}
+{"id": "v6-assistant-13785", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "نرخ تبدیل پوند انگلیس به دلار آمریکا چقدر است"}
+{"id": "v6-assistant-13793", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "عشق را بدون استناد به واژه عشق تعریف کنید"}
+{"id": "v6-assistant-13800", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "تعریف مختصر چیست"}
+{"id": "v6-assistant-13805", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "نرخ کنونی تبدیل ین به یورو چند است"}
+{"id": "v6-assistant-13817", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "سهام داروخانه‌های هلال احمر بالا رفته یا پایین آمده"}
+{"id": "v6-assistant-13830", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "سارا ارتفاع اصفهان چقدر است"}
+{"id": "v6-assistant-13834", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "ارزش ریال در برابر دلار آمریکا چقدر است"}
+{"id": "v6-assistant-13856", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "آخرین سهام پپسی را به من بگو"}
+{"id": "v6-assistant-13862", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "یک توپ چه شکلی است"}
+{"id": "v6-assistant-13866", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "بلندترین رشته کوه در آسیا کدام است"}
+{"id": "v6-assistant-13889", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "مرکز تهران کجاست"}
+{"id": "v6-assistant-13898", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "آیا می‌توانی سهام ایران خودرو را لیست کنی"}
+{"id": "v6-assistant-13910", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "دیکشنری مریام وبستر کلمه فوق العاده را چطور تعریف می کند"}
+{"id": "v6-assistant-13916", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "دلار من در ژاپن قیمتش چنده"}
+{"id": "v6-assistant-13917", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "صندلی حصیری چسیت"}
+{"id": "v6-assistant-13920", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "یک پرتقال چه شکلی است"}
+{"id": "v6-assistant-13939", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "از خانه تا اینجا چند قدم فاصله هست"}
+{"id": "v6-assistant-13949", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "معروفترین بازیگر امریکایی کیست"}
+{"id": "v6-assistant-13952", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "کرون چک را به یورو تبدیل کن"}
+{"id": "v6-assistant-13959", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "به من بگو بلندترین رشته کوه جهان کدام است"}
+{"id": "v6-assistant-13972", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "جرج کلونی چند سال دارد"}
+{"id": "v6-assistant-13973", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "پژمان جمشیدی چه فیلم هایی بازی کرده است"}
+{"id": "v6-assistant-13995", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "چند دلار آمریکا مساوی با یک یورو می شود"}
+{"id": "v6-assistant-13996", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "معنی اجباری چیست"}
+{"id": "v6-assistant-14043", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "نرخ تبدیل در این کشور"}
+{"id": "v6-assistant-14052", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "مهاجر چیست"}
+{"id": "v6-assistant-14057", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "نرخ تبدیل دلار آمریکا به یورو را به من بده"}
+{"id": "v6-assistant-14067", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "حامد بهداد اهل کجاست"}
+{"id": "v6-assistant-14072", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "فومن گیلان در کدام بخش جهان قرار دارد"}
+{"id": "v6-assistant-14089", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "نرخ سهام فیسبوک"}
+{"id": "v6-assistant-14106", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "شاهزاده چه زمانی مرد"}
+{"id": "v6-assistant-14107", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "بیوگرافی شاهزاده را به من نمایش بده"}
+{"id": "v6-assistant-14123", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "لطفا به من بگو چند روز در یک سال کبیسه وجود دارد"}
+{"id": "v6-assistant-14133", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "موجود زنده را شرح بده"}
+{"id": "v6-assistant-14134", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "به من بگو معنی کلمه ارگانیسم چیست"}
+{"id": "v6-assistant-14139", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "آیا تو می توانی درباره گوشی‌های هوشمند به من بگویی"}
+{"id": "v6-assistant-14148", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "پتو را توصیف کن"}
+{"id": "v6-assistant-14153", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "اطلاعات زمین"}
+{"id": "v6-assistant-14162", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "منطقه را جستجو کن"}
+{"id": "v6-assistant-14182", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "آیا می‌توانی نرخ دقیق معاملات آتی dow nifty را به من بدهی"}
+{"id": "v6-assistant-14202", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "داو جونز امروز در چه حال است"}
+{"id": "v6-assistant-14231", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "آهن از چه ساخته شده است"}
+{"id": "v6-assistant-14236", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "نرخ ارز به ارز"}
+{"id": "v6-assistant-14252", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "سهام ایران خودرو در چه وضعیتی است"}
+{"id": "v6-assistant-14256", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "واژگان خاص را دانلود کن"}
+{"id": "v6-assistant-14262", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "تعریف طرح چیست"}
+{"id": "v6-assistant-14264", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "ارزش جغرافیایی آتشفشان های بزرگ"}
+{"id": "v6-assistant-14277", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "لطفا اینترنت را تعریف کن"}
+{"id": "v6-assistant-14281", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "الهام حمیدی اهل کجاست"}
+{"id": "v6-assistant-14298", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "آیا اسپانیا مرز مشترک با مراکش دارد"}
+{"id": "v6-assistant-14302", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "ارزش ین همین حالا چند است"}
+{"id": "v6-assistant-14318", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "بلندترین کوه در امریکا چیست"}
+{"id": "v6-assistant-14325", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "سارا نایینی متولد کجاست"}
+{"id": "v6-assistant-14329", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "جیم کری چند سال دارد"}
+{"id": "v6-assistant-14333", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "جنوب ان پی چه انجام داد در نزدیک کردن به"}
+{"id": "v6-assistant-14345", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "هشدار را تعریف کن"}
+{"id": "v6-assistant-14364", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "قیمت سهام نایک امروز چقدر است"}
+{"id": "v6-assistant-14366", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "آیا خوب است که امروز سهام نایک را بخرم"}
+{"id": "v6-assistant-14371", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "نرخ تبدیل پوند را به من بگو"}
+{"id": "v6-assistant-14373", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "یک توپ بسکتبال چه رنگی است"}
+{"id": "v6-assistant-14381", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "تعریف خستگی ناپذیر را برایم پیدا کن"}
+{"id": "v6-assistant-14383", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "برج میلاد چند طبقه دارد"}
+{"id": "v6-assistant-14389", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "ارزش سهام اپل چقدر است"}
+{"id": "v6-assistant-14392", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "سرعت را تعریف کن"}
+{"id": "v6-assistant-14394", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "فلسفه را تعریف کن"}
+{"id": "v6-assistant-14409", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "دلار امریکا امروز چقدر است"}
+{"id": "v6-assistant-14426", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "آیا سهام هایی که من سرمایه گذاری کردم در حال افزایش هستند"}
+{"id": "v6-assistant-14434", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "قیمت یورو در مقابل هر دلار امریکا امروز چقدر بود"}
+{"id": "v6-assistant-14455", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "منطقه را پیدا کن"}
+{"id": "v6-assistant-14500", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "لطفا به من جمعیت هند را اطلاع بده"}
+{"id": "v6-assistant-14502", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "جزییات تولد آبراهام لینکلن را به من بده"}
+{"id": "v6-assistant-14543", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "لطفا قیمت سهام سایپا راپیدا کن"}
+{"id": "v6-assistant-14558", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "تولد سارا نایینی کیه"}
+{"id": "v6-assistant-14566", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "ستاره شناسی را تعریف کن"}
+{"id": "v6-assistant-14573", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "خلاصه پیش‌بینی سهام مایکروسافت تا سی روز آینده را به من بگو"}
+{"id": "v6-assistant-14575", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "واحد پول انگلیس چیست"}
+{"id": "v6-assistant-14580", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "قیمت سهام آمازون"}
+{"id": "v6-assistant-14581", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "زیباترین بازیگر جهان در این قرن چه کسی است"}
+{"id": "v6-assistant-14602", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "نخست وزیر هند کیست"}
+{"id": "v6-assistant-14629", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "جغرافیای ملبورن"}
+{"id": "v6-assistant-14637", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "قیمت اخیر سهام رولز رویس چیست"}
+{"id": "v6-assistant-14643", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "جزییات سهام"}
+{"id": "v6-assistant-14652", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "قیمت کنونی سهام hasbro چند است"}
+{"id": "v6-assistant-14662", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "مهاتما گاندی چند سال زندگی کرد"}
+{"id": "v6-assistant-14663", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "می‌تونی بهم بگی کافه‌ی رقص چیه"}
+{"id": "v6-assistant-14664", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "تو دین را چگونه تعریف می کنی"}
+{"id": "v6-assistant-14702", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "توضیح بده یک لنز تماسی چیست"}
+{"id": "v6-assistant-14728", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "بازاریابی چیست"}
+{"id": "v6-assistant-14733", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "قیمت کنونی سهام مایکروسافت را لیست کن"}
+{"id": "v6-assistant-14753", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "رییس جمهور امریکا چه کسی است"}
+{"id": "v6-assistant-14769", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "علی به من بگو بزرگترین اقیانوس جهان کدام است"}
+{"id": "v6-assistant-14776", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "سارا قیمت سهام مس سرچشمه چقدر است"}
+{"id": "v6-assistant-14798", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "کارگاه چیست"}
+{"id": "v6-assistant-14805", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "تولد مدونا چه زمانی است"}
+{"id": "v6-assistant-14807", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "یک دلار آمریکا را به یورو تبدیل کن"}
+{"id": "v6-assistant-14840", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "نرخ پوند به دلار امریکا چند است"}
+{"id": "v6-assistant-14853", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "به من بگو شادمهر عقیلی چند سال دارد"}
+{"id": "v6-assistant-14856", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "آلبرت انیشتین چه زمانی متولد شد"}
+{"id": "v6-assistant-14876", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "میانگین سطح دریای آن مکان چقدر است"}
+{"id": "v6-assistant-14885", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "چند درصد از جمعیت امریکا مرتبط با خانواده سلطنتی انگلیسی هستند"}
+{"id": "v6-assistant-14887", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "ارزانترین قیمت کتاب اول زویا پیرزاد چند است"}
+{"id": "v6-assistant-14890", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "آن موضوع در مورد چیست"}
+{"id": "v6-assistant-14898", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "چه کسی بیشترین جایزه اسکار رو برده"}
+{"id": "v6-assistant-14907", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "رامسر چقدر بالاتر از سطح دریا است"}
+{"id": "v6-assistant-14947", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "تعریف کن گردش یک محصول این است که"}
+{"id": "v6-assistant-14948", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "علی چرخه‌ی محصول را توصیف کن"}
+{"id": "v6-assistant-14959", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "سایز سوتین جولین هاف چند است"}
+{"id": "v6-assistant-14960", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "چه کسی بیشترین تعداد گل زده‌ی تاریخ بازیکنان فوتبال را دارد"}
+{"id": "v6-assistant-14965", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "قیمت سهام سایپا چنده"}
+{"id": "v6-assistant-14993", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "درباره یوسین بولت کلمات کلیدی را به من بگو"}
+{"id": "v6-assistant-15023", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "سهام امروز برای سایپا بالا یا پایین رفته است"}
+{"id": "v6-assistant-15026", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "یک شب همرای پاریس چیست"}
+{"id": "v6-assistant-15034", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "برج میلاد رو توصیف کن"}
+{"id": "v6-assistant-15036", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "در اروپا چند رودخانه وجود دارد"}
+{"id": "v6-assistant-15038", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "کوه‌های راکی از کجا شروع می شوند"}
+{"id": "v6-assistant-15040", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "تام کروز چند ساله است"}
+{"id": "v6-assistant-15041", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "علی تام کروز چند ساله است"}
+{"id": "v6-assistant-15044", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "سهام اپل چقدر ارزش دارد"}
+{"id": "v6-assistant-15074", "kind": "assistant", "label": "qa_definition", "intents": ["knowledge"], "mood": "", "text": "توضیحی از نیسان آبی در نماوا بهم بده"}
+{"id": "v6-assistant-15077", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "حسین رضازاده چقدر می‌تواند پرس سینه کند"}
+{"id": "v6-assistant-15078", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "olly کریس همسورث چقدر می‌تواند پرس نیمکت بزند"}
+{"id": "v6-assistant-15088", "kind": "assistant", "label": "qa_currency", "intents": ["knowledge"], "mood": "", "text": "نرخ تبدیل دلار آمریکا به یورو چیست"}
+{"id": "v6-assistant-15105", "kind": "assistant", "label": "qa_stock", "intents": ["knowledge"], "mood": "", "text": "در مورد سهام ایران خودرو بهم بگو"}
+{"id": "v6-assistant-15115", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "اطلاعات را با کسی چک کن"}
+{"id": "v6-assistant-15131", "kind": "assistant", "label": "qa_factoid", "intents": ["knowledge"], "mood": "", "text": "کوین اسپیسی چه کاری می کند"}
+{"id": "v6-multi2-0", "kind": "multi2", "label": "joined", "intents": ["datetime", "weather/chitchat"], "mood": "", "text": "هفتصد؟ دمای هوا چنده"}
+{"id": "v6-multi2-1", "kind": "multi2", "label": "joined", "intents": ["identity", "weather/chitchat"], "mood": "", "text": "چیکار می‌تونی بکنی و امروز هوا چطوره"}
+{"id": "v6-multi2-2", "kind": "multi2", "label": "joined", "intents": ["chitchat/social", "chitchat/knowledge"], "mood": "", "text": "عذر میخوام؟ یه واقعیت جالب بگو"}
+{"id": "v6-multi2-3", "kind": "multi2", "label": "joined", "intents": ["datetime", "knowledge"], "mood": "", "text": "لطفا زمان را از گرینویچ به منطقه زمانی شرقی تغییر بده، اطلاعات را با کسی چک کن"}
+{"id": "v6-multi2-4", "kind": "multi2", "label": "joined", "intents": ["emotion/chitchat", "chitchat/identity"], "mood": "", "text": "امروز عصبانی هستم، رنگ مورد علاقت چیه"}
+{"id": "v6-multi2-5", "kind": "multi2", "label": "joined", "intents": ["chitchat", "chitchat/knowledge"], "mood": "", "text": "مزخرف میگی؟ چیز جالب بگو"}
+{"id": "v6-multi2-6", "kind": "multi2", "label": "joined", "intents": ["emotion/chitchat/recommend", "chitchat/social"], "mood": "", "text": "حوصلم سررفته و خیلی خوبی"}
+{"id": "v6-multi2-7", "kind": "multi2", "label": "joined", "intents": ["emotion/chitchat", "recommend"], "mood": "", "text": "خوشحالم، پلی لیست خوب داری"}
+{"id": "v6-multi2-8", "kind": "multi2", "label": "joined", "intents": ["chitchat/social", "chitchat"], "mood": "", "text": "خسته نباشی عزیز و دوست ندارم"}
+{"id": "v6-multi2-9", "kind": "multi2", "label": "joined", "intents": ["datetime", "weather/chitchat"], "mood": "", "text": "اگر در تهران ساعت پنج صبح باشد اینجا ساعت چند است؟ آب و هوا چطوره"}
+{"id": "v6-multi2-10", "kind": "multi2", "label": "joined", "intents": ["datetime", "chitchat"], "mood": "", "text": "فاصله ی زمانی انگلستان تا آمریکا چقدره، بخندونم"}
+{"id": "v6-multi2-11", "kind": "multi2", "label": "joined", "intents": ["chitchat/social", "chitchat/social"], "mood": "", "text": "چقدر باحالی؟ خسته نباشی عزیز"}
+{"id": "v6-multi2-12", "kind": "multi2", "label": "joined", "intents": ["identity", "social"], "mood": "", "text": "چرا ساختنت\nبرا امروز کافیه"}
+{"id": "v6-multi2-13", "kind": "multi2", "label": "joined", "intents": ["emotion/chitchat", "emotion/chitchat"], "mood": "", "text": "خوشحالم و دلگیرم"}
+{"id": "v6-multi2-14", "kind": "multi2", "label": "joined", "intents": ["datetime", "datetime"], "mood": "", "text": "اگر در چابهار ساعت هشت شب باشد در آبادان ساعت چند است و اگر در تهران طلوع خورشید باشه در استانبول ساعت چنده"}
+{"id": "v6-multi2-15", "kind": "multi2", "label": "joined", "intents": ["chitchat/identity", "weather/chitchat"], "mood": "", "text": "غذای مورد علاقت چیه، آب و هوا چطوره"}
+{"id": "v6-multi2-16", "kind": "multi2", "label": "joined", "intents": ["weather/chitchat", "social"], "mood": "", "text": "هوای تهران چطوره، ممنون خداحافظ"}
+{"id": "v6-multi2-17", "kind": "multi2", "label": "joined", "intents": ["chitchat", "emotion/chitchat"], "mood": "", "text": "بخندونم\nکفریم"}
+{"id": "v6-multi2-18", "kind": "multi2", "label": "joined", "intents": ["identity", "emotion/chitchat/recommend"], "mood": "", "text": "چرا ساخته شدی و حوصلم سررفته"}
+{"id": "v6-multi2-19", "kind": "multi2", "label": "joined", "intents": ["recommend", "chitchat"], "mood": "", "text": "یه فیلم خوب بگو\nبی‌فایده‌ای"}
+{"id": "v6-multi2-20", "kind": "multi2", "label": "joined", "intents": ["identity", "chitchat/social"], "mood": "", "text": "اسم خودت بگو، خیلی بامزه ای"}
+{"id": "v6-multi2-21", "kind": "multi2", "label": "joined", "intents": ["chitchat", "chitchat/knowledge"], "mood": "", "text": "مزخرف میگی و اطلاعات عمومی بگو"}
+{"id": "v6-multi2-22", "kind": "multi2", "label": "joined", "intents": ["chitchat/social", "datetime"], "mood": "", "text": "خسته نباشی عزیز و بین موقعیت من و اصفهان چند ساعت فاصله هست"}
+{"id": "v6-multi2-23", "kind": "multi2", "label": "joined", "intents": ["chitchat/knowledge", "recommend"], "mood": "", "text": "یه واقعیت جالب بگو\nموزیک پیشنهاد بده"}
+{"id": "v6-multi2-24", "kind": "multi2", "label": "joined", "intents": ["chitchat/knowledge", "recommend"], "mood": "", "text": "یه واقعیت جالب بگو، کتاب پیشنهاد بده"}
+{"id": "v6-multi2-25", "kind": "multi2", "label": "joined", "intents": ["chitchat/identity", "weather/chitchat"], "mood": "", "text": "جنسیتت چیه، فصل چیه الان"}
+{"id": "v6-multi2-26", "kind": "multi2", "label": "joined", "intents": ["social", "identity"], "mood": "", "text": "خب دیگه برم؟ منو راهنمایی کن"}
+{"id": "v6-multi2-27", "kind": "multi2", "label": "joined", "intents": ["identity", "recommend"], "mood": "", "text": "منو راهنمایی کن\nیه فیلم خوب بگو"}
+{"id": "v6-multi2-28", "kind": "multi2", "label": "joined", "intents": ["weather/chitchat", "datetime"], "mood": "", "text": "بارونی میشه و چه ساعتیه"}
+{"id": "v6-multi2-29", "kind": "multi2", "label": "joined", "intents": ["knowledge", "chitchat"], "mood": "", "text": "درباره یوسین بولت کلمات کلیدی را به من بگو\nخرابی"}
+{"id": "v6-multi3-0", "kind": "multi3", "label": "joined", "intents": ["weather/chitchat", "chitchat", "emotion/chitchat"], "mood": "", "text": "گرمه امروز؟ طنز، ناراحت هستم"}
+{"id": "v6-multi3-1", "kind": "multi3", "label": "joined", "intents": ["chitchat/knowledge", "datetime", "datetime"], "mood": "", "text": "یه واقعیت جالب بگو\nچندم ماهیم و به منطقه زمانی شرقی تغییر بده"}
+{"id": "v6-multi3-2", "kind": "multi3", "label": "joined", "intents": ["identity", "chitchat/knowledge", "chitchat/social"], "mood": "", "text": "راهنمایی کن، چیز جالب بگو؟ خوش باشه روزت"}
+{"id": "v6-multi3-3", "kind": "multi3", "label": "joined", "intents": ["weather/chitchat", "emotion/chitchat/recommend", "recommend"], "mood": "", "text": "آب و هوای اینجا\nحوصله ندارم، فیلم پیشنهاد بده"}
+{"id": "v6-multi3-4", "kind": "multi3", "label": "joined", "intents": ["identity", "chitchat/identity", "knowledge"], "mood": "", "text": "دستورات چیه و رنگ مورد علاقت چیه و الهام حمیدی اهل کجاست"}
+{"id": "v6-multi3-5", "kind": "multi3", "label": "joined", "intents": ["chitchat", "knowledge", "datetime"], "mood": "", "text": "بی‌عرضه، در جهان چه می گذرد و چندم ماهیم"}
+{"id": "v6-multi3-6", "kind": "multi3", "label": "joined", "intents": ["datetime", "emotion/chitchat", "datetime"], "mood": "", "text": "اگر در ترکیه ساعت دوازده شب باشد در ایران ساعت چند است و امروز خوشحال هستم؟ اولی بهم بگو ساعت توی پنج ساعت جلوتر از وقت گرینویچ چنده"}
+{"id": "v6-multi3-7", "kind": "multi3", "label": "joined", "intents": ["weather/chitchat", "chitchat", "emotion/chitchat"], "mood": "", "text": "امروز هوا چطوره؟ دوست ندارم\nکفریم"}
+{"id": "v6-multi3-8", "kind": "multi3", "label": "joined", "intents": ["datetime", "knowledge", "emotion/chitchat/recommend"], "mood": "", "text": "اگر در ترکیه ساعت دوازده شب باشد در ایران ساعت چند است\nدر اصفهان چه خبر است و حوصلم سررفته"}
+{"id": "v6-multi3-9", "kind": "multi3", "label": "joined", "intents": ["knowledge", "chitchat/social", "chitchat/social"], "mood": "", "text": "دستور پخت غذا را نگاه کن و دوست دارم باهات حرف بزنم؟ معذرت می‌خوام"}
+{"id": "v6-multi3-10", "kind": "multi3", "label": "joined", "intents": ["identity", "datetime", "emotion/chitchat/recommend"], "mood": "", "text": "کی تورو ساخته و اگر در تهران طلوع خورشید باشه در استانبول ساعت چنده، کاری ندارم بکنم"}
+{"id": "v6-multi3-11", "kind": "multi3", "label": "joined", "intents": ["chitchat/knowledge", "weather/chitchat", "identity"], "mood": "", "text": "اطلاعات عمومی بگو، بارونی میشه؟ چی بلدی"}
+{"id": "v6-multi3-12", "kind": "multi3", "label": "joined", "intents": ["chitchat/identity", "recommend", "chitchat/knowledge"], "mood": "", "text": "جنسیتت چیه؟ فیلم خوب معرفی کن، اطلاعات عمومی بگو"}
+{"id": "v6-multi3-13", "kind": "multi3", "label": "joined", "intents": ["chitchat", "emotion/chitchat/recommend", "recommend"], "mood": "", "text": "مزخرف میگی و حوصله ندارم؟ بهم سریال پیشنهاد بده"}
+{"id": "v6-multi3-14", "kind": "multi3", "label": "joined", "intents": ["weather/chitchat", "chitchat/knowledge", "weather/chitchat"], "mood": "", "text": "فصل چیه الان؟ یه چیز جدید یادم بده؟ دمای هوا چنده"}
+{"id": "v6-multi3-15", "kind": "multi3", "label": "joined", "intents": ["weather/chitchat", "knowledge", "recommend"], "mood": "", "text": "امروز هوا چطوره؟ الآن نتایج دو بازی در حال انجام لیگ برتر چیست؟ فیلم خوب معرفی کن"}
+{"id": "v6-multi3-16", "kind": "multi3", "label": "joined", "intents": ["identity", "emotion/chitchat", "chitchat/social"], "mood": "", "text": "اسم خودت بگو\nعصبانی هستم و خیلی بامزه ای"}
+{"id": "v6-multi3-17", "kind": "multi3", "label": "joined", "intents": ["chitchat/identity", "identity", "emotion/chitchat"], "mood": "", "text": "جنسیتت چیه\nمحدودیتات چیه، اعصابم خرده"}
+{"id": "v6-multi3-18", "kind": "multi3", "label": "joined", "intents": ["knowledge", "datetime", "chitchat/social"], "mood": "", "text": "به محض اینکه خبر جدیدی از برگزیت شد به من اطلاع بده\nبین اصفهان و اهواز چقدر فاصله زمانی وجود دارد، ببخشید اذیت کردم"}
+{"id": "v6-multi3-19", "kind": "multi3", "label": "joined", "intents": ["identity", "emotion/chitchat/recommend", "emotion/chitchat/recommend"], "mood": "", "text": "چه کمکی از دستت برمیاد؟ حوصلم سررفته\nکاری ندارم بکنم"}
+{"id": "v6-multi3-20", "kind": "multi3", "label": "joined", "intents": ["recommend", "social", "chitchat/identity"], "mood": "", "text": "چی کتابی بخونم و میرم دیگه\nخانواده داری"}
+{"id": "v6-multi3-21", "kind": "multi3", "label": "joined", "intents": ["identity", "chitchat/knowledge", "chitchat"], "mood": "", "text": "منو راهنمایی کن و اطلاعات عمومی بگو؟ مزخرف میگی"}
+{"id": "v6-multi3-22", "kind": "multi3", "label": "joined", "intents": ["chitchat", "chitchat", "emotion/chitchat/recommend"], "mood": "", "text": "خرابی و لطیفه بگو و حوصله ندارم"}
+{"id": "v6-multi3-23", "kind": "multi3", "label": "joined", "intents": ["chitchat/identity", "identity", "social"], "mood": "", "text": "جنسیتت چیه؟ اسم خودت بگو و ممنون خداحافظ"}
+{"id": "v6-multi3-24", "kind": "multi3", "label": "joined", "intents": ["chitchat/identity", "social", "weather/chitchat"], "mood": "", "text": "کجا زندگی می‌کنی و خب دیگه برم\nگرمه امروز"}
+{"id": "v6-multi3-25", "kind": "multi3", "label": "joined", "intents": ["emotion/chitchat", "recommend", "datetime"], "mood": "", "text": "خیلی غمگینم\nچی گوش بدم، لطفا زمان را از گرینویچ به منطقه زمانی شرقی تغییر بده"}
+{"id": "v6-multi3-26", "kind": "multi3", "label": "joined", "intents": ["chitchat/identity", "chitchat/social", "chitchat/knowledge"], "mood": "", "text": "کجا زندگی می‌کنی؟ خوش باشه روزت\nیه واقعیت جالب بگو"}
+{"id": "v6-multi3-27", "kind": "multi3", "label": "joined", "intents": ["chitchat/social", "emotion/chitchat/recommend", "emotion/chitchat"], "mood": "", "text": "خوش باشه روزت، حوصله ندارم\nناراحت هستم"}
+{"id": "v6-multi3-28", "kind": "multi3", "label": "joined", "intents": ["emotion/chitchat/recommend", "chitchat/identity", "chitchat/social"], "mood": "", "text": "حوصلم سررفته\nدوست دختر داری\nببخشید اذیت کردم"}
+{"id": "v6-multi3-29", "kind": "multi3", "label": "joined", "intents": ["chitchat", "datetime", "chitchat"], "mood": "", "text": "خرابی و اولی بهم بگو ساعت توی پنج ساعت جلوتر از وقت گرینویچ چنده\nبی‌فایده‌ای"}
+{"id": "v6-multi5-0", "kind": "multi5", "label": "joined", "intents": ["emotion/chitchat/recommend", "chitchat/knowledge", "datetime", "chitchat", "recommend"], "mood": "", "text": "کاری ندارم بکنم، اطلاعات عمومی بگو و اختلاف زمانی میان شرق و اقیانوس آرام چقدر است و بی‌عرضه و کتاب پیشنهاد بده"}
+{"id": "v6-multi5-1", "kind": "multi5", "label": "joined", "intents": ["datetime", "weather/chitchat", "emotion/chitchat", "social", "social"], "mood": "", "text": "منطقه زمانی را تبدیل کن؟ آب و هوای اینجا، کفریم\nبرا امروز کافیه، ممنون خداحافظ"}
+{"id": "v6-multi5-2", "kind": "multi5", "label": "joined", "intents": ["chitchat/social", "weather/chitchat", "identity", "weather/chitchat", "emotion/chitchat/recommend"], "mood": "", "text": "عالی هستی\nهوای امروز چطوره\nراهنما\nهوای امروز چطوره و حوصله ندارم"}
+{"id": "v6-multi5-3", "kind": "multi5", "label": "joined", "intents": ["chitchat/identity", "emotion/chitchat", "recommend", "chitchat/knowledge", "chitchat"], "mood": "", "text": "رنگ مورد علاقت چیه و اعصابم خرده؟ یه کتاب بگو و اطلاعات عمومی بگو\nطنز"}
+{"id": "v6-multi5-4", "kind": "multi5", "label": "joined", "intents": ["chitchat/knowledge", "social", "identity", "chitchat", "weather/chitchat"], "mood": "", "text": "یه واقعیت جالب بگو و خب دیگه برم و راهنمایی کن\nلطیفه بگو؟ آب و هوای اینجا"}
+{"id": "v6-multi5-5", "kind": "multi5", "label": "joined", "intents": ["emotion/chitchat", "chitchat/social", "knowledge", "recommend", "knowledge"], "mood": "", "text": "خیلی عصبانیم و دوست دارم باهات حرف بزنم\nواژگان خاص را دانلود کن؟ فیلم پیشنهاد بده و واژگان خاص را دانلود کن"}
+{"id": "v6-multi5-6", "kind": "multi5", "label": "joined", "intents": ["emotion/chitchat", "chitchat/social", "recommend", "datetime", "chitchat"], "mood": "", "text": "امروز ناراحتم، ببخشید اگه بد حرف زدم و بهم سریال پیشنهاد بده، زمان الان\nبی‌فایده‌ای"}
+{"id": "v6-multi5-7", "kind": "multi5", "label": "joined", "intents": ["datetime", "identity", "identity", "social", "chitchat/identity"], "mood": "", "text": "چندم ماهیم\nکی تورو ساخته\nهویتت چیه\nخب دیگه برم؟ خانواده داری"}
+{"id": "v6-multi5-8", "kind": "multi5", "label": "joined", "intents": ["emotion/chitchat", "datetime", "recommend", "chitchat/knowledge", "chitchat/knowledge"], "mood": "", "text": "اعصابم خرده، زمان یه جایی رو بهم بگو و یه فیلم خوب بگو؟ یه چیز جدید یادم بده\nاطلاعات عمومی بگو"}
+{"id": "v6-multi5-9", "kind": "multi5", "label": "joined", "intents": ["datetime", "chitchat/knowledge", "datetime", "chitchat/identity", "chitchat/social"], "mood": "", "text": "فاصله زمانی بین ایران و افغانستان و چیز جالب بگو؟ اولی بهم بگو ساعت توی پنج ساعت جلوتر از وقت گرینویچ چنده؟ خانواده داری؟ خسته نباشی عزیز"}
+{"id": "v6-multi5-10", "kind": "multi5", "label": "joined", "intents": ["chitchat/identity", "emotion/chitchat", "identity", "recommend", "chitchat"], "mood": "", "text": "خانواده داری و اعصابم خرده\nاسم خودت بگو، کتاب پیشنهاد بده؟ خرابی"}
+{"id": "v6-multi5-11", "kind": "multi5", "label": "joined", "intents": ["chitchat", "weather/chitchat", "datetime", "chitchat/knowledge", "chitchat/knowledge"], "mood": "", "text": "بخندونم، دمای هوا چنده؟ زمان الان؟ یه چیز جدید یادم بده؟ یه واقعیت جالب بگو"}
+{"id": "v6-multi5-12", "kind": "multi5", "label": "joined", "intents": ["social", "recommend", "chitchat/social", "emotion/chitchat/recommend", "chitchat/knowledge"], "mood": "", "text": "میرم دیگه و کتاب خوب چی هست، خیلی بامزه ای؟ حوصلم سررفته، یه واقعیت جالب بگو"}
+{"id": "v6-multi5-13", "kind": "multi5", "label": "joined", "intents": ["weather/chitchat", "recommend", "emotion/chitchat", "chitchat/social", "recommend"], "mood": "", "text": "آب و هوا چطوره، یه سریال بگو، عصبانی هستم\nمعذرت می‌خوام و چی ببینم امشب"}
+{"id": "v6-multi5-14", "kind": "multi5", "label": "joined", "intents": ["weather/chitchat", "knowledge", "chitchat/knowledge", "emotion/chitchat/recommend", "datetime"], "mood": "", "text": "هوای تهران چطوره، در اصفهان چه خبر است و چیز جالب بگو\nکاری ندارم بکنم، اگر در ترکیه ساعت دوازده شب باشد در ایران ساعت چند است"}
+{"id": "v6-multi5-15", "kind": "multi5", "label": "joined", "intents": ["social", "social", "chitchat/knowledge", "knowledge", "identity"], "mood": "", "text": "برا امروز کافیه\nممنون خداحافظ\nیه چیز جدید یادم بده؟ اخبار حسن روحانی را به من بده؟ چرا ساخته شدی"}
+{"id": "v6-multi5-16", "kind": "multi5", "label": "joined", "intents": ["chitchat/knowledge", "identity", "datetime", "knowledge", "social"], "mood": "", "text": "اطلاعات عمومی بگو؟ چطور باهات صحبت کنم و بین اصفهان و اهواز چقدر فاصله زمانی وجود دارد و اوولی چه مدت باید تخم‌مرغ‌ها را بجوشانم و میرم دیگه"}
+{"id": "v6-multi5-17", "kind": "multi5", "label": "joined", "intents": ["social", "datetime", "emotion/chitchat", "chitchat/identity", "knowledge"], "mood": "", "text": "برا امروز کافیه، فاصله زمانی بین ایران و افغانستان، خیلی عصبانیم، کجا زندگی می‌کنی و تیتر اخبار روزنامه‌ی همشهری را بخوان"}
+{"id": "v6-multi5-18", "kind": "multi5", "label": "joined", "intents": ["recommend", "datetime", "chitchat/social", "identity", "knowledge"], "mood": "", "text": "بهم کتاب پیشنهاد بده\nاگر در ترکیه ساعت دوازده شب باشد در ایران ساعت چند است؟ خوش باشه روزت؟ چیا رو خوب بلدی، سهام امروز برای سایپا بالا یا پایین رفته است"}
+{"id": "v6-multi5-19", "kind": "multi5", "label": "joined", "intents": ["chitchat/identity", "weather/chitchat", "chitchat/identity", "chitchat/identity", "knowledge"], "mood": "", "text": "کجا زندگی می‌کنی و گرمه امروز و خانواده داری\nخانواده داری، امروز اخبار سی. ان. ان. چه بود"}

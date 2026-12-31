@@ -1,0 +1,90 @@
+# Casual talk. split|kind|mood|message, same format as v5/casual.txt.
+# ------------------------------------------------------------------ development part (contains the examples of the task)
+dev|joke|funny|امروز مغزم کلاً تعطیله 😂
+dev|challenge|tease|من خفنم؟
+dev|frustration|tired|داداش نابود شدم امروز
+dev|observation|funny|چه زندگی‌ای داریم ما 😂
+dev|banter|praise|دمت گرم
+dev|serious|sad|سگم از پیشم رفت
+dev|tease|tease|مغزت آکبنده؟
+dev|sarcasm|angry|واو چه جواب مفیدی واقعا
+dev|tease|tease|همین؟ فکر کردم خفن‌تری
+dev|observation|neutral|علی آدم مؤدبیه
+dev|observation|neutral|هوا خیلی گرمه
+dev|frustration|tired|له و لوردم به خدا
+dev|frustration|angry|این اینترنت آخرش منو سکته میده
+# ------------------------------------------------------------------ held-out part
+held|frustration|angry|یه ساعته پشت چراغ قرمزم دیوونه شدم
+held|frustration|sad|هر کاری میکنم به در بسته میخورم
+held|frustration|tired|دیگه نا ندارم حرف بزنم
+held|frustration|angry|باز همسایه بالایی داره دریل میزنه
+held|excited|happy|بچه‌ها گواهینامه‌مو گرفتم بالاخره!
+held|excited|happy|فردا داریم میریم شمال 😍
+held|excited|happy|آقا بردیم! سه هیچ!
+held|excited|happy|حقوقمو زیاد کردن باورت میشه؟
+held|excited|happy|خواهرزاده‌م به دنیا اومد
+held|excited|happy|بلیط کنسرت گیرم اومد
+held|proud|proud|بالاخره کل خونه رو خودم رنگ زدم
+held|proud|proud|ده کیلو کم کردم تو سه ماه
+held|proud|proud|اولین برنامه‌مو نوشتم کار کرد
+held|joke|funny|رفتم رژیم بگیرم رژیم منو گرفت 😂
+held|joke|funny|پول تو جیبم موند تعجب کرد 😂
+held|joke|funny|آلارم گذاشتم بیدار شم، آلارم خودش خوابش برد
+held|joke|funny|یخچالو باز میکنم انگار قراره چیز جدیدی توش باشه 😂
+held|joke|funny|گربه‌م از من شخصیتش بیشتره
+held|joke|funny|با این هیکل اسم خودمو گذاشتم ورزشکار 😅
+held|observation|funny|همه میخوان شنبه شروع کنن، شنبه خسته شد
+held|observation|funny|تو این گروه همه آنلاینن هیشکی حرف نمیزنه 😂
+held|observation|neutral|امروز بازار خیلی شلوغ بود
+held|observation|neutral|دارم چایی میخورم
+held|observation|neutral|پسرخاله‌م داره خونه عوض میکنه
+held|observation|neutral|تازه از باشگاه رسیدم
+held|observation|neutral|فردا نوبت دندون‌پزشکی دارم
+held|observation|neutral|این هفته درس‌هام زیاده
+held|tease|tease|ربات انقد کند ندیده بودم
+held|tease|tease|تو با ماشین حساب فامیلی؟
+held|tease|tease|سوادت در حد کلاس اولیاست
+held|tease|tease|باتریت داره تموم میشه انگار
+held|tease|tease|برو بخواب جوجه
+held|tease|tease|تو رو از کجا دانلود کردن
+held|tease|tease|شارژت چنده که اینقد پرت میگی
+held|tease|tease|خودتم میدونی بلد نیستی
+held|tease|tease|معلومه امروز از دنده چپ بلند شدی
+held|challenge|tease|جرئت داری با من مسابقه بدی؟
+held|challenge|tease|من باهوش‌ترم یا تو؟
+held|challenge|tease|شرط میبندم نمیتونی منو بخندونی
+held|challenge|proud|هیشکی تو منچ حریف من نمیشه
+held|banter|praise|ایول خوشم اومد ازت
+held|banter|praise|بابا تو دیگه کی هستی، دمت گرم
+held|banter|praise|نوکرتم که همیشه هستی
+held|banter|praise|جواباتو دوست دارم
+held|surprise|surprise|جون من؟!
+held|surprise|surprise|یا خدا این چی بود دیگه
+held|surprise|surprise|پشمام، قیمت پرایدو دیدین؟
+held|surprise|surprise|شوخی میکنی دیگه؟
+held|surprise|surprise|باورم نمیشه انقد زود گذشت
+held|confusion|confused|سر در نمیارم چی به چیه
+held|confusion|confused|گیج شدم اصلا
+held|confusion|confused|نمیدونم کدوم رشته رو انتخاب کنم
+held|sarcasm|angry|آفرین به شهرداری، باز خیابونو کندن
+held|sarcasm|angry|چه عالی، روز تعطیلم باید برم سر کار
+held|sarcasm|tease|نه بابا، اینو خودت کشف کردی؟
+held|sarcasm|angry|مرسی از برق که درست وسط فیلم رفت
+held|serious|sad|بابابزرگم دیشب فوت کرد
+held|serious|sad|با نامزدم بهم زدم
+held|serious|sad|مامانم بیمارستانه حالم خوب نیست
+held|serious|sad|هیچکس منو نمیفهمه
+held|serious|sad|دلم واسه خونمون تنگ شده
+held|serious|sad|کنکورو خراب کردم نابودم
+held|serious|sad|خیلی احساس پوچی میکنم این روزا
+held|preference|neutral|من قهوه رو به چایی ترجیح میدم
+held|preference|neutral|از فیلم ترسناک خوشم نمیاد
+held|preference|neutral|پاییز بهترین فصله به نظرم
+held|random|neutral|یهو هوس لواشک کردم
+held|random|neutral|زرشک
+held|random|funny|الان یه پشه نشست رو دماغم 😂
+held|continuity|sad|گربه‌م مریضه >> حالش بدتر شده
+held|continuity|tired|از صبح سر ساختمونم >> کمرم شکست
+held|continuity|tease|یه جوک بگو >> این بی‌مزه‌ترین جوکی بود که شنیدم
+held|mixed|sad|هم خوشحالم هم دلم گرفته
+held|mixed|tired|خسته‌ام ولی خوش گذشت

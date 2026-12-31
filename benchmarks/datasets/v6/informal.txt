@@ -1,0 +1,75 @@
+# split|tag|intents|text   same format as v5/informal.txt. The held part was written and frozen before the first code change of v1.2.
+# ------------------------------------------------------------------ development part (contains the examples of the task)
+dev|verb|chitchat/social|چیکار میکنی؟
+dev|talk|chitchat/conversation/clarify|چی شد پس؟
+dev|talk|chitchat/conversation|مگه نگفتی درستش میکنی؟
+dev|talk|chitchat/emotion|داداش این چه وضعشه
+dev|short|chitchat|نه بابا جدی؟
+dev|talk|chitchat/conversation|تو که گفتی بلدی پس چی شد؟
+dev|talk|identity/chitchat/clarify/conversation|میشه هم توضیح بدی هم بگی چجوری حلش کنم؟
+dev|sarcasm|chitchat|واو چه جواب مفیدی واقعا
+dev|short|chitchat|همین؟ فکر کردم خفن‌تری
+dev|talk|chitchat/conversation|این جوابو از کجات درآوردی
+dev|statement|chitchat/emotion|هنوز چهار ساعت مونده
+dev|talk|chitchat/conversation|چرا همش تکراری حرف میزنی
+dev|statement|chitchat|گوشیم افتاد تو چایی
+dev|weather|weather|آب و هوای هفته بعد در مازندران
+dev|verb|chitchat/social|چه غلطی داری میکنی الان
+# ------------------------------------------------------------------ held-out part
+held|verb|social/chitchat|کجایی پیدات نیست
+held|verb|knowledge|تلگرامو کی ساخته اصن
+held|verb|knowledge|این یلدا که میگن از کجا اومده
+held|verb|weather|لباس گرم بردارم یا نه واسه امشب؟
+held|verb|datetime|تا عید چن روز مونده
+held|verb|recommend|حوصلم پوکید یه سریال بگو ببینم
+held|verb|calc|سیصد تومنو تقسیم بر چهار کن ببینم نفری چنده
+held|verb|identity|تو اصن چیکارا بلدی
+held|typo|weather|هاو چطوره امروز
+held|typo|knowledge|پایتخ سوئد کجاس
+held|typo|datetime|امروز چنشنبس
+held|typo|social|سلم خبی
+held|typo|recommend|یه کتلب خوب معرقی کن
+held|typo|knowledge|جمیعت هند چقده
+held|spacing|knowledge|پایتختایتالیا چیه
+held|spacing|identity|توکیهستی
+held|spacing|weather|فردابارون میاد؟
+held|spacing|social|چه خبرا خوش میگذره؟
+held|mixed|knowledge|CPU چیکار میکنه
+held|mixed|recommend|یه game باحال واسه گوشی بگو
+held|mixed|social|merci داداش
+held|mixed|weather|weather تهران امروز چطوره
+held|mixed|datetime|الان time چنده
+held|mixed|chitchat/emotion|اوکی فهمیدم tnx بابت هیچی
+held|abbreviation|social|سلم چطوری چخبر
+held|abbreviation|datetime|س چنده الان
+held|abbreviation|social|مچکر
+held|abbreviation|social|شبخوش
+held|abbreviation|chitchat/social|خخخخ
+held|abbreviation|chitchat/emotion|دیگ حالم ازین وضع بهم میخوره
+held|sarcasm|chitchat/emotion|آره حتما، تو راست میگی
+held|sarcasm|chitchat/emotion|به به چه سرعتی، فردا جواب میدادی
+held|sarcasm|chitchat/emotion|دستت درد نکنه واقعا، کلی کمک کردی!
+held|sarcasm|chitchat/emotion|چه روز قشنگی، هم پنچر شدم هم جریمه
+held|sarcasm|chitchat|پروفسور رو ببین
+held|reference|knowledge|پایتخت ژاپن کجاست؟ >> واحد پولشون چیه؟
+held|reference|chitchat/conversation|امتحانمو خراب کردم >> حالا چه خاکی به سرم بریزم
+held|reference|calc|۱۲ ضربدر ۵ چنده >> حالا منهای ده
+held|talk|chitchat/conversation|بازم که همونو گفتی
+held|talk|chitchat/conversation|اصلا گوش میدی چی میگم؟
+held|talk|chitchat/conversation|من کی اینو گفتم
+held|talk|chitchat/conversation|جواب منو ندادی ها
+held|talk|chitchat|ول کن بابا حوصله داری
+held|talk|chitchat/conversation|یعنی میگی نمیشه؟
+held|talk|chitchat/conversation|از کجا اینقد مطمئنی؟
+held|short|chitchat|نچ
+held|short|chitchat/conversation/clarify|که چی
+held|short|chitchat|ای وای
+held|statement|chitchat/emotion|از سر کار اومدم دارم میمیرم از گشنگی
+held|statement|chitchat|دیشب تا صبح پای بازی بودیم
+held|statement|chitchat|مامانم گیر داده برم آرایشگاه
+held|statement|chitchat|یارو اومده میگه ماشینو بد جا پارک کردی
+held|statement|chitchat|بچه‌ها فردا میخوان برن استخر
+held|formal|datetime|ممکن است بفرمایید امروز چه تاریخی است؟
+held|formal|knowledge|خواهشمندم توضیح دهید فتوسنتز چگونه انجام می‌شود.
+held|formal|recommend|لطفاً یک رمان تاریخی مناسب معرفی فرمایید.
+held|formal|weather|آیا پیش‌بینی می‌شود فردا در اصفهان باران ببارد؟

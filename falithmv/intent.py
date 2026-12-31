@@ -50,10 +50,7 @@ class IntentModel:
 
     def score(self, f: list) -> dict:
         k, w = len(self.labels), self.weights
-        s = [0] * k
-        for i in f:
-            row = w[i * k:i * k + k]
-            s = [a + b for a, b in zip(s, row)]
+        s = [sum(column) for column in zip(*[w[i * k:i * k + k] for i in f])] or [0] * k        # integers: the same result in any order
         v = self.scale / math.sqrt(len(f) or 1)
         m = max(s)
         e = [math.exp((a - m) * v) for a in s]
@@ -75,6 +72,11 @@ class Evidence:
         for lab, p in probabilities.items():
             name = lab.split(".")[0]
             self.intents[name] = self.intents.get(name, 0.0) + p
+        # «everyday» (a question only the people involved can answer) belongs to no algorithm. It says that searching is useless,
+        # and must not make a question about the weather look less like one.
+        self.everyday = self.intents.pop("everyday", 0.0)
+        if self.everyday < 0.98:
+            self.intents = {k: p / (1 - self.everyday) for k, p in self.intents.items()}
         ranked = sorted(self.intents.items(), key=lambda x: -x[1])
         self.best, self.p = ranked[0]
         self.margin = ranked[0][1] - ranked[1][1]

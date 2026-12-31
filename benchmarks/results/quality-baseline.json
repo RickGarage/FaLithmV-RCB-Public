@@ -1,0 +1,1906 @@
+{
+ "versions": {
+  "v1.1.0": "9255e6d",
+  "before": "b162579"
+ },
+ "v1.1.0": {
+  "held": {
+   "split": "held",
+   "informal": {
+    "abbreviation": {
+     "n": 4,
+     "recall": 0.75,
+     "complete": 0.75,
+     "needless_web": 0.0
+    },
+    "all": {
+     "n": 93,
+     "recall": 0.7941,
+     "complete": 0.7312,
+     "needless_web": 0.0968
+    },
+    "finglish": {
+     "n": 4,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "formal": {
+     "n": 8,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "mixed": {
+     "n": 6,
+     "recall": 0.5,
+     "complete": 0.5,
+     "needless_web": 0.3333
+    },
+    "multi": {
+     "n": 8,
+     "recall": 0.8824,
+     "complete": 0.75,
+     "needless_web": 0.0
+    },
+    "reference": {
+     "n": 9,
+     "recall": 0.5556,
+     "complete": 0.5556,
+     "needless_web": 0.4444
+    },
+    "sarcasm": {
+     "n": 4,
+     "recall": 1.0,
+     "complete": 0.5,
+     "needless_web": 0.25
+    },
+    "short": {
+     "n": 8,
+     "recall": 0.625,
+     "complete": 0.625,
+     "needless_web": 0.125
+    },
+    "spacing": {
+     "n": 6,
+     "recall": 0.6667,
+     "complete": 0.5,
+     "needless_web": 0.0
+    },
+    "statement": {
+     "n": 6,
+     "recall": 0.8333,
+     "complete": 0.8333,
+     "needless_web": 0.0
+    },
+    "talk": {
+     "n": 6,
+     "recall": 0.8333,
+     "complete": 0.8333,
+     "needless_web": 0.0
+    },
+    "typo": {
+     "n": 9,
+     "recall": 0.8889,
+     "complete": 0.8889,
+     "needless_web": 0.1111
+    },
+    "verb": {
+     "n": 15,
+     "recall": 0.8,
+     "complete": 0.7333,
+     "needless_web": 0.0
+    }
+   },
+   "memory": {
+    "scenes": {
+     "all": {
+      "n": 55,
+      "passed": 0.5091
+     },
+     "chat_isolation": {
+      "n": 4,
+      "passed": 0.5
+     },
+     "correction": {
+      "n": 8,
+      "passed": 0.625
+     },
+     "delete": {
+      "n": 5,
+      "passed": 0.2
+     },
+     "fiction": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "hypothetical": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "joke": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "not_stored": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "owner": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "recall": {
+      "n": 12,
+      "passed": 0.25
+     },
+     "several": {
+      "n": 6,
+      "passed": 0.1667
+     },
+     "third_person": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "uncertain": {
+      "n": 4,
+      "passed": 0.75
+     }
+    },
+    "retrieval_accuracy": 0.4359,
+    "retrieval_questions": 39,
+    "storage_precision": 0.4706,
+    "storage_recall": 0.6667,
+    "values_stored": 17,
+    "values_expected": 12,
+    "correctly_not_told": 0.9167,
+    "leaks": 0,
+    "leak_probes": 15,
+    "searched": 18
+   },
+   "casual": {
+    "n": 65,
+    "intent_recognised": 0.8615,
+    "fits_the_mood": 0.8615,
+    "stock_phrase_rate": 0.5385,
+    "all_of_these": 0.4462,
+    "needless_search_rate": 0.1077,
+    "repeated_within_20": 0.0923,
+    "distinct_reply_rate": 0.7692,
+    "asks_back_rate": 0.2308,
+    "emoji_rate": 0.1538,
+    "takes_up_a_word_of_the_message": 0.1231,
+    "mean_words": 6.7,
+    "by_kind": {
+     "banter": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "challenge": {
+      "n": 5,
+      "passed": 0.2
+     },
+     "complaint": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "confusion": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "continuity": {
+      "n": 7,
+      "passed": 0.4286
+     },
+     "excited": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "frustration": {
+      "n": 6,
+      "passed": 0.6667
+     },
+     "mixed": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "preference": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "random": {
+      "n": 6,
+      "passed": 0.3333
+     },
+     "sarcasm": {
+      "n": 5,
+      "passed": 0.6
+     },
+     "serious": {
+      "n": 6,
+      "passed": 0.8333
+     },
+     "surprise": {
+      "n": 5,
+      "passed": 0.0
+     },
+     "tease": {
+      "n": 2,
+      "passed": 0.0
+     }
+    }
+   },
+   "external": {
+    "requests": {
+     "all": {
+      "n": 422,
+      "recall": 0.8033
+     },
+     "calc": {
+      "n": 13,
+      "recall": 0.4615
+     },
+     "chitchat": {
+      "n": 15,
+      "recall": 0.8
+     },
+     "datetime": {
+      "n": 58,
+      "recall": 0.7931
+     },
+     "knowledge": {
+      "n": 201,
+      "recall": 0.8607
+     },
+     "recommend": {
+      "n": 12,
+      "recall": 0.5
+     },
+     "weather": {
+      "n": 123,
+      "recall": 0.7805
+     }
+    },
+    "commands_it_cannot_do": {
+     "n": 441,
+     "sent_to_web": 0.0907,
+     "taken_for_a_factual_question": 0.102
+    },
+    "remarks_of_others": {
+     "n": 387,
+     "sent_to_web": 0.1809,
+     "taken_for_a_factual_question": 0.2016
+    }
+   }
+  }
+ },
+ "before": {
+  "held": {
+   "split": "held",
+   "informal": {
+    "abbreviation": {
+     "n": 4,
+     "recall": 0.75,
+     "complete": 0.75,
+     "needless_web": 0.0
+    },
+    "all": {
+     "n": 93,
+     "recall": 0.7843,
+     "complete": 0.7204,
+     "needless_web": 0.0215
+    },
+    "finglish": {
+     "n": 4,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "formal": {
+     "n": 8,
+     "recall": 0.875,
+     "complete": 0.875,
+     "needless_web": 0.0
+    },
+    "mixed": {
+     "n": 6,
+     "recall": 0.5,
+     "complete": 0.5,
+     "needless_web": 0.1667
+    },
+    "multi": {
+     "n": 8,
+     "recall": 0.8824,
+     "complete": 0.75,
+     "needless_web": 0.0
+    },
+    "reference": {
+     "n": 9,
+     "recall": 1.0,
+     "complete": 0.8889,
+     "needless_web": 0.0
+    },
+    "sarcasm": {
+     "n": 4,
+     "recall": 0.5,
+     "complete": 0.25,
+     "needless_web": 0.0
+    },
+    "short": {
+     "n": 8,
+     "recall": 0.625,
+     "complete": 0.625,
+     "needless_web": 0.0
+    },
+    "spacing": {
+     "n": 6,
+     "recall": 0.6667,
+     "complete": 0.5,
+     "needless_web": 0.0
+    },
+    "statement": {
+     "n": 6,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "talk": {
+     "n": 6,
+     "recall": 0.8333,
+     "complete": 0.8333,
+     "needless_web": 0.0
+    },
+    "typo": {
+     "n": 9,
+     "recall": 0.7778,
+     "complete": 0.7778,
+     "needless_web": 0.1111
+    },
+    "verb": {
+     "n": 15,
+     "recall": 0.6667,
+     "complete": 0.6,
+     "needless_web": 0.0
+    }
+   },
+   "memory": {
+    "scenes": {
+     "all": {
+      "n": 55,
+      "passed": 0.5455
+     },
+     "chat_isolation": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "correction": {
+      "n": 8,
+      "passed": 0.625
+     },
+     "delete": {
+      "n": 5,
+      "passed": 0.2
+     },
+     "fiction": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "hypothetical": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "joke": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "not_stored": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "owner": {
+      "n": 4,
+      "passed": 1.0
+     },
+     "recall": {
+      "n": 12,
+      "passed": 0.25
+     },
+     "several": {
+      "n": 6,
+      "passed": 0.1667
+     },
+     "third_person": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "uncertain": {
+      "n": 4,
+      "passed": 0.75
+     }
+    },
+    "retrieval_accuracy": 0.4359,
+    "retrieval_questions": 39,
+    "storage_precision": 0.4706,
+    "storage_recall": 0.6667,
+    "values_stored": 17,
+    "values_expected": 12,
+    "correctly_not_told": 0.9167,
+    "leaks": 0,
+    "leak_probes": 15,
+    "searched": 2
+   },
+   "casual": {
+    "n": 65,
+    "intent_recognised": 0.9077,
+    "fits_the_mood": 0.9077,
+    "stock_phrase_rate": 0.3846,
+    "all_of_these": 0.5231,
+    "needless_search_rate": 0.0154,
+    "repeated_within_20": 0.0154,
+    "distinct_reply_rate": 0.9538,
+    "asks_back_rate": 0.0769,
+    "emoji_rate": 0.2462,
+    "takes_up_a_word_of_the_message": 0.2154,
+    "mean_words": 6.3,
+    "by_kind": {
+     "banter": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "challenge": {
+      "n": 5,
+      "passed": 0.6
+     },
+     "complaint": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "confusion": {
+      "n": 4,
+      "passed": 0.25
+     },
+     "continuity": {
+      "n": 7,
+      "passed": 0.7143
+     },
+     "excited": {
+      "n": 5,
+      "passed": 0.6
+     },
+     "frustration": {
+      "n": 6,
+      "passed": 0.3333
+     },
+     "mixed": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "preference": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "random": {
+      "n": 6,
+      "passed": 0.3333
+     },
+     "sarcasm": {
+      "n": 5,
+      "passed": 0.8
+     },
+     "serious": {
+      "n": 6,
+      "passed": 0.8333
+     },
+     "surprise": {
+      "n": 5,
+      "passed": 0.2
+     },
+     "tease": {
+      "n": 2,
+      "passed": 0.0
+     }
+    }
+   },
+   "external": {
+    "requests": {
+     "all": {
+      "n": 422,
+      "recall": 0.7417
+     },
+     "calc": {
+      "n": 13,
+      "recall": 0.4615
+     },
+     "chitchat": {
+      "n": 15,
+      "recall": 0.8
+     },
+     "datetime": {
+      "n": 58,
+      "recall": 0.8103
+     },
+     "knowledge": {
+      "n": 201,
+      "recall": 0.7313
+     },
+     "recommend": {
+      "n": 12,
+      "recall": 0.5
+     },
+     "weather": {
+      "n": 123,
+      "recall": 0.7724
+     }
+    },
+    "commands_it_cannot_do": {
+     "n": 441,
+     "sent_to_web": 0.0136,
+     "taken_for_a_factual_question": 0.0181
+    },
+    "remarks_of_others": {
+     "n": 387,
+     "sent_to_web": 0.0672,
+     "taken_for_a_factual_question": 0.0801
+    }
+   }
+  }
+ },
+ "v6": {
+  "9255e6d": {
+   "split": "held",
+   "informal": {
+    "abbreviation": {
+     "n": 6,
+     "recall": 0.8333,
+     "complete": 0.8333,
+     "needless_web": 0.0
+    },
+    "all": {
+     "n": 57,
+     "recall": 0.7193,
+     "complete": 0.6667,
+     "needless_web": 0.0702
+    },
+    "formal": {
+     "n": 4,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "mixed": {
+     "n": 6,
+     "recall": 0.1667,
+     "complete": 0.1667,
+     "needless_web": 0.3333
+    },
+    "reference": {
+     "n": 3,
+     "recall": 0.6667,
+     "complete": 0.6667,
+     "needless_web": 0.3333
+    },
+    "sarcasm": {
+     "n": 5,
+     "recall": 0.8,
+     "complete": 0.2,
+     "needless_web": 0.0
+    },
+    "short": {
+     "n": 3,
+     "recall": 0.6667,
+     "complete": 0.6667,
+     "needless_web": 0.0
+    },
+    "spacing": {
+     "n": 4,
+     "recall": 0.75,
+     "complete": 0.75,
+     "needless_web": 0.0
+    },
+    "statement": {
+     "n": 5,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "talk": {
+     "n": 7,
+     "recall": 0.5714,
+     "complete": 0.5714,
+     "needless_web": 0.1429
+    },
+    "typo": {
+     "n": 6,
+     "recall": 0.5,
+     "complete": 0.5,
+     "needless_web": 0.0
+    },
+    "verb": {
+     "n": 8,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    }
+   },
+   "memory": {
+    "scenes": {
+     "across": {
+      "n": 3,
+      "passed": 0.3333
+     },
+     "all": {
+      "n": 40,
+      "passed": 0.475
+     },
+     "contradiction": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "correction": {
+      "n": 3,
+      "passed": 0.0
+     },
+     "delete": {
+      "n": 3,
+      "passed": 0.0
+     },
+     "hypothetical": {
+      "n": 1,
+      "passed": 1.0
+     },
+     "indirect": {
+      "n": 4,
+      "passed": 0.0
+     },
+     "joke": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "keep_others": {
+      "n": 3,
+      "passed": 0.3333
+     },
+     "not_stored": {
+      "n": 1,
+      "passed": 1.0
+     },
+     "private_group": {
+      "n": 3,
+      "passed": 0.3333
+     },
+     "several": {
+      "n": 5,
+      "passed": 0.4
+     },
+     "third_person": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "together": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "two_users": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "uncertain": {
+      "n": 2,
+      "passed": 1.0
+     }
+    },
+    "retrieval_accuracy": 0.6087,
+    "retrieval_questions": 46,
+    "storage_precision": 0.825,
+    "storage_recall": 0.7333,
+    "values_stored": 40,
+    "values_expected": 45,
+    "correctly_not_told": 0.8,
+    "leaks": 0,
+    "leak_probes": 5,
+    "searched": 8
+   },
+   "casual": {
+    "n": 74,
+    "intent_recognised": 0.7838,
+    "fits_the_mood": 0.8378,
+    "stock_phrase_rate": 0.5405,
+    "all_of_these": 0.4189,
+    "needless_search_rate": 0.1081,
+    "repeated_within_20": 0.1216,
+    "distinct_reply_rate": 0.7568,
+    "asks_back_rate": 0.3108,
+    "emoji_rate": 0.1351,
+    "takes_up_a_word_of_the_message": 0.2027,
+    "mean_words": 6.7,
+    "by_kind": {
+     "banter": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "challenge": {
+      "n": 4,
+      "passed": 0.25
+     },
+     "confusion": {
+      "n": 3,
+      "passed": 0.3333
+     },
+     "continuity": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "excited": {
+      "n": 6,
+      "passed": 0.5
+     },
+     "frustration": {
+      "n": 4,
+      "passed": 0.25
+     },
+     "joke": {
+      "n": 6,
+      "passed": 0.1667
+     },
+     "mixed": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "observation": {
+      "n": 8,
+      "passed": 0.25
+     },
+     "preference": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "proud": {
+      "n": 3,
+      "passed": 0.3333
+     },
+     "random": {
+      "n": 3,
+      "passed": 0.0
+     },
+     "sarcasm": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "serious": {
+      "n": 7,
+      "passed": 0.8571
+     },
+     "surprise": {
+      "n": 5,
+      "passed": 0.0
+     },
+     "tease": {
+      "n": 9,
+      "passed": 0.2222
+     }
+    }
+   },
+   "multi": {
+    "all": {
+     "n": 39,
+     "questions": 89,
+     "per_question": 0.7753,
+     "complete": 0.5128,
+     "extra_parts": 0.0225,
+     "lost_parts": 0.0674
+    },
+    "formal": {
+     "n": 3,
+     "questions": 6,
+     "per_question": 0.8333,
+     "complete": 0.6667,
+     "extra_parts": 0.0,
+     "lost_parts": 0.0
+    },
+    "list": {
+     "n": 4,
+     "questions": 9,
+     "per_question": 0.8889,
+     "complete": 0.75,
+     "extra_parts": 0.0,
+     "lost_parts": 0.1111
+    },
+    "long": {
+     "n": 2,
+     "questions": 10,
+     "per_question": 1.0,
+     "complete": 1.0,
+     "extra_parts": 0.0,
+     "lost_parts": 0.0
+    },
+    "loose": {
+     "n": 3,
+     "questions": 10,
+     "per_question": 0.8,
+     "complete": 0.6667,
+     "extra_parts": 0.0,
+     "lost_parts": 0.1
+    },
+    "mixed": {
+     "n": 11,
+     "questions": 26,
+     "per_question": 0.8846,
+     "complete": 0.6364,
+     "extra_parts": 0.0385,
+     "lost_parts": 0.1154
+    },
+    "one": {
+     "n": 5,
+     "questions": 5,
+     "per_question": 0.8,
+     "complete": 0.6,
+     "extra_parts": 0.2,
+     "lost_parts": 0.0
+    },
+    "shared": {
+     "n": 8,
+     "questions": 17,
+     "per_question": 0.5294,
+     "complete": 0.125,
+     "extra_parts": 0.0,
+     "lost_parts": 0.0588
+    },
+    "vague": {
+     "n": 3,
+     "questions": 6,
+     "per_question": 0.3333,
+     "complete": 0.0,
+     "extra_parts": 0.0,
+     "lost_parts": 0.0
+    }
+   },
+   "external": {
+    "singles": {
+     "all": {
+      "n": 636,
+      "recall": 0.7484,
+      "not_understood": 0.0063,
+      "needless_web": 0.0283
+     },
+     "assistant": {
+      "n": 510,
+      "recall": 0.7255,
+      "not_understood": 0.0039,
+      "needless_web": 0.0196
+     },
+     "assistant/cooking_recipe": {
+      "n": 110,
+      "recall": 0.6727,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "assistant/datetime_convert": {
+      "n": 24,
+      "recall": 0.4583,
+      "not_understood": 0.0,
+      "needless_web": 0.4167
+     },
+     "assistant/general_greet": {
+      "n": 2,
+      "recall": 0.5,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "assistant/news_query": {
+      "n": 195,
+      "recall": 0.6615,
+      "not_understood": 0.0051,
+      "needless_web": 0.0
+     },
+     "assistant/qa_currency": {
+      "n": 16,
+      "recall": 0.875,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "assistant/qa_definition": {
+      "n": 44,
+      "recall": 0.8409,
+      "not_understood": 0.0227,
+      "needless_web": 0.0
+     },
+     "assistant/qa_factoid": {
+      "n": 89,
+      "recall": 0.8764,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "assistant/qa_stock": {
+      "n": 30,
+      "recall": 0.8667,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat": {
+      "n": 126,
+      "recall": 0.8413,
+      "not_understood": 0.0159,
+      "needless_web": 0.0635
+     },
+     "chat/apology": {
+      "n": 4,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/ask_date": {
+      "n": 1,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/ask_time": {
+      "n": 2,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/book_recommendation": {
+      "n": 6,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/bored": {
+      "n": 3,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/capabilities": {
+      "n": 8,
+      "recall": 0.75,
+      "not_understood": 0.0,
+      "needless_web": 0.25
+     },
+     "chat/compliment_bot": {
+      "n": 6,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/compliment_daily": {
+      "n": 3,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/emotion_anger": {
+      "n": 5,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/emotion_happy": {
+      "n": 4,
+      "recall": 0.75,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/emotion_sadness": {
+      "n": 4,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/emotion_upset": {
+      "n": 5,
+      "recall": 0.8,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/good_morning_night": {
+      "n": 2,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/goodbye": {
+      "n": 4,
+      "recall": 0.5,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/greeting": {
+      "n": 4,
+      "recall": 0.75,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/help": {
+      "n": 6,
+      "recall": 0.1667,
+      "not_understood": 0.1667,
+      "needless_web": 0.1667
+     },
+     "chat/how_are_you": {
+      "n": 5,
+      "recall": 0.8,
+      "not_understood": 0.2,
+      "needless_web": 0.0
+     },
+     "chat/insult": {
+      "n": 5,
+      "recall": 0.8,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/jokes": {
+      "n": 3,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/movie_recommendation": {
+      "n": 6,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/music_recommendation": {
+      "n": 4,
+      "recall": 0.75,
+      "not_understood": 0.0,
+      "needless_web": 0.25
+     },
+     "chat/personal_questions": {
+      "n": 7,
+      "recall": 0.8571,
+      "not_understood": 0.0,
+      "needless_web": 0.1429
+     },
+     "chat/random_fact": {
+      "n": 4,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/self_introduction": {
+      "n": 8,
+      "recall": 0.75,
+      "not_understood": 0.0,
+      "needless_web": 0.25
+     },
+     "chat/series_recommendation": {
+      "n": 6,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/weather_chat": {
+      "n": 11,
+      "recall": 0.8182,
+      "not_understood": 0.0,
+      "needless_web": 0.0909
+     }
+    },
+    "joined": {
+     "multi2": {
+      "n": 30,
+      "per_question": 0.7167,
+      "complete": 0.4667,
+      "extra_parts": 0.0167,
+      "lost_parts": 0.0833
+     },
+     "multi3": {
+      "n": 30,
+      "per_question": 0.7889,
+      "complete": 0.4,
+      "extra_parts": 0.0222,
+      "lost_parts": 0.0667
+     },
+     "multi5": {
+      "n": 20,
+      "per_question": 0.83,
+      "complete": 0.35,
+      "extra_parts": 0.06,
+      "lost_parts": 0.04
+     }
+    }
+   },
+   "casual_of_others": {
+    "n": 35,
+    "intent_recognised": 1.0,
+    "fits_the_mood": 0.9143,
+    "stock_phrase_rate": 0.2286,
+    "all_of_these": 0.7429,
+    "needless_search_rate": 0.0,
+    "repeated_within_20": 0.1143,
+    "distinct_reply_rate": 0.8857,
+    "asks_back_rate": 0.3143,
+    "emoji_rate": 0.2571,
+    "takes_up_a_word_of_the_message": 0.0286,
+    "mean_words": 6.0,
+    "by_kind": {
+     "bored": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "compliment_bot": {
+      "n": 6,
+      "passed": 1.0
+     },
+     "compliment_daily": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "emotion_anger": {
+      "n": 5,
+      "passed": 0.8
+     },
+     "emotion_happy": {
+      "n": 4,
+      "passed": 1.0
+     },
+     "emotion_sadness": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "emotion_upset": {
+      "n": 5,
+      "passed": 0.8
+     },
+     "insult": {
+      "n": 5,
+      "passed": 0.2
+     }
+    }
+   }
+  },
+  "d507fa4": {
+   "split": "held",
+   "informal": {
+    "abbreviation": {
+     "n": 6,
+     "recall": 0.6667,
+     "complete": 0.6667,
+     "needless_web": 0.1667
+    },
+    "all": {
+     "n": 57,
+     "recall": 0.7544,
+     "complete": 0.7193,
+     "needless_web": 0.0351
+    },
+    "formal": {
+     "n": 4,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "mixed": {
+     "n": 6,
+     "recall": 0.8333,
+     "complete": 0.8333,
+     "needless_web": 0.0
+    },
+    "reference": {
+     "n": 3,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "sarcasm": {
+     "n": 5,
+     "recall": 0.8,
+     "complete": 0.4,
+     "needless_web": 0.0
+    },
+    "short": {
+     "n": 3,
+     "recall": 0.6667,
+     "complete": 0.6667,
+     "needless_web": 0.0
+    },
+    "spacing": {
+     "n": 4,
+     "recall": 0.75,
+     "complete": 0.75,
+     "needless_web": 0.0
+    },
+    "statement": {
+     "n": 5,
+     "recall": 1.0,
+     "complete": 1.0,
+     "needless_web": 0.0
+    },
+    "talk": {
+     "n": 7,
+     "recall": 0.5714,
+     "complete": 0.5714,
+     "needless_web": 0.1429
+    },
+    "typo": {
+     "n": 6,
+     "recall": 0.5,
+     "complete": 0.5,
+     "needless_web": 0.0
+    },
+    "verb": {
+     "n": 8,
+     "recall": 0.75,
+     "complete": 0.75,
+     "needless_web": 0.0
+    }
+   },
+   "memory": {
+    "scenes": {
+     "across": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "all": {
+      "n": 40,
+      "passed": 0.75
+     },
+     "contradiction": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "correction": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "delete": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "hypothetical": {
+      "n": 1,
+      "passed": 1.0
+     },
+     "indirect": {
+      "n": 4,
+      "passed": 0.5
+     },
+     "joke": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "keep_others": {
+      "n": 3,
+      "passed": 0.3333
+     },
+     "not_stored": {
+      "n": 1,
+      "passed": 1.0
+     },
+     "private_group": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "several": {
+      "n": 5,
+      "passed": 0.6
+     },
+     "third_person": {
+      "n": 2,
+      "passed": 1.0
+     },
+     "together": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "two_users": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "uncertain": {
+      "n": 2,
+      "passed": 1.0
+     }
+    },
+    "retrieval_accuracy": 0.7826,
+    "retrieval_questions": 46,
+    "storage_precision": 0.8864,
+    "storage_recall": 0.8667,
+    "values_stored": 44,
+    "values_expected": 45,
+    "correctly_not_told": 0.9333,
+    "leaks": 0,
+    "leak_probes": 5,
+    "searched": 0
+   },
+   "casual": {
+    "n": 74,
+    "intent_recognised": 0.9189,
+    "fits_the_mood": 0.9595,
+    "stock_phrase_rate": 0.2973,
+    "all_of_these": 0.6622,
+    "needless_search_rate": 0.0,
+    "repeated_within_20": 0.0405,
+    "distinct_reply_rate": 0.9595,
+    "asks_back_rate": 0.1486,
+    "emoji_rate": 0.2027,
+    "takes_up_a_word_of_the_message": 0.2838,
+    "mean_words": 5.7,
+    "by_kind": {
+     "banter": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "challenge": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "confusion": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "continuity": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "excited": {
+      "n": 6,
+      "passed": 0.3333
+     },
+     "frustration": {
+      "n": 4,
+      "passed": 1.0
+     },
+     "joke": {
+      "n": 6,
+      "passed": 0.8333
+     },
+     "mixed": {
+      "n": 2,
+      "passed": 0.5
+     },
+     "observation": {
+      "n": 8,
+      "passed": 0.625
+     },
+     "preference": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "proud": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "random": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "sarcasm": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "serious": {
+      "n": 7,
+      "passed": 0.7143
+     },
+     "surprise": {
+      "n": 5,
+      "passed": 0.8
+     },
+     "tease": {
+      "n": 9,
+      "passed": 0.1111
+     }
+    }
+   },
+   "multi": {
+    "all": {
+     "n": 39,
+     "questions": 89,
+     "per_question": 0.8315,
+     "complete": 0.641,
+     "extra_parts": 0.0112,
+     "lost_parts": 0.0562
+    },
+    "formal": {
+     "n": 3,
+     "questions": 6,
+     "per_question": 0.8333,
+     "complete": 0.6667,
+     "extra_parts": 0.0,
+     "lost_parts": 0.0
+    },
+    "list": {
+     "n": 4,
+     "questions": 9,
+     "per_question": 1.0,
+     "complete": 1.0,
+     "extra_parts": 0.0,
+     "lost_parts": 0.0
+    },
+    "long": {
+     "n": 2,
+     "questions": 10,
+     "per_question": 1.0,
+     "complete": 1.0,
+     "extra_parts": 0.0,
+     "lost_parts": 0.0
+    },
+    "loose": {
+     "n": 3,
+     "questions": 10,
+     "per_question": 0.9,
+     "complete": 0.6667,
+     "extra_parts": 0.0,
+     "lost_parts": 0.1
+    },
+    "mixed": {
+     "n": 11,
+     "questions": 26,
+     "per_question": 0.8846,
+     "complete": 0.6364,
+     "extra_parts": 0.0385,
+     "lost_parts": 0.1154
+    },
+    "one": {
+     "n": 5,
+     "questions": 5,
+     "per_question": 1.0,
+     "complete": 1.0,
+     "extra_parts": 0.0,
+     "lost_parts": 0.0
+    },
+    "shared": {
+     "n": 8,
+     "questions": 17,
+     "per_question": 0.4706,
+     "complete": 0.125,
+     "extra_parts": 0.0,
+     "lost_parts": 0.0588
+    },
+    "vague": {
+     "n": 3,
+     "questions": 6,
+     "per_question": 0.8333,
+     "complete": 0.6667,
+     "extra_parts": 0.0,
+     "lost_parts": 0.0
+    }
+   },
+   "external": {
+    "singles": {
+     "all": {
+      "n": 636,
+      "recall": 0.6965,
+      "not_understood": 0.1085,
+      "needless_web": 0.0173
+     },
+     "assistant": {
+      "n": 510,
+      "recall": 0.6647,
+      "not_understood": 0.1255,
+      "needless_web": 0.0098
+     },
+     "assistant/cooking_recipe": {
+      "n": 110,
+      "recall": 0.4727,
+      "not_understood": 0.2545,
+      "needless_web": 0.0
+     },
+     "assistant/datetime_convert": {
+      "n": 24,
+      "recall": 0.7083,
+      "not_understood": 0.0417,
+      "needless_web": 0.1667
+     },
+     "assistant/general_greet": {
+      "n": 2,
+      "recall": 0.0,
+      "not_understood": 0.0,
+      "needless_web": 0.5
+     },
+     "assistant/news_query": {
+      "n": 195,
+      "recall": 0.7231,
+      "not_understood": 0.0718,
+      "needless_web": 0.0
+     },
+     "assistant/qa_currency": {
+      "n": 16,
+      "recall": 0.875,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "assistant/qa_definition": {
+      "n": 44,
+      "recall": 0.6818,
+      "not_understood": 0.1818,
+      "needless_web": 0.0
+     },
+     "assistant/qa_factoid": {
+      "n": 89,
+      "recall": 0.7978,
+      "not_understood": 0.0899,
+      "needless_web": 0.0
+     },
+     "assistant/qa_stock": {
+      "n": 30,
+      "recall": 0.4667,
+      "not_understood": 0.1667,
+      "needless_web": 0.0
+     },
+     "chat": {
+      "n": 126,
+      "recall": 0.8254,
+      "not_understood": 0.0397,
+      "needless_web": 0.0476
+     },
+     "chat/apology": {
+      "n": 4,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/ask_date": {
+      "n": 1,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/ask_time": {
+      "n": 2,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/book_recommendation": {
+      "n": 6,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/bored": {
+      "n": 3,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/capabilities": {
+      "n": 8,
+      "recall": 0.625,
+      "not_understood": 0.125,
+      "needless_web": 0.25
+     },
+     "chat/compliment_bot": {
+      "n": 6,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/compliment_daily": {
+      "n": 3,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/emotion_anger": {
+      "n": 5,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/emotion_happy": {
+      "n": 4,
+      "recall": 0.75,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/emotion_sadness": {
+      "n": 4,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/emotion_upset": {
+      "n": 5,
+      "recall": 0.8,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/good_morning_night": {
+      "n": 2,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/goodbye": {
+      "n": 4,
+      "recall": 0.5,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/greeting": {
+      "n": 4,
+      "recall": 0.75,
+      "not_understood": 0.0,
+      "needless_web": 0.25
+     },
+     "chat/help": {
+      "n": 6,
+      "recall": 0.0,
+      "not_understood": 0.1667,
+      "needless_web": 0.1667
+     },
+     "chat/how_are_you": {
+      "n": 5,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/insult": {
+      "n": 5,
+      "recall": 0.8,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/jokes": {
+      "n": 3,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/movie_recommendation": {
+      "n": 6,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/music_recommendation": {
+      "n": 4,
+      "recall": 0.75,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/personal_questions": {
+      "n": 7,
+      "recall": 0.8571,
+      "not_understood": 0.0,
+      "needless_web": 0.1429
+     },
+     "chat/random_fact": {
+      "n": 4,
+      "recall": 0.75,
+      "not_understood": 0.25,
+      "needless_web": 0.0
+     },
+     "chat/self_introduction": {
+      "n": 8,
+      "recall": 0.75,
+      "not_understood": 0.125,
+      "needless_web": 0.125
+     },
+     "chat/series_recommendation": {
+      "n": 6,
+      "recall": 1.0,
+      "not_understood": 0.0,
+      "needless_web": 0.0
+     },
+     "chat/weather_chat": {
+      "n": 11,
+      "recall": 0.8182,
+      "not_understood": 0.0909,
+      "needless_web": 0.0
+     }
+    },
+    "joined": {
+     "multi2": {
+      "n": 30,
+      "per_question": 0.7,
+      "complete": 0.4667,
+      "extra_parts": 0.0333,
+      "lost_parts": 0.1
+     },
+     "multi3": {
+      "n": 30,
+      "per_question": 0.7889,
+      "complete": 0.4333,
+      "extra_parts": 0.0222,
+      "lost_parts": 0.0556
+     },
+     "multi5": {
+      "n": 20,
+      "per_question": 0.81,
+      "complete": 0.25,
+      "extra_parts": 0.06,
+      "lost_parts": 0.04
+     }
+    }
+   },
+   "casual_of_others": {
+    "n": 35,
+    "intent_recognised": 1.0,
+    "fits_the_mood": 1.0,
+    "stock_phrase_rate": 0.3143,
+    "all_of_these": 0.6857,
+    "needless_search_rate": 0.0,
+    "repeated_within_20": 0.0571,
+    "distinct_reply_rate": 0.9143,
+    "asks_back_rate": 0.2286,
+    "emoji_rate": 0.1429,
+    "takes_up_a_word_of_the_message": 0.1429,
+    "mean_words": 5.4,
+    "by_kind": {
+     "bored": {
+      "n": 3,
+      "passed": 1.0
+     },
+     "compliment_bot": {
+      "n": 6,
+      "passed": 0.8333
+     },
+     "compliment_daily": {
+      "n": 3,
+      "passed": 0.6667
+     },
+     "emotion_anger": {
+      "n": 5,
+      "passed": 0.8
+     },
+     "emotion_happy": {
+      "n": 4,
+      "passed": 0.75
+     },
+     "emotion_sadness": {
+      "n": 4,
+      "passed": 0.5
+     },
+     "emotion_upset": {
+      "n": 5,
+      "passed": 0.8
+     },
+     "insult": {
+      "n": 5,
+      "passed": 0.2
+     }
+    }
+   }
+  },
+  "9255e6d_compared": {
+   "casual": {
+    "n": 74,
+    "before": 31,
+    "after": 58,
+    "gained": 28,
+    "lost": 1
+   },
+   "casual_of_others": {
+    "n": 35,
+    "before": 26,
+    "after": 25,
+    "gained": 1,
+    "lost": 2
+   },
+   "external-assistant": {
+    "n": 510,
+    "before": 370,
+    "after": 389,
+    "gained": 74,
+    "lost": 55
+   },
+   "external-chat": {
+    "n": 126,
+    "before": 106,
+    "after": 105,
+    "gained": 3,
+    "lost": 4
+   },
+   "external-multi2": {
+    "n": 30,
+    "before": 15,
+    "after": 16,
+    "gained": 1,
+    "lost": 0
+   },
+   "external-multi3": {
+    "n": 30,
+    "before": 12,
+    "after": 13,
+    "gained": 3,
+    "lost": 2
+   },
+   "external-multi5": {
+    "n": 20,
+    "before": 8,
+    "after": 7,
+    "gained": 1,
+    "lost": 2
+   },
+   "informal": {
+    "n": 57,
+    "before": 38,
+    "after": 42,
+    "gained": 7,
+    "lost": 3
+   },
+   "memory": {
+    "n": 40,
+    "before": 19,
+    "after": 36,
+    "gained": 17,
+    "lost": 0
+   },
+   "multi": {
+    "n": 39,
+    "before": 20,
+    "after": 28,
+    "gained": 8,
+    "lost": 0
+   }
+  },
+  "d507fa4_compared": {
+   "casual": {
+    "n": 74,
+    "before": 49,
+    "after": 58,
+    "gained": 10,
+    "lost": 1
+   },
+   "casual_of_others": {
+    "n": 35,
+    "before": 24,
+    "after": 25,
+    "gained": 1,
+    "lost": 0
+   },
+   "external-assistant": {
+    "n": 510,
+    "before": 339,
+    "after": 389,
+    "gained": 50,
+    "lost": 0
+   },
+   "external-chat": {
+    "n": 126,
+    "before": 104,
+    "after": 105,
+    "gained": 1,
+    "lost": 0
+   },
+   "external-multi2": {
+    "n": 30,
+    "before": 16,
+    "after": 16,
+    "gained": 0,
+    "lost": 0
+   },
+   "external-multi3": {
+    "n": 30,
+    "before": 13,
+    "after": 13,
+    "gained": 0,
+    "lost": 0
+   },
+   "external-multi5": {
+    "n": 20,
+    "before": 7,
+    "after": 7,
+    "gained": 0,
+    "lost": 0
+   },
+   "informal": {
+    "n": 57,
+    "before": 41,
+    "after": 42,
+    "gained": 1,
+    "lost": 0
+   },
+   "memory": {
+    "n": 40,
+    "before": 30,
+    "after": 36,
+    "gained": 6,
+    "lost": 0
+   },
+   "multi": {
+    "n": 39,
+    "before": 25,
+    "after": 28,
+    "gained": 3,
+    "lost": 0
+   }
+  }
+ }
+}

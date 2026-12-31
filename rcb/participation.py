@@ -4,12 +4,21 @@ import re
 from dataclasses import dataclass
 
 from falithmv.fa_text import L, plain
+from falithmv.places import city_in
 from falithmv.segmenter import classify
 
 # intents that can be answered from facts without sending the group's words to a search engine
-SAFE_UNSOLICITED = {"weather", "calc", "datetime", "group_info", "group_insight"}
-ANSWERABLE = SAFE_UNSOLICITED | {"recommend", "user_recall", "conversation"}      # a wish even without a question word: «ضربدر ۲»
+SAFE_UNSOLICITED = {"weather", "calc", "datetime", "group_info", "group_insight", "servers"}
+ANSWERABLE = SAFE_UNSOLICITED | {"recommend", "user_recall", "conversation", "member_profile", "projects"}      # a wish even without a question word: «ضربدر ۲»
+ABOUT_MEMBERS = {"group_insight", "member_profile"}         # «علی چه جور آدمیه؟» is about Ali, not to him
 _GENERIC = r"ربات|بات|روبات"
+
+
+_PLACE = re.compile(r"(?:هوای|دمای)\s+(?!(?:این|امروز|فردا|امشب|بیرون|اینجا|اونجا|آخر|هفته|الان|خوب|بد|تو|پس)(?![آ-ی]))[آ-ی]{2,}")
+
+
+def _names_a_place(text: str) -> bool:
+    return bool(city_in(plain(text)) or _PLACE.search(plain(text)))
 
 
 @dataclass(frozen=True)
@@ -82,6 +91,8 @@ class Participation:
         if now - self._last_unsolicited.get(chat_id, -1e9) < self.cooldown:
             return Decision(False, "cooldown")
         asks = [s for s in segs if s[0] in ("question", "request")]
+        if any(i == "weather" for _, i, _p in segs) and not _names_a_place(joined):
+            return Decision(False, "place_unknown")          # asked among people who know where they are; Tehran would be a guess
         if asks and len(asks) == len(segs) and all(i in SAFE_UNSOLICITED or (i == "knowledge" and pat) for _, i, pat in asks):
             self._last_unsolicited[chat_id] = now
             return Decision(True, "open_question")

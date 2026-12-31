@@ -1,0 +1,101 @@
+# Remarks that ask for nothing: split|kind|mood|text. Written before the changes of this round; see README.md.
+dev|experience|happy|امروز بعد چند سال رفیق دوران دبستانمو دیدم
+test|experience|neutral|اولین بار بود تنهایی مسافرت رفتم
+val|experience|happy|بچه خواهرم برای اولین بار اسممو صدا زد
+dev|experience|neutral|دیشب تا صبح تو جاده بودیم
+test|experience|neutral|امروز اولین روز کارم بود
+dev|experience|neutral|رفتیم روستای پدربزرگم، همه چی عوض شده بود
+test|experience|happy|بالاخره شنا کردنو یاد گرفتم
+val|experience|sad|رفتم سر خاک مادربزرگم
+dev|experience|funny|سوار اتوبوس اشتباهی شدم رفتم اون سر شهر 😂
+test|experience|neutral|یه پیرمرد تو پارک نیم ساعت برام از جوونیاش گفت
+dev|experience|happy|غذایی که پختم همه دوبار کشیدن
+test|experience|neutral|دیشب برق رفت با شمع نشستیم حرف زدیم
+dev|observation|neutral|پاییز امسال برگا دیر زرد شدن
+test|observation|neutral|مردم صبح شنبه انگار یه جور دیگه راه میرن
+val|observation|neutral|بوی خاک بعد بارون آدمو میبره بچگیاش
+dev|observation|neutral|کلاغای محل ما از همه بهتر وضع هوا رو میدونن
+test|observation|neutral|نصف خیابون ما شده کافه
+dev|observation|neutral|بچه‌ها الان از ما بیشتر گوشی بلدن
+test|observation|neutral|انگار ساعت بعد از ظهر کندتر میگذره
+val|observation|neutral|از وقتی مغازه سر کوچه بسته شده محل سوت و کوره
+dev|observation|neutral|دیگه کسی نامه نمینویسه
+test|observation|neutral|ماه امشب خیلی بزرگ شده
+dev|excitement|happy|پس فردا بعد یک سال میرم خونه!!
+test|excitement|happy|وااای جوابم اومد، قبولم کردن دانشگاه!
+val|excitement|happy|بالاخره دارم خاله میشم 😍
+dev|excitement|happy|امشب بازیه از صبح دل تو دلم نیست
+test|excitement|happy|اولین فروش مغازه‌مو کردم
+dev|excitement|happy|دیدمش!! از نزدیک دیدمش!!
+test|excitement|happy|سفارشم رسید و همونیه که میخواستم
+val|excitement|happy|نامزد کردم 🥹
+dev|excitement|happy|وامم جور شد باورت میشه
+test|excitement|happy|تیم دخترونه‌مون قهرمان استان شد
+dev|disappointment|sad|کلی منتظر موندم آخرش نیومد
+test|disappointment|sad|فکر میکردم اینبار فرق داره ولی نه
+val|disappointment|sad|کادوی تولدمو یادشون رفته بود
+dev|disappointment|sad|سفرمون کنسل شد
+test|disappointment|sad|همه‌ی نهالایی که کاشتم خشک شدن
+dev|disappointment|sad|کارم رو دادن به یکی دیگه
+test|disappointment|sad|انقدر براش وقت گذاشتم حتی یه تشکرم نکرد
+val|disappointment|sad|فیلمی که یه سال منتظرش بودم افتضاح از آب درومد
+dev|disappointment|sad|دو نمره کم آوردم
+test|disappointment|sad|رفیقم رازمو به همه گفته
+dev|frustration|angry|نیم ساعته پشت خطم کسی جواب نمیده
+test|frustration|angry|باز این آپدیت همه چیو به هم ریخت
+val|frustration|angry|سومین باره آسانسور خرابه
+dev|frustration|angry|یکی ماشینشو گذاشته جلوی پارکینگ ما رفته
+test|frustration|angry|هر چی مرتب میکنم دو دقیقه بعد همونه
+dev|frustration|angry|فروشنده جنس خراب داد پسم نگرفت
+test|frustration|tired|از بس تایپ کردم انگشتام بی حس شده
+val|frustration|angry|هدفونم درست وسط آهنگ خاموش شد
+dev|frustration|angry|بچه‌های همسایه توپشونو زدن به شیشه‌مون
+test|frustration|angry|یه فرمو پنج بار پر کردم بازم میگه ناقصه
+dev|fact|neutral|زرافه‌ها روزی نیم ساعت میخوابن
+test|fact|neutral|زبان باسکی به هیچ زبونی شبیه نیست
+val|fact|neutral|عسل هیچوقت خراب نمیشه
+dev|fact|neutral|هشت‌پا سه تا قلب داره
+test|fact|neutral|قلعه رودخان بالای هزار تا پله داره
+dev|fact|neutral|سازنده‌ی این پل یه زن بوده
+test|fact|neutral|توی ونیز ماشین نیست
+val|fact|neutral|موزها در اصل دونه داشتن
+dev|joke|funny|به یخچال گفتم سردی نکن، در بست روم
+test|joke|funny|من و خواب رابطه‌مون یک طرفه‌ست
+val|joke|funny|کیف پولم انقدر خالیه اکو میده
+dev|joke|funny|باشگاه ثبت نام کردم، فعلاً کارتش لاغر شده
+test|joke|funny|زنگ ساعتم دیگه خودشم ناامید شده 😂
+dev|joke|funny|دیروز دویدم، البته دنبال اتوبوس
+test|joke|funny|رمز وای فایو گذاشتم «از همسایه بپرس»
+val|joke|funny|من رژیم ندارم رژیم منو داره
+dev|joke|funny|آینه امروز ازم عذرخواهی کرد
+test|joke|funny|با اعتماد به نفس اشتباه رفتم 😂
+dev|story|neutral|دیروز یه بچه تو مترو جاشو داد به من، حس کردم پیر شدم
+test|story|sad|داشتم میرفتم خونه دیدم دارن درخت کوچه‌مونو میبرن، از بچگی اونجا بود
+val|story|funny|رفتم نون بخرم، نون یادم رفت با دو تا گلدون برگشتم
+dev|story|neutral|یه روز بابام با دوچرخه تا شمال رفت، هنوزم تعریف میکنه
+test|story|neutral|دیشب در زدن رفتم دیدم هیچکی نیست
+dev|story|happy|کیفم گم شد بعد یه غریبه زنگ زد آوردش دم در
+test|story|funny|سر جلسه صدای شکمم از صدای رییس بلندتر بود 😂
+val|story|neutral|اون سال که برف سنگین اومد یه هفته مدرسه نرفتیم
+dev|story|angry|رفتم اداره گفتن برو طبقه سه، اونجا گفتن برگرد طبقه یک
+test|story|sad|یه گربه هر روز میومد دم در، چند روزه پیداش نیست
+dev|unsure|neutral|نمیدونم خوشحالم یا نگران
+test|unsure|sad|یه جوریم، خودمم نمیدونم چمه
+val|unsure|neutral|هم دلم میخواد برم هم نمیخواد
+dev|unsure|sad|امروز دلم گرفته بی دلیل
+test|unsure|neutral|حس عجیبیه وقتی یه چیزی تموم میشه
+dev|unsure|neutral|فکر کنم دارم عاشق میشم ولی مطمئن نیستم
+test|unsure|neutral|نه خوبم نه بد
+val|unsure|sad|انگار یه چیزی سر جاش نیست
+dev|unsure|neutral|دو دلم که بهش بگم یا نه
+test|unsure|neutral|از یه طرف راحت شدم از یه طرف دلم تنگه
+dev|plain|neutral|داشتم آهنگای قدیمی گوش میدادم
+test|plain|neutral|چایی گذاشتم دم بکشه
+val|plain|neutral|تازه رسیدم خونه
+dev|plain|neutral|نشستم رو بالکن دارم خیابونو نگاه میکنم
+test|plain|neutral|امروز همش خونه بودم
+dev|plain|neutral|گربه رو پام خوابش برده
+test|plain|neutral|دارم وسایلمو جمع میکنم
+val|plain|neutral|یه کم دیگه میرم میخوابم
+dev|plain|neutral|ناهار املت زدم
+test|plain|neutral|کتابه رو نصفه ول کردم

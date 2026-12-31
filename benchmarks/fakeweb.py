@@ -5,6 +5,8 @@ The facts below are the *simulated web*: they are only reachable through the sam
 ``search/fetch/wiki_article/get_json`` interface the real client offers, so the research
 engine has to search, extract and vote exactly as it does online. No network is used.
 """
+import re
+from datetime import datetime, timedelta, timezone
 import time
 import urllib.parse
 
@@ -31,6 +33,7 @@ ARTICLES = {
     "شطرنج": "شطرنج یک بازی فکری دو نفره است که روی صفحه‌ای با شصت و چهار خانه انجام می‌شود.",
     "دلفین": "دلفین یک پستاندار دریایی باهوش است که با پژواک صدا مسیر خود را پیدا می‌کند.",
 }
+from falithmv.places import IRAN, WORLD as CITIES
 
 
 def _plain(s):
@@ -83,8 +86,11 @@ class FakeWeb:
         if "geocoding" in url:
             name = q["name"][0]
             known = {w[0] for w in WORLD.values()} | {"شیراز", "تبریز", "مشهد", "اصفهان", "لندن", "رشت"}
-            hit = next((k for k in known if k in name), None)
+            hit = name if name in IRAN + CITIES else next((k for k in known if k in name.split()), None)
             return {"results": [{"latitude": 1.0, "longitude": 2.0, "name": hit}]} if hit else {}
+        days = int(re.search(r"forecast_days=(\d+)", url).group(1)) if "forecast_days=" in url else 2          # as many days as were asked for, dated like those of the service
+        first = datetime.now(timezone(timedelta(hours=3, minutes=30))).date()
         return {"current": {"weather_code": 0, "temperature_2m": 21, "apparent_temperature": 20,
                             "relative_humidity_2m": 40, "wind_speed_10m": 9},
-                "daily": {"temperature_2m_max": [24, 25], "temperature_2m_min": [12, 13], "weather_code": [0, 61]}}
+                "daily": {"time": [(first + timedelta(days=i)).isoformat() for i in range(days)], "temperature_2m_max": [24 + i for i in range(days)],
+                          "temperature_2m_min": [12 + i for i in range(days)], "weather_code": [61 if i == 1 else 0 for i in range(days)]}}

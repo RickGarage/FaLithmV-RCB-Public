@@ -1,46 +1,31 @@
 # -*- coding: utf-8 -*-
 """Algorithm(7): پژوهش در وب — جستجو، خواندن، رأی‌گیری بین منابع، تکرار تا جواب مطمئن"""
-import re
 from falithmv.base import BaseAlgorithm, Result
-from falithmv.fa_text import L
-from falithmv.qa import question_key as _key, good_answer
-
-# فعلِ اول‌شخص یا ضمیرِ «من/ما»: گزاره‌ای درباره‌ی خودِ گوینده که نباید به موتور جستجو برود
-_SELF = re.compile(rf"(?<![{L}])(?:من|ما|منم|ماهم|خودم|خودمون)(?![{L}])|(?<![{L}])ن?می[{L}]+(?:م|یم)(?![{L}])|[{L}]{{2,}}(?:دم|تم|شتم|رم|مون)(?![{L}])")
-
-
-_YOU = re.compile(rf"(?<![{L}])(?:تو|بهت|ازت|خودت|باهات|هستی|بودی|ن?می[{L}]+ی)(?![{L}])")
-
-
-def small_talk(ctx) -> bool:
-    """Not a question of knowledge: the intent model reads a statement, or a sentence to «you» about nothing it knows."""
-    ev = ctx.evidence
-    return ev.best == "statement" and ev.p >= 0.6 or ev.of("knowledge") < 0.2 and bool(_YOU.search(ctx.plain))
-
+from falithmv.need import web_need, without_request
+from falithmv.qa import analyze_question, question_key as _key, good_answer
 
 class WebResearch(BaseAlgorithm):
     number = 7
     name = "web_research"
     intent = "knowledge"
+    ceiling = 0.9
     slow = True
     description = "پاسخ به پرسش‌های دانشی با جستجو و خواندن وب"
     priority = 1
     claim_max = 0.65              # پایین‌تر از حافظه: چیزی که می‌دانیم دوباره جستجو نمی‌شود
 
     def match(self, ctx):
-        q = ctx.q
-        if not q.keywords or ctx.extra.get("unresolved") or ctx.kind in ("social", "thanks", "bye", "filler"):
-            return 0.0
-        if not q.pattern and small_talk(ctx):
-            return 0.0                                   # «هیچی، فقط می‌خواستم ببینم هستی»: talk between us, nothing a search engine knows
-        return 0.5 if q.pattern or (q.is_question and ctx.kind != "statement") else 0.12      # «چه روز قشنگی» only looks like a question
+        """The decision is made in falithmv/need.py: an explicit request, or a fact that can be looked up. Never uncertainty."""
+        need = web_need(ctx)
+        if need == "asked":
+            return 0.9                                       # «سرچ کن ...» is an order, not a guess
+        return 0.0 if not need else 0.5 if ctx.q.pattern or ctx.kind != "statement" else 0.45
 
     def accepts(self, ctx):
-        """«رود نیل» یا «قانون جاذبه نیوتن» پرسش است، حتی بی علامتِ سؤال؛ حرفِ کسی درباره‌ی خودش نه."""
-        return self.match(ctx) > 0 and len(ctx.plain.split()) <= 9 and ctx.evidence.p >= 0.6 and not _SELF.search(ctx.plain)
+        return bool(web_need(ctx))
 
     def run(self, ctx):
-        q = ctx.q
+        q = analyze_question(without_request(ctx.formal)) if web_need(ctx) == "asked" else ctx.q
         ans = self.researcher.run(ctx, q)
         ctx.step("پایان پژوهش")
         if ans and ans.confidence >= self.cfg.confidence_threshold:

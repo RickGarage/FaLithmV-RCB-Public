@@ -14,17 +14,22 @@ from typing import Optional, Protocol
 
 from falithmv import FaLithmV
 from falithmv.fa_text import plain
+from falithmv.need import is_yours
+from falithmv.segmenter import compose
 
 from .batching import Batcher
+from .behavior import BehaviorProfiler, StyleLearner, signals
 from .config import Settings
+from .facts import PersonalFactMemory
 from .gateway import Action, Gateway, check_output
 from .ids import ChatKind, chat_kind
 from .insight import NOT_NAME, VOCATIVE, GroupInsight
 from .logs import Redactor, event
-from .memory import ChatView, Principal, ScopedMemory
-from .participation import Participation
+from .memory import ChatView, Principal
+from .participation import ABOUT_MEMBERS, Participation
 from .persona import Voice, detect_tone, informalize
-from .profile import extract_all
+from .profile import NAMES, extract_all
+from .projects import UserProjectTracker, read
 from .store import Store
 
 log = logging.getLogger("rcb")
@@ -69,6 +74,7 @@ class Transport(Protocol):
 
 class Runtime:
     META_TTL = 6 * 3600
+    UNSENT_PAUSE = 20.0                 # seconds until an answer that could not be delivered is tried again
 
     def __init__(self, settings: Settings, transport: Transport, web=None, redact: Redactor = None, clock=time.time):
         self.s, self.transport, self.clock = settings, transport, clock
@@ -79,6 +85,8 @@ class Runtime:
         self.store = Store(settings.db_path, settings.half_life_days, settings.backup)
         self.insight = GroupInsight(self.store)
         self.gateway = Gateway(settings.max_input_chars, settings.flood_messages, settings.flood_seconds, settings.repeat_limit)
+        self.profiler = BehaviorProfiler(self.store, settings.profile_days, settings.profile_half_life, (*settings.profile_preliminary, 1), settings.profile_stable, settings.behavior_weights)
+        self.style = StyleLearner(self.store)
         self.voice = Voice(settings.humor, settings.emoji, settings.warmth, settings.seed)
         self.participation = Participation(settings.bot_names, settings.participation, settings.group_cooldown, settings.followup_window)
         self.batcher = Batcher(self._turn, settings.batch_window, settings.batch_max_wait, settings.batch_max_messages)
@@ -86,7 +94,7 @@ class Runtime:
         self._pool = ThreadPoolExecutor(settings.concurrency, thread_name_prefix="turn")
         self._slots = asyncio.Semaphore(settings.concurrency)
         self._meta_tried, self._notified, self._welcomed = {}, {}, {}
-        self._tasks = set()
+        self._tasks, self._unsent = set(), set()
         self._housekeeper = None
         self._stopping = asyncio.Event()
 
@@ -122,9 +130,10 @@ class Runtime:
         self._stopping.set()
         if self._housekeeper:
             self._housekeeper.cancel()
-        for task in self._tasks:                            # metadata lookups are optional
+        optional = [*self._tasks, *self._unsent]            # metadata lookups; what is unsent stays in the inbox for the next start
+        for task in optional:
             task.cancel()
-        await asyncio.gather(*self._tasks, return_exceptions=True)
+        await asyncio.gather(*optional, return_exceptions=True)
         await self.batcher.drain()
         self._pool.shutdown(wait=True)
         self.engine.close()
@@ -161,7 +170,10 @@ class Runtime:
         other = replied["sender_id"] if replied and replied["role"] == "user" and replied["sender_id"] != msg.sender_id else ""
         # a question to the bot says what someone wants to know, not what the group talks about
         if group and msg.learn and self.s.learn_groups and not self.participation.names_bot(msg.text):
-            self.insight.observe(msg.chat_id, msg.sender_id, msg.text, msg.ts, other)
+            found = signals(msg.text, bool(other), replied["text"] if other else "")
+            self.insight.observe(msg.chat_id, msg.sender_id, msg.text, msg.ts, other, found)
+            if self.s.member_profiles:
+                self.profiler.observe(msg.chat_id, msg.sender_id, msg.message_id, msg.text, msg.ts, found)
         if now - msg.ts > self.s.max_reply_age:
             return self.stats.add("too_old")
 
@@ -187,6 +199,7 @@ class Runtime:
         old = self.store.message(raw.chat_id, raw.message_id)
         if verdict.action is Action.REJECT:
             self.store.delete_message(raw.chat_id, raw.message_id)
+            self.profiler.amend(raw.chat_id, raw.message_id)
             if self.batcher.discard(raw.chat_id, raw.message_id):
                 self.store.inbox_done(raw.chat_id, [raw.message_id])
         elif old and old["sender_id"] == raw.sender_id:
@@ -194,6 +207,7 @@ class Runtime:
                 self.store.delete_message(raw.chat_id, raw.message_id)
             else:
                 self.store.edit_message(raw.chat_id, raw.message_id, verdict.text)
+            self.profiler.amend(raw.chat_id, raw.message_id, verdict.text if verdict.learn else None)
             pending = self.batcher.replace_text((raw.chat_id, raw.sender_id), raw.message_id, verdict.text)
             if pending:
                 pending.restricted, pending.notice = verdict.action is Action.RESTRICT, verdict.notice
@@ -203,6 +217,7 @@ class Runtime:
 
     async def on_removed(self, chat_id, message_id) -> None:
         self.store.delete_message(chat_id, message_id)
+        self.profiler.amend(chat_id, message_id)
         if self.batcher.discard(chat_id, message_id):
             self.store.inbox_done(chat_id, [message_id])
 
@@ -240,9 +255,11 @@ class Runtime:
         if name and name not in NOT_NAME:
             return True
         first = p.split()[0] if p.split() else ""
+        if first in NAMES and is_yours(p[len(first):]):          # «سمیرا داری مشقاتو ...»: a member the bot has not met yet
+            return True
         if len(first) < 2 or not self.insight.find_member(msg.chat_id, first):
             return False
-        return all(intent != "group_insight" for _, intent, _ in self._route(msg))     # «علی درباره چی حرف می‌زنه؟» is about him
+        return all(intent not in ABOUT_MEMBERS for _, intent, _ in self._route(msg))     # «علی درباره چی حرف می‌زنه؟» is about him
 
     def _route(self, msg):
         """(kind, intent, has_fact_pattern) per segment, without executing anything."""
@@ -250,15 +267,21 @@ class Runtime:
         out = []
         for ctx, cands in self.engine.preview(msg.text, who):
             intent = cands[0].intent if cands else ""
+            if intent == "chitchat" and intent not in ctx.extra["rules"] and ctx.kind == "question":
+                intent = ""                                   # nothing but a passing reaction to offer: not worth joining in for
             # nobody asked the bot: a statistical guess is not enough to interrupt people, a matching rule is
             out.append((ctx.kind, intent if intent == "knowledge" or intent in ctx.extra["rules"] else "unsure", bool(ctx.q.pattern)))
         return out
 
     def _learn_quietly(self, msg, now):
         """Facts people state about themselves in the group, outside a conversation with the bot."""
-        memory = ScopedMemory(self.store, Principal(msg.chat_id, msg.sender_id, True), self.s.memory_days, now)
+        who = Principal(msg.chat_id, msg.sender_id, True)
+        update = read(msg.text)
+        if update.new or update.changes:
+            UserProjectTracker(self.store, who, self.s.memory_days, now, msg.message_id).apply(update)
+        memory = PersonalFactMemory(self.store, who, self.s.memory_days, now, msg.message_id)
         for kind, value, conf in extract_all(msg.text):
-            if kind not in ("note", "style") and memory.remember(kind, value, "statement", conf - 0.15) and kind == "name":
+            if kind not in ("note", "style", "humor") and memory.remember(kind, value, "statement", conf - 0.15) and kind == "name":
                 self.insight.set_alias(msg.chat_id, msg.sender_id, value, now)
 
     async def _explain(self, msg, notice, group, replied):
@@ -333,7 +356,7 @@ class Runtime:
             return self.store.inbox_done(chat_id, [m.message_id for m in messages])
         sent = await self._send(chat_id, reply, messages[-1].message_id if group else "")
         if sent is None:
-            return                                          # the inbox keeps the messages: a restart answers them
+            return self._try_later(key, messages)           # the inbox keeps the messages too: a restart answers them
         self.store.inbox_done(chat_id, [m.message_id for m in messages])
         now = self.clock()
         if any(s["data"].get("key") == "hush" for s in result.get("segments", ())):
@@ -350,19 +373,41 @@ class Runtime:
             if result:
                 self.store.set_focus(chat_id, sender_id, {"focus": focus, "pending": pending, "age": age}, now)
             if sent:
-                self.store.add_message(chat_id, sent, BOT, BOT, now, reply, messages[-1].message_id, {"focus": focus})
+                self.store.add_message(chat_id, sent, BOT, BOT, now, reply, messages[-1].message_id, {"focus": focus, "said": result.get("said") or {}})
         event(log, logging.INFO, "reply", messages=len(messages), segments=len(result.get("segments", ())),
               algorithms=",".join(str(a) for a in result.get("algorithms_used", ())), status=result.get("status", "failed"),
               think_ms=round(think), delivered=bool(sent))
 
+    def _try_later(self, key, messages):
+        """Rubika was unreachable: the turn is taken up again until it is delivered or too old to matter."""
+        async def again():
+            await asyncio.sleep(self.UNSENT_PAUSE)
+            fresh = [m for m in messages if self.clock() - m.ts <= self.s.max_reply_age]
+            self.store.inbox_done(key[0], [m.message_id for m in messages if m not in fresh])
+            self.stats.add("too_old", len(messages) - len(fresh))
+            for m in fresh:
+                self.batcher.add(key, m)
+            self.stats.add("retried", bool(fresh))
+        if not self._stopping.is_set():
+            task = asyncio.create_task(again())
+            self._unsent.add(task)
+            task.add_done_callback(self._unsent.discard)
+
     def _think(self, chat_id, sender_id, messages):
         """Runs in a worker thread: engine + memory for one batch of messages."""
         group = chat_kind(chat_id) is ChatKind.GROUP
-        text = "\n".join(self.participation.strip_name(m.text) for m in messages).strip()
+        text = compose([self.participation.strip_name(m.text) for m in messages])
         replied = self.store.message(chat_id, next((m.reply_to for m in reversed(messages) if m.reply_to), ""))
         view = ChatView(self.store, self.insight, self.voice, Principal(chat_id, sender_id, group), self.s,
-                        detect_tone(text), self.clock(), replied, upto=min(m.ts for m in messages) - 1e-3)
+                        detect_tone(text), self.clock(), replied, upto=min(m.ts for m in messages) - 1e-3, profiler=self.profiler, message_id=messages[-1].message_id)
+        if all(m.learn for m in messages) and (self.s.learn_groups or not group):
+            self.style.observe(chat_id, sender_id, text, messages[-1].ts)
         result = self.engine.ask(text, view)
+        parts = result.get("segments", ())
+        if len(messages) == 1 and messages[0].restricted and len(parts) == 1 and not parts[0]["data"].get("refused"):
+            # only the gateway knows what «خب بفرستش» or «با چی شروع میشه؟» is after: it is refused, not misunderstood
+            result["response"] = view.say("refuse_internal")
+            parts[0].update(response=result["response"], status="ok", data={"refused": True, "key": "refuse"})
         reply = informalize(result["response"])
         notice = next((m.notice for m in messages if m.notice), "")
         if notice:

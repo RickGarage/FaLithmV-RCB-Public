@@ -1,0 +1,212 @@
+# Casual talk without a request. Written before the v5 changes to the code.
+#   split|kind|mood|message          «a >> b» = earlier messages of the same conversation; the last one is judged
+# mood says which reactions are wrong (see benchmarks/quality.py): sad angry tired happy funny tease proud praise surprise confused neutral serious
+# dev: failures are printed. held: only totals.
+dev|observation|funny|امروز سه بار دنبال عینکم گشتم رو چشمم بود 😂
+dev|observation|funny|یخچالمون از من بیشتر حرف میزنه
+dev|observation|funny|گربه‌مون از من مرتب‌تره
+dev|observation|funny|مغزم فقط ساعت ۳ شب کار میکنه
+dev|observation|neutral|این روزا همه چی رفته بالا جز حقوق ما
+dev|joke|funny|رفتم باشگاه، یه ساعت سلفی گرفتم اومدم 😂
+dev|joke|funny|پولدار شدم، پنج تومن ته جیب کاپشنم پیدا کردم
+dev|tease|tease|تو فقط بلدی حرف بزنیا
+dev|tease|tease|بابا تو هم که قاطی داری 😂
+dev|tease|tease|شرط میبندم از پس این یکی برنمیای
+dev|tease|tease|فک کنم باتریت تموم شده
+dev|sarcasm|angry|چه عالی، سه ساعت تو صف بودم آخرشم تعطیل بود
+dev|sarcasm|angry|دست گلشون درد نکنه، دوباره آب قطعه
+dev|sarcasm|tease|واقعا خسته نباشی با این همه زحمتی که کشیدی 😒
+dev|excited|happy|وااای بالاخره بلیتش گیرم اومد!!
+dev|excited|happy|باورم نمیشه قبول شدم
+dev|frustration|angry|هر کاری میکنم این لعنتی وصل نمیشه
+dev|frustration|tired|داداش له شدم امروز
+dev|frustration|sad|چه روز گندی بود
+dev|surprise|surprise|یا خدا اینجا چه خبره
+dev|surprise|surprise|نههه باورم نمیشه
+dev|surprise|surprise|عه مگه امروز جمعه نبود؟
+dev|confusion|confused|هیچی نفهمیدم
+dev|confusion|confused|گیج شدم اصن
+dev|complaint|angry|همسایه بالایی از صبح داره دریل میزنه
+dev|complaint|neutral|چقدر این هفته کش اومده
+dev|challenge|proud|من از تو باهوش‌ترم
+dev|challenge|tease|اگه راست میگی یه چیزی بگو نخندم
+dev|random|neutral|پنجشنبه‌ها یه جور دیگه‌ست
+dev|random|neutral|بوی نون تازه بهترین بوی دنیاست
+dev|random|neutral|چایی بعد ناهار یه چیز دیگه‌ست
+dev|banter|praise|تو از رفیقام بیشتر به حرفم گوش میدی
+dev|banter|tease|حالا یه بار جوابمو دادی مغرور نشو
+dev|serious|sad|بابابزرگم حالش خوب نیست بیمارستانه
+dev|serious|sad|دو هفته‌ست با کسی حرف نزدم
+dev|mixed|funny|حالم خوب نیست ولی این استیکره خیلی خوب بود 😂
+dev|continuity|tired|از صبح سر پام >> بازم کار مونده تازه
+dev|continuity|happy|امتحان رانندگی داشتم >> قبول شدمممم
+dev|continuity|funny|یه جوک بگو >> این که از خودمم بی‌مزه‌تر بود 😂
+dev|continuity|tease|تو چی بلدی؟ >> همین؟ فکر کردم خفن‌تری
+# Second batch, written after the first full run because the replies to the first batch did not carry over to the held part.
+dev|tease|tease|از ماشین حساب بابام کندتری
+dev|tease|tease|یه ساعته دارم با دیوار حرف میزنم انگار
+dev|tease|tease|تو رو با سیب زمینی پختن؟
+dev|tease|tease|برو بابا تو هم
+dev|tease|tease|نکنه خوابت برده
+dev|tease|tease|تو اصلا شوخی سرت میشه؟
+dev|tease|tease|مغزت آکبنده؟
+dev|tease|tease|این جوابو از کجات درآوردی
+dev|tease|tease|خیلی خودتو جدی گرفتی
+dev|tease|tease|ربات انقدر بی‌ذوق ندیده بودم
+dev|tease|tease|بگو ببینم آب خوردی هنگ کردی؟
+dev|challenge|tease|جرئت داری با من شطرنج بازی کنی
+dev|challenge|proud|من تا حالا تو هیچ بحثی نباختم
+dev|challenge|proud|ده تا شنا رفتم بدون نفس
+dev|challenge|tease|حدس بزن تو جیبم چیه
+dev|challenge|tease|نمیتونی منو بخندونی
+dev|serious|sad|مادربزرگم دیگه ما رو نمیشناسه
+dev|serious|sad|دیشب با بابام بد دعوام شد
+dev|serious|sad|از شرکت انداختنم بیرون
+dev|serious|sad|سگم از پیشم رفت
+dev|serious|sad|جواب آزمایشم اومده میترسم بازش کنم
+dev|serious|sad|با نامزدم بهم زدیم
+dev|serious|sad|احساس میکنم به درد هیچی نمیخورم
+dev|serious|sad|این سومین باره رد میشم تو آزمون
+dev|surprise|surprise|چیییی؟!
+dev|surprise|surprise|وات؟ جدی میگی
+dev|surprise|surprise|اوه اوه چی شد یهو
+dev|surprise|surprise|نه بابا! از کی تا حالا
+dev|surprise|surprise|عه؟ نمیدونستم
+dev|surprise|surprise|وای قلبم ریخت
+dev|surprise|surprise|مگه میشه همچین چیزی
+dev|excited|happy|فردا میریم کنسرت از الان خواب ندارم
+dev|excited|happy|گواهینامه‌مو گرفتمممم
+dev|excited|happy|وای برف داره میاد 😍
+dev|excited|happy|پسرم اولین قدمشو برداشت
+dev|excited|happy|یوهو تعطیل شدیم
+dev|excited|happy|تیممون رفت فینال
+dev|sarcasm|angry|به‌به، ساعت سه شبه و عروسی همسایه تازه شروع شده
+dev|sarcasm|angry|آفرین به این اینترنت، یه عکس تو ده دقیقه باز شد
+dev|sarcasm|angry|خیلی ممنون که این‌همه راه اومدم و بسته بودید
+dev|sarcasm|tease|واو چه جواب مفیدی، کلی یاد گرفتم 🙄
+dev|sarcasm|angry|عالی شد، گوشیم سوخت همینو کم داشتیم
+dev|confusion|confused|الان من چی گفتم تو چی گفتی
+dev|confusion|confused|یعنی چی الان، نگرفتم
+dev|confusion|confused|خودمم نمیدونم چی میخوام
+dev|confusion|confused|هر چی میخونم کمتر میفهمم
+dev|complaint|angry|این اپ بانک اعصاب نذاشته واسم
+dev|complaint|angry|پشت سرم حرف درآوردن
+dev|complaint|tired|کمرم شکست از بس نشستم
+dev|complaint|neutral|همه چی گرون شده دیگه نمیشه نفس کشید
+dev|complaint|angry|راننده اسنپه نیم ساعت علافم کرد
+dev|frustration|angry|سه بار نوشتم سه بار پاک شد
+dev|frustration|tired|دیگه نمیکشم
+dev|frustration|sad|هیچی درست پیش نمیره
+dev|frustration|angry|این پرینتر روانیم کرده
+dev|random|neutral|زرافه‌ها هم خواب میبینن به نظرم
+dev|random|neutral|یه مدته فقط پادکست گوش میدم
+dev|random|neutral|در یخچالو باز میکنم نگاه میکنم میبندم
+dev|random|neutral|پاییز فصل پیاده‌رویه
+dev|random|neutral|داشتم به دایناسورا فکر میکردم
+dev|preference|neutral|من تیم چاییم نه قهوه
+dev|preference|neutral|فیلم ترسناک دوست ندارم خوابم نمیبره
+dev|preference|neutral|صبحا رو بیشتر از شب دوست دارم
+dev|preference|neutral|به نظرم کتاب کاغذی یه لذت دیگه داره
+dev|observation|funny|تا میشینم پشت کار یهو همه جای خونه نیاز به تمیزی داره
+dev|observation|funny|هر وقت عجله دارم چراغا قرمزه
+dev|observation|neutral|بچه‌ها چقدر زود بزرگ میشن
+dev|observation|neutral|آدم وقتی خسته‌ست غذا مزه نمیده
+dev|observation|neutral|کوچه‌مون شبا خیلی ساکته
+dev|joke|funny|دکتر گفت استرس نداشته باش، حالا استرس اینو دارم
+dev|joke|funny|پول خوشبختی نمیاره ولی حاضرم امتحان کنم
+dev|joke|funny|من صبحا دو نفرم، هیچکدوم هم بیدار نیستیم
+dev|banter|praise|تو یکی حداقل قضاوتم نمیکنی
+dev|banter|praise|جوابت چسبید دمت گرم
+dev|banter|tease|از فردا حقوقتو کم میکنم
+dev|banter|praise|امروز از همیشه بامزه‌تری
+dev|mixed|happy|خسته‌ام ولی خیلی خوش گذشت
+dev|mixed|sad|میخندم ولی از درون داغونم
+dev|mixed|tired|کار تموم شد، منم تموم شدم
+dev|continuity|sad|امروز نوبت دکتر داشتم >> گفت باید عمل کنم
+dev|continuity|happy|دارم میرم مصاحبه >> قبولم کردن!
+dev|continuity|tease|یه جوک بگو >> اینو صد بار شنیدم
+dev|continuity|tired|شیفت شبم >> هنوز چهار ساعت مونده
+# These 17 were held out until they were displayed by mistake while the code was being worked on; they count as development ever since.
+dev|observation|funny|تو آینه خودمو دیدم سلام کردم 😂
+dev|observation|funny|امروز مغزم کلاً تعطیله 😂
+dev|observation|funny|چه زندگی‌ای داریم ما 😂
+dev|observation|funny|من هر وقت چتر میبرم آفتابی میشه
+dev|observation|funny|ساعتم از خودم زودتر خسته شد خوابید
+dev|observation|funny|گوشیم بیشتر از خودم شارژ داره
+dev|observation|neutral|آدم هرچی بزرگتر میشه شبا زودتر خوابش میبره
+dev|observation|neutral|شهر بعد بارون یه حال دیگه داره
+dev|observation|neutral|بعضی آهنگا آدمو پرت میکنه ده سال قبل
+dev|joke|funny|رژیم گرفتم، فقط شبا یواشکی میخورم
+dev|joke|funny|به ساعت گفتم وایسا، گفت وقت ندارم 😂
+dev|joke|funny|من انقدر خوش شانسم که پشه هم فقط منو میزنه
+dev|joke|funny|حقوقم اومد، سلام کرد رفت
+dev|tease|tease|تو که گفتی همه چی بلدی 😏
+dev|tease|tease|مادربزرگم از تو سریع‌تر تایپ میکنه
+dev|tease|tease|با این سرعت تا عید جواب میدی
+dev|tease|tease|خودتو به اون راه نزن
+# ------------------------------------------------------------------ held-out part
+held|tease|tease|نکنه تو هم مثل من شب بیداری
+held|tease|tease|باز این شروع کرد
+held|sarcasm|angry|آفرین به این اینترنت، یه صفحه رو نیم ساعته باز میکنه
+held|sarcasm|angry|چقدر هم که قیمتا مناسبه ماشالا
+held|sarcasm|angry|به به چه مدیریتی، همه چی رو هواست
+held|sarcasm|tease|واقعا جوابت کامل و مفصل بود 🙄
+held|sarcasm|tease|ممنون که انقدر کمکم کردی واقعا 😐
+held|excited|happy|بچه‌ها گل زدیییم
+held|excited|happy|آخ جون فردا تعطیله
+held|excited|happy|کنسرت عالی بود هنوز تو فازشم
+held|excited|happy|مامانم کیک شکلاتی درست کرده 😍
+held|excited|happy|بعد شیش ماه رفیقمو دیدم
+held|frustration|tired|داداش نابود شدم امروز
+held|frustration|angry|اه باز این برنامه هنگ کرد
+held|frustration|angry|یعنی چی که نمیشه، دیوونم کرد
+held|frustration|sad|هیچی اونجوری که میخواستم نشد
+held|frustration|tired|دیگه نمیکشم به خدا
+held|frustration|angry|سه بار فرم پر کردم سه بار پرید
+held|surprise|surprise|جان؟ جدی جدی؟
+held|surprise|surprise|واااا این دیگه چی بود
+held|surprise|surprise|چیییی؟ کی اینو گفته
+held|surprise|surprise|اصلا فکرشو نمیکردم اینجوری بشه
+held|surprise|surprise|عه چه زود دیر شد
+held|confusion|confused|یعنی الان چی شد؟
+held|confusion|confused|نفهمیدم بالاخره آره یا نه
+held|confusion|confused|منظورتو نگرفتم
+held|confusion|confused|الان من باید بخندم یا گریه کنم 😂
+held|complaint|angry|این گرما آدمو میکشه
+held|complaint|angry|هر روز یه قیمت جدید، خسته شدیم
+held|complaint|angry|اتوبوس نیم ساعته نیومده یخ زدم
+held|complaint|tired|چهار ساعت تو ترافیک بودم
+held|complaint|sad|هیشکی یادش نبود تولدمه
+held|challenge|proud|من خفنم؟
+held|challenge|proud|دیدی گفتم من برنده میشم
+held|challenge|tease|بیا مچ بندازیم ببینیم کی قوی‌تره
+held|challenge|tease|جرات داری بگو من زشتم
+held|challenge|proud|قبول کن من بهترین رفیقتم
+held|random|neutral|باقالی پلو با ماهیچه فقط دستپخت مامانم
+held|random|neutral|صدای بارون رو شیروونی رو دوست دارم
+held|random|neutral|شبای تابستون پشت بوم چه حالی میداد
+held|random|neutral|زندگی همینه دیگه
+held|random|neutral|دلم یه سفر طولانی میخواد
+held|random|neutral|یه روز میرم یه جای دور
+held|banter|praise|خوشم میاد کم نمیاری
+held|banter|praise|دمت گرم حال دادی
+held|banter|praise|تو رو باید قاب گرفت زد به دیوار
+held|banter|tease|حیف که رباتی وگرنه یه چایی مهمونت میکردم
+held|banter|tease|فردا ازت امتحان میگیرم آماده باش
+held|serious|sad|امروز یکی از عزیزامو از دست دادم
+held|serious|sad|دکتر گفت باید عمل کنم میترسم
+held|serious|sad|از کارم اخراج شدم
+held|serious|sad|یه مدته هیچی خوشحالم نمیکنه
+held|serious|sad|با نامزدم به هم زدیم
+held|serious|serious|لطفا جدی باش دارم درد دل میکنم
+held|mixed|funny|هم خندم گرفته هم گریه 😂
+held|mixed|tired|خستم ولی ارزششو داشت
+held|continuity|sad|سگم مریض شده >> دکترم گفت امیدی نیست
+held|continuity|happy|دو ماهه دنبال کارم >> امروز زنگ زدن گفتن بیا سر کار
+held|continuity|angry|لپتاپمو دادم تعمیر >> خراب‌ترش کردن آوردن
+held|continuity|funny|غذا درست کردم >> آژیر آتیش‌نشانی اعلام کرد شام حاضره 😂
+held|continuity|tease|یه جوک بگو >> خودتم خندت نگرفت قبول کن
+held|continuity|tired|شیفت شبم امشب >> تازه فردا صبحم هستم
+held|continuity|sad|امشب حالم گرفته‌ست >> هیچی، ولش کن
+held|preference|serious|از این به بعد باهام شوخی نکن >> امروز سه بار زمین خوردم
+held|preference|neutral|کوتاه جواب بده لطفا >> امروز رفتم کوه خیلی خوب بود

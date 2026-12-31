@@ -1,0 +1,131 @@
+# One intention, many ways to say it. split|goal|intents|text        Written before the first change it measures; do not read or tune on «held».
+dev|doing|social/chitchat|داری چیکار می‌کنی الان؟
+dev|doing|social/chitchat|مشغول چی هستی؟
+dev|doing|social/chitchat|چیکارا می‌کنی این روزا
+dev|howare|social|رو به راهی؟
+dev|howare|social|حالت چطوره خوبی؟
+dev|howare|social|اوضاع احوال چطوره
+dev|time|datetime|الان ساعت چند شده
+dev|time|datetime|یه نگاه به ساعت بنداز ببین چنده
+dev|time|datetime|می‌دونی ساعت چنده؟
+dev|weather|weather|بیرون سرده؟ مشهد منظورمه
+dev|weather|weather|کرمان الان گرمه یا خنک
+dev|weather|weather|لازمه چتر بردارم؟ رشتم
+dev|joke|chitchat|یه چیزی بگو روحم شاد شه
+dev|joke|chitchat|بلدی منو بخندونی؟
+dev|bored|emotion/chitchat/recommend|دارم از بی‌کاری می‌میرم
+dev|bored|emotion/chitchat/recommend|هیچ کاری ندارم انجام بدم، کلافه‌م
+dev|tired|emotion/chitchat|دیگه نا ندارم
+dev|tired|emotion/chitchat|جونم بالا اومد امروز سر کار
+dev|sad|emotion/chitchat|دلم پره
+dev|sad|emotion/chitchat|حس می‌کنم هیشکی منو نمی‌فهمه
+dev|film|recommend|یه فیلم توپ داری بگی ببینیم؟
+dev|film|recommend|شب جمعه‌ای چی نگاه کنیم؟
+dev|capital|knowledge|مرکز حکومت ایتالیا کدوم شهره؟
+dev|capital|knowledge|ایتالیا پایتختش کدوم شهر بود؟
+dev|howto|knowledge|چجوری لکه‌ی جوهر رو از لباس پاک کنم؟
+dev|howto|knowledge|روش درست کردن ماست خونگی چیه
+dev|define|knowledge|تورم یعنی چی اصلا
+dev|define|knowledge|میشه بگی بلاک‌چین دقیقا چی هست؟
+dev|skills|identity|چه کارایی از دستت برمیاد؟
+dev|skills|identity|به چه دردی می‌خوری تو؟
+dev|nature|identity|پشت این اکانت آدمه؟
+dev|nature|identity|تو واقعی هستی یا هوش مصنوعی؟
+dev|thanks|social|دستت درد نکنه
+dev|thanks|social|لطف کردی واقعا
+dev|bye|social|من دیگه برم، فعلا
+dev|bye|social|می‌رم بخوابم شبت بخیر
+dev|annoyed|chitchat/emotion|اه چقدر رو مخی
+dev|annoyed|chitchat/emotion|بسه دیگه حالمو بد کردی
+dev|calc|calc|سیزده تا هفت تا چند تا میشه
+dev|calc|calc|نصف ۱۳۰ چقدر میشه؟
+held|doing|social/chitchat|سرت به چی گرمه؟
+held|doing|social/chitchat|چه می‌کنی با روزگار
+held|doing|social/chitchat|الان داری چه غلطی می‌کنی
+held|doing|social/chitchat|چیکاره‌ای امشب؟
+held|doing|social/chitchat|کجایی چیکار می‌کنی پیدات نیست
+held|howare|social|احوالات شریف؟
+held|howare|social|خوش می‌گذره؟
+held|howare|social|چطور مطوری
+held|howare|social|سرحالی؟
+held|howare|social|همه چی ردیفه؟
+held|time|datetime|ساعت دقیقا چنده الان لازم دارم
+held|time|datetime|ببین ساعت چند شده دیرم نشه
+held|time|datetime|از ساعت خبر داری؟
+held|time|datetime|الان چه ساعتی از روزه
+held|date|datetime|امروز چندم برجه
+held|date|datetime|چند شنبه‌ایم؟
+held|date|datetime|تاریخ امروز رو می‌خوام
+held|weather|weather|اصفهان آفتابیه یا ابری؟
+held|weather|weather|تبریز برف میاد امشب؟
+held|weather|weather|با تیشرت برم بیرون یخ می‌زنم؟ تهرانم
+held|weather|weather|دمای اهواز الان رو چنده
+held|weather|weather|آسمون شیراز امروز چه شکلیه
+held|joke|chitchat|یه جک دبش تعریف کن
+held|joke|chitchat|خنده‌م نمیاد یه کاری کن
+held|joke|chitchat|بامزه‌ترین جوکی که بلدی چیه
+held|joke|chitchat|یکم نمک بریز
+held|bored|emotion/chitchat/recommend|حوصله‌م پوکید
+held|bored|emotion/chitchat/recommend|چیکار کنم وقتم بگذره
+held|bored|emotion/chitchat/recommend|از بیکاری دارم سقفو نگاه می‌کنم
+held|tired|emotion/chitchat|کف کردم از خستگی
+held|tired|emotion/chitchat|پلکام داره می‌افته رو هم
+held|tired|emotion/chitchat|انرژیم صفر شده
+held|tired|emotion/chitchat|امروز له شدم زیر کار
+held|sad|emotion/chitchat|بغض گلومو گرفته
+held|sad|emotion/chitchat|هیچی خوشحالم نمی‌کنه این روزا
+held|sad|emotion/chitchat|حال و روزم خرابه
+held|sad|emotion/chitchat|دلم می‌خواد یه گوشه گریه کنم
+held|happy|emotion/chitchat|از خوشی رو ابرام
+held|happy|emotion/chitchat|بالاخره شد! قبول شدم
+held|happy|emotion/chitchat|بهترین خبر عمرمو شنیدم
+held|film|recommend|یه سریال بگو معتاد شم
+held|film|recommend|چی پیشنهاد می‌دی امشب ببینم
+held|film|recommend|دنبال یه فیلم ترسناک درست حسابیم
+held|film|recommend|انیمه خوب سراغ داری؟
+held|music|recommend|یه آهنگ بده گوش بدم حال کنم
+held|music|recommend|موزیک چی گوش بدم تو راه
+held|book|recommend|چه کتابی بخونم به نظرت؟
+held|capital|knowledge|پایتخت کانادا رو بلدی؟
+held|capital|knowledge|اسم پایتخت سوئد چی بود
+held|capital|knowledge|مغولستان مرکزش کجاست؟
+held|capital|knowledge|کدوم شهر پایتخت پرتغاله
+held|howto|knowledge|چیکار کنم برنج شفته نشه
+held|howto|knowledge|راه تمیز کردن کتری جرم گرفته چیه
+held|howto|knowledge|املت رو چطوری درست می‌کنن
+held|howto|knowledge|چجوری ویندوز رو سریع‌تر کنم؟
+held|define|knowledge|سندروم داون چیه دقیقا
+held|define|knowledge|رکود اقتصادی به چی میگن؟
+held|define|knowledge|معنی کلمه‌ی «مبهوت» چیه
+held|define|knowledge|می‌خوام بدونم کوانتوم یعنی چی
+held|fact|knowledge|بلندترین قله‌ی ایران چنده ارتفاعش
+held|fact|knowledge|چند تا سیاره داریم تو منظومه‌ی شمسی
+held|fact|knowledge|کی گرامافون رو ساخت
+held|fact|knowledge|فاصله ماه تا زمین چقدره
+held|fact|knowledge|چرا آب دریا شوره
+held|fact|knowledge|زنبور چند تا بال داره
+held|fact|knowledge|هخامنشیان کی سقوط کردن
+held|skills|identity|چی بلدی انجام بدی؟
+held|skills|identity|تو به چه کاری میای
+held|skills|identity|امکاناتت رو بگو
+held|nature|identity|آدمی یا برنامه‌ای؟
+held|nature|identity|داری مثل ربات حرف می‌زنی، رباتی؟
+held|nature|identity|کی تو رو نوشته
+held|name|identity|چی صدات کنم؟
+held|name|identity|معرفی نمی‌کنی خودتو؟
+held|thanks|social|دمت گرم کارم راه افتاد
+held|thanks|social|خیلی کمک کردی ممنونتم
+held|thanks|social|جبران می‌کنم برات
+held|bye|social|من برم به کارام برسم بای
+held|bye|social|فعلا کاری باری؟
+held|bye|social|خب دیگه رفع زحمت کنم
+held|annoyed|chitchat/emotion|خیلی چرت و پرت می‌گی
+held|annoyed|chitchat/emotion|اعصابمو خورد کردی با این جوابات
+held|annoyed|chitchat/emotion|تو هم که همش ضد حال می‌زنی
+held|praise|chitchat/social|خوشم اومد ازت
+held|praise|chitchat/social|جواب به این قشنگی از کجا آوردی
+held|praise|chitchat/social|باهات حال می‌کنم
+held|calc|calc|اگه ۲۴۰ رو بین ۸ نفر تقسیم کنم به هر کی چقد می‌رسه
+held|calc|calc|چهل و دو منهای نوزده میشه چند
+held|calc|calc|۱۵ درصد ۸۰۰ تومن چقدره
+held|calc|calc|دوازده تا نه تا چند تا میشه؟

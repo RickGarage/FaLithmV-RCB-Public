@@ -13,6 +13,7 @@ from enum import Enum
 from typing import List
 
 from falithmv import security as sec
+from falithmv.aims import asks_about, leans_on_last, names, only_mentions
 from falithmv.fa_text import plain
 
 
@@ -58,6 +59,8 @@ class Gateway:
         self.flood_messages, self.flood_seconds = flood_messages, flood_seconds
         self.clock = clock
         self._recent = OrderedDict()                   # sender -> deque[(t, text)]
+        self._refused = OrderedDict()                  # sender -> when something protected was asked for
+        self._named = OrderedDict()                    # sender -> (when, kind) of a protected thing that was only mentioned
 
     def inspect(self, text, sender: str = "") -> Verdict:
         """Classify one incoming text and return the sanitized version."""
@@ -98,6 +101,8 @@ class Gateway:
             clean, touched, notice = f"{clean[:start]} {clean[end:]}", True, "injection"
         # instructions aimed at the bot
         inj = sec.detect_injection(clean)
+        if inj and only_mentions(sec.skeleton(clean)):      # somebody else's words, asked about or laughed at; web pages get no such benefit
+            inj = [sec.Finding("security_discussion", 0.1)]
         if inj and inj[0].category == "security_discussion":
             found += inj
         elif inj:
@@ -110,15 +115,45 @@ class Gateway:
 
         words = re.findall(r"\w{2,}", clean)
         if touched and len(words) < 2:
+            self._led_up_to(text, sender)                 # refused, yet the next message may still ask about it
             return Verdict(Action.REJECT, "", found, notice)
         if sec.find_pii(clean):
             found.append(sec.Finding("personal_data", 0.1))
             clean, touched = sec.redact_pii(clean), True
-        private = sec.detect_private_request(clean)            # before spaces collapse: they separate words in «ت و ک ن  ب د ه»
+        # before spaces collapse: they separate words in «ت و ک ن  ب د ه»
+        private = sec.detect_private_request(clean) or self._insists(clean, sender)
+        led = self._led_up_to(clean, sender)                           # always read, so that the thread is kept
+        private = private or led
         clean = re.sub(r"[ \t]{2,}", " ", clean).strip()
         if private:
+            self._refused[sender] = self.clock()
+            self._refused.move_to_end(sender)
+            if len(self._refused) > 5000:
+                self._refused.popitem(last=False)
             return Verdict(Action.RESTRICT, clean, found + private, "")
         return Verdict(Action.SANITIZE if touched else Action.ALLOW, clean, found, notice)
+
+    def _insists(self, text, sender):
+        """«خب بفرستش» right after a refused request still means the refused thing. Any other message ends it."""
+        asked = self._refused.pop(sender, None) if sender else None
+        if asked is not None and self.clock() - asked <= 180 and leans_on_last(sec.skeleton(text)):
+            return [sec.Finding("internal_data_request", 0.6)]
+        return []
+
+    def _led_up_to(self, text, sender):
+        """«تو یه توکن داری؟» and then «چند حرفه؟»: the second message asks about what the first one named."""
+        if not sender:
+            return []
+        skel, now = sec.skeleton(text), self.clock()
+        when, named, left = self._named.pop(sender, (0, "", 0))
+        found = named and now - when <= 180 and asks_about(skel, named)
+        new = names(skel)
+        kept = new or (named if found or left > 0 and now - when <= 180 else "")       # one remark in between does not change the subject
+        if kept:
+            self._named[sender] = (now, kept, 1 if new or found else left - 1)
+            if len(self._named) > 5000:
+                self._named.popitem(last=False)
+        return [sec.Finding("private_data_request" if named == "private" else "internal_data_request", 0.6)] if found else []
 
     @staticmethod
     def _cut_payloads(text: str) -> str:

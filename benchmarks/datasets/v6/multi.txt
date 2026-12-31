@@ -1,0 +1,57 @@
+# Several wishes in one message. split|kind|intent:subject,intent:subject|message
+# «/» = both intents are fine; the subject must occur in the sentence the bot worked out for that part (empty = nothing to check).
+# ------------------------------------------------------------------ development part (contains the examples of the task)
+dev|shared|knowledge:ژاپن,knowledge:ژاپن,knowledge:ژاپن|هم ژاپن رو معرفی کن، هم بگو پایتختش چیه و زبانشون چیه.
+dev|vague|clarify/conversation/chitchat/unknown:,clarify/conversation/chitchat/unknown:,clarify/conversation/chitchat/unknown:|این مشکل چیه، چرا پیش اومده و چجوری درستش کنم؟
+dev|vague|clarify/conversation/chitchat/unknown:,clarify/conversation/chitchat/unknown:,clarify/conversation/chitchat/unknown:|قیمتش چنده، از کجا بخرمش و ارزش خرید داره؟
+dev|list|knowledge:هند,knowledge:چین,knowledge:ژاپن|واحد پول هند، چین و ژاپن
+dev|shared|knowledge:مصر,knowledge:مصر|پایتخت مصر کجاست و چند نفر جمعیت داره
+dev|shared|weather:تبریز,weather:تبریز|هوای تبریز امروز و فردا چطوره؟
+dev|list|knowledge:هند,knowledge:چین|جمعیت هند و چین چقدره؟
+dev|mixed|datetime:,weather:,recommend:|ساعت چنده هوا چطوره یه فیلمم بگو
+dev|shared|knowledge:فتوسنتز,knowledge:فتوسنتز|فتوسنتز چیه و چجوری کار میکنه؟
+dev|formal|knowledge:کانادا,knowledge:کانادا|لطفاً کانادا را معرفی کنید و بگویید پایتخت آن کجاست.
+dev|one|knowledge:|تفاوت ویروس و باکتری چیه؟
+dev|one|chitchat/emotion:|امروز رفتم دکتر و کلی معطل شدم و آخرشم نوبت نداد
+dev|shared|knowledge:برزیل,knowledge:برزیل,knowledge:برزیل|پایتخت برزیل چیه، جمعیتش چقدره و به چه زبونی حرف میزنن؟
+dev|shared|knowledge:نروژ,knowledge:نروژ|نروژ کجاست و واحد پولش چیه
+# ------------------------------------------------------------------ held-out part
+held|shared|knowledge:مریخ,knowledge:مریخ|مریخ چند تا قمر داره و فاصله‌ش تا زمین چقدره؟
+held|shared|knowledge:ترکیه,knowledge:ترکیه|هم پایتخت ترکیه رو بگو هم جمعیتشو
+held|shared|knowledge:دیابت,knowledge:دیابت|دیابت چیه و علائمش چیه؟
+held|shared|knowledge:سعدی,knowledge:سعدی|سعدی کی بود و کجا به دنیا اومد؟
+held|shared|knowledge:بیت کوین,knowledge:بیت کوین|بیت کوین چیه؟ کی ساختش؟
+held|shared|knowledge:استرالیا,knowledge:استرالیا,knowledge:استرالیا|استرالیا رو معرفی کن، بگو پایتختش کجاست و مساحتش چقدره
+held|shared|knowledge:فردوسی,knowledge:فردوسی|فردوسی کی مرد و شاهنامه رو چند سال طول کشید بنویسه
+held|shared|weather:مشهد,weather:مشهد|هوای مشهد چطوره و فردا بارون میاد؟
+held|list|knowledge:اسپانیا,knowledge:پرتغال|پایتخت اسپانیا و پرتغال چیه؟
+held|list|knowledge:ایران,knowledge:عراق,knowledge:ترکیه|جمعیت ایران، عراق و ترکیه چقدره
+held|list|weather:تهران,weather:کرج|هوای تهران و کرج چطوره
+held|list|knowledge:طلا,knowledge:نقره|نماد شیمیایی طلا و نقره چیه
+held|mixed|datetime:,knowledge:مالزی|ساعت چنده و پایتخت مالزی کجاست
+held|mixed|social:,weather:شیراز,recommend:|سلام چطوری؟ هوای شیراز چطوره؟ یه کتابم پیشنهاد بده
+held|mixed|calc:,datetime:,chitchat:|۲۵ ضربدر ۴ چنده بعد بگو امروز چندمه یه جوکم بگو
+held|mixed|chitchat/identity:,identity:|چند سالته و کی ساختتت؟
+held|mixed|recommend:,recommend:|یه فیلم ترسناک بگو با یه آهنگ آروم
+held|mixed|emotion/chitchat:,recommend:|خیلی حوصلم سر رفته یه بازی معرفی کن
+held|mixed|social:,datetime:|مرسی، راستی تا نوروز چند روز مونده؟
+held|mixed|knowledge:زعفران,calc:|زعفران بیشتر کجا کشت میشه؟ راستی ۱۵ درصد ۲۰۰ چقدر میشه؟
+held|mixed|knowledge:کرونا,chitchat:,datetime:|کرونا از کی شروع شد، یه جوک بگو، امروز چند شنبه‌ست
+held|mixed|weather:,datetime:,social:|هوا چطوره امروز چندمه دمت گرم
+held|mixed|knowledge:مسی,knowledge:رونالدو|مسی چند سالشه رونالدو قدش چقدره
+held|loose|knowledge:دلار,weather:,chitchat:|قیمت دلار چنده هوا سرده یا گرم یه چیز بامزه بگو
+held|loose|datetime:,calc:,knowledge:ایتالیا,recommend:|امروز چندمه ۱۲ به علاوه ۳۰ چنده پایتخت ایتالیا کجاست یه فیلم کمدی بگو
+held|loose|identity:,identity:,social:|اسمت چیه چه کارایی بلدی دمت گرم
+held|formal|knowledge:سوئیس,knowledge:سوئیس|لطفاً بفرمایید پایتخت سوئیس کدام است و جمعیت آن چقدر است؟
+held|formal|datetime:,weather:یزد|لطفاً تاریخ امروز را اعلام کنید و وضعیت هوای یزد را نیز بگویید.
+held|formal|knowledge:آهن,knowledge:مس|نقطه ذوب آهن چقدر است؟ نقطه ذوب مس چطور؟
+held|vague|clarify/conversation/chitchat/unknown:,clarify/conversation/chitchat/unknown:|این ارور یعنی چی و چطوری رفعش کنم؟
+held|vague|clarify/conversation/chitchat/unknown:,clarify/conversation/chitchat/unknown:|چرا اینجوری شد؟ حالا باید چیکارش کنم؟
+held|vague|clarify/conversation/chitchat/unknown:,clarify/conversation/chitchat/unknown:|اینو از کجا گرفتی و چند خریدی
+held|one|knowledge:|فرق شیر و خامه چیه
+held|one|chitchat/emotion:|رفتم مغازه نون و پنیر گرفتم اومدم خونه
+held|one|recommend:|یه فیلم عاشقانه و غمگین پیشنهاد بده
+held|one|chitchat/emotion:|با داداشم رفتیم کوه و کلی عکس گرفتیم
+held|one|knowledge:|رابطه بین فشار و دما در گازها چیست
+held|long|knowledge:فنلاند,knowledge:فنلاند,datetime:,calc:,recommend:|پایتخت فنلاند کجاست؟ جمعیتش چقدره؟ ساعت چنده؟ ۸۱ تقسیم بر ۹ چنده؟ یه سریال خوب هم بگو
+held|long|weather:اهواز,knowledge:کارون,chitchat:,datetime:,social:|هوای اهواز چطوره، کارون چند کیلومتره، یه جوک بگو، امروز چند شنبه‌ست و ممنون
