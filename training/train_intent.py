@@ -116,10 +116,11 @@ def forbidden():
         for r in map(json.loads, f.read_text(encoding="utf-8").splitlines()):
             if r["split"] != "dev":
                 out.add(plain(r["text"]).strip(" ؟!.،"))
-    for r in map(json.loads, (DATASETS / "v5" / "external.jsonl").read_text(encoding="utf-8").splitlines()):
-        out.add(plain(r["text"]).strip(" ؟!.،"))
-    for f in ("informal.txt", "casual.txt"):
-        for line in (DATASETS / "v5" / f).read_text(encoding="utf-8").splitlines():
+    for v in ("v5", "v6"):
+        for r in map(json.loads, (DATASETS / v / "external.jsonl").read_text(encoding="utf-8").splitlines()):
+            out.add(plain(r["text"]).strip(" ؟!.،"))
+    for f in ("v5/informal.txt", "v5/casual.txt", "v6/informal.txt", "v6/casual.txt", "v6/multi.txt"):
+        for line in (DATASETS / f).read_text(encoding="utf-8").splitlines():
             if line.startswith("held|"):
                 out.update(plain(t).strip(" ؟!.،") for t in line.split("|")[-1].split(">>"))
     return out | {plain(r["text"]).strip(" ؟!.،") for r in v3.informal("blind")}

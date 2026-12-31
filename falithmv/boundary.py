@@ -34,6 +34,9 @@ _ORDER = re.compile(r"(?<![آ-ی])(?:بساز|بذار|بزار|بگذار|تن�
 _CONDITION = re.compile(r"^(?:اگه|اگر|وقتی|چون|هر وقت|تا وقتی)(?!\S)")
 
 
+_ASK_ALONE = {"چی", "چیا", "کی", "کیا", "کجا", "چرا", "چطور", "چجوری", "چند", "چقدر", "کدوم", "چه"}
+
+
 def _joint(gap: str) -> str:
     g = gap.strip()
     return "," if g[:1] in ("،", ",") else g[:3] or "_"
@@ -87,6 +90,8 @@ def split(piece: str, weights=None, message: str = "") -> list:
     start, out = 0, []
     for a, b, joint in gaps(piece):
         left, right = _words(piece[start:a]), _words(piece[b:])[:WINDOW]
+        if len(left) == 1 and left[0] in _ASK_ALONE and len(right) <= 4 and joint == "_":
+            continue                                                       # «چیا ازم یادته», «چی شد پس»: the question word belongs to what follows
         if not left or not right or right[0] == "که" or _CONDITION.match(" ".join(left)):
             continue
         if _OTHERWISE.match(" ".join(right)) or _WHEN.match(" ".join(left)) and _ORDER.search(plain(piece[b:])):

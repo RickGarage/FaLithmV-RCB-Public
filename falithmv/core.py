@@ -15,8 +15,8 @@ from pathlib import Path
 from .base import BaseAlgorithm, Context, Result
 from .config import Config
 from .db import Database
-from .fa_text import attach_is, unglue, fix_typos, formalize, greeting_reply, normalize, plain, split_greeting, to_fa_digits
-from .followup import Focus, Resolution, asks_again, bare_act, is_dependent, resolve
+from .fa_text import _ADDRESSED, attach_is, unglue, fix_typos, formalize, greeting_reply, normalize, plain, split_greeting, to_fa_digits
+from .followup import Focus, Resolution, asks_about_it, asks_again, bare_act, is_dependent, resolve
 from .intent import model
 from .latin import to_persian
 from .miner import Miner
@@ -41,8 +41,12 @@ FAILURE_LIMIT = 5               # این تعداد خطای پشت‌سرهم -
 FAILURE_COOLDOWN = 60.0
 _CORRECTION = re.compile(r"^(?:نه[،,]? ?(?:یعنی|منظورم)|منظورم) (?:این بود |اینه )?(?:که )?")
 
+_TELLS_NAME = re.compile(r"(?<![آ-ی])(?:اسم(?!ت)[آ-ی]*|به نام|صدا(?:ش|م)? ?(?:می ?کن|می ?زن)[آ-ی]*|بهش می ?گ[آ-ی]*|لقب[آ-ی]*)(?![آ-ی])")
 _BARE_OBJECT = re.compile(r"^(?:چی|کی|کدوم|کدومش|کجا) ?(?:رو|و|را)$")
 _MOODS = ("crisis", "sorry_loss", "sick", "sad", "anxious", "angry", "tired")      # the first one present is answered
+
+
+_CALLED = re.compile(rf"[ ،,]+(?:{_ADDRESSED})(?=[ ؟?!.]*$)")
 
 
 class FaLithmV:
@@ -132,10 +136,15 @@ class FaLithmV:
     # ------------------------------------------------------------ برنامه‌ی اجرا
     def plan(self, text: str):
         """(متنِ نرمال، سلام، بخش‌ها). هیچ الگوریتمی اجرا نمی‌شود."""
-        norm = fix_typos(attach_is(unglue(normalize(to_persian(text)), model().vocabulary), model().vocabulary), model().vocabulary)
+        norm = attach_is(unglue(normalize(to_persian(text)), model().vocabulary), model().vocabulary)
+        if not _TELLS_NAME.search(plain(norm)):          # «اسم گربه‌م لوسیه» is a name, not a misspelt «روسیه»
+            norm = fix_typos(norm, model().vocabulary)
         greeting, rest = split_greeting(norm)
         segs = [Segment(rest, "request")] if asks_again(rest) else [Segment(rest, "question")] if bare_act(rest) else segment(rest)
         useful = [s for s in segs if s.kind != "filler"] or segs[:1]
+        for s in useful:                                  # «پایتون چیه داداش»: who is spoken to is no part of the question, nor of a search
+            if s.kind in ("question", "request") and len(s.text.split()) > 2:
+                s.text = _CALLED.sub("", s.text)
         for i in range(len(useful) - 1, 0, -1):          # «ساعتت چنده؟ نه یعنی ساعت الان چنده»: جمله‌ی اصلاح‌شده کنار می‌رود
             fixed = _CORRECTION.sub("", useful[i].text)
             if fixed and fixed != useful[i].text:
@@ -185,7 +194,7 @@ class FaLithmV:
     def _prepare(self, raw, seg, greeting, greeting_only, chat, focus):
         """ارجاع‌ها را حل می‌کند و نامزدها را امتیاز می‌دهد."""
         searched = bare_search(seg.text) and chat and without_aside(chat.last_question())          # «سرچ کن»: about the question before it
-        act = "" if searched else bare_act(seg.text)
+        act = "" if searched or asks_about_it(seg.text, focus) else bare_act(seg.text)
         res = Resolution(searched, True) if searched else Resolution(seg.text, unresolved=True) if act else resolve(without_aside(seg.text), focus)
         if not res.changed and plain(raw).strip(" ؟?!.") == "و " + plain(seg.text).strip(" ؟?!."):     # «و روسیه؟»: the «و» is the reference
             joined = resolve("و " + seg.text, focus)

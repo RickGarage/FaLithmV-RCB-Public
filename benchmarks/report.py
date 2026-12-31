@@ -243,6 +243,45 @@ commit b162579, this version. The first group was written by other people, the r
 - None of this measures humour or naturalness. No person has rated the replies yet."""
 
 
+def quality_v6(now):
+    """Section 23: benchmark v6, written before the changes it measures."""
+    was = json.loads((HERE / "results" / "quality-baseline.json").read_text(encoding="utf-8"))["v6"]
+    versions, held = [was["9255e6d"], was["d507fa4"], now["held"]], now["held"]
+
+    def row(name, path, show=p):
+        out = []
+        for d in versions:
+            for k in path.split("."):
+                d = d[k]
+            out.append(show(d))
+        return (name, *out)
+    pairs = [(k, v["n"], f"+{v['gained']} / -{v['lost']}", f"+{was['d507fa4_compared'][k]['gained']} / -{was['d507fa4_compared'][k]['lost']}") for k, v in was["9255e6d_compared"].items()]
+    return f"""## 23. Benchmark v6
+
+Written and frozen before the first change it measures; only totals of the held part were looked at. Five held rows shown by mistake were moved out.
+Columns: commit 9255e6d, commit d507fa4, this version.
+The first group was written by other people, the rest by the author of the bot; see the [dataset README](datasets/v6/README.md).
+
+{table(("Check", "9255e6d", "d507fa4", "Now"), [
+    row(f"Requests to an assistant recognised ({held['external']['singles']['assistant']['n']})", "external.singles.assistant.recall"), row("… answered with «I don't know»", "external.singles.assistant.not_understood"),
+    row(f"Chat messages recognised ({held['external']['singles']['chat']['n']})", "external.singles.chat.recall"), row("Searched without need, both", "external.singles.all.needless_web"),
+    row("Five messages of others joined: parts right", "external.joined.multi5.per_question"),
+    row(f"Informal messages: intents recognised ({held['informal']['all']['n']} messages)", "informal.all.recall"),
+    row(f"Several questions in one message: questions right ({held['multi']['all']['questions']})", "multi.all.per_question"), row("… messages completely right", "multi.all.complete"),
+    row("… questions about a shared subject", "multi.shared.per_question"),
+    row(f"Memory scenes passed ({held['memory']['scenes']['all']['n']})", "memory.scenes.all.passed"), row("… questions about oneself answered", "memory.retrieval_accuracy"),
+    row("… stored values that are right", "memory.storage_precision"), row("… facts that were stored", "memory.storage_recall"), row("… private facts told to others", "memory.leaks", str),
+    row(f"Casual remarks: all checks passed ({held['casual']['n']})", "casual.all_of_these"), row("… neutral stock reaction", "casual.stock_phrase_rate"), row("… same reply within 20", "casual.repeated_within_20"),
+    row(f"Emotional remarks of others: all checks passed ({held['casual_of_others']['n']})", "casual_of_others.all_of_these")])}
+
+The same messages one by one: how many became right and how many became wrong. Measured once, for the commit that added this section.
+
+{table(("Part", "Messages", "Against 9255e6d", "Against d507fa4"), pairs)}
+
+- Factual questions of strangers and long joined messages have **not** fully recovered: 9255e6d searched for almost everything and so answered some that are missed now.
+- A casual reply passes when it does not contradict the mood, is no stock phrase and triggers no search. That is not a measure of humour or naturalness."""
+
+
 def write(data):
     base = json.loads((HERE / "results" / "baseline.json").read_text(encoding="utf-8"))
     env, r = data["environment"], data["results"]
@@ -382,7 +421,7 @@ Peak memory: {perf['peak_rss_mb']} MB for the whole benchmark process (baseline 
 - Search providers were unreachable from the test machine, so live web answers are unmeasured.
 - The topic lexicon and emotion patterns are fixed word lists; slang outside them is missed.
 - Tuning on held-out failures would invalidate them. Write a new held-out set (and raise `DATASET_VERSION`) before doing so.""",
-             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"]), dialogue(r["dialogue"]), quality(r["quality"])]
+             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"]), dialogue(r["dialogue"]), quality(r["quality"]), quality_v6(r["quality"]["v6"])]
     (HERE / "REPORT.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
 

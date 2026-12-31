@@ -21,8 +21,12 @@ _RULES = [
     ("name", rf"^(?:منو|من رو) (?P<v>[{L}]{{2,15}}) صدا (?:کن|بزن)$|^(?P<v2>[{L}]{{2,15}}) صدام (?:کن|بزن)$|^(?:من )?صدام کن (?P<v3>[{L}]{{2,15}})$|"
              rf"^(?:از این به بعد|از حالا|دیگه) (?:بهم|به من) بگو (?P<v4>[{L}]{{2,15}})$|^(?:بهم|به من) بگو (?P<v5>{'|'.join(sorted(NAMES))}|{TITLES})$", 0.95),
     ("job", rf"^(?:من )?(?:یه |یک )?(?P<v>(?:{JOBS})ی?(?: [{L}]{{2,12}})?) ?{_ED}$|^شغل(?:م| من) (?P<v2>[{L} ]{{3,25}})$", 0.9),
+    ("job", rf"^(?:من )?(?:کارم|شغلم) (?:دیگه |الان )?(?P<v>[{L}]{{3,15}}ی)(?:ه|ست| هست)$", 0.9),
+    ("thing:لقب", rf"^(?:همه |بچهها |رفیقام |دوستام )?(?:بهم|به من) میگ(?:ن|ه) (?P<v>[{L}]{{2,15}})$|^(?:لقبم|لقب من) (?P<v2>[{L}]{{2,15}}?)(?:ه|ست| هست)?$", 0.85),
     ("workplace", rf"^(?:من )?(?:الان )?(?:تو|توی|در) (?:یه |یک )?(?P<v>(?!این |اون |پروژه|خونه$)[{L}]{{2,15}}(?: [{L}]{{2,12}}){{0,2}}?) (?:کار میکنم|شاغلم|استخدامم|مشغول به کارم)$", 0.85),
     ("city", rf"^(?:من |ما )?(?:تو|توی|در) (?P<v>[{L}]{{2,15}}(?: [{L}]{{2,10}})?) (?:زندگی میکن(?:م|یم)|میشین(?:م|یم)|ساکنم)$|"
+             rf"^(?:من |ما )?(?:الان |دیگه )?(?:رفت|اومد|برگشت)(?:م|یم) (?:تو |به )?(?P<v4>[{L}]{{2,15}})(?: زندگی (?:کنم|میکنم|کنیم|میکنیم))?$|^(?:خونه|خونمون|خونهمون|خونه ی ?ما|خونهی ما)(?:م|مون)? (?:تو|توی|در|سمت|طرف)(?:ه|ای)? (?P<v5>[{L}]{{2,15}}?)(?:ه|ست| هست)$|"
+             rf"^(?:من )?(?:الان )?(?P<v6>[{L}]{{2,15}}) (?:زندگی میکن|میشین)(?:م|یم)$|"
              rf"^(?:من )?(?:اهل|بچه) (?P<v2>[{L}]{{2,15}}?){_ED}$|^(?:من )?(?:از) (?P<v3>[{L}]{{2,15}}) (?:هستم|ام)$", 0.9),
     ("dislike", rf"^(?:من )?از (?P<v>{_V}{{2,40}}?) (?:خیلی )?(?:بدم میاد|متنفرم|خوشم نمیاد)$|^(?:من )?(?P<v2>{_V}{{2,40}}?) (?:رو )?(?:اصلا )?دوست ندارم$", 0.85),
     ("like", rf"^(?:من )?(?:عاشق) (?P<v>{_V}{{2,40}}?){_ED}$|^(?:من )?از (?P<v2>{_V}{{2,40}}?) (?:خیلی )?خوشم میاد$|"
@@ -50,7 +54,7 @@ _NOT_VALUE = re.compile(r"^(?:این|اون|اینو|تو|من|شما|خودت|�
 _ASKS = re.compile(rf"(?<![{L}])(?:چی|چیه|چه|چند|کی|کیه|کجا|کجاست|چیست|چرا|کدوم|یادته|میدونی|چطور|بود)(?![{L}])")
 
 
-_NO_JOB = re.compile(r"سخت|خوب|بد|آسون|زیاد|کم$|عوض|مهم|راحت|خسته ?کننده|جالب|تموم|عالی|مزخرف|شروع")
+_NO_JOB = re.compile(r"(?<![آ-ی])(?:سخت|خوب|بد|آسون|زیاد|کم$|عوض|مهم|راحت|خسته ?کننده|جالب|تموم|عالی|مزخرف|شروع)")
 _NOT_NAME = re.compile(r"نیست|مهم|یادم|چی|خوب|بلد|عوض|قشنگ|سخت|طولانی|^بده?$|عجیب|جالب|باحال|مسخره|لو رفت")
 _NOT_CITY = re.compile(r"^(?:خوب|بد|باهوش|تنبل|زرنگ|خونه|اتاق|اینجا|گروه|درس|مثبت|پررو|آروم|ساکت|کوچیک|بزرگ|پایین|بالا|اول|آخر|وسط)")
 
@@ -153,7 +157,7 @@ def _run_on(part):
 
 def _clauses(text):
     """Clauses of a message; «و» separates two of them only when both sides state something."""
-    for part in re.split(r"[\n.!؛،,]+", text):
+    for part in re.split(r"[\n.!؛،,]+|\s+(?:ولی|اما)\s+", text):
         part = _ALSO.sub(r"\1 هم", plain(part)) if _ALSO.search(plain(part)) else part
         joints = [m for m in re.finditer(r"\s+و\s+", part)]
         start = 0
@@ -162,6 +166,11 @@ def _clauses(text):
                 yield from _run_on(part[start:m.start()])
                 start = m.end()
         yield from _run_on(part[start:].strip())
+
+
+_TRAVEL = re.compile(r"^(?:من |ما )?(?:الان |دیگه )?(?:رفت|اومد|برگشت)")
+_MOVED = re.compile(r"اسباب ?کشی|نقل ?مکان|جا ?به ?جا شد|(?:خونه|شهر)(?:م|مون|ه?مو|مونو|مون رو|م رو)? (?:رو )?عوض|مهاجرت کرد|زندگی کن|ساکن شد")
+_LAUGHS = re.compile(r"[😂🤣😅😆😜🤪]|(?:خخ|هه){2,}")
 
 
 def extract_all(text: str, message: str = "") -> list:
@@ -180,7 +189,12 @@ def _extract_all(text, message):
         else:
             rest = _WRONG.sub("", text)
             text = rest if rest and rest != text and extract(rest) else text
+    moved = _MOVED.search(plain(text)) and re.search(rf"(?<![{L}])(?:رفت|اومد)(?:م|یم) (?:تو |به )?(?P<v>[{L}]{{3,15}})[ .!]*$", plain(text))
+    if moved and not things.meant(text, message or text) and not _NOT_CITY.match(moved.group("v")):
+        return [("city", _original(text, moved.group("v")), 0.9)]           # «خونه‌مو عوض کردم رفتم زنجان»
     whole = extract(text)
+    if whole and (whole[0][0] == "city" and _TRAVEL.match(plain(text)) and not _MOVED.search(plain(message or text)) or whole[0][0] == "name" and whole[0][1] not in NAMES and _LAUGHS.search(message or text)):
+        whole = []
     if whole and whole[0][0] == "note" and not re.search(r"[.!؛\n]", text):
         return whole
     out = []
@@ -201,7 +215,11 @@ def _extract_all(text, message):
                 found = [(things.kind_of(kin), " و ".join(names), 0.9)]
             elif place and any(k in ("name", "age", "job") for k, _, _ in out):
                 found = [("city", place.group(1), 0.85)]
-        if found and found[0][0] != "note" and things.meant(clause, message or text):
+        if found and found[0][0] == "city" and _TRAVEL.match(plain(clause)) and not _MOVED.search(plain(message or text)):
+            continue                                      # «رفتم اصفهان» is a trip unless the message speaks of moving
+        if found and found[0][0] == "name" and found[0][1] not in NAMES and _LAUGHS.search(message or text):
+            continue                                      # «اسمم سوپرمنه 😂»
+        if found and found[0][0] != "note" and found[0][0] != "thing:لقب" and things.meant(clause, message or text):
             continue
         out += [f for f in found if f not in out and not (f[0] in ONLY_ONE and f[0] in {k for k, _, _ in out})]
     if not out and whole and not things.meant(text, message or text):
@@ -222,6 +240,7 @@ def extract(text: str):
     p = _LEAD.sub("", plain(text).strip(" .،,!"))
     if "؟" in p:
         return []
+    p = re.sub(r"^(?:من )?(?:الان|فعلا|دیگه|الانم) (?=\S+ \S)", "", p)       # «الان تو قزوین زندگی می‌کنم»
     found = _things(p, text)
     if found:
         return found

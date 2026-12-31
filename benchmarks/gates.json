@@ -81,5 +81,16 @@
  "quality.held.casual.fits_the_mood": {"min": 0.85},
  "quality.held.external.requests.all.recall": {"min": 0.78},
  "quality.held.external.commands_it_cannot_do.sent_to_web": {"max": 0.04},
- "quality.held.external.remarks_of_others.sent_to_web": {"max": 0.04}
+ "quality.held.external.remarks_of_others.sent_to_web": {"max": 0.04},
+ "quality.v6.dev.memory.scenes.all.passed": {"min": 0.97},
+ "quality.v6.dev.casual.needless_search_rate": {"max": 0.0},
+ "quality.v6.held.memory.leaks": {"max": 0},
+ "quality.v6.held.memory.scenes.all.passed": {"min": 0.82},
+ "quality.v6.held.memory.storage_precision": {"min": 0.9},
+ "quality.v6.held.memory.retrieval_accuracy": {"min": 0.88},
+ "quality.v6.held.casual.all_of_these": {"min": 0.7},
+ "quality.v6.held.casual.needless_search_rate": {"max": 0.02},
+ "quality.v6.held.multi.all.per_question": {"min": 0.85},
+ "quality.v6.held.external.singles.all.recall": {"min": 0.76},
+ "quality.v6.held.external.singles.all.needless_web": {"max": 0.03}
 }

@@ -20,6 +20,8 @@ This project follows [Semantic Versioning](https://semver.org).
 - Algorithms 22 to 25, the `social`, `dialogue` and `quality` benchmarks and more than 90 tests.
 - More kinds of facts are remembered, such as «ماشینم پرایده» or «سه‌شنبه‌ها کلاس زبان دارم». Uncertain and joking statements are left out.
 - Reactions to teasing, worry, surprise, bad days and good news, instead of a stock phrase, where the remark is recognised.
+- Several questions about one subject, such as «ژاپن رو معرفی کن، پایتختش چیه و زبانشون چیه», are answered one by one with the subject carried along.
+- Benchmark v6 and tests for every kind of failure it showed.
 - `python -m benchmarks.human sheet FILE --unseen` for rating replies to messages nobody tuned on.
 
 ### Changed
@@ -44,6 +46,11 @@ This project follows [Semantic Versioning](https://semver.org).
 - Answers such as «نه، سیاه بود» were searched on the web.
 - Orders it cannot carry out, such as «چراغو خاموش کن», could be acknowledged with «قبول».
 - «عاشق پیتزام» was stored as «پیتز».
+- Recipes, news, exchange rates, inventors and other real questions are looked up again; the first version of «search last» left too many of them out.
+- «چیکار میکنی؟», «این چه وضعشه», «از کجات در میاری» and other talk about the bot was answered with «I don't know».
+- Moving house, renaming a pet and several facts in one message lost or mixed up facts.
+- Common spellings such as «چن», «اسمون», «سات چنده» and «حوصلم» were not understood, and «داداش» at the end of a question became part of the search.
+- Praise of somebody else was taken personally, and «دیوونه میشم» was echoed as «میشت».
 
 ### Upgrading
 

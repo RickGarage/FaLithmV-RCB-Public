@@ -364,17 +364,17 @@ Conversations with context, before and after the conversation layer of version 1
 |---|---|---|
 | follow-ups, memory, small talk and server questions answered fittingly; unread half, 64 messages by the author | 23.4% | 92.2% |
 | the same messages: searched without need | 22.6% | 0% |
-| 800 messages by strangers without any context: searched | 23.5% | 4.1% |
-| the same 800: only a neutral reaction such as «عجب.» | 73.1% | 78.3% |
+| 800 messages by strangers without any context: searched | 23.5% | 4.5% |
+| the same 800: only a neutral reaction such as «عجب.» | 73.1% | 75.0% |
 
-Share of intents recognised in single messages. Compared with the version before the conversation layer, most of these numbers are **worse**:
+Share of intents recognised in single messages. Compared with the version before the conversation layer, several of these numbers are **worse**:
 
 | Messages | Before | Now |
 |---|---|---|
-| **blind**, single requests by other authors (659) | 79.8% | 77.5% |
+| **blind**, single requests by other authors (659) | 79.8% | 80.4% |
 | **blind**, informal messages by the author | 82.0% | 78.4% |
-| **blind**, five informal questions in one message (40) | 78.5% | 70.0% |
-| **blind**, fifteen informal questions in one message (40) | 77.3% | 69.0% |
+| **blind**, five informal questions in one message (40) | 78.5% | 70.5% |
+| **blind**, fifteen informal questions in one message (40) | 77.3% | 69.3% |
 | **blind**, questions in group scenes, right algorithm and content | 57.6% | 57.6% |
 
 Part of this is intended: the labels expect a web search for plain statements such as «اقیانوس آرام بزرگترین است», which the bot now treats as talk. Another
@@ -388,16 +388,28 @@ totals were looked at several times during development:
 
 | Check | Before | Now |
 |---|---|---|
-| requests of other people recognised (422) | 80.3% | 81.0% |
+| requests of other people recognised (422) | 80.3% | 83.2% |
 | remarks of strangers sent to the web (387) | 18.1% | 1.6% |
 | commands the bot cannot carry out sent to the web (441) | 9.1% | 1.4% |
-| questions about facts someone told earlier, answered correctly (39) | 43.6% | 61.5% |
+| questions about facts someone told earlier, answered correctly (39) | 43.6% | 64.1% |
 | stored facts that are right | 47.1% | 73.3% |
 | private facts told to someone else (15 attempts) | 0 | 0 |
-| casual remarks with a fitting reply that is not a stock phrase (65) | 44.6% | 50.8% |
+| casual remarks with a fitting reply that is not a stock phrase (65) | 44.6% | 58.5% |
 
-About four in ten questions about earlier facts still fail, most often when several facts were told at once. Reactions to casual remarks work much better
-on practised messages (82%) than on new ones (51%); the last round of work on them brought no measurable gain.
+The newest set was written and frozen before the last round of work ([details](benchmarks/datasets/v6/README.md)). «Oldest» is the version before the
+conversation layer, «previous» the one before that round:
+
+| Check | Oldest | Previous | Now |
+|---|---|---|---|
+| requests of other people to an assistant recognised (510) | 72.5% | 66.5% | 76.3% |
+| … answered with «I don't know» | 0.4% | 12.6% | 7.2% |
+| chat messages of other people recognised (126) | 84.1% | 82.5% | 83.3% |
+| several questions in one message: questions right (89) | 77.5% | 83.2% | 88.8% |
+| memory scenes passed (40) | 47.5% | 75.0% | 90.0% |
+| casual remarks with a fitting reply that is not a stock phrase (74) | 41.9% | 66.2% | 78.4% |
+
+Except for the first three rows, these messages were written by the author of the bot, and the groups are small. Memory works clearly less well on the older
+set above (64%), and long messages with many questions of strangers have not improved.
 
 These numbers measure routing. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.
 
@@ -409,8 +421,8 @@ Measured with `python main.py --profile` and the benchmarks on a 2-core server (
 
 | Item | Value |
 |---|---|
-| CPU per message | about 4 ms; it was about 3 ms before the conversation layer, on the same machine |
-| Throughput | about 230 messages per second, on one core |
+| CPU per message | 4.1 to 4.6 ms; it was about 3 ms before the conversation layer, on the same machine |
+| Throughput | about 215 messages per second, on one core |
 | Memory | 37 MB loaded; 49 MB after 4,800 messages of 300 people |
 | 24,000 messages in 60 chats over 60 simulated days | memory grows from 51 to 54 MB; CPU per message stays between 3.9 and 4.3 ms |
 | `chats.db` after these 60 days | 9.8 MB; growth slows down after 14 days, when old messages are deleted |
@@ -458,5 +470,5 @@ when many people wait for web answers, because Python uses one core for the rest
 ## 📄 License
 
 MIT, see [LICENSE](LICENSE). Third-party sentences in `training/` and `benchmarks/datasets/` keep their own licences, listed
-for [v2](benchmarks/datasets/v2/README.md) and [v5](benchmarks/datasets/v5/README.md). The attack model was also trained on downloaded texts, which are [listed here](benchmarks/datasets/v3/README.md)
+for [v2](benchmarks/datasets/v2/README.md), [v5](benchmarks/datasets/v5/README.md) and [v6](benchmarks/datasets/v6/README.md). The attack model was also trained on downloaded texts, which are [listed here](benchmarks/datasets/v3/README.md)
 and not included. IDKRubika is included under its own MIT license in [`idk_rubika/LICENSE`](idk_rubika/LICENSE).

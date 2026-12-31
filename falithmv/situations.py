@@ -63,7 +63,7 @@ _NATIVE = frozenset("هم چشم اسم قلم تیم فیلم مردم خانم
                     "سیستم الگوریتم تلگرام اینستاگرام اعلام احترام اسلام امام اینم اونم همینم بازم دیگم معلوم محروم مرحوم مظلوم خرم حتم جرم ورم متهم لازم ملازم ناظم عازم صمیم عظیم حلیم سالم ظالم معلم مترجم مراسم موسم مقاوم".split())
 _STATES = frozenset("خوب بهتر خوشحال ناراحت عصبانی نگران کلافه گشنه تشنه خسته مریض منتظر عاشق متنفر مطمئن مجبور بیکار بیدار تنها پشیمان پشیمون راضی دلتنگ آماده گیج هیجان‌زده".split())
 _SELF = frozenset(k for k in _WORDS if k not in ("ما", "برام"))
-_REPORTED = re.compile(rf"(?<![{L}])(?:لازمه|باید|نباید|بهتره)(?![{L}])|(?<![{L}])ن?ب[{L}]{{2,}}م(?![{L}])|(?<![{L}])فک(?:ر)? ?(?:می ?)?کنم|شرط می ?بندم|(?<![{L}])(?:تو|تورو|بهت|ازت|خودت|نظرت|شما|ولی|اما|چون|که|اگه|وقتی|یا|خدایا|میشه)(?![{L}])|(?:کنید|بدید|باشید|بگیر|کنین|بکن|نکن)$|[؟:«»]")
+_REPORTED = re.compile(rf"(?<![{L}])(?:لازمه|باید|نباید|بهتره)(?![{L}])|(?<![{L}])ن?ب[{L}]{{2,}}م(?![{L}])|(?<![{L}])فک(?:ر)? ?(?:می ?)?کنم|شرط می ?بندم|(?<![{L}])(?:تو|تورو|بهت|ازت|خودت|نظرت|شما|ولی|اما|چون|که|اگه|وقتی|یا|خدایا)(?![{L}])|^میشه |(?:کنید|بدید|باشید|بگیر|کنین|بکن|نکن)$|[؟:«»]")
 
 
 def about_speaker(text: str) -> bool:
@@ -87,7 +87,7 @@ def mirror(text: str) -> str:
         if flat in _WORDS:
             out.append(_WORDS[flat])
             turned |= flat not in ("بهم",)
-        elif p.startswith(("می", "نمی")) and re.search(r"(?:یم|م)$", p) and len(flat) > 4:
+        elif p.startswith(("می", "نمی")) and re.search(r"(?:یم|م)$", p) and (len(flat) > 4 or flat in ("میشم", "میرم", "میدم", "میگم")):
             out.append(re.sub(r"م$", "د", w) if p.endswith("یم") else re.sub(r"م$", "ی", w))
             turned = True
         elif re.search(r"(?:مو|م)$", flat) and flat not in _NATIVE and len(flat) >= 4:
@@ -99,6 +99,9 @@ def mirror(text: str) -> str:
             if flat in ("شمو", "عمو", "لیمو") or not (base in known or base + "ه" in known):
                 return ""
             out.append(re.sub(r"مو$" if object_ else r"م$", "تو" if object_ else "ت", w))
+            turned = True
+        elif flat.endswith("مون") and len(flat) > 4 and (flat[:-3] in known or flat[:-3] + "ه" in known):          # «کوچه‌مون» -> «کوچه‌تون»
+            out.append(re.sub(r"مون$", "تون", w))
             turned = True
         elif re.search(r"(?:مون|ام)$", flat) and flat not in known:
             return ""

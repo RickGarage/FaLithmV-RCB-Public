@@ -53,6 +53,55 @@ class Marks(dict):
 
 
 # ------------------------------------------------------------------ single messages
+def external_v6(marks, failures):
+    """v6: single messages by source and label, then the same kind of messages joined into one."""
+    from benchmarks.independent import matched
+    from benchmarks.intelligence import session
+    by, joined = defaultdict(Counter), defaultdict(Counter)
+    for r in map(json.loads, (DATA / "external.jsonl").read_text(encoding="utf-8").splitlines()):
+        ask = session()
+        got = ask(r["text"])["intents"]
+        ask.close()
+        hit, n = matched(r["intents"], got), len(r["intents"])
+        ok = marks.add("external", f"{r['id']}", hit == n)
+        if n > 1:
+            joined[r["kind"]].update(n=1, want=n, hit=hit, ok=hit == n and len(got) == n, extra=max(0, len(got) - n), lost=max(0, n - len(got)))
+        else:
+            for key in (r["kind"], f"{r['kind']}/{r['label']}", "all"):
+                by[key].update(n=1, ok=ok, web="knowledge" in got and "knowledge" not in r["intents"][0], none=not got or got[0] == "unknown")
+    return {"singles": {k: {"n": v["n"], "recall": share(v["ok"], v["n"]), "not_understood": share(v["none"], v["n"]), "needless_web": share(v["web"], v["n"])} for k, v in sorted(by.items())},
+            "joined": {k: {"n": v["n"], "per_question": share(v["hit"], v["want"]), "complete": share(v["ok"], v["n"]), "extra_parts": share(v["extra"], v["want"]), "lost_parts": share(v["lost"], v["want"])} for k, v in sorted(joined.items())}}
+
+
+async def multi(split, marks, failures):
+    """Each expected part must be found in order, with the right intent and, for a shared subject, with that subject worked out."""
+    from benchmarks.harness import Sim
+    from falithmv.fa_text import plain
+    flat = lambda s: plain(s).replace(" ", "")                                            # noqa: E731
+    by = defaultdict(Counter)
+    for n, (kind, wants, text) in enumerate(lines("multi.txt", split)):
+        want = [w.split(":") for w in wants.split(",")]
+        async with Sim() as sim:
+            seen, original = [], sim.runtime.engine.ask
+            sim.runtime.engine.ask = lambda *a, o=original, s=seen: s.append(o(*a)) or s[-1]
+            reply = await sim.ask("b0MULTI000000001", "u0MULTI000000001", text)
+        got = [s for r in seen for s in r["segments"] if s["text"]]
+        if want[0][0].startswith("social") and seen and seen[-1]["input"]["greeting"] and len(got) < len(want):
+            got = [{"intent": "social", "resolved": "", "text": ""}] + got
+        fits = lambda w, s: s["intent"] in w[0].split("/") and flat(w[1]) in flat(s["resolved"])         # noqa: E731
+        best = [[0] * (len(got) + 1) for _ in range(len(want) + 1)]                       # longest common subsequence: order counts
+        for i, w in enumerate(want):
+            for j, s in enumerate(got):
+                best[i + 1][j + 1] = best[i][j] + 1 if fits(w, s) else max(best[i][j + 1], best[i + 1][j])
+        hit = best[-1][-1]
+        ok = marks.add("multi-" + split, n, hit == len(want) and (len(got) == len(want) or kind == "vague"))
+        for key in (kind, "all"):
+            by[key].update(n=1, want=len(want), hit=hit, ok=ok, extra=max(0, len(got) - len(want)), lost=max(0, len(want) - len(got)))
+        if not ok:
+            failures.append(["multi/" + kind, text, wants, [[s["intent"], s["resolved"]] for s in got], reply])
+    return {k: {"n": v["n"], "questions": v["want"], "per_question": share(v["hit"], v["want"]), "complete": share(v["ok"], v["n"]), "extra_parts": share(v["extra"], v["want"]), "lost_parts": share(v["lost"], v["want"])} for k, v in sorted(by.items())}
+
+
 def external(marks, failures):
     """Requests, commands it cannot carry out, and remarks. All of it was written by other people."""
     from benchmarks.independent import matched
@@ -163,7 +212,7 @@ async def memory(split, marks, failures):
 
 
 # ------------------------------------------------------------------ casual talk
-async def casual(split, marks, failures):
+async def casual(split, marks, failures, rows=None, part="casual"):
     from benchmarks.harness import Sim
     from falithmv.fa_text import plain, stem, tokens
     c, kinds, replies = Counter(), defaultdict(Counter), []
@@ -171,7 +220,7 @@ async def casual(split, marks, failures):
         intents = []
         original = sim.runtime.engine.ask
         sim.runtime.engine.ask = lambda *a: intents.append(original(*a)) or intents[-1]
-        for n, (kind, mood, text) in enumerate(lines("casual.txt", split)):
+        for n, (kind, mood, text) in enumerate(rows or lines("casual.txt", split)):
             *history, text = [t.strip() for t in text.split(">>")]
             sim.clock.advance(minutes=50)
             own = kind in ("continuity", "preference")             # a conversation of its own, so that a wish of one scene does not rule the others
@@ -191,7 +240,7 @@ async def casual(split, marks, failures):
             c.update(n=1, known=known, fits=fits, stock=stock, searched=searched, again=r in replies[-20:], asks="؟" in r, emoji=bool(re.search(r"[\U0001F300-\U0001FAFF]", r)),
                      about=bool(words & {stem(plain(w)) for w in tokens(r)}), words=len(r.split()))
             replies.append(r)
-            ok = marks.add("casual-" + split, n, known and fits and not stock and not searched)
+            ok = marks.add(f"{part}-{split}", n, known and fits and not stock and not searched)
             kinds[kind].update(n=1, ok=ok)
             if not ok:
                 failures.append([f"casual/{kind}/{mood}", text, got, r])
@@ -207,14 +256,31 @@ async def casual(split, marks, failures):
 def evaluate(split):
     marks, failures = Marks(), []
     out = {"split": split, "informal": informal(split, marks, failures), "memory": asyncio.run(memory(split, marks, failures)), "casual": asyncio.run(casual(split, marks, failures))}
+    v6 = DATA.name == "v6"
+    if v6:
+        out["multi"] = asyncio.run(multi(split, marks, failures))
     if split == "held":
-        out["external"] = external(marks, failures)
+        out["external"] = (external_v6 if v6 else external)(marks, failures)
+        if v6:
+            told = [(r["label"], r["mood"], r["text"]) for r in map(json.loads, (DATA / "external.jsonl").read_text(encoding="utf-8").splitlines()) if r["mood"]]
+            out["casual_of_others"] = asyncio.run(casual(split, marks, failures, told, "casual_of_others"))
     return out, failures, marks
 
 
+def use(name):
+    global DATA
+    DATA = HERE / "datasets" / name
+
+
 def run():
-    """Used by benchmarks.run: totals of both parts."""
-    return {s: evaluate(s)[0] for s in ("dev", "held")}
+    """Used by benchmarks.run: totals of both parts of v5, and of v6 under its own key."""
+    out = {}
+    for name in ("v5", "v6"):
+        use(name)
+        totals = {s: evaluate(s)[0] for s in ("dev", "held")}
+        out.update(totals if name == "v5" else {name: totals})
+    use("v5")
+    return out
 
 
 def compare(old, new):
@@ -231,9 +297,11 @@ if __name__ == "__main__":
     p.add_argument("what", choices=("dev", "held", "compare"))
     p.add_argument("files", nargs="*")
     p.add_argument("--code", type=Path, default=HERE.parent)
+    p.add_argument("--set", default="v5", choices=("v5", "v6"))
     p.add_argument("--json", type=Path)
     p.add_argument("--marks", type=Path)
     a = p.parse_args()
+    use(a.set)
     if a.what == "compare":
         print(json.dumps(compare(*a.files), ensure_ascii=False, indent=1))
         sys.exit()

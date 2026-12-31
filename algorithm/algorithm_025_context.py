@@ -65,7 +65,7 @@ class ContextFollowUp(BaseAlgorithm):
                 return ("quote", (chat.alias(said[0]) or "یکی از بچه‌ها", said[1])) if said and not chat.is_me(said[0]) else None
             if _ADVICE.search(ctx.plain):
                 # the topic is in the question itself («چی بخورم خوابم ببره»), or in what was told before
-                s = situation(ctx.plain) or next(filter(None, map(situation, self._told(ctx)[:3])), None)
+                s = situation(ctx.plain) or (next(filter(None, map(situation, self._told(ctx)[:3])), None) if ctx.extra.get("original", ctx.segment) == ctx.segment else None)
                 return ("situation", (s, "fix", False)) if s else None
             return None
         reply = chat.last_reply()
@@ -75,6 +75,8 @@ class ContextFollowUp(BaseAlgorithm):
         said = (reply or {}).get("said", {})
         if act == "why" and said.get("because") and not re.search(r"(?:شد|شده|میشه|بود)$", ctx.plain):
             return "because", said["because"]
+        if act == "over":
+            return ("over", told[0]) if told and classify(told[0]) == "statement" else None
         s = next(filter(None, map(situation, told[:3])), None)
         if not s and _THIRD.search(ctx.plain):
             s = next(filter(None, map(situation, chat.others_said())), None)
@@ -112,6 +114,8 @@ class ContextFollowUp(BaseAlgorithm):
             return Result(self._reason(ctx, x), 0.7, data=data)
         if way == "silent":
             return Result(chat.say("mean_nothing"), 0.4, data=data)
+        if way == "over":
+            return Result(chat.say("over", x=x.strip(" .!؟")[:80]), 0.5, data=data)
         # the topic is unknown: name it instead of pretending to know the answer
         return Result(chat.say("why_unknown" if way == "why_told" else "advice_unknown", x=x.strip(" .!؟")[:80]), 0.4, data=data)
 

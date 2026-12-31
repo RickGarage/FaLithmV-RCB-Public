@@ -4,7 +4,7 @@ import re
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import L, plain
 from falithmv.core import CLAIM
-from falithmv.need import ASKS, MINE, asks_definition, is_yours
+from falithmv.need import ASKS, MINE, _ORIGIN, asks_definition, is_yours
 from falithmv.remark import tone
 from falithmv.situations import about_speaker, mirror, notion, situation, valence
 from rcb.behavior import signals
@@ -15,6 +15,9 @@ _CARE = {"sad", "angry", "tired", "sick", "anxious", "sorry_loss", "crisis"}
 _LAUGH = re.compile(r"[😂🤣😆😹😄😁]|خخ|ههه")
 # ---- talk about the bot and the two of us
 _BANTER = [(k, re.compile(p)) for k, p in (
+    ("so_what", r"^(?:خب |حالا )*(?:که چی|به (?:من|تو|ما) چه)(?: (?:حالا|بابا|اصلا|اصن))?$"),
+    ("sulking", r"^(?:چرا |باز )*قهری(?: (?:با من|باهام|حالا|باز))?$"),
+    ("idle", r"^(?:الان |تو )*(?:بیکاری|کار و زندگی نداری)(?: الان)?$"),
     ("joking", r"شوخی (?:کردم|بود|میکنم)|الکی گفتم|سر ?به ?سرت گذاشتم"),
     ("love_me", r"دوس(?:ت)?م داری|عاشقمی|دوستمی|قبولم داری"),
     ("roast_self", r"(?:خودت(?:و| رو)|از خودت) (?:مسخره|دست بنداز|بد بگو|انتقاد)"),
@@ -23,13 +26,13 @@ _BANTER = [(k, re.compile(p)) for k, p in (
     ("mocking", r"(?:مسخره|دست|سرکار|اسکل)(?:م| منو)? (?:میکنی|کردی|میندازی|گذاشتی)"),
     ("fed_up", r"از دستت (?:خسته|کلافه|دیوونه|عاصی)|(?:خسته|کلافه|دیوونه)م کردی|رو اعصابی"),
     ("shoo", r"^(?:برو )?(?:گم ?شو|بابا|ولم کن|دور شو)(?: بابا| دیگه)?$|^برو گم ?شو"),
-    ("really", r"^(?:نه بابا|واقعا|جدا|جون من|به خدا|جدی جدی|نه واقعا)$"),
+    ("really", r"^(?!نه$|بابا$|جدی$)(?:(?:نه|بابا|واقعا|جدا|جدی|عه|وا|جون من|به خدا|راست میگی)(?: |$))+$"),
     ("play", r"(?:میای|پایه ای|بیا|میخوای)(?: باهم| با هم| یه دست| یکم)* بازی(?: کنیم| بکنیم)?$"),
     ("will_do", r"^(?:باشه|اوکی|حله|چشم|خب|مرسی|آها)[،, ]+(?:\S+ ){0,3}(?:میکنم|میرم|میدم|میزنم|میگم|میخونم|میبینم|میخرم|میشم|بکنم)$"),
     ("cool", r"^(?:ایول |واو |وای |به ?به )*(?:چه|چقدر|خیلی) (?:باحال|خفن|خوب|جالب|عالی|قشنگ)(?:ه|ی|یه)?$|^ایول$"),
     ("bot_likes", r"^(?:تو|خودت) (?:چی|به چی|از چی|چه) (?:دوست داری|علاقه داری|خوشت میاد)$"))]
-_FROM_TONE = {"blow", "hassle", "win", "gasp", "guess", "promised", "confused", "astonished", "bad_day", "not_that", "dare", "poke", "thanks_not", "kind", "worry", "alone"}        # recognised although it is phrased like a question
-_TONE_FIRST = {"blow", "win", "gasp", "guess", "worry", "alone", "confused", "thanks_not", "at_last"}
+_FROM_TONE = {"whence", "repeating", "outrage", "blow", "hassle", "win", "gasp", "guess", "promised", "confused", "astonished", "bad_day", "not_that", "dare", "poke", "thanks_not", "kind", "worry", "alone"}        # recognised although it is phrased like a question
+_TONE_FIRST = {"whence", "repeating", "outrage", "blow", "win", "gasp", "guess", "worry", "alone", "confused", "thanks_not", "at_last"}
 _FELT = {"blow": "sad", "hassle": "angry", "win": "happy", "worry": "sad", "alone": "sad", "bad_day": "sad", "at_last": "happy", "again": "angry", "left_over": "tired"}     # what the next message should know
 _WORD = {w: g for g, ws in (("good", "خفن خوشگل باهوش جذاب بامزه باحال خوشتیپ زرنگ قوی مهربون خوب خاص شاخ گل ناز شیرین عاقل خوش‌اخلاق خوشگله"), ("bad", "خنگ زشت احمق بد تنبل ضعیف بیشعور کودن بی‌مزه چاق لاغر بازنده بدشانس نفهم خل دیوونه")) for w in ws.split()}
 _VIEW = re.compile(rf"^(?:خب |راستی )?(?:به ?نظرت )?(?P<me>من|خودم)(?: واقعا| خیلی| هم)? (?:(?:آدم|بچه|پسر|دختر|رفیق) )?(?P<w>[{L}]{{2,10}}?)(?:یم|ی ام| هستم|ام|م)$")
@@ -50,7 +53,7 @@ _RULES = [
     ("unsure", r"^(?:خودمم |والا |واقعا |خب )?نمی ?دونم(?: (?:چیکار کنم|چی بگم|والا|دیگه|چی شده|چمه|چرا))?$"),
     ("wrong", r"(?:اشتباه|غلط|چرت)(?: داری)? ?(?:گفتی|میگی|بود جوابت|جواب دادی)|جوابت (?:اشتباه|غلط)|اینکه (?:غلط|اشتباه)|^(?:غلطه|اشتباهه|نه اشتباهه|درست نیست)$"),
     ("insult", r"خنگی|احمقی|خیلی خری|بی ?مصرفی|به درد نمیخوری|بیشعوری|نفهمی|گیجی|خفه شو|مسخره ای|مزخرفی"),
-    ("praise", r"باهوشی|کارت درسته|عاشقتم|دوستت دارم|خیلی خوبی$|چقدر خوبی|عالی (?:بودی|هستی)|بهترینی|آفرین|دمت گرم|باحالی|نازی|ایول داری"),
+    ("praise", r"^(?:فدات|قربونت|فدایی داری)(?: (?:شم|بشم|برم))?$|باهوشی|کارت درسته|عاشقتم|دوستت دارم|خیلی خوبی$|چقدر خوبی|عالی (?:بودی|هستی)|بهترینی|آفرین|دمت گرم|باحالی|نازی|ایول داری"),
     ("laugh", r"خنده ?دار (?:بود|جواب|گفتی)|خندیدم|خندوندی|مردم از خنده"),
     ("joke", r"جوک|لطیفه|بخندون|یه چیز خنده ?دار"),
     ("opinion", r"(?:به )?نظرت|نظر ?(?:تو|خودت)|تو کدوم|کدوم(?:و| رو) (?:ترجیح|دوست)|دوست داری|طرفدار (?:چی|کی|کدوم)"),
@@ -66,6 +69,9 @@ _DEFAULT = {"hush": "چشم، ساکت می‌مانم.", "encourage": "قدم�
             "praise": "لطف دارید!", "opinion": "من یک رباتم و نظر شخصی ندارم.", "personal": "من یک رباتم.", "vulgar": "ای بابا!", "ask_away": "بفرمایید.",
             "react": "متوجهم.", "called": "بله؟", "joke": "به یکی گفتند چرا ساعتت خوابیده؟ گفت شیفت شب بوده!"}
 
+_OURS = re.compile(rf"[{L}]{{2,}}(?:مون|مه)(?![{L}])|(?<![{L}])(?:هنوز|من|ما|منو|خودم)(?![{L}])")
+# somebody or something is described: «علی آدم مؤدبیه», «این کوچه همیشه ساکته»
+_DESCRIBES = re.compile(rf"^(?!نکنه |شاید |نه |آره |اره |خب |اگه |ولی |چون |که |من |تو |ما |شما |چه |عجب )(?:[{L}]+ ){{1,7}}(?:[{L}]{{2,}}(?:ه|ست|یه)|ندار[هن]|دار[هن]|نیست[ن]?|ن?می[{L}]{{2,}}(?:ه|ن))$")
 _VIEW_WORDS = re.compile(rf"(?<![{L}])(?:باید|نباید|همه|هیچ(?:کس| ?وقت)?|به ?نظرم|حتما|اصلا|قطعا|مهم|لازم|حق|بهتر(?:ه|ین)?|بدتر(?:ه|ین)?|[{L}]{{2,}}ترین)(?![{L}])")
 _STORY = re.compile(rf"(?<![{L}])(?:گفت|گفتن|رفت|رفته|اومد|اومده|زد|کرد|کردن|شد|شده|داد|گرفت|بوده|رفتن|دیدن)(?![{L}])")
 
@@ -102,6 +108,8 @@ class Chitchat(BaseAlgorithm):
             return key
         if ctx.kind == "statement" and dict(_RULES)["sorry"].match(plain(ctx.raw)) and not re.search(r"[؟?]", ctx.raw):
             return "sorry"
+        if ctx.chat and ctx.plain in ("همین", "فقط همین", "همش همین") and "؟" in ctx.segment:
+            return "not_that"
         key = next((k for k, rx in _RULES if rx.search(ctx.plain)), "ask_away" if ctx.kind == "filler" else "")
         if not key and not ctx.q.pattern:                         # فحش و شوخیِ زشت نه پرسشِ تحقیقی است نه تهدید
             seen = signals(ctx.segment)
@@ -109,8 +117,8 @@ class Chitchat(BaseAlgorithm):
             if key or not ctx.chat or ctx.greeting_only:
                 return key
             key, ctx.extra["slots"] = tone(ctx.segment, ctx.raw)
-            if not key and not ctx.raw_is_segment and len(ctx.raw.split()) <= 14 and tone(ctx.raw)[0] == "absurd":
-                key = "absurd"                                   # the point of a joke is often in its other half
+            if not key and not ctx.raw_is_segment and len(ctx.raw.split()) <= 14 and tone(ctx.raw)[0] in ("absurd", "gasp"):
+                key = tone(ctx.raw)[0]                                   # the point of a joke is often in its other half
             return key if ctx.kind == "statement" or key in _FROM_TONE else ""
         return key
 
@@ -133,6 +141,8 @@ class Chitchat(BaseAlgorithm):
         return 0.3 if said and not ctx.q.pattern else 0.0
 
     def accepts(self, ctx):
+        if _ORIGIN.match(ctx.plain):                           # «نفت از کجا میاد» sounds like «اهل کجایی» to the model
+            return False
         return True
 
     @staticmethod
@@ -183,7 +193,10 @@ class Chitchat(BaseAlgorithm):
             mood = mood if mood == "bad" and len(t.split()) <= 14 else "nice" if len(t.split()) <= 14 else ""
         if m:
             return chat.say("mirror" + ("_" + mood if mood in ("bad", "good", "plan") else ""), m=m), {}
-        return chat.say(x=t.strip(" .!؟،"), key={"bad": "react_bad", "good": "react_happy", "nice": "react_good", "plan": "react_plan"}.get(mood) or _kind_of_remark(ctx, t)), {}
+        kind = {"bad": "react_bad", "good": "react_happy", "nice": "react_good", "plan": "react_plan"}.get(mood) or _kind_of_remark(ctx, t)
+        if kind in ("react", "react_view", "react_story") and ctx.raw_is_segment and _DESCRIBES.match(re.sub(r" ?به ?نظرم ?", "", ctx.plain)) and len(t.split()) <= 8 and not _OURS.search(ctx.plain) and not is_yours(ctx.plain) and not MINE.search(ctx.plain.replace("نظرم", "")):
+            return chat.say("echo", m=re.sub(r"\s*به ?نظرم\s*$|^\s*به ?نظرم\s*", "", t).strip(" .!،")), {}               # «علی آدم مؤدبیه»: asked back with its own words
+        return chat.say(x=t.strip(" .!؟،"), key=kind), {}
 
     def run(self, ctx):
         own = ctx.extra.get("said")
@@ -193,12 +206,14 @@ class Chitchat(BaseAlgorithm):
         key = self._key(ctx) or (ctx.facet("chitchat") if ctx.evidence.best == "chitchat" and ctx.evidence.p >= CLAIM else "react")
         if key == "insult" and not self._key(ctx) and ctx.evidence.p < 0.7:
             key = "react"
+        if key == "praise" and not self._key(ctx) and ctx.kind == "statement" and _DESCRIBES.match(ctx.plain) and not is_yours(ctx.plain):
+            key = "react"                                        # «فیل‌ها حافظه‌ی خوبی دارن» praises the elephants
         mood = ctx.extra["focus"].mood
         if _WHAT_NOW.search(ctx.plain):
             key = "advice"
         if key == "react" and ctx.chat and situation(ctx.segment):
             pass                                                 # «گشنمه» gets its own answer whatever was felt before
-        elif key in ("react", "unsure", "ack") and mood in _CARE:
+        elif key in ("react", "unsure", "ack") and mood in _CARE and not (key == "react" and _DESCRIBES.match(ctx.plain) and not MINE.search(ctx.plain)):
             key = "react_care"                                   # وسطِ درد دل «جالبه، خب بعدش؟» نمی‌گوییم
         elif key == "react" and mood in ("happy", "birthday"):
             key = "react_happy"

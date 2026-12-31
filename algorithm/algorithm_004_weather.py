@@ -9,7 +9,7 @@ from falithmv.intent import model
 _KEY = re.compile(r"هوا(?:یش|ش)?\b|آب ?و ?هوا|\bهوای?\b|دمای?\b|\bباران|\bبرف\b|چند درجه")
 _TAKE_UMBRELLA = re.compile(r"(?:لازمه|لازم است|باید|نیازه|بهتره|میخواد) .*چتر .*(?:بردارم|ببرم|بیارم)|چتر (?:لازم(?:ه|ه؟)?|بردارم|ببرم|میخواد|نیازه)")
 _LOOKS = re.compile(r"(?:بارونی|بارانی|برفی|آفتابی|ابری|طوفانی|مه آلود|یخبندون)(?:ه| است| هست)?(?: |$)")
-_NOISE = {"آبوهوای", "آبوهوا", "هوا", "هوای", "دما", "دمای", "آب", "و", "امروز", "الان", "اکنون", "فردا", "چطور", "است",
+_NOISE = {"باز", "بازم", "حالا", "دیگه", "امشب", "آبوهوای", "آبوهوا", "هوا", "هوای", "دما", "دمای", "آب", "و", "امروز", "الان", "اکنون", "فردا", "چطور", "است",
           "چگونه", "چقدر", "چه", "چند", "درجه", "در", "توی", "تو", "شهر", "هست", "چیست", "آیا",
           "می‌آید", "میآید", "باران", "برف", "بارون", "خوب", "سرد", "گرم", "بود", "هم", "وضعیت", "برای"}
 # چیزی که حال هوا یا کارِ مربوط به آن را می‌گوید، نه یک جا
@@ -22,6 +22,7 @@ WMO = {0: "آسمان صاف", 1: "تقریباً صاف", 2: "نیمه‌ابر
 
 CITIES = set("تهران شیراز قم کرج یزد اهواز ساری تبریز مشهد رشت اصفهان کیش برلین لندن پاریس توکیو دبی نیویورک استانبول رم مادرید مسکو پکن".split())
 
+_FEELS = re.compile(rf"^(?:(?:امروز|الان|امشب|اینجا|وای|عجب|چقدر|واقعا|چه) )*هوا(?: (?:امروز|الان|اینجا|امشب|خیلی|چقدر|بدجور|واقعا|یکم|یه کم|انقدر|عجیب|دیگه|داره))* (?!چطور|چجور|چگونه|خوبه؟)[{L}]+(?:ه|ست|میشه|شده|شد|یه|یی)(?: (?:امروز|الان|اینجا|امشب|ها|بابا|واقعا))?$")
 _PAST = re.compile(r"(?:^| )(?:\S+ (?:بود|بودیم|بودم)|رفتم|رفتیم|گذشت|زدیم|کردیم|شد)(?: |$)")
 _UMBRELLA = re.compile(r"چتر|بارون (?:میاد|میباره|می ?گیره)|بارونیه|بارانی است|باران میبارد|باران می آید")
 
@@ -43,6 +44,8 @@ class Weather(BaseAlgorithm):
     def match(self, ctx):
         if ctx.kind == "statement" and len(ctx.plain.split()) > 14 and not _LOOKS.search(ctx.plain):
             return 0.0                                                # «در آب و هوای ...» inside a long story
+        if ctx.kind == "statement" and _FEELS.match(ctx.plain):
+            return 0.0                                                # «هوا خیلی گرمه» says it, nobody asked
         if ctx.evidence.best == "knowledge" and ctx.evidence.p >= 0.5 and ctx.evidence.of("weather") < 0.15:
             return 0.0                                                # «بارون چطور درست میشه», «آب تو چند درجه می‌جوشه»
         if _TAKE_UMBRELLA.search(ctx.plain):
@@ -53,7 +56,7 @@ class Weather(BaseAlgorithm):
         return 0.88 if _KEY.search(ctx.flat) and not told else 0.0
 
     def accepts(self, ctx):
-        return ctx.kind != "statement" or bool(_KEY.search(ctx.flat) or _TAKE_UMBRELLA.search(ctx.plain))
+        return ctx.kind != "statement" or not _FEELS.match(ctx.plain) and bool(_KEY.search(ctx.flat) or _TAKE_UMBRELLA.search(ctx.plain))
 
     @staticmethod
     def _city(ctx):

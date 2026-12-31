@@ -14,7 +14,7 @@ from falithmv.intent import model
 
 from .words import ALIASES, ATTRIBUTES, BELONGINGS, BRANDS, FAMILY, FRIENDS, LOOKS, NAMES, PETS
 
-_FULL = {k: re.compile(p) for k, p in (("pet", PETS), ("relative", FAMILY), ("friend", FRIENDS), ("own", f"{BELONGINGS}|{ATTRIBUTES}"))}
+_FULL = {k: re.compile(p) for k, p in (("pet", PETS), ("relative", FAMILY + "|بچه"), ("friend", FRIENDS), ("own", f"{BELONGINGS}|{ATTRIBUTES}"))}
 _WHICH = {"کوچیک": "کوچیک", "کوچک": "کوچیک", "بزرگ": "بزرگ", "وسطی": "وسطی", "دوم": "دوم", "اول": "اول", "قبلی": "قبلی", "قدیمی": "قدیمی", "جدید": "جدید", "صمیمی": "صمیمی"}
 _SAID_FIRST = {"راستی", "خب", "من", "ما", "هم", "الان", "دیگه", "راستش", "واقعیتش", "که", "و", "بدون", "میدونستی", "سلام", "ببین", "آقا", "بچهها", "منم", "در", "واقع", "از", "امروز", "بعد"}
 _BE = {"هست", "هستش", "است", "بود", "بوده", "گذاشتم", "گذاشتیم", "گذاشتمش", "میشه", "باشه"}
@@ -98,7 +98,7 @@ def bare_value(words):
         last = last[:-2]
     elif last.endswith("ست") and last[-3:-2] in ("ا", "آ", "ه", "و", "ی"):
         last = last[:-2]
-    elif last.endswith("ه") and len(last) > 3 and not (last in model().vocabulary and last[:-1] not in model().vocabulary and last[:-1] not in NAMES):
+    elif last.endswith("ه") and len(last) > 3 and not (len(last) > 4 and last in model().vocabulary and last[:-1] not in model().vocabulary and last[:-1] not in NAMES):
         last = last[:-1]
     return " ".join(words[:-1] + [last])
 
@@ -116,6 +116,8 @@ def _value(words, limit=3):
     v = bare_value(words)
     parts = v.split()
     if len(parts) == 1 and v in _NUMBERS:
+        return ""
+    if len(parts) > 1 and any(_bare_noun(w) or _bare_noun(re.sub("مم$", "م", w)) for w in parts):          # «فاطمه‌ست بابام ...»: the next thing begins here
         return ""
     if any(w in _NO_VALUE or _VERB.match(w) and w not in NAMES for w in parts) or parts[0] in STOP or not re.fullmatch(rf"[{L}a-z0-9 \-]{{2,40}}", v):
         return ""
@@ -140,6 +142,10 @@ def stated(p):
     if m:
         v = _value(m.group("v").split())
         return (kind_of(m.group("k") + (" دیگه" if m.group("o") else "")), v) if v else None
+    m = re.match(rf"^(?P<v>[{L}a-z0-9]+(?: [{L}]+)?) صداش (?:می ?کن|می ?زن)(?:م|یم) (?P<k>\S+)$", " ".join(words)) or re.match(rf"^(?:اسم )?(?P<k>\S+?م(?:ون)?)(?:و| رو) (?:رو )?عوض(?:ش)? کرد(?:م|یم)[،, ]+(?:و )?(?:شد|گذاشت(?:م|یم)(?:ش)?|کردم(?:ش)?) (?P<v>.+)$", " ".join(words))
+    if m:                                                  # «رکس صداش می‌کنیم سگمونو», «اسم سگمو عوض کردیم شد هاچی»
+        noun, v = _bare_noun(re.sub("(?<=م)و$|(?<=مون)و$", "", m.group("k"))), _value(m.group("v").split())
+        return (kind_of(noun), v) if noun and v else None
     if "اسم" in words[1:-1] and re.fullmatch(r".{2,}(?:مه|ممه|مونه|مست)", words[-1]) and _bare_noun(words[-1][:-1].removesuffix("س")):
         words[-1:] = [words[-1][:-1].removesuffix("س"), "هست"]                    # رکس اسم سگمه
     found = _owned(words)
@@ -177,6 +183,9 @@ def stated(p):
         v = _value(after[1:-2])
         return (kind_of(noun), v) if v else None
     group = known_noun(noun.split()[0])
+    if group == "own" and len(after) > 1 and after[0] in ("یه", "یک") and re.search(rf"(?<![{L}])(?:{BRANDS})(?![{L}])|\d", " ".join(after)):          # موتورم یه هوندا ۱۲۵ قرمزه
+        v = _value(after[1:], 4)
+        return (kind_of(noun), v) if v else None
     if after and (after[-1] in _BE or after[-1].endswith(("ه", "ست"))):         # موتورم آپاچیه · خواهرم مهنازه
         v = _value(after)
         if v and (group in ("relative", "friend", "pet") and v in NAMES or group == "pet" and len(v.split()) == 1 and _proper(v) and not re.fullmatch(LOOKS, v) or group == "own" and (_proper(v) or re.match(rf"(?:{BRANDS})(?![{L}])", v) or re.fullmatch(ATTRIBUTES, noun.split()[0]) and len(after) <= 3)):
@@ -286,10 +295,12 @@ def dropped(p):
 
 def drop_kinds(rest):
     """Kinds named by the rest of a request to forget; [] when it names nothing personal."""
+    rest = re.sub(rf"(?<=[{L}]م)و(?![{L}])", "", rest)                     # «سنمو» = «سنم رو»
     for kinds, rx in KIND_WORDS:
         if rx.search(rest):
             return list(kinds)
     words = rest.split()
+    words = [re.sub("(?<=م)و$", "", w) for w in words]
     found = _owned(words)
     if not found or [w for w in words[:found[1]] + words[found[2]:] if w not in ("اسم", "اسمش", "سن", "سنش", "مورد", "علاقه")]:
         m = re.match(rf"^(?P<k>[{L}]{{2,12}}) (?:مورد علاقه|محبوب)(?:م|ام| من)$", rest)

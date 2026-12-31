@@ -49,7 +49,9 @@ FILLER_LEAD_RX = _rx(rf"^{_FILLER}(?=\S)")
 _CONNECT_RX = _rx(rf"\s+(?:و )?(?=(?:{_CONNECT}){_E})")
 _POLAR = _rx(rf"{_B}(?:رباتی|آدمی|زنده ای|بلدی|میدونی|میشناسی|دوست داری|یادته|هستی|بودی|داری){_E}|{_B}یا (?:نه|نیست){_E}")
 # «چه روز قشنگی» admires (or complains), it does not ask
-_EXCLAIMS = _rx(r"^(?:به به |وای |عجب |واقعا )*(?:چه|عجب) (?:\S+ ){1,2}(?:قشنگ|خوشگل|زیبا|خوب|خفن|باحال|عالی|جالب|عجیب|بد|مزخرف|گند|بیخود|مسخره|افتضاح|سخت|سرد|گرم|شلوغ|طولانی|باهوش|زرنگ|بامزه|خنده دار|شیرین)(?:ی|ایی|یی)?$")
+_EXCLAIMS = _rx(r"^(?:به به |وای |عجب |واقعا )*(?:چه|عجب) (?:\S+ ){1,2}(?:قشنگ|خوشگل|زیبا|خوب|خفن|باحال|عالی|جالب|عجیب|بد|مزخرف|گند|بیخود|مسخره|افتضاح|سخت|سرد|گرم|شلوغ|طولانی|باهوش|زرنگ|بامزه|خنده دار|شیرین)(?:ی|ایی|یی)?$|^(?:وای |ببین )*چه [آ-ی]+ی (?:زدم|کردم|خوردم|شد|بود|کردیم|زدیم|خوردیم)(?: (?:امروز|دیروز|دیشب|من|ما|بابا|واقعا))*$")
+# «این چه وضعشه», «این چه حرفیه»: the form of a question, never one
+_OUTRAGE = _rx(rf"^(?:(?:خب|آخه|داداش|بابا|واقعا|رفیق) )*(?:این|اینا|اینم) (?:دیگه )?چه (?!رنگ|نوع|شهر|کشور|ساعت|روز|سال|زبان|مدل|فیلم|آهنگ|کتاب|بازی|حیوون|گل|شماره|برند)[{L}]+(?: [{L}]+)?(?:یه|شه|ه|یست|شونه)(?: دیگه| بابا| آخه)?$")
 _FOUND_OUT = _rx(r"^(?:بالاخره |تازه |الان |خودم |آها |پس )*(?:فهمیدم|یادم (?:اومد|افتاد)|متوجه شدم) (?:که )?(?:چرا|چی|چطور|چطوری|کجا|کی|چه)(?!\S)")
 _WHOLE = _rx(rf"{_B}(?:همه|هر|هیچ) ?(?:چی|چه|کی|کجا){_E}|{_B}هیچی{_E}")
 _NOT_AN_ASK = _rx(r"^(?:بهم |به من |لطفا |میشه |اگه میشه )*(?:بگو|بگید|بگین|بده)(?: ببینم)?$")
@@ -65,11 +67,19 @@ _LIST_OBJ = _rx(rf"^(?P<items>(?:یه|یک) [{L}{ZWNJ} ]+?(?:\s*(?:،|\sو\s)\s*
 _COMPOUND = ("بوسنی و هرزگوین", "ترینیداد و توباگو", "سنت کیتس و نویس", "آب و هوا")
 
 
+# «چطوری استیک می‌پزی», «چطوری آشپزی یاد بگیرم»: a way of doing something, not «how are you»
+_HOW_TO = _rx(rf"^(?:چطوری|چطور|چجوری) (?:(?!هستی|حالت|شما|تو )\S+ ){{1,4}}(?:(?:می|ب|نمی)[{L}]{{2,}}|(?:می ?)?کن(?:م|ی|یم|ن|ه))$")
+_LETTERS = _rx(rf"(?<![{L}])(?:[{L}]{{1,3}}\.\s+){{1,}}[{L}]{{1,3}}\.?(?![{L}])")
+
+
 @dataclass
 class Segment:
     text: str
     kind: str = "statement"         # question | request | social | thanks | bye | filler | statement
     depends_on: List[int] = field(default_factory=list)
+
+
+_SPELLED = set("ای بی سی دی اف جی اچ آی جی کی ال ام ان او پی کیو آر اس تی یو وی ایکس وای زد ا".split())
 
 
 def classify(text: str) -> str:
@@ -80,11 +90,11 @@ def classify(text: str) -> str:
         return "thanks"
     if BYE_RX.match(p):
         return "bye"
-    if SOCIAL_RX.match(p) and len(p.split()) <= 5:
+    if SOCIAL_RX.match(p) and len(p.split()) <= 5 and not _HOW_TO.match(p):
         return "social"
     if IMP_RX.search(p) and not _NOT_AN_ASK.match(p):
         return "request"
-    if "؟" not in text and (_EXCLAIMS.match(p) or _FOUND_OUT.match(p)):
+    if "؟" not in text and (_EXCLAIMS.match(p) or _FOUND_OUT.match(p)) or _OUTRAGE.match(p):
         return "statement"
     if QWORD_RX.search(_WHOLE.sub(" ", p)) or "؟" in text or _POLAR.search(p):
         return "question"
@@ -126,6 +136,8 @@ def _split_plain_flow(piece: str) -> List[str]:
         pl = plain(left)
         ended = (re.search(rf"(?:^|\s)(?:{QUESTION_END})$", pl) or re.search(rf"(?:^|\s)(?:{IMPERATIVE})$", pl)
                  or re.match(rf"^(?:{_SOCIAL}|{_THANKS})$", pl))
+        if len(words) - i <= 2 and pl in ("چیا", "کیا") or i == 1 and pl in ("چیا", "کیا"):          # «چیا ازم یادته»
+            continue
         if not ended or _NOT_AN_ASK.match(pl) or FILLER_RX.match(pl):
             continue
         # «حساب کن ۲+۲ چنده» / «بگو پایتخت ... کجاست»: the verb introduces the question
@@ -142,6 +154,10 @@ def _split_plain_flow(piece: str) -> List[str]:
     return [piece]
 
 
+_OTHER_PERSON = _rx(rf"^(?:\S+ ){{0,3}}?(?:کجا|چطور|چطوری|چجوری|چگونه|کی|چی|با چی) .*?[{L}]{{2,}}(?:م|یم|ی)(?:ش|شون)?$")
+_ABOUT_IT = _rx(rf"^(?!که |نه )[{L}]{{2,}}(?: [{L}]+){{0,3}} (?:داره|هست|میشه|ممکنه|خوبه|لازمه)$")
+
+
 def _split_soft(piece: str) -> List[str]:
     """Commas and «و» between two clauses that can both stand alone."""
     if len(_distribute(piece)) > 1:                 # «پایتخت مصر، چین و عراق کجاست»: one question about three
@@ -153,6 +169,8 @@ def _split_soft(piece: str) -> List[str]:
         if boundary.is_number(left, right):
             continue                                                   # «بیست و هشت اسفند»
         is_and = "،" not in m.group() and "," not in m.group()
+        if is_and and "؟" in right and _OTHER_PERSON.match(plain(left).strip()) and _ABOUT_IT.match(plain(right).strip(" ؟")):
+            return _split_soft(left) + _split_soft(right)             # «از کجا بخرمش و ارزش خرید داره؟»: another person, another question
         if (_stands_alone(left) and (_strong(right) or (not is_and and _stands_alone(right)))) or _different_wants(left, right):
             return _split_soft(left) + _split_soft(right)
     # a bare noun list such as «پایتخت ژاپن، جمعیت برزیل، واحد پول روسیه»
@@ -162,7 +180,31 @@ def _split_soft(piece: str) -> List[str]:
     return [piece]
 
 
+_BOTH_NAMES = _rx(rf"^(?:اسم )(?P<a>[{L}{ZWNJ}]{{2,}})\s*(?:،|\sو)\s*(?:اسم )?(?P<b>[{L}{ZWNJ}]{{2,}}?(?:م|مون|هام))(?P<end>(?: رو)? (?:چی|بگو|یادته|یادت|رو بگو).*)$")
+
+
+# «هوای تبریز امروز و فردا چطوره»: one place on two days
+_DAYS = r"امروز|امشب|فردا|فرداشب|پس ?فردا"
+_TWO_DAYS = _rx(rf"^(?P<pre>(?:(?:آب ?و ?)?هوای|دمای)\s+[{L}{ZWNJ}]+(?: [{L}{ZWNJ}]+)?)\s+(?P<a>{_DAYS})\s*(?:،|\sو)\s*(?P<b>{_DAYS})(?P<end>(?:\s.*|؟)?)$")
+# «واحد پول هند، چین و ژاپن»: the same without a question at the end; «زبان بدن و ارتباط» is one topic
+_LIST_BARE = _rx(rf"^(?P<attr>پایتخت|جمعیت|مساحت|وسعت|واحد پول|زبان رسمی|رئیس ?جمهور|هوای|آب و هوای|قیمت)\s+(?P<items>[{L}{ZWNJ}]+(?: [{L}{ZWNJ}]+)?(?:\s*(?:،|\sو\s)\s*[{L}{ZWNJ}]+(?: [{L}{ZWNJ}]+)?)+)(?P<end>\s*[؟.!]?)$")
+
+
 def _distribute(seg: str) -> List[str]:
+    m = _TWO_DAYS.match(seg)
+    if m and not re.search(r"\s(?:و|،)\s", m.group("end")):
+        return [f"{m.group('pre')} {m.group(d)}{m.group('end')}" for d in "ab"]
+    m = _LIST_BARE.match(seg) if not any(c in seg for c in _COMPOUND[:3]) else None
+    if m:
+        items = [x.strip() for x in re.split(r"\s*،\s*(?:و\s+)?|\s+و\s+", m.group("items")) if x.strip()]
+        odd = lambda x: QWORD_RX.search(x) or IMP_RX.search(x) or VERB_RX.search(x) or re.search(rf"{_B}(?:{ATTR}|هوا|هوای|یه|یک|این|اون|{_DAYS}|من|تو){_E}|(?:شون|اش|ش|م|ت|ه)$", x)       # noqa: E731
+        if len(items) > 1 and not any(odd(plain(x)) for x in items[1:]) and not QWORD_RX.search(plain(items[0])):
+            return [f"{m.group('attr')} {x}{m.group('end').strip()}" for x in items]
+    m = _BOTH_NAMES.match(plain(seg).strip())                   # «اسم سگ و طوطیم چیه؟», «اسم داداشم و خواهرم رو بگو»
+    if m:
+        a = m.group("a") if m.group("a").endswith("م") else m.group("a") + "م"
+        end = " چیه" + ("؟" if "؟" in seg else "")
+        return [f"اسم {a}{end}", f"اسم {m.group('b')}{end}"]
     if any(c in seg for c in _COMPOUND):
         return [seg]
     m = _PAIR_ATTR.match(seg)
@@ -184,6 +226,7 @@ def _distribute(seg: str) -> List[str]:
 def segment(text: str) -> List[Segment]:
     """Ordered segments of a normalized message (greeting already removed)."""
     t = re.sub(rf"(?:^|(?<=\s))\d{{1,2}}\s*[.)\-]\s+(?=[{L}A-Za-z])", "\n", text or "")
+    t = _LETTERS.sub(lambda m: m.group().replace(".", "") if all(len(x) <= 3 and x.lower() in _SPELLED for x in re.findall(r"\w+", m.group())) else m.group(), t)       # «بی. بی. سی.»
     pieces = re.split(r"(?<=[؟!؛])\s*|(?<=\.)\s+|(?<=…)\s*|\n+", t)
     out = []
     for piece in pieces:

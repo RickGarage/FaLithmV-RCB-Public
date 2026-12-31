@@ -51,8 +51,9 @@ _LIGHT = {plain(w).replace(" ", "") for w in STOP} | set(
     "این اون اینو اونو اینا اونا همین همون اینطوری اینجوری اینجور اینطور اینگونه اونجوری اونطوری انقدر اینقدر اونقدر انقد شد شده میشه نمیشه نشد بشه نشه شم بشم بود بوده نبود هست نیست باشه نباشه "
     "کنم کنیم بکنم بکنیم کرد کردی کردم کنه کنن میکنه میکنم نمیکنه حل حلش درست درستش چیکارش کار کاری خب حالا پس بعد بعدش بعدا دیگه الان یعنی همش همیشه همه باز بازم من تو ما مگه آخه اخه باید نباید بهش بهم بهت به ازش "
     "بگم بگو بده بدم مشکل مشکلش مشکلو قضیه ماجرا موضوع رو را و هم که اگه اگر نظرت بنظرت راستی ولی اما آره اره نه خوب بهتر بهتره زودتر واقعا دقیقا اصلا چی چه چرا چطور چطوری چجوری چیکار چکار کجا "
-    "کجاش کجای منظورت منظور حرفت حرف گفتی میگی گفتن میگن دلیلش دلیل واسه برای علتش علت چیه چیست چیکارکنم اول آخرش آخر رفیق داداش بابا فالیتم حق داره دارم دارن کیه کی مقصر مقصرم تقصیر تقصیره پیش میاد میاد جواب نداد اتفاقا".split())
+    "کجاش کجای منظورت منظور حرفت حرف گفتی میگی گفتن میگن دلیلش دلیل واسه برای علتش علت چیه چیست چیکارکنم اول آخرش آخر رفیق داداش بابا فالیتم حق داره دارم دارن کیه کی مقصر مقصرم تقصیر تقصیره پیش میاد میاد جواب نداد اتفاقا میشه لطفا توضیح بدی بدین بگی بگین کمکم".split())
 _ACTS = [(k, re.compile(p)) for k, p in (
+    ("over", r"^(?:(?:این|اون|اینا|آخرش|بالاخره|آخر) )?چی ?شد(?: پس| آخرش| بالاخره| دیگه| حالا)*$|^(?:پس |آخرش )+چی شد$"),
     ("mean", r"منظور(?:ت|تون)?(?: از این| از اون)?(?: حرف(?:ت)?)? ?(?:چی|چیه|چی بود|چیست|رو بگو)|^(?:این |اون |همین )?یعنی چی|چی (?:میگی|گفتی|داری میگی)|حرفت (?:یعنی چی|چی بود)|^یعنی (?:چی|چه)$"),
     ("say", r"(?:چی|چه)(?: \S+)? بگم"),
     ("if", r"^اگه? .*(?:چی|چیکار کنم|چکار کنم)$|^اگر .*(?:چی|چیکار کنم)$"),
@@ -64,10 +65,10 @@ _IF_BODY = re.compile(r"^(?:اگه|اگر) ")
 
 
 def bare_act(text: str) -> str:
-    """mean | say | if | right | next | fix | why for a sentence without a topic of its own, "" otherwise."""
+    """over | mean | say | if | right | next | fix | why for a sentence without a topic of its own, "" otherwise."""
     q = plain(text).strip(" ؟!.،,؛")
     q = re.sub(r"^(?:(?:خب|راستی|حالا|پس|ولی|آخه|اخه|و) )+(?=\S)", "", q)
-    if len(q.split()) > 8 or _AGAIN.match(q):
+    if len(q.split()) > 11 or _AGAIN.match(q):
         return ""
     act = next((k for k, rx in _ACTS if rx.search(q)), "")
     if act == "fix" and not re.search(r"کن|حل|درست|باید|راه|بشه|بدم|بگم", q):
@@ -75,6 +76,8 @@ def bare_act(text: str) -> str:
     if not act or act == "mean":                          # «منظورت از الگوریتم چیه» is still about what was said
         return act if len(q.split()) <= 6 else ""
     words = q.split()
+    if act == "over":
+        return act
     return act if all(w in _LIGHT for w in words) or act == "if" and _IF_BODY.match(q) and len(words) <= 6 else ""
 
 
@@ -114,9 +117,57 @@ def _swap(text: str, rx: re.Pattern, repl: str) -> str:
     return re.sub(r"\s+", " ", rx.sub(repl, text)).strip()
 
 
+# questions about the thing itself that name nothing: «چند نفر جمعیت داره», «چجوری کار میکنه», «پایتخت آن کجاست»
+_HAS_ATTR = re.compile(rf"^(?:چند نفر|چند تا|چقدر|چه قدر|چند|حدود چند نفر) (?P<t>جمعیت|مساحت|وسعت) (?:داره|دارد)$|^(?P<t2>جمعیت|مساحت|وسعت) (?:چند|چنده|چقدر|چقدره|چند نفره)$")
+_ATTR_OF_IT = re.compile(rf"(?<![{L}])(?P<t>{ATTR}) (?:آن|اون|این) ?(?:کشور)?(?= |$)")
+_HOW_IT = re.compile(r"^(?:چجوری|چطوری?|چگونه|چه ?جوری|چرا|کی|کجا|چی|چند سال|از چی|از کجا|با چی|توسط کی|به چه دردی|چه کاربردی|چه فایده ای|چه نقشی) (?:(?:دقیقا|اصلا|معمولا|بیشتر|مهم|به وجود) )*"
+                     r"(?:کار می ?کن[هد]|عمل می ?کن[هد]|انجام می ?ش[هو]د?|اتفاق می ?افت[هد]|رخ می ?د(?:ه|هد)|درست می ?ش[هو]د?|درست شد|ساخته (?:شده?|می ?شه)|تولید می ?شه|کشف شد|اختراع شد|به وجود (?:اومد|آمد|میاد)|(?:اومد|میاد|آمد)|استفاده می ?ش[هو]د?|مهمه|می ?خوره|داره|دارد|پیدا می ?شه|تشکیل می ?شه|تموم شد|شروع شد|به دنیا اومد|مرد|عمر می ?کن[هد]|زندگی می ?کن[هد])$")
+# «ارزش خرید داره», «چجوری بپزمش»: what it is about was said before, or nowhere
+_OF_IT = re.compile(r"^(?:ارزش \S+ (?:کردن )?|ضرر |فایده |خطر |عوارض |کاربرد )(?:داره|دارد)$")
+_DO_IT = re.compile(r"^(?P<q>(?:از |با |به )?(?:کجا|چی|چطوری?|چجوری|چگونه|چند|کی) (?:\S+ )?(?:می ?|ب)[آ-ی]{2,}(?:م|یم|ی))(?:ش|شون)$")
+_ASKING = "چطور|چطوری|چجوری|چگونه|چرا|کی|چی|کجا|چند|چقدر|چه|کدوم|کدام|آیا|در چه|از چه|از چی|با چی|به چه"
+_INTRODUCE = re.compile(rf"^(?:(?:لطفا|برام|واسم) )*(?P<x>[{L}{ZWNJ}]{{2,}}(?: [{L}{ZWNJ}]+){{0,3}}?) (?:رو|را) (?:(?:برام|بهم|واسم|یکم|یه کم|کوتاه|کامل|خلاصه|لطفا) )*(?:معرفی کن(?:ید|ین|ی)?|توضیح بده|توضیح بدید|شرح بده)$")
+_SAY = re.compile(r"^(?:(?:لطفا|بهم|به من) )*(?:بگو|بگید|بگین|بگویید|بگی) (?=\S+ \S)")
+
+
+def asks_about_it(text: str, focus: Focus) -> str:
+    """The same question with the thing the talk is about named in it, or "" when it needs nothing."""
+    if focus.kind not in ("knowledge", "weather") or not (focus.subject or focus.city):
+        return ""
+    q = _SAY.sub("", re.sub(r"^(?:(?:خب|راستی|حالا|و|هم|بعدش) )+(?=\S+ )", "", plain(text).strip(" ؟!.،,؛")))
+    x, mark = re.split(rf"(?:^|\s)(?:{_ASKING})(?=\s|$)", plain(focus.subject))[0].strip() if focus.subject else focus.city, "؟" if "؟" in text else ""
+    if not x:                                   # «چطور آسمون آبی می‌شه» has no name to carry on
+        return ""
+    m = _HAS_ATTR.match(q)
+    if m:
+        return f"{m.group('t') or m.group('t2')} {x} چقدره{mark}"
+    if _ATTR_OF_IT.search(q):
+        return _ATTR_OF_IT.sub(lambda m: f"{m.group('t')} {x}", q, count=1) + mark
+    m = _DO_IT.match(q)
+    if m and focus.kind == "knowledge":
+        return f"{x} رو {m.group('q')}{mark}"
+    return f"{x} {q}{mark}" if _HOW_IT.match(q) or _OF_IT.match(q) else ""
+
+
+def introduces(text: str) -> str:
+    """«ژاپن رو معرفی کن» asks what «ژاپن چیه» asks; «خودت رو معرفی کن» and «یه فیلم معرفی کن» do not."""
+    q = plain(text).strip(" ؟!.،,؛")
+    m = _INTRODUCE.match(q)
+    x = m.group("x") if m else ""
+    return "" if not x or set(x.split()) & _NOT_ENTITY or _DEPENDENT.search(x) or re.search(rf"^(?:یه|یک|چند|کد|کار|جواب|سوال|مشکل)(?![{L}])|(?:خود|دوست|گروه|ربات)|[{L}]{{2,}}(?:مون|تون|هام|هات|ات)$", x) or evidence(q).best == "recommend" else f"{x} چیست"
+
+
 def resolve(text: str, focus: Focus) -> Resolution:
+    about = asks_about_it(text, focus)
+    if about:
+        return Resolution(about, True)
+    named = introduces(text)
+    if named:
+        return Resolution(named, True)
     q = re.sub(r"[^\w\s؟!)»%]+$", "", plain(text)).strip(" ؟!.،,؛")            # a closing emoji changes nothing
     q = re.sub(r"^(?:راستی|خب|حالا|بعدش|یا) (?=\S+ )", "", q)
+    if _SUFFIX.search(q):
+        q = _SAY.sub("", q)                         # «بگو پایتختش چیه»
     mark = "؟" if "؟" in text else ""
     if _AGAIN.match(q):
         return Resolution(focus.again, True) if focus.again else Resolution(text, unresolved=True)
@@ -185,7 +236,7 @@ def resolve(text: str, focus: Focus) -> Resolution:
     m = _WHAT_IS_IT.match(q)
     if m and focus.subject:
         return Resolution(f"{focus.subject} {'چیه' if m.group('end') == 'یعنی چی' else m.group('end')}{mark}", True)
-    if _BARE.match(q) or (_DEPENDENT.search(q) and len(q.split()) <= 5):
+    if _BARE.match(q) or _OF_IT.match(q) or _DO_IT.match(q) or (_DEPENDENT.search(q) and len(q.split()) <= 5):
         return Resolution(text, unresolved=True)
     return Resolution(text)
 
@@ -196,5 +247,7 @@ def asks_again(text: str) -> bool:
 
 def is_dependent(text: str) -> bool:
     """Does this segment only make sense together with an earlier one?"""
+    if introduces(text):
+        return False
     return bool(bare_act(text)) or (resolve(text, Focus()).unresolved or resolve(text, Focus("x", "capital", "y", "z", "knowledge", again="x")).changed
             or resolve(text, Focus(kind="calc", value="1")).changed or resolve(text, Focus(kind="weather", city="x")).changed)
