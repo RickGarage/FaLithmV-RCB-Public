@@ -34,6 +34,18 @@ _ORDER = re.compile(r"(?<![آ-ی])(?:بساز|بذار|بزار|بگذار|تن�
 _CONDITION = re.compile(r"^(?:اگه|اگر|وقتی|چون|هر وقت|تا وقتی)(?!\S)")
 
 
+# «فیلمی را که دوست دارم | پخش کن», «جوک درباره پرتقال و | موز را پیدا کن»: the verb that everything before it waits for has not come yet
+_WAITS = re.compile(r"(?:^| )(?:را|رو|\S{2,}(?:ی|یی)) که (?:\S+ ){0,4}\S+$|(?:^| )(?:درباره|درباره ی|راجع به|در مورد) (?!چی|چه)\S+(?: \S+)?$")
+_VERB_LEFT = re.compile(r"(?<![آ-ی])(?:بگو|بده|کن|بزن|بخون|چیه|چیست|چیا|بگی|می ?گی|کنی|بدی)(?![آ-ی])")
+_ORDERS = re.compile(r"^(?:\S+ (?:را|رو) )?(?:\S+ )?(?:کن|بده|بگو|بذار|بزن|بفرست|بخون|بیار)(?:ید|ین|ی)?(?: |$)")
+
+
+def waits(left: str, right: str) -> bool:
+    """Does the left side still need the verb that the right side brings?"""
+    a = plain(left).strip()
+    return bool(_WAITS.search(a) and not _VERB_LEFT.search(a) and _ORDERS.match(plain(right).strip()))
+
+
 _ASK_ALONE = {"چی", "چیا", "کی", "کیا", "کجا", "چرا", "چطور", "چجوری", "چند", "چقدر", "کدوم", "چه"}
 
 
@@ -96,6 +108,8 @@ def split(piece: str, weights=None, message: str = "") -> list:
             continue
         if _OTHERWISE.match(" ".join(right)) or _WHEN.match(" ".join(left)) and _ORDER.search(plain(piece[b:])):
             continue                                                       # «بوی نون یه چیز دیگه‌ست» is one remark, a date belongs to its order
+        if joint in ("و", "_") and waits(piece[start:a], piece[b:]):
+            continue
         if joint == "و" and _NUMBER.match(left[-1]) and _NUMBER.match(right[0]):
             continue                                                       # «صد و نود و شش» is one number
         s = sum(w[i] for i in words_around(left, joint, right))

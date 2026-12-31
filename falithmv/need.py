@@ -26,6 +26,7 @@ HERE = re.compile(rf"{_B}(?:(?:این|اون)(?! [{L}]+ که (?:می ?گن|می 
 ASKS = re.compile(rf"؟|\?|{_B}(?:چی|چیه|چیست|چه|کی|کیه|کیست|کجا|کجاست|کجاس|چرا|چطور|چطوری|چجوری|چگونه|چند|چنده|چندمه|چقدر|چقدره|کدوم|کدام|کدومه|آیا|بگو|توضیح بده|تعریف کن|معنی|درباره|راجع به|در مورد)")
 OPINION = re.compile(rf"نظرت|{_B}(?:به ?نظرم|بنظرم|بنظرت|حیف|خفن|خوشگل|زشت|باحال|حق داره){_E}")
 _SOMEBODY = re.compile(rf"^[{L}]+ (?:(?:دی)?روز|دیشب|امروز|الان|چی|چند|چندم|چقدر|کجا|کجاست|کی|چرا|چطور|چطوره){_E}")
+_MONEY_OR_HOME = re.compile(rf"{_B}(?:حقوق|درآمد|پول|بدهکار|بدهی|قرض|طلبکار|طلب|حساب|شماره|آدرس|خونه|رمز|مریضی|بیماری|طلاق|نامزد|دوست ?(?:دختر|پسر))(?:ش|ه|ی)?{_E}")
 # «تو ژاپن به چه زبونی حرف می‌زنن»: «تو» is «in»
 _IN_PLACE = re.compile(rf"^(?:تو|توی|در) [{L}]+ (?:.* )?(?:چه|چی|چند) .*ن?می ?[{L}]+ن(?:د)?$")
 _WHERE = re.compile(rf"^(?P<x>[{L}]+(?: [{L}]+){{0,2}}) (?:کجاست|کجاس|کجای دنیاست)$")
@@ -68,7 +69,9 @@ _AROUND = re.compile(rf"^(?:(?:می ?دونی|می ?دانی|راستی|خب|ب�
 # «مخترع تلفن کیه»: a public role held by one person
 _WHO = re.compile(rf"^(?:مخترع|کاشف|نویسنده|شاعر|خالق|سازنده|بنیان ?گذار|موسس|مؤسس|کارگردان|خواننده|آهنگساز|رهبر|رئیس ?جمهور|رییس ?جمهور|نخست ?وزیر|پادشاه|ملکه) (?:[{L}]+ ){{1,5}}(?:کیه|کیست|کی بود|کی بوده|چه کسی است)$")
 
-_ORIGIN = re.compile(rf"^(?!صدا|بو |پول|سر و ?صدا)[{L}]+(?: [{L}]+)? از کجا (?:میاد|می ?آید|به وجود (?:میاد|اومده|آمده)|درست میشه)$")
+_ORIGIN = re.compile(rf"^(?!صدا|بو |پول|سر و ?صدا)[{L}]+(?: [{L}]+)? (?:از کجا (?:میاد|می ?آید|اومده|آمده|شروع شد[هی]?|به وجود (?:میاد|اومده?|آمده?)|درست میشه)|(?:از|با) (?:چی|چه چیزی) (?:درست|ساخته|تشکیل|تولید) (?:میشه|می ?شود|شده))$")
+# «فرمول محیط دایره», «چطور مثلثات را حساب می‌کنند»: how sums are done, not a sum
+_METHOD = re.compile(rf"{_B}(?:فرمول|روش|قضیه|قانون|معادله|چطور|چطوری|چجوری|چگونه|یعنی چی|چیست|چیه){_E}")
 
 
 def names_a_topic(t) -> bool:
@@ -95,8 +98,15 @@ def asks_the_way(t, knows, device=0.0) -> bool:
 _YOUR_KIN = re.compile(rf"{_B}(?:مامان|بابا|مادر|پدر|داداش|برادر|خواهر|آبجی|دوست|رفیق|همسر|پسر|دختر|سازنده)(?:ت|تون){_E}")
 
 
+# «تا صبح تو جاده بودیم»: «in», because the verb belongs to the speaker and nobody is addressed. «با تو», «تو رو», «تو خوبی» are «you»
+_INSIDE = re.compile(rf"(?:(?<=^)|(?<= ))(?<!با )(?<!به )(?<!از )(?<!مثل )(?<!که )تو (?!(?:رو|را|هم|که|چی|چه|یه|یک|خودت)(?![{L}])|[{L}]+ی(?![{L}]))(?=[{L}]+ )")
+_IN_MINE = re.compile(rf"{_B}(?<!با )(?<!به )(?<!از )تو (?!کدوم|هم)(?=[{L}]{{2,}}م(?:ون)?(?![{L}]))")          # «دل تو دلم نیست»
+_SPEAKER_DID = re.compile(rf"[{L}]{{2,}}(?:م|یم)$")
+
+
 def is_yours(text: str) -> bool:
     """Is the person who is spoken to part of the sentence? «کتابتون» is, «پایتون» is a word of its own."""
+    text = _IN_MINE.sub(" ", _INSIDE.sub(" ", text) if _SPEAKER_DID.search(text) else text)
     known = model().vocabulary
     return bool(YOURS.search(text) or _YOUR_KIN.search(text)) or any(m.group(1) in known and m.group() not in known for m in _YOUR_THING.finditer(text))
 
@@ -177,6 +187,8 @@ def web_need(ctx) -> str:
         return "asked"
     if ctx.chat and _SOMEBODY.match(t) and ctx.chat.is_first_name(t.split()[0]):      # «علی کجا زندگی میکنه»: no encyclopedia knows their Ali
         return ""
+    if ctx.chat and _MONEY_OR_HOME.search(t) and any(ctx.chat.is_first_name(w) for w in t.split()):      # «حقوق پژمان چقدره»: nor may it hear about him
+        return ""
     if is_ours(t):
         return ""
     knows = ev.of("knowledge")
@@ -189,6 +201,8 @@ def web_need(ctx) -> str:
         knows = max(knows, known)
     else:
         told = False
+    if ev.best == "calc" and ev.p >= 0.7 and _METHOD.search(t) and not re.search(r"\d", ctx.flat) and not _VAGUE_ONE.search(t) and not is_yours(t) and len(t.split()) >= 3:
+        return "fact"
     if asks_the_way(t, knows, ev.of("device")) or asks_for_information(t, knows, ev) or names_a_topic(t):
         return "fact"
     if q.pattern:                                             # «پایتخت ژاپن», «جمعیت ایران»: one checkable value

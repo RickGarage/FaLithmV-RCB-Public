@@ -169,6 +169,8 @@ def _split_soft(piece: str) -> List[str]:
         if boundary.is_number(left, right):
             continue                                                   # «بیست و هشت اسفند»
         is_and = "،" not in m.group() and "," not in m.group()
+        if is_and and boundary.waits(left, right):
+            continue
         if is_and and "؟" in right and _OTHER_PERSON.match(plain(left).strip()) and _ABOUT_IT.match(plain(right).strip(" ؟")):
             return _split_soft(left) + _split_soft(right)             # «از کجا بخرمش و ارزش خرید داره؟»: another person, another question
         if (_stands_alone(left) and (_strong(right) or (not is_and and _stands_alone(right)))) or _different_wants(left, right):
@@ -223,6 +225,9 @@ def _distribute(seg: str) -> List[str]:
     return [seg]
 
 
+_TOLD_BEFORE = _rx(r"^(?:قبلا |من |خودم |که )*(?:بهت )?(?:گفتم|گفته بودم)(?: بهت| که| قبلا)*$")
+
+
 def segment(text: str) -> List[Segment]:
     """Ordered segments of a normalized message (greeting already removed)."""
     t = re.sub(rf"(?:^|(?<=\s))\d{{1,2}}\s*[.)\-]\s+(?=[{L}A-Za-z])", "\n", text or "")
@@ -241,6 +246,9 @@ def segment(text: str) -> List[Segment]:
         if not re.search(rf"[{L}A-Za-z0-9]", raw):
             continue
         body = raw if FILLER_RX.match(plain(raw).strip(" ؟!.،,؛:")) else _strip_lead(raw)
+        if segs and _TOLD_BEFORE.match(plain(body).strip(" ؟!.،,؛")) and segs[-1].kind == "question":
+            segs[-1] = Segment(f"{body.strip(' ؟!.،,؛')} {segs[-1].text}", "question")       # «چمدونم دست کیه؟ گفته بودم بهت» is one question
+            continue
         # leading small talk glued to a real request: «خوبی چه خبر ساعت چنده»
         segs += [Segment(x, classify(x)) for x in _distribute(body)]
     return segs

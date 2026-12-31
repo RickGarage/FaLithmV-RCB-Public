@@ -10,7 +10,7 @@ from falithmv.places import city_in
 _KEY = re.compile(r"هواشناسی|هوا(?:یش|ش)?\b|آب ?و ?هوا|\bهوای?\b|دمای?\b|درجه حرارت|\bباران|\bبرف\b|چند درجه")
 _TAKE_UMBRELLA = re.compile(r"(?:لازمه|لازم است|باید|نیازه|بهتره|میخواد) .*(?:چتر|کت|کاپشن|ژاکت|پالتو|بارونی|شال|لباس گرم) .*(?:بردارم|ببرم|بیارم|بیاورم|بپوشم)|چتر (?:لازم(?:ه|ه؟)?|بردارم|ببرم|میخواد|نیازه)")
 _LOOKS = re.compile(r"(?:بارونی|بارانی|برفی|آفتابی|ابری|طوفانی|مه آلود|یخبندون)(?:ه| است| هست)?(?: |$)")
-_NOISE = {"این", "هفته", "ماه", "روزا", "روزها", "باز", "بازم", "حالا", "دیگه", "امشب", "آبوهوای", "آبوهوا", "هوا", "هوای", "دما", "دمای", "آب", "و", "امروز", "الان", "اکنون", "فردا", "چطور", "است",
+_NOISE = {"آخر", "آینده", "این", "هفته", "ماه", "روزا", "روزها", "باز", "بازم", "حالا", "دیگه", "امشب", "آبوهوای", "آبوهوا", "هوا", "هوای", "دما", "دمای", "آب", "و", "امروز", "الان", "اکنون", "فردا", "چطور", "است",
           "چگونه", "چقدر", "چه", "چند", "درجه", "در", "توی", "تو", "شهر", "هست", "چیست", "آیا",
           "می‌آید", "میآید", "باران", "برف", "بارون", "خوب", "سرد", "گرم", "بود", "هم", "وضعیت", "برای"}
 # چیزی که حال هوا یا کارِ مربوط به آن را می‌گوید، نه یک جا
@@ -28,6 +28,8 @@ _EITHER = re.compile(rf"{_FEEL} یا (?:نه|{_FEEL})(?![{L}])")
 _FEEL = re.compile(rf"(?<![{L}]){_FEEL}(?![{L}])")
 CITIES = set("تهران شیراز قم کرج یزد اهواز ساری تبریز مشهد رشت اصفهان کیش برلین لندن پاریس توکیو دبی نیویورک استانبول رم مادرید مسکو پکن".split())
 
+_REPORT = re.compile(rf"^(?:(?:آخرین|گزارش|وضع|وضعیت|پیش ?بینی|جزییات|خبر|اخبار|لطفا)[{L}]* |(?!هوا)[{L}]+ )*(?:وضع |وضعیت )?(?:آب ?و ?هوا|هوا|هوای|هواشناسی)(?: (?:این|آخر|هفته|ماه|آینده|بعد|بعدی|امروز|فردا|امشب|الان))*$")
+_EXCLAIMS = re.compile(r"^(?:(?:وای|به ?به|عجب|چه) )+هوا(?:یی|ی|ییه|ی خوبی|ی قشنگی|ی گندی)?(?: (?:امروز|شده|داره))?$")
 _FEELS = re.compile(rf"^(?:(?:امروز|الان|امشب|اینجا|وای|عجب|چقدر|واقعا|چه) )*هوا(?: (?:امروز|الان|اینجا|امشب|خیلی|چقدر|بدجور|واقعا|یکم|یه کم|انقدر|عجیب|دیگه|داره))* (?!چطور|چجور|چگونه|خوبه؟)[{L}]+(?:ه|ست|میشه|شده|شد|یه|یی)(?: (?:امروز|الان|اینجا|امشب|ها|بابا|واقعا))?$")
 _PAST = re.compile(r"(?:^| )(?:\S+ (?:بود|بودیم|بودم)|رفتم|رفتیم|گذشت|زدیم|کردیم|شد)(?: |$)")
 _UMBRELLA = re.compile(r"چتر|بارون (?:میاد|میباره|می ?گیره)|بارونیه|بارانی است|باران میبارد|باران می آید")
@@ -54,6 +56,8 @@ class Weather(BaseAlgorithm):
             return 0.0                                                # «هوا خیلی گرمه» says it, nobody asked
         if ctx.evidence.best == "knowledge" and ctx.evidence.p >= 0.5 and ctx.evidence.of("weather") < 0.15:
             return 0.0                                                # «بارون چطور درست میشه», «آب تو چند درجه می‌جوشه»
+        if ctx.kind == "statement" and _EXCLAIMS.match(ctx.plain):
+            return 0.0                                                # «عجب هوایی» is admired, not asked for
         if _TAKE_UMBRELLA.search(ctx.plain):
             return 0.88
         if (ctx.kind == "question" or _EITHER.search(ctx.plain)) and _FEEL.search(ctx.plain) and (_OUTSIDE.search(ctx.plain) or city_in(ctx.plain)) and not _PAST.search(ctx.plain):
@@ -64,13 +68,13 @@ class Weather(BaseAlgorithm):
         return 0.88 if _KEY.search(ctx.flat) and not told else 0.0
 
     def accepts(self, ctx):
-        return ctx.kind != "statement" or bool(_EITHER.search(ctx.plain)) or not _FEELS.match(ctx.plain) and bool(_KEY.search(ctx.flat) or _TAKE_UMBRELLA.search(ctx.plain))
+        return ctx.kind != "statement" or not _EXCLAIMS.match(ctx.plain) and bool(_EITHER.search(ctx.plain)) or not (_FEELS.match(ctx.plain) or _EXCLAIMS.match(ctx.plain)) and bool(_KEY.search(ctx.flat) or _TAKE_UMBRELLA.search(ctx.plain))
 
     @staticmethod
     def _city(ctx):
         """(شهر، آیا کاربر جایی را صریح گفته). «فردا چتر ببرم؟» شهری ندارد، پس نباید «چتر ببرم» را شهر بگیریم."""
         m = _PLACE.search(ctx.flat)
-        named = m and [t for t in tokens(m.group("c")) if t not in _NOISE and not _STATE.match(t)]
+        named = m and [t for t in tokens(m.group("c")) if t not in _NOISE and not _STATE.match(t) and (t not in common_words() or city_in(t) or city_in(m.group("c")))]
         if named:
             return " ".join(named[:2]), True
         known = city_in(ctx.flat)
@@ -109,8 +113,12 @@ class Weather(BaseAlgorithm):
         geo = self._geocode(city)
         if not geo.get("results") and " " in city:             # «شیراز خوبه» -> «شیراز»
             geo = self._geocode(city.split()[0])
-        if not geo.get("results") and not explicit and not _KEY.search(ctx.flat):
-            geo, assumed = self._geocode("تهران"), True          # واژه‌ی ناشناس شهر نبود
+        # «گزارش ماهانه وضع هوا», «فردا باران می‌بارد» are wishes in the form of a statement; «امسال برف زود اومد» is not
+        wish = ctx.kind != "statement" or _REPORT.match(ctx.plain) or ctx.evidence.of("weather") >= 0.84 and not _PAST.search(ctx.plain)
+        if not geo.get("results") and not explicit and (wish and not (ctx.chat and ctx.chat.is_group) or not _KEY.search(ctx.flat)):
+            geo, assumed = self._geocode("تهران"), True          # واژه‌ی ناشناس شهر نبود; members of a group talking to each other get no guess
+        if not geo.get("results") and not wish and "؟" not in ctx.raw:
+            return None                                          # «امسال برف زود اومد» tells something and names no city
         if not geo.get("results"):
             return Result(ctx.say("no_city", f"شهری به نام «{city}» پیدا نکردم.", c=city), 0.2, "no_answer")
         g = geo["results"][0]

@@ -168,12 +168,14 @@ class FaLithmV:
                 del useful[i - 1]
         overflow = max(0, len(useful) - self.cfg.max_segments)
         useful = useful[:self.cfg.max_segments]
-        topics = []
+        topics, places = [], False
         for i, s in enumerate(useful):
-            if topics and is_dependent(s.text):
+            weather = evidence(s.text).best == "weather"
+            if topics and (is_dependent(s.text) or weather and places and not city_in(s.text)):      # «هوای همدان ...؟ بارون هم میاد؟»
                 s.depends_on = topics[:]
             if s.kind not in ("social", "thanks", "bye"):
                 topics.append(i)
+                places = places or bool(city_in(s.text)) and weather
         return norm, greeting, useful, overflow
 
     def preview(self, text: str, chat=None):
