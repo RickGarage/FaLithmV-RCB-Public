@@ -22,6 +22,11 @@ This project follows [Semantic Versioning](https://semver.org).
 - Reactions to teasing, worry, surprise, bad days and good news, instead of a stock phrase, where the remark is recognised.
 - Several questions about one subject, such as «ژاپن رو معرفی کن، پایتختش چیه و زبانشون چیه», are answered one by one with the subject carried along.
 - Benchmark v6 and tests for every kind of failure it showed.
+- One thought typed in several short messages, such as «پایتخت», «مصر», «کجاست», is read as one.
+- «کلیدمو کجا گذاشتم؟» is answered with the person's own earlier message from the same chat, or with an honest «you have not told me».
+- A place named after the question, as in «چتر لازمه؟ رشتم», and about 170 city names.
+- An answer that could not be delivered is tried again every 20 seconds until it is too old. Before, it waited for the next start of the bot.
+- Benchmark v7: one intention in many wordings, and conversations. `training/overlap.py` keeps near copies of evaluation sentences out of training.
 - `python -m benchmarks.human sheet FILE --unseen` for rating replies to messages nobody tuned on.
 
 ### Changed
@@ -35,6 +40,7 @@ This project follows [Semantic Versioning](https://semver.org).
 - Members of a group can ask about facts that someone told that group openly.
 - Swearing and rude jokes are treated as talk, not as search questions.
 - Fewer empty reactions such as «هوم، متوجهم».
+- Both models were trained again without any sentence close to an evaluation sentence. Detection of disguised attacks fell slightly.
 
 ### Fixed
 
@@ -48,6 +54,9 @@ This project follows [Semantic Versioning](https://semver.org).
 - «عاشق پیتزام» was stored as «پیتز».
 - Recipes, news, exchange rates, inventors and other real questions are looked up again; the first version of «search last» left too many of them out.
 - «چیکار میکنی؟», «این چه وضعشه», «از کجات در میاری» and other talk about the bot was answered with «I don't know».
+- «هوای این هفته» took «این» for a city, «باید برم دکتر» was a goodbye, and «دیشب یه فیلم دیدم» got a film suggestion.
+- «مشغول چی هستی؟» and «میشه بگی … دقیقا چی هست؟» were not understood like their usual forms.
+- The time in an order such as «فردا ساعت هفت، چراغ رو روشن کن» was answered as a question about time.
 - Moving house, renaming a pet and several facts in one message lost or mixed up facts.
 - Common spellings such as «چن», «اسمون», «سات چنده» and «حوصلم» were not understood, and «داداش» at the end of a question became part of the search.
 - Praise of somebody else was taken personally, and «دیوونه میشم» was echoed as «میشت».

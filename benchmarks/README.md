@@ -21,6 +21,7 @@ python -m benchmarks.report                 # renders REPORT.md again from the s
 | `chat` | benchmark v3: informal chat, group scenes, long messages, attacks; see [its README](datasets/v3/README.md) |
 | `dialogue` | conversations with context: memory, follow-ups, small talk, servers, and how often the web is searched; see [its README](datasets/v4/README.md) |
 | `quality` | benchmark v5: unseen requests of other people, slang, memory from telling to deleting, casual remarks; see [its README](datasets/v5/README.md); benchmark v6 repeats this with newer messages and adds several questions in one message, see [its README](datasets/v6/README.md) |
+| `understanding` | benchmark v7: one intention in many wordings, conversations, and whether training is kept apart; see [its README](datasets/v7/README.md) |
 | `performance` | latency, concurrency, database, recovery |
 | `rubika` | IDKRubika against a local mock API |
 

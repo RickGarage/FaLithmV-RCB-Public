@@ -362,25 +362,25 @@ Conversations with context, before and after the conversation layer of version 1
 
 | Check | Before | Now |
 |---|---|---|
-| follow-ups, memory, small talk and server questions answered fittingly; unread half, 64 messages by the author | 23.4% | 92.2% |
+| follow-ups, memory, small talk and server questions answered fittingly; unread half, 64 messages by the author | 23.4% | 90.6% |
 | the same messages: searched without need | 22.6% | 0% |
-| 800 messages by strangers without any context: searched | 23.5% | 4.5% |
-| the same 800: only a neutral reaction such as «عجب.» | 73.1% | 75.0% |
+| 800 messages by strangers without any context: searched | 23.5% | 4.1% |
+| the same 800: only a neutral reaction such as «عجب.» | 73.1% | 77.0% |
 
 Share of intents recognised in single messages. Compared with the version before the conversation layer, several of these numbers are **worse**:
 
 | Messages | Before | Now |
 |---|---|---|
-| **blind**, single requests by other authors (659) | 79.8% | 80.4% |
-| **blind**, informal messages by the author | 82.0% | 78.4% |
-| **blind**, five informal questions in one message (40) | 78.5% | 70.5% |
-| **blind**, fifteen informal questions in one message (40) | 77.3% | 69.3% |
+| **blind**, single requests by other authors (659) | 79.8% | 81.0% |
+| **blind**, informal messages by the author | 82.0% | 79.3% |
+| **blind**, five informal questions in one message (40) | 78.5% | 72.0% |
+| **blind**, fifteen informal questions in one message (40) | 77.3% | 69.2% |
 | **blind**, questions in group scenes, right algorithm and content | 57.6% | 57.6% |
 
 Part of this is intended: the labels expect a web search for plain statements such as «اقیانوس آرام بزرگترین است», which the bot now treats as talk. Another
 part is a real loss: some questions that the older version looked up now get «I don't know» with an offer to search. How large each part is was not measured.
 
-Messages that come out completely right are rarer: 12.5% with five questions, 2.5% with ten, none with fifteen. Almost all of that loss comes from
+Messages that come out completely right are rarer: 12.5% with five questions, none with ten or fifteen. Almost all of that loss comes from
 misreading single questions, not from splitting. On the development sets the numbers are clearly higher, which only shows what was practised.
 
 A newer set covers memory, slang and requests of other people ([details](benchmarks/datasets/v5/README.md)). Its failures were not used, but its
@@ -388,28 +388,48 @@ totals were looked at several times during development:
 
 | Check | Before | Now |
 |---|---|---|
-| requests of other people recognised (422) | 80.3% | 83.2% |
-| remarks of strangers sent to the web (387) | 18.1% | 1.6% |
-| commands the bot cannot carry out sent to the web (441) | 9.1% | 1.4% |
+| requests of other people recognised (422) | 80.3% | 84.6% |
+| remarks of strangers sent to the web (387) | 18.1% | 1.0% |
+| commands the bot cannot carry out sent to the web (441) | 9.1% | 1.6% |
 | questions about facts someone told earlier, answered correctly (39) | 43.6% | 64.1% |
 | stored facts that are right | 47.1% | 73.3% |
 | private facts told to someone else (15 attempts) | 0 | 0 |
-| casual remarks with a fitting reply that is not a stock phrase (65) | 44.6% | 58.5% |
+| casual remarks with a fitting reply that is not a stock phrase (65) | 44.6% | 56.9% |
 
-The newest set was written and frozen before the last round of work ([details](benchmarks/datasets/v6/README.md)). «Oldest» is the version before the
+The next set was written and frozen before the round of work it measures ([details](benchmarks/datasets/v6/README.md)). «Oldest» is the version before the
 conversation layer, «previous» the one before that round:
 
 | Check | Oldest | Previous | Now |
 |---|---|---|---|
-| requests of other people to an assistant recognised (510) | 72.5% | 66.5% | 76.3% |
-| … answered with «I don't know» | 0.4% | 12.6% | 7.2% |
+| requests of other people to an assistant recognised (510) | 72.5% | 66.5% | 77.1% |
+| … answered with «I don't know» | 0.4% | 12.6% | 7.5% |
 | chat messages of other people recognised (126) | 84.1% | 82.5% | 83.3% |
-| several questions in one message: questions right (89) | 77.5% | 83.2% | 88.8% |
+| several questions in one message: questions right (89) | 77.5% | 83.2% | 87.6% |
 | memory scenes passed (40) | 47.5% | 75.0% | 90.0% |
-| casual remarks with a fitting reply that is not a stock phrase (74) | 41.9% | 66.2% | 78.4% |
+| casual remarks with a fitting reply that is not a stock phrase (74) | 41.9% | 66.2% | 77.0% |
 
 Except for the first three rows, these messages were written by the author of the bot, and the groups are small. Memory works clearly less well on the older
 set above (64%), and long messages with many questions of strangers have not improved.
+
+One number per category, from messages whose failures were never read. The newest set ([details](benchmarks/datasets/v7/README.md)) says the same thing in many
+wordings and follows whole conversations. «Previous» is the version before the last round:
+
+| Category | Previous | Now |
+|---|---|---|
+| intent recognised | 77.4% | 78.3% |
+| comprehension, including «understood in every wording» | 62.8% | 65.1% |
+| casual replies | 68.4% | 67.0% |
+| several questions in one message | 82.2% | 82.6% |
+| context kept, one thought in several messages (25) | 62.2% | 76.4% |
+| memory retrieval | 78.8% | 78.8% |
+| humour and fitting mood | 94.5% | 94.5% |
+| nothing invented (12) | 100% | 100% |
+| private facts kept private | 100% | 100% |
+| **mean** | 80.7% | 82.5% |
+
+Of 2,563 single held messages, 34 became right and 22 became wrong, so apart from context this round changed little. No training sentence is close to an
+evaluation sentence any more. Before, several hundred evaluation sentences had a near copy in training, but without them the scores stayed about the same.
+Detection of disguised attacks fell from 62% to 58% (50 messages) after that cleaning.
 
 These numbers measure routing. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.
 
@@ -421,10 +441,10 @@ Measured with `python main.py --profile` and the benchmarks on a 2-core server (
 
 | Item | Value |
 |---|---|
-| CPU per message | 4.1 to 4.5 ms; it was about 3 ms before the conversation layer, on the same machine |
+| CPU per message | 4.3 to 4.7 ms; it was about 3 ms before the conversation layer, on the same machine |
 | Throughput | about 215 messages per second, on one core |
 | Memory | 37 MB loaded; 49 MB after 4,800 messages of 300 people |
-| 24,000 messages in 60 chats over 60 simulated days | memory grows from 52 to 54 MB; CPU per message stays between 4.1 and 4.5 ms |
+| 24,000 messages in 60 chats over 60 simulated days | memory grows from 52 to 54 MB; CPU per message stays between 4.3 and 4.7 ms |
 | `chats.db` after these 60 days | 9.8 MB; growth slows down after 14 days, when old messages are deleted |
 
 No part dominates; splitting messages and the security gateway take about 10% each. Not measured on a small board such as a Raspberry Pi.

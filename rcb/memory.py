@@ -29,6 +29,10 @@ from .projects import UserProjectTracker
 _COMMON = {stem(plain(w)) for w in STOP} | {stem(w) for w in "قراره کجا کجاست میریم بریم برم داریم دارم میشه هستن گفته گفتن میگه الان امروز حالا فالیتم چطوره چرا".split()}
 
 
+_DAYS = {"امروز": 0, "امشب": 0, "دیروز": 1, "دیشب": 1, "پریروز": 2, "پریشب": 2}
+_ASKING = {stem(w) for w in "چی چیا کجا کیو چند چندتا چقدر کدوم راستی یادته".split()}
+
+
 _INTRO = re.compile(r"^(?:سلام |من |اسمم |اسم من )+\S+(?: هستم| ام)?$")
 
 
@@ -178,6 +182,20 @@ class ChatView:
             if n > best[0] or member and best[1] is None:
                 best = n, (m["sender_id"], text)
         return best[1] if best[1] and (member or best[0] >= least) else None
+
+    def told(self, question, limit=120, days=3):
+        """This person's own earlier message in this chat that answers «ناهار چی خوردم؟», or "". Quoted, never interpreted."""
+        content = lambda t: {re.sub(r"(?:م|یم|ه بودم)$", "", stem(plain(w))) for w in tokens(t) if len(plain(w)) >= 3} - _COMMON - set(_DAYS)       # noqa: E731
+        day = lambda t: next((n for w, n in _DAYS.items() if w in plain(t).split()), None)                          # noqa: E731
+        wanted, about = content(question) - _ASKING, day(question)
+        for m in self.history(limit, mine=True) if wanted else ():
+            text = m["text"]
+            ago = int((self.now + 12600) // 86400) - int((m["ts"] + 12600) // 86400)          # days of Tehran
+            if ago > days or len(text) > 200 or classify(text) == "question" or "؟" in text or not wanted <= content(text):
+                continue
+            if about is None or ago + (day(text) or 0) == about:
+                return text.strip()
+        return ""
 
     def others_said(self, window=1800.0):
         """The latest things other members wrote, newest first."""

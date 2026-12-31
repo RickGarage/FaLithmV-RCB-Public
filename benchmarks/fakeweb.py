@@ -31,6 +31,7 @@ ARTICLES = {
     "شطرنج": "شطرنج یک بازی فکری دو نفره است که روی صفحه‌ای با شصت و چهار خانه انجام می‌شود.",
     "دلفین": "دلفین یک پستاندار دریایی باهوش است که با پژواک صدا مسیر خود را پیدا می‌کند.",
 }
+from falithmv.places import IRAN, WORLD as CITIES
 
 
 def _plain(s):
@@ -83,7 +84,7 @@ class FakeWeb:
         if "geocoding" in url:
             name = q["name"][0]
             known = {w[0] for w in WORLD.values()} | {"شیراز", "تبریز", "مشهد", "اصفهان", "لندن", "رشت"}
-            hit = next((k for k in known if k in name), None)
+            hit = name if name in IRAN + CITIES else next((k for k in known if k in name.split()), None)
             return {"results": [{"latitude": 1.0, "longitude": 2.0, "name": hit}]} if hit else {}
         return {"current": {"weather_code": 0, "temperature_2m": 21, "apparent_temperature": 20,
                             "relative_humidity_2m": 40, "wind_speed_10m": 9},

@@ -5,11 +5,12 @@ import urllib.parse
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import L, tokens
 from falithmv.intent import model
+from falithmv.places import city_in
 
-_KEY = re.compile(r"هوا(?:یش|ش)?\b|آب ?و ?هوا|\bهوای?\b|دمای?\b|\bباران|\bبرف\b|چند درجه")
-_TAKE_UMBRELLA = re.compile(r"(?:لازمه|لازم است|باید|نیازه|بهتره|میخواد) .*چتر .*(?:بردارم|ببرم|بیارم)|چتر (?:لازم(?:ه|ه؟)?|بردارم|ببرم|میخواد|نیازه)")
+_KEY = re.compile(r"هواشناسی|هوا(?:یش|ش)?\b|آب ?و ?هوا|\bهوای?\b|دمای?\b|درجه حرارت|\bباران|\bبرف\b|چند درجه")
+_TAKE_UMBRELLA = re.compile(r"(?:لازمه|لازم است|باید|نیازه|بهتره|میخواد) .*(?:چتر|کت|کاپشن|ژاکت|پالتو|بارونی|شال|لباس گرم) .*(?:بردارم|ببرم|بیارم|بیاورم|بپوشم)|چتر (?:لازم(?:ه|ه؟)?|بردارم|ببرم|میخواد|نیازه)")
 _LOOKS = re.compile(r"(?:بارونی|بارانی|برفی|آفتابی|ابری|طوفانی|مه آلود|یخبندون)(?:ه| است| هست)?(?: |$)")
-_NOISE = {"باز", "بازم", "حالا", "دیگه", "امشب", "آبوهوای", "آبوهوا", "هوا", "هوای", "دما", "دمای", "آب", "و", "امروز", "الان", "اکنون", "فردا", "چطور", "است",
+_NOISE = {"این", "هفته", "ماه", "روزا", "روزها", "باز", "بازم", "حالا", "دیگه", "امشب", "آبوهوای", "آبوهوا", "هوا", "هوای", "دما", "دمای", "آب", "و", "امروز", "الان", "اکنون", "فردا", "چطور", "است",
           "چگونه", "چقدر", "چه", "چند", "درجه", "در", "توی", "تو", "شهر", "هست", "چیست", "آیا",
           "می‌آید", "میآید", "باران", "برف", "بارون", "خوب", "سرد", "گرم", "بود", "هم", "وضعیت", "برای"}
 # چیزی که حال هوا یا کارِ مربوط به آن را می‌گوید، نه یک جا
@@ -20,6 +21,11 @@ WMO = {0: "آسمان صاف", 1: "تقریباً صاف", 2: "نیمه‌ابر
        65: "باران شدید", 71: "برفی", 73: "برفی", 75: "برف شدید", 80: "رگبار", 81: "رگبار",
        82: "رگبار شدید", 95: "رعدوبرق", 96: "رعدوبرق و تگرگ", 99: "رعدوبرق و تگرگ"}
 
+# «کرمان الان گرمه یا خنک», «بیرون سرده؟»: how it is somewhere, without the word for weather
+_FEEL = r"(?:سرد|گرم|خنک|داغ|آفتابی|ابری|بارونی|بارانی|برفی|طوفانی|شرجی|یخبندون|آلوده|بارون|برف)(?:ه|ست| است| هست|تر(?:ه)?)?"
+_OUTSIDE = re.compile(rf"(?<![{L}])(?:بیرون|هوا)(?![{L}]).*(?<![{L}]){_FEEL}(?![{L}])|(?<![{L}]){_FEEL} ?(?:بیرون|هوا)(?![{L}])")
+_EITHER = re.compile(rf"{_FEEL} یا (?:نه|{_FEEL})(?![{L}])")
+_FEEL = re.compile(rf"(?<![{L}]){_FEEL}(?![{L}])")
 CITIES = set("تهران شیراز قم کرج یزد اهواز ساری تبریز مشهد رشت اصفهان کیش برلین لندن پاریس توکیو دبی نیویورک استانبول رم مادرید مسکو پکن".split())
 
 _FEELS = re.compile(rf"^(?:(?:امروز|الان|امشب|اینجا|وای|عجب|چقدر|واقعا|چه) )*هوا(?: (?:امروز|الان|اینجا|امشب|خیلی|چقدر|بدجور|واقعا|یکم|یه کم|انقدر|عجیب|دیگه|داره))* (?!چطور|چجور|چگونه|خوبه؟)[{L}]+(?:ه|ست|میشه|شده|شد|یه|یی)(?: (?:امروز|الان|اینجا|امشب|ها|بابا|واقعا))?$")
@@ -50,13 +56,15 @@ class Weather(BaseAlgorithm):
             return 0.0                                                # «بارون چطور درست میشه», «آب تو چند درجه می‌جوشه»
         if _TAKE_UMBRELLA.search(ctx.plain):
             return 0.88
+        if (ctx.kind == "question" or _EITHER.search(ctx.plain)) and _FEEL.search(ctx.plain) and (_OUTSIDE.search(ctx.plain) or city_in(ctx.plain)) and not _PAST.search(ctx.plain):
+            return 0.88
         told = ctx.kind == "statement" and _PAST.search(ctx.plain)     # «دیروز هوا خوب بود رفتیم بیرون» چیزی نمی‌پرسد
         if ctx.kind != "statement" and _LOOKS.search(ctx.plain):
             return 0.88
         return 0.88 if _KEY.search(ctx.flat) and not told else 0.0
 
     def accepts(self, ctx):
-        return ctx.kind != "statement" or not _FEELS.match(ctx.plain) and bool(_KEY.search(ctx.flat) or _TAKE_UMBRELLA.search(ctx.plain))
+        return ctx.kind != "statement" or bool(_EITHER.search(ctx.plain)) or not _FEELS.match(ctx.plain) and bool(_KEY.search(ctx.flat) or _TAKE_UMBRELLA.search(ctx.plain))
 
     @staticmethod
     def _city(ctx):
@@ -65,6 +73,9 @@ class Weather(BaseAlgorithm):
         named = m and [t for t in tokens(m.group("c")) if t not in _NOISE and not _STATE.match(t)]
         if named:
             return " ".join(named[:2]), True
+        known = city_in(ctx.flat)
+        if known:
+            return known, True
         words = [t for t in (x.replace("\u200c", "") for x in tokens(ctx.formal))
                  if t not in _NOISE and not _STATE.match(t) and t not in common_words()]
         return (" ".join(words[:2]) or None), False

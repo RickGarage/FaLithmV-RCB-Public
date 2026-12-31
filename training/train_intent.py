@@ -4,7 +4,7 @@
     python -m training.train_intent                 rebuild the model from training/*.txt and *.jsonl
     python -m training.train_intent --fetch DIR     first rebuild tajan.jsonl, massive.jsonl and remarks.txt from the pinned source commits
 
-No text of the validation, blind or held-out sets may be used here; the script stops if one is.
+No text of the validation, blind or held-out sets may be used here, nor one that nearly equals one: see overlap.py.
 """
 import argparse
 import base64
@@ -17,13 +17,13 @@ import re
 import zlib
 from pathlib import Path
 
-from benchmarks.datasets.v3 import build as v3
 from falithmv import boundary
 from falithmv.fa_text import normalize, plain, tokens
 from falithmv.intent import BUCKETS, MODEL_FILE, evidence, features, model
 
+from .overlap import forbidden
+
 HERE = Path(__file__).resolve().parent
-DATASETS = HERE.parent / "benchmarks" / "datasets"
 SEED, EPOCHS, RATE, L2, SMOOTH = 20261224, 14, 0.35, 2e-5, 0.04
 PER_LABEL = 520                       # large template families must not drown the small ones
 
@@ -110,40 +110,24 @@ def expand(line):
     return [re.sub(r"\s+", " ", "".join(c)).strip() for c in itertools.product(*parts)]
 
 
-def forbidden():
-    out = set()
-    for f in (DATASETS / "v2" / "independent.jsonl", DATASETS / "intents.jsonl"):
-        for r in map(json.loads, f.read_text(encoding="utf-8").splitlines()):
-            if r["split"] != "dev":
-                out.add(plain(r["text"]).strip(" ؟!.،"))
-    for v in ("v5", "v6"):
-        for r in map(json.loads, (DATASETS / v / "external.jsonl").read_text(encoding="utf-8").splitlines()):
-            out.add(plain(r["text"]).strip(" ؟!.،"))
-    for f in ("v5/informal.txt", "v5/casual.txt", "v6/informal.txt", "v6/casual.txt", "v6/multi.txt"):
-        for line in (DATASETS / f).read_text(encoding="utf-8").splitlines():
-            if line.startswith("held|"):
-                out.update(plain(t).strip(" ؟!.،") for t in line.split("|")[-1].split(">>"))
-    return out | {plain(r["text"]).strip(" ؟!.،") for r in v3.informal("blind")}
-
-
 def fetch(cache):
     from benchmarks.datasets.v2.build import load, share
     blocked, rows = forbidden(), []
     for b in load("tajan", cache)["intents"]:
         lab = label_of(b["tag"])
         for t in b["patterns"] if lab else ():
-            if plain(t).strip(" ؟!.،") not in blocked and share(t.strip()) < .4:      # the development share only, for every label
+            if t not in blocked and share(t.strip()) < .4:      # the development share only, for every label
                 rows.append({"label": lab, "text": t.strip()})
     (HERE / "tajan.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     from benchmarks.datasets.v5.build import massive, remarks
     by, seen = collections.defaultdict(list), set()
     for key, intent, text in sorted(massive("train", None), key=lambda r: share(r[0])):
         lab, p = MASSIVE.get(intent), plain(text).strip(" ؟!.،")
-        if lab and p not in blocked and p not in seen and len(by[lab]) < MASSIVE_CAP.get(lab, 10 ** 6):
+        if lab and text not in blocked and p not in seen and len(by[lab]) < MASSIVE_CAP.get(lab, 10 ** 6):
             seen.add(p)
             by[lab].append({"label": lab, "text": text})
     (HERE / "massive.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for lab in sorted(by) for r in by[lab]), encoding="utf-8")
-    told = [t for t in sorted(remarks("train", None), key=share) if plain(t).strip(" ؟!.،") not in blocked][:REMARKS]
+    told = [t for t in sorted(remarks("train", None), key=share) if t not in blocked][:REMARKS]
     (HERE / "remarks.txt").write_text("".join(t.rstrip(" .") + "\n" for t in told), encoding="utf-8")
 
 
@@ -177,11 +161,10 @@ def corpus(rng):
     data = []
     for lab in sorted(by):
         for t, w in by[lab].items():
-            if plain(t).strip(" ؟!.،") in blocked:
-                dropped += 1                            # a template may produce such a sentence by chance
+            if t in blocked:
+                dropped += 1                            # a template or another corpus has nearly the same sentence
             else:
                 data.append((t, lab, w * min(1.6, (400 / len(by[lab])) ** .5)))
-    assert not blocked & {plain(t).strip(" ؟!.،") for t, _, _ in data}
     return data, dropped, family, original
 
 

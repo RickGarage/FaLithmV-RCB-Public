@@ -28,6 +28,8 @@ class Identity(BaseAlgorithm):
         return 0.95 if _PAT.search(ctx.flat) and self.accepts(ctx) else 0.0
 
     def accepts(self, ctx):
+        if re.match(r"^(?:(?:داری|الان|حالا|تو|خودت) )*(?:چه ?(?:کار|غلط)\S*|چیکار\S*|مشغول|سرگرم)(?: (?:داری|چی|چه کاری|الان|حالا)){1,3} (?:می ?کنی|هستی)(?: (?:الان|حالا))?[ ؟?]*$", ctx.plain):
+            return False                                       # what it is doing now, not what it can do
         return not re.match(r"^(?:الان |داری )?چه ?کار(?:ی|ها|ا)? (?:داری )?می ?کنی(?: الان)?[ ؟]*$", ctx.flat)          # «چیکار می‌کنی؟» is small talk
 
     def run(self, ctx):

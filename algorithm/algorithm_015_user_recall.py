@@ -61,6 +61,8 @@ _IT = re.compile(rf"^(?:راستی |خب )?(?:اسمش|اسم اون|چی بود
 _ME = re.compile(r"(?<![آ-ی])(?:من|منو|برام|واسم|خودم)(?![آ-ی])|[آ-ی]{2,}(?:دارم|بودم|هستم|دم|تم)(?![آ-ی])")
 _SELF = re.compile(rf"(?<![{L}])(?:من|منو|برام|خودم|دارم|داشتم|بودم|میکنم|میرم)(?![{L}])|[{L}]{{2,}}(?:داشتم|دارم|بودم|میکردم|میکنم)(?![{L}])|[{L}]{{2,}}م (?:چی|چیه|کی|کیه|کجا|کجاست|چند)")
 _ASKED_WORD = re.compile(r"(?<![آ-ی])(?:چی|چیه|چه|چند|کی|کیه|کجا|کجاست|کدوم|یادته|چیکارهم?)(?![آ-ی])")
+# «دیروز ناهار چی خوردم», «کلیدمو کجا گذاشتم»: only they can know, unless they said it here
+_OWN_PAST = re.compile(r"^(?!.*(?<![آ-ی])(?:چرا|چطور|چطوری|چجوری|چه|مگه|تو|اگه)(?![آ-ی])).*(?<![آ-ی])(?:چی|چیا|کجا|کی|کیو|چند تا|چندتا|چقدر|کدوم)(?![آ-ی]).* ?(?:خورد|رفت|گذاشت|خرید|دید|خوابید|پوشید|زد|گرفت|داد|برد|آورد|اومد|برگشت|نوشت|خوند|پخت|انداخت|پارک کرد|قایم کرد|خرج کرد|گم کرد|بیدار شد)(?:م|ه بودم|یم)$")
 _VAGUE = {"دارم", "داشتم", "بودم", "هستم", "گفتم", "کردم", "یادته", "یادت", "میدونی"}
 _RULES = [(k, re.compile(p)) for k, p in _RULES]
 
@@ -129,7 +131,7 @@ class UserRecall(BaseAlgorithm):
         if x["keyed"] or x["other"] or x["it"]:
             return 0.97
         x["wanted"] = [] if is_yours(ctx.plain) and "یاد" not in ctx.plain and "میدونی" not in ctx.plain else wanted(ctx.plain)
-        if x["wanted"] and (ctx.kind != "statement" or _ASKED_WORD.search(ctx.plain)):
+        if x["wanted"] and not (re.search(r"چند(?: ?تا)? .*داریم", ctx.plain) and ctx.evidence.of("knowledge") >= 0.6) and (ctx.kind != "statement" or _ASKED_WORD.search(ctx.plain)):
             return 0.965
         if not self._key(ctx) and self._noted(ctx):
             return 0.93
@@ -137,7 +139,8 @@ class UserRecall(BaseAlgorithm):
             return 0.94
         # «من چه غذایی دوست داشتم؟»: about the person, and something they said shares a word with it
         x["found"] = ctx.chat.memory.search(ctx.plain, 2) if ctx.kind == "question" and _SELF.search(ctx.plain) else []
-        return 0.9 if x["found"] else 0.0
+        x["past"] = ctx.kind == "question" and bool(_OWN_PAST.match(ctx.plain))
+        return 0.9 if x["found"] else 0.92 if x["past"] else 0.0
 
     def run(self, ctx):
         chat, key, x = ctx.chat, self._key(ctx), ctx.extra
@@ -177,8 +180,12 @@ class UserRecall(BaseAlgorithm):
             return Result(chat.say("you_said", x=phrase(facts[0])) if facts else chat.say("recall_missing"), 0.5, data={"missing": x["wanted"][0]})
         if x.get("found"):
             return Result(chat.say("you_said", x=chat.join([phrase(f) for f in x["found"]])))
+        said = chat.told(ctx.plain) if x.get("past") and not self._noted(ctx) else ""
+        if said:
+            return Result(chat.say("you_wrote", x=said), 0.8)
         if not key:
-            return Result(chat.say("you_said", x=chat.join([phrase(f) for f in self._noted(ctx)[:3]])))
+            noted = self._noted(ctx)[:3]
+            return Result(chat.say("you_said", x=chat.join([phrase(f) for f in noted])) if noted else chat.say("recall_missing"), 0.5)
         if key == "talk":
             mine = chat.my_topics()
             if not mine:

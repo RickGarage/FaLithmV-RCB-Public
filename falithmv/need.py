@@ -34,7 +34,7 @@ _HOWTO = re.compile(r"^(?:چطور|چطوری|چجوری|چگونه|چه ?جور
 
 # «فتوسنتز چیه»: the form alone says what is wanted, so an unknown word is no reason to doubt it
 _ASIDE = re.compile(rf"^این (?P<x>[{L}]+(?: [{L}]+)?) (?:که|ک) (?:همه )?(?:می ?گن|می ?گید|می ?گویند) (?P<end>چیه|چیست|چی هست|یعنی چی)(?: (?:اصن|اصلا|دیگه|حالا))?$")
-_DEFINE = re.compile(rf"^(?P<x>[{L}]+(?: [{L}]+){{0,2}}) (?:چیه|چیست|یعنی چی|یعنی چه|چی هست)$")
+_DEFINE = re.compile(rf"^(?P<x>[{L}]+(?: [{L}]+){{0,2}}?)(?: (?:دقیقا|اصلا|اصن|یعنی|دیگه|راستی)){{0,2}} (?:به چی (?:می ?گن|می ?گویند)|چیه|چیست|یعنی چی|یعنی چه|چی هست)(?: (?:دقیقا|اصلا|اصن|حالا|راستی))?$")
 _VAGUE = re.compile(rf"{_B}(?:اسم|شغل|کار|کارت|مشکل|برنامه|قضیه|داستان|ماجرا|موضوع|خبر|فاز|جریان|دلیل|هدف|بحث|حرف|نقشه|تکلیف|حال|حس|منظور|یه|یک|اینا|بعدی|ادامه|آخرش|فرق|نتیجه|جواب|سوال|الان|امروز|فردا|دیگه|که|هدیه|کادو|شام|ناهار|کلید|سوییچ|گوشی|کیف|شارژر|مهمونی|جلسه|کلاس|قرار|بازی|بچه ها|بقیه){_E}")
 # «دلفین ماهیه یا پستاندار»: which of two kinds something is. «این خوشمزه‌تره یا اون» is taste
 _WHICH_KIND = re.compile(rf"^(?P<x>[{L}]+) (?P<k>[{L}]{{2,}})ه یا [{L}]+$")
@@ -55,8 +55,8 @@ _BETWEEN = re.compile(rf"{_B}(?:بهش|بهت|بهم|باهاش|ازش|دوست�
 
 
 # «آخرین اخبار را می‌خواهم», «قیمت سهام سایپا رو نشون بده»: information that is kept somewhere, asked for without a question word
-_INFO = re.compile(rf"{_B}(?:اخبار|خبر(?:های|ها)?|تیتر(?:های)?|عنوان|عناوین|قیمت|نرخ|سهام|ارزش|طرز تهیه|طرز پخت|دستور پخت|دستور تهیه|معنی|معنای|تعریف|زندگینامه|بیوگرافی|تاریخچه|خلاصه|آمار|نتایج){_E}")
-_WANT = re.compile(rf"(?:می ?خواهم|می ?خوام|نشان بده|نشون بده|بیار|بخوان|بخون|بده|چک کن|لیست کن|مرور کن|بشنویم|بگیر)$")
+_INFO = re.compile(rf"{_B}(?:اخبار|اطلاعاتی?|سرخط|سر خط|خبر(?:های|ها)?|تیتر(?:های)?|عنوان|عناوین|قیمت|نرخ|سهام|ارزش|طرز تهیه|طرز پخت|دستور پخت|دستور تهیه|معنی|معنای|تعریف|زندگینامه|بیوگرافی|تاریخچه|خلاصه|آمار|نتایج){_E}")
+_WANT = re.compile(rf"(?:می ?خواهم|می ?خوام|نشان بده|نشون بده|بیار|بخوان|بخون|بده|چک کن|لیست کن|مرور کن|بشنویم|بگیر|پیدا کن(?:ید)?|(?:بدانم|بدونم|داشته باشم|ببینم))$")
 
 
 # «تعداد مردم ایران», «مزایای انرژی خورشیدی»: the first noun says that something is to be told about the rest
@@ -64,7 +64,7 @@ _HEAD = re.compile(rf"^(?:تعداد|میزان|درصد|مزایا|معایب|�
 
 
 # «میدونی پایتخت استرالیا کجاست», «پایتون چیه داداش»: said around the question
-_AROUND = re.compile(rf"^(?:می ?دونی|می ?دانی|راستی|خب|بگو ببینم) (?=.*{_B}(?:چی|چیه|کی|کیه|کجا|کجاست|چرا|چند|چقدر|چنده|چقدره){_E})")
+_AROUND = re.compile(rf"^(?:(?:می ?دونی|می ?دانی|راستی|خب|بگو(?: ببینم)?|(?:میشه|می ?تونی|می ?توانی) (?:بهم |به من |برام )?(?:بگی|بگویی|توضیح بدی)|(?:می ?خوام|می ?خواستم) (?:بدونم|بپرسم)|خبر داری|یادته) )+(?=.*(?:چی هست|یعنی چی)|.*{_B}(?:چی|چیه|کی|کیه|کجا|کجاست|چرا|چند|چقدر|چنده|چقدره){_E})")
 # «مخترع تلفن کیه»: a public role held by one person
 _WHO = re.compile(rf"^(?:مخترع|کاشف|نویسنده|شاعر|خالق|سازنده|بنیان ?گذار|موسس|مؤسس|کارگردان|خواننده|آهنگساز|رهبر|رئیس ?جمهور|رییس ?جمهور|نخست ?وزیر|پادشاه|ملکه) (?:[{L}]+ ){{1,5}}(?:کیه|کیست|کی بود|کی بوده|چه کسی است)$")
 
@@ -82,7 +82,13 @@ def asks_for_information(t, knows, ev) -> bool:
 _VAGUE_ONE = re.compile(rf"{_B}(?:اون|این|خودم|ازم|سهامم|مال من){_E}")
 
 
-def asks_the_way(t, knows) -> bool:
+# «چجوری لکه‌ی روغن رو از فرش پاک کنم»: a thing, and what to do with it
+_WAY_WITH = re.compile(rf"^(?:چطوری?|چجوری|چه ?جوری|چگونه|چیکار کنم(?: که)?) (?:[{L}]+ ){{1,5}}(?:رو|را) (?:[{L}]+ ){{0,4}}(?:می ?)?(?:[{L}]+ )?(?:کنم|کنیم|بکنم|ب[{L}]{{2,}}م|در ?بیارم|می ?کنن|میشه [{L}]+ کرد)$")
+
+
+def asks_the_way(t, knows, device=0.0) -> bool:
+    if device and knows >= 0.2 and knows + device >= 0.6 and _WAY_WITH.match(t) and not (_BETWEEN.search(t) or OPINION.search(t) or HERE.search(t) or _KIN.search(t)):
+        return True                                            # the model hears an order to a machine; asked as «how», it is a question
     return knows >= 0.7 and bool(_WAY.match(t)) and not (_BETWEEN.search(t) or OPINION.search(t) or HERE.search(t))
 
 
@@ -128,7 +134,7 @@ def without_aside(text: str) -> str:
 
 
 def asks_definition(ctx) -> bool:
-    t = ctx.plain
+    t = _AROUND.sub("", ctx.plain) or ctx.plain
     if MINE.search(t) or is_yours(t) or OPINION.search(t) or HERE.search(t) or _VAGUE.search(t):
         return False
     m = _DEFINE.match(t)
@@ -183,7 +189,7 @@ def web_need(ctx) -> str:
         knows = max(knows, known)
     else:
         told = False
-    if asks_the_way(t, knows) or asks_for_information(t, knows, ev) or names_a_topic(t):
+    if asks_the_way(t, knows, ev.of("device")) or asks_for_information(t, knows, ev) or names_a_topic(t):
         return "fact"
     if q.pattern:                                             # «پایتخت ژاپن», «جمعیت ایران»: one checkable value
         return "" if MINE.search(t) or is_yours(t) or ev.best == "statement" and ev.p >= 0.8 else "fact"

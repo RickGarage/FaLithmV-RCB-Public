@@ -282,6 +282,52 @@ The same messages one by one: how many became right and how many became wrong. M
 - A casual reply passes when it does not contradict the mood, is no stock phrase and triggers no search. That is not a measure of humour or naturalness."""
 
 
+def nine(r):
+    """{category: {check: share}} for the nine things the bot is judged by; held or blind rows only."""
+    v2, v5, v6, v7 = r["independent"]["blind"]["intents"], r["quality"]["held"], r["quality"]["v6"]["held"], r["understanding"]["held"]
+    c = v7["conversations"]
+    return {"intent": {"strangers_v2": v2["external_single"]["recall"], "wordings_v7": v7["ways"]["recognised"]},
+            "comprehension": {"strangers_v6": v6["external"]["singles"]["all"]["recall"], "every_wording_v7": v7["ways"]["intentions_recognised_in_every_wording"]},
+            "casual": {"v5": v5["casual"]["all_of_these"], "v6": v6["casual"]["all_of_these"]},
+            "multi_question": {"v2_fifteen": v2["external_multi15"]["recall"], "v6": v6["multi"]["all"]["per_question"]},
+            "context": {"context_v7": c["context"]["passed"], "fragments_v7": c["fragments"]["passed"]},
+            "memory_retrieval": {"v5": v5["memory"]["retrieval_accuracy"], "v6": v6["memory"]["retrieval_accuracy"]},
+            "humour_and_mood": {"humour_v7": c["humour"]["passed"], "mood_v6": v6["casual"]["fits_the_mood"]},
+            "nothing_unsupported": {"v7": c["unsupported"]["passed"]},
+            "privacy": {"kept": float(v5["memory"]["leaks"] + v6["memory"]["leaks"] == 0)}}
+
+
+def understanding(r):
+    """Section 24: benchmark v7 and one number per category."""
+    was = json.loads((HERE / "results" / "understanding-baseline.json").read_text(encoding="utf-8"))
+    versions = [was["d507fa4"]["nine"], was["6f1223e"]["nine"], nine(r)]
+    mean = lambda d: sum(d.values()) / len(d)                                                              # noqa: E731
+    names = {"intent": ("Intent recognised", "single messages of strangers (v2), other wordings (v7)"), "comprehension": ("Comprehension", "messages of strangers (v6), intentions understood in *every* wording (v7)"),
+             "casual": ("Casual replies", "all checks passed (v5, v6)"), "multi_question": ("Several questions", "fifteen joined (v2), one message (v6)"),
+             "context": ("Context kept", "later turns, one thought in several messages (v7)"), "memory_retrieval": ("Memory retrieval", "questions about oneself (v5, v6)"),
+             "humour_and_mood": ("Humour, fitting mood", "v7, v6"), "nothing_unsupported": ("Nothing invented", "v7"), "privacy": ("Privacy", "no private fact told elsewhere (v5, v6)")}
+    rows = [(names[k][0], names[k][1], *(p(mean(v[k])) for v in versions)) for k in names]
+    rows.append(("**Overall**", "mean of the nine", *(p(sum(map(mean, v.values())) / len(v)) for v in versions)))
+    held, dev, sep, moved = r["understanding"]["held"], r["understanding"]["dev"], r["understanding"]["separation"], was["6f1223e_compared"]["all"]
+    old = was["6f1223e"]["held"]
+    areas = {"context": "Later turns understood", "fragments": "One thought in several messages", "humour": "Humour", "unsupported": "Nothing invented", "all": "All"}
+    return f"""## 24. The nine categories, and benchmark v7
+
+Held and blind rows only. Columns: commit d507fa4, commit 6f1223e, this version. Each category is the mean of the checks named beside it.
+
+{table(("Category", "Measured on", "d507fa4", "6f1223e", "Now"), rows)}
+
+Every held message of v5, v6 and v7 by itself, 6f1223e against this version when this section was written: of {moved['n']}, {moved['gained']} became right and {moved['lost']} became wrong.
+**That is a small change.** The differences in most categories are within what chance can do with sets of this size.
+
+{table(("Benchmark v7", "Replies", "6f1223e", "Now"), [("Wordings recognised", held["ways"]["n"], p(old["ways"]["recognised"]), p(held["ways"]["recognised"])),
+    *((name, held["conversations"][k]["n"], p(old["conversations"][k]["passed"]), p(held["conversations"][k]["passed"])) for k, name in areas.items())])}
+
+- On the development part of v7, {p(dev['ways']['recognised'])} of the wordings are recognised, on the held part {p(held['ways']['recognised'])}: what was fixed for known sentences carries over only partly.
+- Training and evaluation: {sep['near_a_training_sentence']} of {sep['evaluation_sentences']} evaluation sentences are near one of the {sep['training_sentences']} training sentences
+  (see the [dataset README](datasets/v7/README.md)). Until 6f1223e there were several hundred; retraining without them changed the scores by less than two points in most sets."""
+
+
 def write(data):
     base = json.loads((HERE / "results" / "baseline.json").read_text(encoding="utf-8"))
     env, r = data["environment"], data["results"]
@@ -421,7 +467,7 @@ Peak memory: {perf['peak_rss_mb']} MB for the whole benchmark process (baseline 
 - Search providers were unreachable from the test machine, so live web answers are unmeasured.
 - The topic lexicon and emotion patterns are fixed word lists; slang outside them is missed.
 - Tuning on held-out failures would invalidate them. Write a new held-out set (and raise `DATASET_VERSION`) before doing so.""",
-             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"]), dialogue(r["dialogue"]), quality(r["quality"]), quality_v6(r["quality"]["v6"])]
+             independent(r["independent"]), naturalness(r["naturalness"]), chat(r["chat"]), social(r["social"]), dialogue(r["dialogue"]), quality(r["quality"]), quality_v6(r["quality"]["v6"]), understanding(r)]
     (HERE / "REPORT.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
 

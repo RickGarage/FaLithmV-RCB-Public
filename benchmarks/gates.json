@@ -92,5 +92,11 @@
  "quality.v6.held.casual.needless_search_rate": {"max": 0.02},
  "quality.v6.held.multi.all.per_question": {"min": 0.85},
  "quality.v6.held.external.singles.all.recall": {"min": 0.76},
- "quality.v6.held.external.singles.all.needless_web": {"max": 0.03}
+ "quality.v6.held.external.singles.all.needless_web": {"max": 0.03},
+ "understanding.separation.near_a_training_sentence": {"max": 0},
+ "understanding.dev.ways.recognised": {"min": 0.95},
+ "understanding.held.ways.recognised": {"min": 0.72},
+ "understanding.held.conversations.all.passed": {"min": 0.8},
+ "understanding.held.conversations.unsupported.passed": {"min": 1.0},
+ "understanding.held.conversations.humour.passed": {"min": 0.83}
 }

@@ -68,7 +68,7 @@ _COMPOUND = ("بوسنی و هرزگوین", "ترینیداد و توباگو",
 
 
 # «چطوری استیک می‌پزی», «چطوری آشپزی یاد بگیرم»: a way of doing something, not «how are you»
-_HOW_TO = _rx(rf"^(?:چطوری|چطور|چجوری) (?:(?!هستی|حالت|شما|تو )\S+ ){{1,4}}(?:(?:می|ب|نمی)[{L}]{{2,}}|(?:می ?)?کن(?:م|ی|یم|ن|ه))$")
+_HOW_TO = _rx(rf"^(?:چطوری|چطور|چجوری) (?:(?!هستی|حالت|شما|تو )\S+ ){{1,10}}(?:(?:می|ب|نمی)[{L}]{{2,}}|(?:می ?)?کن(?:م|ی|یم|ن|ه))$")
 _LETTERS = _rx(rf"(?<![{L}])(?:[{L}]{{1,3}}\.\s+){{1,}}[{L}]{{1,3}}\.?(?![{L}])")
 
 
@@ -259,3 +259,39 @@ def _strip_lead(raw: str) -> str:
         i -= 1
         keep -= raw[i] != ZWNJ
     return raw[i:].strip() or raw
+
+
+# ------------------------------------------------------------------ one thought typed in several messages
+_GREET = _rx(r"^(?:سلام+|درود|هی|الو|hi|hello|سلام علیکم|صبح بخیر|عصر بخیر)(?: \S+){0,2}$")
+_HANGS = _rx(r"(?:^| )(?:به|از|با|تو|توی|در|برای|واسه|که|و|یا|یه|یک|این|اون|هوای|درباره|درباره ی|راجع به|در مورد|مثل|بدون|ضربدر|ضرب در|تقسیم بر|به علاوه|منهای|اسم|پایتخت|جمعیت|قیمت|معنی|واحد پول|زبان رسمی)$")
+_GOES_ON = _rx(r"^(?:که|چون|ولی|اما|تا|یعنی|و|یا|وگرنه|برای اینکه|واسه اینکه)(?: |$)")
+_END_ONLY = _rx(rf"^(?:(?:الان|امروز|فردا|دقیقا) )?(?:{QUESTION_END})$")
+_IS = _rx(rf"[{L}]{{2,}}(?:ست|ه)$")
+
+
+def _open(text: str) -> bool:
+    """«اسم سگم», «وای امروز»: the beginning of something, not something said."""
+    p = plain(text).replace("ؤ", "و").strip()
+    if re.search(r"[؟?!.…,،:]$", p) or len(p.split()) > 4 or FILLER_RX.match(p) or _GREET.match(p) or not re.search(r"\w", p):
+        return False
+    if _HANGS.search(p):
+        return True
+    if classify(p) != "statement" or VERB_RX.search(p):
+        return False
+    said = evidence(p)
+    return not (said.best in ("emotion", "social", "identity", "chitchat") and said.p >= 0.6) and not (len(p.split()) > 1 and _IS.search(p))
+
+
+def compose(messages: List[str]) -> str:
+    """The messages of one burst as one text: a new line between two thoughts, a space inside one («هوای», «تهران», «چطوره؟»)."""
+    out = ""
+    for text in (m.strip() for m in messages):
+        if not text or not out:
+            out = out or text
+            continue
+        last, p = out.rsplit("\n", 1)[-1], plain(text).replace("ؤ", "و").strip(" ؟!.،,؛")
+        whole = _stands_alone(text) and len(p.split()) >= 3 and evidence(last).p >= 0.8 and evidence(last).best not in ("statement", "calc")      # «جوک», then «ساعت الان چنده»
+        joined = (_open(last) and (not whole or bool(_HANGS.search(plain(last).strip()))) and not FILLER_RX.match(p) and not _GREET.match(p) and not re.match(rf"(?:{_CONNECT}){_E}", p)
+                  or not re.search(r"[؟?!.]$", last) and (_GOES_ON.match(p) or _END_ONLY.match(p) and classify(last) == "statement" and not FILLER_RX.match(plain(last)) and not _GREET.match(plain(last))))
+        out += (" " if joined else "\n") + text
+    return out

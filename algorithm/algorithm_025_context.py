@@ -17,6 +17,7 @@ _ADVICE = re.compile(rf"(?<![{L}])(?:چی|چطور|چطوری|چجوری|چند|
 _THIRD = re.compile(rf"(?<![{L}])(?:کنه|بکنه|کنن|باید بکنه)(?![{L}])")
 _ABOUT = re.compile(rf"(?<![{L}])(?:چرا|چشه|چی ?شده|چی شد|کجاست|کجا رفت|چی گفت|چی میگه|کجا|کی|ساعت چند|چی|قبول میشه|میاد|نمیاد)(?![{L}])")
 _SCENE = re.compile(rf"(?<![{L}])(?:قراره|قرار شد|قرار بود|بریم|میریم|برنامه چیه)(?![{L}])")
+_LOST = re.compile(r"(?:رد|مردود) شد(?:م|یم)|افتادم|قبول نشد(?:م|یم)|مشروط شدم")
 _JOKES = {"joke", "laugh", "joke_bad"}
 
 
@@ -122,9 +123,11 @@ class ContextFollowUp(BaseAlgorithm):
     @staticmethod
     def _advice(ctx, s, act):
         told = ctx.plain
+        if s.get("lost") and act in ("fix", "next") and any(_LOST.search(plain(m)) for m in ContextFollowUp._told(ctx)[:2]):
+            act = "lost"                                       # it is over: «بیشتر بخون» would be advice for the day before
         tip = next((t for rx, t in s.get("tips", ()) if re.search(rx, told)), "") or \
             (next((t for rx, t in s.get("tips", ()) if any(re.search(rx, plain(m)) for m in ContextFollowUp._told(ctx)[:2])), "") if act == "fix" else "")
-        if tip:
+        if tip and act != "lost":
             return tip
         if act == "why" and s.get("broke") and re.search(r"شد|شده|میشه", told):
             act = "broke"

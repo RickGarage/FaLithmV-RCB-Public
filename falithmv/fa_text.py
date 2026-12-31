@@ -69,7 +69,7 @@ def formalize(text: str) -> str:
 
 def plain(text: str) -> str:
     """نسخه‌ی تطبیق: نرمال، بدون نیم‌فاصله، «می رم» و «می‌رم» هر دو «میرم»."""
-    t = normalize(text).replace(ZWNJ, "").lower()
+    t = normalize(text).replace(ZWNJ, "").replace("ؤ", "و").lower()
     return re.sub(rf"(?<![{L}])(ن?می) (?=[{L}])", r"\1", t)
 
 

@@ -7,6 +7,8 @@ from falithmv.fa_text import plain
 from falithmv.intent import evidence
 from rcb.persona import detect_tone
 
+_DID = re.compile(r"(?<![آ-ی])(?:دید|خورد|خوند|پخت|درست کرد|بازی کرد|گوش (?:داد|کرد)|تموم کرد|خرید|گرفت|سفارش داد)(?:م|یم|ه بودم|ه بودیم)$")
+_WISH = re.compile(r"معرفی|پیشنهاد|توصیه|بگو|بده|بگید|سراغ داری|بلدی|شبیه|مثل")
 _ASK = re.compile(r"معرفی|پیشنهاد|(?:شام|ناهار|نهار|صبحانه|صبحونه|غذا) چی|چی (?:بخورم|بپزم|درست کنم|ببینم|بخونم|بازی کنم|گوش بدم|گوش کنم)|بگو ببینم|سراغ داری|بلدی|خوب چی|توصیه|(?:^| )(?:یه|یک|یکی|چند ?تا|دو تا) \S+(?: \S+){0,2} (?:بگو|بده|بنداز|بذار|میخوام)(?: |$)")
 _KINDS = [("film", r"فیلم|سریال|سینما|انیمه|movie|چی ببینم"), ("book", r"کتاب|رمان|چی بخونم|book"),
           ("game", r"بازی|گیم|game"), ("music", r"آهنگ|موسیقی|موزیک|آلبوم|music|چی گوش"),
@@ -70,7 +72,15 @@ class Recommend(BaseAlgorithm):
         return next((k for k, rx in _KINDS if rx.search(ctx.plain)), None)
 
     def match(self, ctx):
-        return 0.91 if self._kind(ctx) and _ASK.search(ctx.plain) else 0.0
+        return 0.91 if self._kind(ctx) and _ASK.search(ctx.plain) and not self._tells(ctx) else 0.0
+
+    @staticmethod
+    def _tells(ctx):
+        """«دیشب یه فیلم قشنگ دیدم», «ناهار چی خوردم»: about what they did, no wish for a suggestion."""
+        return bool(_DID.search(ctx.plain)) and not _WISH.search(ctx.plain)
+
+    def accepts(self, ctx):
+        return not self._tells(ctx)
 
     def run(self, ctx):
         kind = self._kind(ctx)

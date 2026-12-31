@@ -17,12 +17,13 @@ from .config import Config
 from .db import Database
 from .fa_text import _ADDRESSED, attach_is, unglue, fix_typos, formalize, greeting_reply, normalize, plain, split_greeting, to_fa_digits
 from .followup import Focus, Resolution, asks_about_it, asks_again, bare_act, is_dependent, resolve
-from .intent import model
+from .intent import evidence, model
 from .latin import to_persian
 from .miner import Miner
 from .situations import about_speaker
 from .remark import REACTIONS
 from .need import MINE, about_a_thing, is_yours, bare_search, could_be_looked_up, without_aside
+from .places import city_in, only_place
 from .plugins import BUILT_IN, Approvals, Sandbox, sandboxed_algorithm
 from .qa import question_key
 from .research import Researcher
@@ -47,6 +48,9 @@ _MOODS = ("crisis", "sorry_loss", "sick", "sad", "anxious", "angry", "tired")   
 
 
 _CALLED = re.compile(rf"[ ،,]+(?:{_ADDRESSED})(?=[ ؟?!.]*$)")
+
+_EXCLAIMS = re.compile(r"(?:^| )(?:چقدر|چه قدر) (?:هوا (?:گرم|سرد|خوب|دلگیر)|زود|دیر|خوب|بد|سخت|راحت|قشنگ|زیبا|ناز|گرون|شلوغ|خلوت|سرد|گرم|عجیب|جالب|باحال|خسته|کلافه|لذت|بی ?[آ-ی]{2,}|خوش ?[آ-ی]{2,}|بامزه|مزخرف|دلم|حرف|کار دار)[آ-ی]*(?: |$)")
+_SIGH = re.compile(r"^(?:ای )?(?:و+ا+ی+|آ+خ+|او+ف+|اه+|هع?ی+|ای بابا)[ !.،]*$")
 
 
 class FaLithmV:
@@ -150,6 +154,18 @@ class FaLithmV:
             if fixed and fixed != useful[i].text:
                 useful[i].text = fixed
                 del useful[i - 1]
+        for i in range(len(useful) - 1, 0, -1):          # «چتر لازمه؟ رشتم»: where the question is about
+            city = only_place(useful[i].text)
+            if city and useful[i - 1].kind == "question" and not city_in(useful[i - 1].text) and evidence(useful[i - 1].text).best in ("weather", "datetime"):
+                useful[i - 1].text = re.sub(r"[ ؟?!.،]*$", "", useful[i - 1].text) + f" در {city}؟"
+                del useful[i]
+        if len(useful) > 1:                              # «وای» before «امروز حالم بده» colours it, it says nothing by itself
+            useful = [s for s in useful if not _SIGH.match(plain(s.text))] or useful[:1]
+        for i in range(len(useful) - 1, 0, -1):          # «فردا هفت صبح، چراغ رو روشن کن»: when something is to be done is no question about time
+            if useful[i - 1].kind == "statement" and "؟" not in useful[i - 1].text and evidence(useful[i - 1].text).best == "datetime" \
+                    and evidence(useful[i].text).best == "device" and evidence(norm).of("device") >= 0.9:
+                useful[i].text = f"{useful[i - 1].text} {useful[i].text}"
+                del useful[i - 1]
         overflow = max(0, len(useful) - self.cfg.max_segments)
         useful = useful[:self.cfg.max_segments]
         topics = []
@@ -203,6 +219,8 @@ class FaLithmV:
         ctx = Context(self, raw, res.text, res.text, formal, greeting, greeting_only, chat=chat, kind=seg.kind)
         if ctx.kind == "question" and "؟" not in seg.text and ctx.evidence.best == "statement" and ctx.evidence.p >= CERTAINLY_SAID:
             ctx.kind = "statement"                                   # «فقط می‌خواستم ببینم هستی» has the form of a question only
+        if ctx.kind == "question" and "؟" not in raw and _EXCLAIMS.search(ctx.plain) and ctx.evidence.of("knowledge") < 0.5:
+            ctx.kind = "statement"                                   # «بچه‌ها چقدر زود بزرگ میشن» asks for no number
         # «این بابت خوشحالم» یا «چطوری؟» ضمیر دارد ولی به موضوعِ قبلی نیاز ندارد
         about_us = ctx.evidence.best in ("social", "identity", "chitchat", "emotion") and ctx.evidence.p >= 0.6
         # «تقصیر اون بود» tells something; only a question or a wish needs to know who «اون» is

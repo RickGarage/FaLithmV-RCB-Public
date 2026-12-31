@@ -15,6 +15,7 @@ from typing import Optional, Protocol
 from falithmv import FaLithmV
 from falithmv.fa_text import plain
 from falithmv.need import is_yours
+from falithmv.segmenter import compose
 
 from .batching import Batcher
 from .behavior import BehaviorProfiler, StyleLearner, signals
@@ -73,6 +74,7 @@ class Transport(Protocol):
 
 class Runtime:
     META_TTL = 6 * 3600
+    UNSENT_PAUSE = 20.0                 # seconds until an answer that could not be delivered is tried again
 
     def __init__(self, settings: Settings, transport: Transport, web=None, redact: Redactor = None, clock=time.time):
         self.s, self.transport, self.clock = settings, transport, clock
@@ -92,7 +94,7 @@ class Runtime:
         self._pool = ThreadPoolExecutor(settings.concurrency, thread_name_prefix="turn")
         self._slots = asyncio.Semaphore(settings.concurrency)
         self._meta_tried, self._notified, self._welcomed = {}, {}, {}
-        self._tasks = set()
+        self._tasks, self._unsent = set(), set()
         self._housekeeper = None
         self._stopping = asyncio.Event()
 
@@ -128,9 +130,10 @@ class Runtime:
         self._stopping.set()
         if self._housekeeper:
             self._housekeeper.cancel()
-        for task in self._tasks:                            # metadata lookups are optional
+        optional = [*self._tasks, *self._unsent]            # metadata lookups; what is unsent stays in the inbox for the next start
+        for task in optional:
             task.cancel()
-        await asyncio.gather(*self._tasks, return_exceptions=True)
+        await asyncio.gather(*optional, return_exceptions=True)
         await self.batcher.drain()
         self._pool.shutdown(wait=True)
         self.engine.close()
@@ -353,7 +356,7 @@ class Runtime:
             return self.store.inbox_done(chat_id, [m.message_id for m in messages])
         sent = await self._send(chat_id, reply, messages[-1].message_id if group else "")
         if sent is None:
-            return                                          # the inbox keeps the messages: a restart answers them
+            return self._try_later(key, messages)           # the inbox keeps the messages too: a restart answers them
         self.store.inbox_done(chat_id, [m.message_id for m in messages])
         now = self.clock()
         if any(s["data"].get("key") == "hush" for s in result.get("segments", ())):
@@ -375,10 +378,25 @@ class Runtime:
               algorithms=",".join(str(a) for a in result.get("algorithms_used", ())), status=result.get("status", "failed"),
               think_ms=round(think), delivered=bool(sent))
 
+    def _try_later(self, key, messages):
+        """Rubika was unreachable: the turn is taken up again until it is delivered or too old to matter."""
+        async def again():
+            await asyncio.sleep(self.UNSENT_PAUSE)
+            fresh = [m for m in messages if self.clock() - m.ts <= self.s.max_reply_age]
+            self.store.inbox_done(key[0], [m.message_id for m in messages if m not in fresh])
+            self.stats.add("too_old", len(messages) - len(fresh))
+            for m in fresh:
+                self.batcher.add(key, m)
+            self.stats.add("retried", bool(fresh))
+        if not self._stopping.is_set():
+            task = asyncio.create_task(again())
+            self._unsent.add(task)
+            task.add_done_callback(self._unsent.discard)
+
     def _think(self, chat_id, sender_id, messages):
         """Runs in a worker thread: engine + memory for one batch of messages."""
         group = chat_kind(chat_id) is ChatKind.GROUP
-        text = "\n".join(self.participation.strip_name(m.text) for m in messages).strip()
+        text = compose([self.participation.strip_name(m.text) for m in messages])
         replied = self.store.message(chat_id, next((m.reply_to for m in reversed(messages) if m.reply_to), ""))
         view = ChatView(self.store, self.insight, self.voice, Principal(chat_id, sender_id, group), self.s,
                         detect_tone(text), self.clock(), replied, upto=min(m.ts for m in messages) - 1e-3, profiler=self.profiler, message_id=messages[-1].message_id)

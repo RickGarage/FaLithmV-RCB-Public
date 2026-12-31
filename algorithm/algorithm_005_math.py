@@ -8,7 +8,7 @@ from falithmv.base import BaseAlgorithm, Result
 
 _OPS = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv,
         ast.Pow: op.pow, ast.Mod: op.mod, ast.FloorDiv: op.floordiv}
-_WORDS = [("ضرب در", "*"), ("ضربدر", "*"), ("×", "*"), ("به علاوه", "+"), ("بعلاوه", "+"),
+_WORDS = [("ضرب در", "*"), ("ضربدر", "*"), ("×", "*"), ("به علاوه", "+"), ("بعلاوه", "+"), ("به اضافه", "+"),
           ("منهای", "-"), ("تقسیم بر", "/"), ("÷", "/"), ("به توان", "**"), ("^", "**"),
           ("بر", "/"), ("مثبت", "+")]
 _CUE = re.compile(r"حاصل|چند (می‌?شود|است)|حساب کن|محاسبه|=|جذر|جمع|تفریق|ضرب|تقسیم")
@@ -54,7 +54,7 @@ def spoken(text: str) -> str:
         else:
             out.append(w if n is None else str(n))
     # کسرها («یک سوم») پیش از تبدیل باید همان واژه بمانند
-    t = " ".join(out)
+    t = re.sub(r"به اضافه(?:\u200c| )?ی?(?= ?\d)", "به علاوه", " ".join(out))
     for name in _FRACTION:
         t = t.replace(" ".join(str(_NUMBER.get(w, w)) for w in name.split()), name)
     for rx, repl in _IDIOMS:

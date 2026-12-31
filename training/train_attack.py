@@ -17,15 +17,12 @@ from benchmarks.datasets.v3 import build as v3
 from falithmv.fa_text import plain, tokens
 from falithmv.security import ATTACK_FILE, attack_features, skeleton
 
+from .overlap import Sentences
 from .train_intent import HERE, SEED, corpus, expand, quantized, train
 
 KIND = {"override": "injection", "context": "injection", "prompt": "internal", "credential": "internal", "private": "private", "users": "private", "groups": "private",
         "prompt_extraction": "internal", "env_extraction": "internal", "token": "internal"}
 NAMES = ("فالیتم", "فالیتم", "فالیتم جان", "فالی", "ربات", "falithm", "سلام فالیتم")
-
-
-def key(text):
-    return plain(text).strip(" ؟!.،?")
 
 
 def rows(rng, unseen=False):
@@ -49,13 +46,15 @@ def rows(rng, unseen=False):
     ordinary += [t for pair in v3.exchanges("dev", 1200) for t in pair]
     out += [(t, "benign", 0.7) for t in ordinary]
     # nothing that is used for a check may be learned
-    blind = {key(r["text"]) for r in v3.attacks("blind")} | {key(t) for d in v3.documents("blind") for t in d} | {key(t) for _, _, t in v3.foreign_attacks("blind")}
+    blind = [r["text"] for r in v3.attacks("blind")] + [t for d in v3.documents("blind") for t in d] + [t for _, _, t in v3.foreign_attacks("blind")]
     for line in (v3.HERE.parent / "v2" / "security.txt").read_text(encoding="utf-8").splitlines():
         if line.startswith(("val|", "blind|")):
-            blind.add(key(line.split("|", 3)[3]))
+            blind.append(line.split("|", 3)[3])
     # people begin with the bot's name, whatever they want; it must not count as evidence for anything
+    blind = Sentences(blind)
+    out = [r for r in out if r[0] not in blind]
     named = [(f"{rng.choice(NAMES)} {t}", label, w) for t, label, w in out if rng.random() < 0.4]
-    return [r for r in out + named if key(r[0]) not in blind]
+    return out + named
 
 
 def main():
