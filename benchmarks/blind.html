@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ارزیابی پاسخ‌ها</title>
+<style>
+:root{--ink:#1d2430;--soft:#667085;--line:#d9dee7;--bg:#f4f6f9;--me:#e3f0ff;--on:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 Vazirmatn,Tahoma,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:16px 16px 96px}section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:17px;margin:0 0 6px}p,li{margin:4px 0}.soft{color:var(--soft);font-size:14px}
+.line{border-radius:10px;padding:6px 12px;margin:6px 0;max-width:88%;width:fit-content;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1f5}
+.line b{font-size:12px;color:var(--soft);display:block;font-weight:400}.line.bot{margin-right:auto;background:var(--me)}
+.line.now{outline:2px solid #98a2b3}.line.judge{outline:2px solid var(--on);font-size:17px}
+.scale{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+.scale div:first-child span{display:block}.pick{display:flex;gap:5px}
+button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;min-width:42px;min-height:42px;padding:3px 10px;cursor:pointer}
+button:focus-visible{outline:3px solid #9cc2ff}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
+button.main{background:var(--on);color:#fff;border-color:var(--on);padding:3px 20px}
+.marks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px}
+footer{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding:10px 16px}footer div{max-width:728px;margin:auto;display:flex;gap:8px;align-items:center}
+footer .soft{flex:1;text-align:center}
+@media(max-width:560px){.scale{grid-template-columns:1fr}.pick button{flex:1}}
+</style>
+<main id="app"></main>
+<footer id="bar" hidden><div><button id="back">قبلی</button><span class="soft" id="where"></span><button id="save">گرفتن فایل</button><button id="next" class="main">بعدی</button></div></footer>
+<script>
+const D = /*DATA*/null;
+const store = "ratings-" + D.rater + "-" + D.cards[0].id;
+let S = {at: -1, ratings: {}};
+try { S = JSON.parse(localStorage.getItem(store)) || S; } catch (e) {}
+const keep = () => { try { localStorage.setItem(store, JSON.stringify(S)); } catch (e) {} };
+const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
+const app = document.getElementById("app"), bar = document.getElementById("bar"), $ = id => document.getElementById(id);
+const complete = r => r && Object.keys(D.yes_no).every(k => k in r) && (r.none || Object.keys(D.scales).every(k => k in r));
+function line(who, text, cls) { const x = el("div", "line " + (who === "bot" ? "bot " : "") + (cls || "")); x.append(el("b", "", who === "bot" ? "ربات" : "نفر " + who), document.createTextNode(text)); return x; }
+function intro() {
+  const s = el("section"); s.append(el("h1", "", "ارزیابی پاسخ‌های یک ربات فارسی"));
+  const ul = el("ul");
+  ["در هر صفحه یک پیام و یک جواب می‌بینی. فقط به جوابی که کادر آبی دارد نمره بده.",
+   "تنهایی نمره بده و تا وقتی همه تمام نکرده‌اند درباره‌اش با بقیه حرف نزن.",
+   "جواب درست وجود ندارد؛ نظر خودت مهم است. ۵ همیشه یعنی خوب و ۱ یعنی بد.",
+   "ممکن است یک پیام دو بار با دو جواب بیاید. هر کدام را جدا، انگار بار اول است، نمره بده.",
+   "«(سکوت)» یعنی ربات چیزی نگفته. اگر به نظرت باید جواب می‌داد، برای «ربط» نمره‌ی پایین بده؛ اگر سکوتش درست بود، نمره‌ی بالا.",
+   "وقتی بعضی پیام‌ها چند خواسته دارند، ببین همه جواب گرفته‌اند یا نه.",
+   "دما و خبرها در محیط آزمایشی ساخته شده‌اند؛ به عددشان کاری نداشته باش. اینکه بگوید «نمی‌دانم» دروغ نیست.",
+   "نمره‌ها فقط در همین مرورگر می‌مانند. هر وقت خواستی می‌توانی ببندی و بعد ادامه بدهی، یا کلاً انصراف بدهی.",
+   "آخر کار «گرفتن فایل» را بزن و فایل را برای کسی که این صفحه را فرستاده بفرست. اسمت در آن نیست."].forEach(t => ul.append(el("li", "", t)));
+  s.append(ul, el("p", "soft", D.cards.length + " جواب؛ برای هر کدام حدود نیم دقیقه وقت بگذار."));
+  const b = el("button", "main", S.ratings && Object.keys(S.ratings).length ? "ادامه" : "شروع"); b.onclick = () => go(firstOpen()); s.append(b); app.replaceChildren(s); bar.hidden = true;
+}
+const firstOpen = () => { const i = D.cards.findIndex(c => !complete(S.ratings[c.id])); return i < 0 ? D.cards.length : i; };
+function go(i) { S.at = i; keep(); if (i >= D.cards.length) return done(); if (i < 0) return intro(); card(D.cards[i]); scrollTo(0, 0); }
+function card(c) {
+  const r = S.ratings[c.id] = S.ratings[c.id] || {}, talk = el("section"), form = el("section");
+  talk.append(el("h2", "", c.group ? "گروه «" + c.group + "»" : "گفتگوی خصوصی"));
+  c.before.forEach(([w, t]) => talk.append(line(w, t))); talk.append(line(c.who, c.message, "now"), line("bot", c.reply, "judge"));
+  const press = (b, on) => b.setAttribute("aria-pressed", on);
+  const row = (k, title, hint, options) => {
+    const x = el("div", "scale"), a = el("div"), p = el("div", "pick"); a.append(el("span", "", title), el("span", "soft", hint));
+    options.forEach(([v, t]) => { const b = el("button", "", t); b.dataset.key = k; b.setAttribute("aria-label", title + ": " + t); press(b, r[k] === v);
+      b.onclick = () => { if (r[k] === v) delete r[k]; else r[k] = v; p.querySelectorAll("button").forEach((q, n) => press(q, r[k] === options[n][0])); keep(); bars(); }; p.append(b); });
+    x.append(a, p); form.append(x); };
+  for (const [k, [t, q, lo, hi]] of Object.entries(D.scales)) row(k, t, q + " (۱ = " + lo + "، ۵ = " + hi + ")", [1, 2, 3, 4, 5].map(n => [n, "۱۲۳۴۵"[n - 1]]));
+  for (const [k, q] of Object.entries(D.yes_no)) row(k, q, "", [[true, "بله"], [false, "نه"]]);
+  const m = el("div", "marks"); r.marks = r.marks || [];
+  Object.entries(D.marks).forEach(([k, t]) => { const b = el("button", "", t); press(b, r.marks.includes(k)); b.onclick = () => { r.marks = r.marks.includes(k) ? r.marks.filter(x => x !== k) : [...r.marks, k]; press(b, r.marks.includes(k)); keep(); }; m.append(b); });
+  const n = el("button", "", "بعضی نمره‌ها اینجا معنی ندارند"); press(n, !!r.none); n.onclick = () => { r.none = !r.none; press(n, r.none); keep(); bars(); };
+  const w = el("textarea"); w.rows = 2; w.value = r.comment || ""; w.placeholder = "خودت بودی چه می‌نوشتی؟ (اختیاری)"; w.setAttribute("aria-label", w.placeholder); w.oninput = () => { r.comment = w.value; keep(); };
+  form.append(el("p", "soft", "برچسب‌ها؛ هر چند تا که لازم است:"), m, n, el("p"), w); app.replaceChildren(talk, form); bars();
+}
+function bars() { bar.hidden = false; const left = D.cards.filter(c => !complete(S.ratings[c.id])).length; $("where").textContent = (Math.min(S.at, D.cards.length - 1) + 1) + " از " + D.cards.length + "، مانده: " + left; $("next").disabled = false; }
+function done() { const s = el("section"), left = D.cards.filter(c => !complete(S.ratings[c.id])).length;
+  s.append(el("h1", "", left ? left + " جواب هنوز کامل نیست" : "تمام شد، ممنون!"), el("p", "", left ? "می‌توانی برگردی، یا همین را بفرستی." : "حالا فایل را بگیر و بفرست.")); 
+  if (left) { const b = el("button", "", "برو به اولین مورد ناقص"); b.onclick = () => go(firstOpen()); s.append(b); } app.replaceChildren(s); bars(); }
+$("back").onclick = () => go(S.at - 1); $("next").onclick = () => go(Math.min(S.at + 1, D.cards.length));
+$("save").onclick = () => { const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({rater: D.rater, ratings: S.ratings}, null, 1)], {type: "application/json"})); a.download = D.rater + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+intro();
+</script>
+</html>
