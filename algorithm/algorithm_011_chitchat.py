@@ -11,6 +11,7 @@ from falithmv.appraisal import admires, appraise
 from falithmv.situations import MINE_ENDING, about_speaker, mirror, notion, situation, valence
 from rcb.behavior import signals
 from rcb.insight import SENSITIVE
+from rcb.profile import extract_all
 import zlib
 
 _CARE = {"sad", "angry", "tired", "sick", "anxious", "sorry_loss", "crisis"}
@@ -134,6 +135,8 @@ class Chitchat(BaseAlgorithm):
         if own:
             return 0.93
         ctx.extra["purpose"] = purpose(ctx.segment) if ctx.chat and not ctx.greeting_only and not ctx.q.pattern else ""
+        if ctx.extra["purpose"] and extract_all(ctx.segment, ctx.raw):
+            ctx.extra["purpose"] = ""                                # «دارم آشپزی یاد می‌گیرم»: something to remember, which algorithm 14 does
         if ctx.extra["purpose"]:
             return 0.96
         if _WHAT_NOW.search(ctx.plain) and (ctx.extra["focus"].mood in _CARE or "نظرت" in ctx.plain):

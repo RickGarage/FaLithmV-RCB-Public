@@ -38,6 +38,10 @@ class Purpose(Bot):
         for text in ("یه چیزی بگم؟", "می‌خوام یه چیزی بهت بگم"):
             self.assertEqual((await self.talk(text))[1][0]["data"]["key"], "opens")
 
+    async def test_what_begins_is_still_remembered(self):
+        reply = (await self.talk("دارم آشپزی یاد می‌گیرم", "درباره من چی می‌دونی؟"))[0]
+        self.assertIn("آشپزی", reply)
+
     async def test_a_fact_is_no_feeling(self):
         for text in ("کسی خونه نیست", "رفتم نون خریدم", "فکر کنم فردا نرسم"):
             reply, parts, _ = await self.talk(text)
