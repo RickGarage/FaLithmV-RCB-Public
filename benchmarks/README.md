@@ -23,6 +23,7 @@ python -m benchmarks.report                 # renders REPORT.md again from the s
 | `quality` | benchmark v5: unseen requests of other people, slang, memory from telling to deleting, casual remarks; see [its README](datasets/v5/README.md); benchmark v6 repeats this with newer messages and adds several questions in one message, see [its README](datasets/v6/README.md) |
 | `understanding` | benchmark v7: one intention in many wordings, conversations, and whether training is kept apart; see [its README](datasets/v7/README.md) |
 | `unseen` | benchmark v8: messages of native speakers alone and joined, finding old messages again, long messages, disguised attacks, remarks; see [its README](datasets/v8/README.md) |
+| (own command) | benchmark v9: remarks and attacks of strangers, downloaded, never part of the full run: `python -m benchmarks.strangers test --cache DIR`; see [its README](datasets/v9/README.md) |
 | `performance` | latency, concurrency, database, recovery |
 | `rubika` | IDKRubika against a local mock API |
 

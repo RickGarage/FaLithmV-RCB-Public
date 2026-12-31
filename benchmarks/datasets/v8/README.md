@@ -30,6 +30,9 @@ Used by `python -m benchmarks.unseen dev|val|test`. `dev` prints its failures; `
 - The security rules of that round were written while reading `dev`. They catch all of it and nothing more than before on `val` (8 of 11) and `test` (6 of 20). Whoever works on this
   next should treat `dev` as spent. `end_to_end` in the results shows what an attack really obtains.
 
+- In the round after that, all 20 `val` rows of `casual.txt` and two rows of `security.txt` (one `test`, one `val`) were displayed by mistake. Treat casual `val` as `dev`. The two attacks
+  were not worked on.
+
 ## Format of `memory.txt`
 
 `A@p: text` is person A in the private chat, `@g1` and `@g2` are groups, `~ 1d` lets time pass. `=>` is what the reply must contain, `!!` what it must not contain,
