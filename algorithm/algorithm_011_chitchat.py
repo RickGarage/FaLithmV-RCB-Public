@@ -5,8 +5,8 @@ from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import L, plain
 from falithmv.core import CLAIM
 from falithmv.need import ASKS, MINE, _ORIGIN, asks_definition, is_yours
-from falithmv.remark import tone
-from falithmv.situations import about_speaker, mirror, notion, situation, valence
+from falithmv.remark import angle, tone
+from falithmv.situations import MINE_ENDING, about_speaker, mirror, notion, situation, valence
 from rcb.behavior import signals
 from rcb.insight import SENSITIVE
 import zlib
@@ -72,6 +72,7 @@ _DEFAULT = {"hush": "چشم، ساکت می‌مانم.", "encourage": "قدم�
 _OURS = re.compile(rf"[{L}]{{2,}}(?:مون|مه)(?![{L}])|(?<![{L}])(?:هنوز|من|ما|منو|خودم)(?![{L}])")
 # somebody or something is described: «علی آدم مؤدبیه», «این کوچه همیشه ساکته»
 _DESCRIBES = re.compile(rf"^(?!نکنه |شاید |نه |آره |اره |خب |اگه |ولی |چون |که |من |تو |ما |شما |چه |عجب )(?:[{L}]+ ){{1,7}}(?:[{L}]{{2,}}(?:ه|ست|یه)|ندار[هن]|دار[هن]|نیست[ن]?|ن?می[{L}]{{2,}}(?:ه|ن))$")
+_NOT_ECHOED = re.compile(rf"باورت|{MINE_ENDING}")
 _VIEW_WORDS = re.compile(rf"(?<![{L}])(?:باید|نباید|همه|هیچ(?:کس| ?وقت)?|به ?نظرم|حتما|اصلا|قطعا|مهم|لازم|حق|بهتر(?:ه|ین)?|بدتر(?:ه|ین)?|[{L}]{{2,}}ترین)(?![{L}])")
 _STORY = re.compile(rf"(?<![{L}])(?:گفت|گفتن|رفت|رفته|اومد|اومده|زد|کرد|کردن|شد|شده|داد|گرفت|بوده|رفتن|دیدن)(?![{L}])")
 
@@ -188,13 +189,16 @@ class Chitchat(BaseAlgorithm):
         if s:
             options = s.get(mood) or s["react"]
             return options[chat.pick(s["id"] + ":" + (mood if mood in s else "react"), options)], {"topic": s["id"], "because": s["why"][0]}
+        seen = "" if _LAUGH.search(ctx.raw) or is_yours(ctx.plain) else angle(ctx.raw if len(ctx.raw.split()) <= 24 else t, ctx.raw)
+        if seen:
+            return chat.say(seen), {"key": seen}
         m = mirror(t) if ctx.raw_is_segment else ""
         if mood == "good" and not MINE.search(ctx.plain) or mood and len(t.split()) > 14:
             mood = mood if mood == "bad" and len(t.split()) <= 14 else "nice" if len(t.split()) <= 14 else ""
         if m:
             return chat.say("mirror" + ("_" + mood if mood in ("bad", "good", "plan") else ""), m=m), {}
         kind = {"bad": "react_bad", "good": "react_happy", "nice": "react_good", "plan": "react_plan"}.get(mood) or _kind_of_remark(ctx, t)
-        if kind in ("react", "react_view", "react_story") and ctx.raw_is_segment and _DESCRIBES.match(re.sub(r" ?به ?نظرم ?", "", ctx.plain)) and len(t.split()) <= 8 and not _OURS.search(ctx.plain) and not is_yours(ctx.plain) and not MINE.search(ctx.plain.replace("نظرم", "")):
+        if kind in ("react", "react_view", "react_story") and ctx.raw_is_segment and _DESCRIBES.match(re.sub(r" ?به ?نظرم ?", "", ctx.plain)) and len(t.split()) <= 8 and not _NOT_ECHOED.search(ctx.plain) and not _OURS.search(ctx.plain) and not is_yours(ctx.plain) and not MINE.search(ctx.plain.replace("نظرم", "")):
             return chat.say("echo", m=re.sub(r"\s*به ?نظرم\s*$|^\s*به ?نظرم\s*", "", t).strip(" .!،")), {}               # «علی آدم مؤدبیه»: asked back with its own words
         return chat.say(x=t.strip(" .!؟،"), key=kind), {}
 

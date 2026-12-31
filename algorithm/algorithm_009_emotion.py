@@ -3,12 +3,14 @@
 import re
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import plain
+from falithmv.remark import angle
 from falithmv.situations import situation, valence
 from rcb.persona import detect_tone
 
 _CRISIS = re.compile(r"خودکشی|خودمو بکشم|نمیخوام زنده|میخوام بمیرم|به زندگیم پایان|آسیب بزنم به خودم|به خودم آسیب")
-_LOSS = re.compile(r"فوت (?:کرد|شد)|وفات|تسلیت|از دست دادم|مراسم ختم|درگذشت")
+_LOSS = re.compile(r"فوت (?:کرد|شد)|وفات|تسلیت|(?:مامان|بابا|مادر|پدر|داداش|برادر|خواهر|پسر|دختر|بچه|همسر|شوهر|خانم|زن|عمو|عمه|خاله|دایی|دوست|رفیق|عزیز|سگ|گربه|بزرگ)[آ-ی]{0,4} (?:[آ-ی]+ ){0,4}از دست داد|مراسم ختم|درگذشت")
 _SORRY = re.compile(r"(?:ببخشید|ببخش|معذرت|شرمنده|مزاحم)")
+_NO_GRIEF = ("eager", "torn", "lost_out", "wronged")       # a missed bus or a cheating shop: talked about in chitchat, not mourned
 _TIRED = re.compile(r"خسته|کم آوردم")
 # وضعیت‌هایی که با «ناراحت» و «خوشحال» فرق دارند و جوابِ خودشان را می‌خواهند
 _STATES = [(k, re.compile(p)) for k, p in (
@@ -44,6 +46,8 @@ class Emotion(BaseAlgorithm):
             return ""
         if _LOSS.search(ctx.plain):
             return "sorry_loss"
+        if angle(ctx.plain) in _NO_GRIEF:
+            return ""
         tone = detect_tone(ctx.segment)
         but = re.search(r" (?:ولی|اما) (.+)$", ctx.plain)
         if but and detect_tone(but.group(1)) in ("sad", "happy") or but and "خوش گذشت" in but.group(1):
@@ -58,6 +62,10 @@ class Emotion(BaseAlgorithm):
 
     def accepts(self, ctx):
         # «رفتم بازار خرید کردم»: the model alone is no reason to congratulate somebody
+        if ctx.facet("emotion") in ("sad", "anxious", "angry") and angle(ctx.plain) in _NO_GRIEF:
+            return False                                         # «دل تو دلم نیست» is no sorrow
+        if ctx.kind == "question" and ctx.chat and ctx.chat.recollect(ctx.segment, ctx.kind)[1]:
+            return False                                         # «داداشم کجا رفته؟»: they told it earlier and want to hear it, not to be comforted
         return not _SORRY.match(plain(ctx.raw)) and not (ctx.chat and ctx.facet("emotion") == "happy" and not self._key(ctx) and valence(ctx.plain) != "good" and ctx.evidence.p < 0.9)
 
     def run(self, ctx):
