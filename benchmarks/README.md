@@ -2,7 +2,7 @@
 
 ```bash
 pip install -r requirements.txt
-python -m benchmarks.run                    # everything, about four minutes; writes results/latest.json and REPORT.md
+python -m benchmarks.run                    # everything, about ten minutes; writes results/latest.json and REPORT.md
 python -m benchmarks.run security memory    # single categories; writes results/partial.json
 python -m benchmarks.baseline               # measures the original engine from git history
 python -m benchmarks.report                 # renders REPORT.md again from the saved results

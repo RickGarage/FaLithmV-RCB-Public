@@ -17,7 +17,7 @@ This project follows [Semantic Versioning](https://semver.org).
 - Follow-ups such as «چرا؟», «چطور حلش کنم؟» and «منظورت چیه؟» are answered from the conversation (algorithm 25).
 - RoyalLand's Rubika channels in the server file, and an answer for the server the bot advises against.
 - «سرچ کن» searches for the question before it.
-- Algorithms 22 to 25, the `social`, `dialogue` and `quality` benchmarks and more than 90 tests.
+- Algorithms 22 to 25, the `social`, `dialogue` and `quality` benchmarks and more than 100 tests.
 - More kinds of facts are remembered, such as «ماشینم پرایده» or «سه‌شنبه‌ها کلاس زبان دارم». Uncertain and joking statements are left out.
 - Reactions to teasing, worry, surprise, bad days and good news, instead of a stock phrase, where the remark is recognised.
 - Several questions about one subject, such as «ژاپن رو معرفی کن، پایتختش چیه و زبانشون چیه», are answered one by one with the subject carried along.
@@ -28,6 +28,11 @@ This project follows [Semantic Versioning](https://semver.org).
 - An answer that could not be delivered is tried again every 20 seconds until it is too old. Before, it waited for the next start of the bot.
 - Benchmark v7: one intention in many wordings, and conversations. `training/overlap.py` keeps near copies of evaluation sentences out of training.
 - `python -m benchmarks.human sheet FILE --unseen` for rating replies to messages nobody tuned on.
+
+- Questions such as «چمدونم دست کیه؟», «دیروز درباره چی حرف زدیم؟» or «اون چیزی که گفتم چی بود؟» are answered with the person's own earlier words, found by meaning and time
+  (algorithm 26). Only that person's messages of the same chat are read, at most the last 300.
+- Sums in words and conversions of units, such as «ده اینچ چند سانته؟».
+- Benchmark v8: messages of native speakers alone and joined, old messages, long messages, disguised attacks with a check of what an attack really obtains, and remarks.
 
 ### Changed
 
@@ -60,6 +65,8 @@ This project follows [Semantic Versioning](https://semver.org).
 - Moving house, renaming a pet and several facts in one message lost or mixed up facts.
 - Common spellings such as «چن», «اسمون», «سات چنده» and «حوصلم» were not understood, and «داداش» at the end of a question became part of the search.
 - Praise of somebody else was taken personally, and «دیوونه میشم» was echoed as «میشت».
+- «سازنده‌ت کیه؟» was refused as private, and «با کی رفتم شمال؟» was answered with who built the bot.
+- Commands for a phone or a device, and questions about one's own calendar, were sometimes answered with weather, films or a web search.
 
 ### Upgrading
 

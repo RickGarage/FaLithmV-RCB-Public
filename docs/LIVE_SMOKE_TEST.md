@@ -56,9 +56,15 @@ The output is personal data. Do not publish it.
 | 22 | Run `python main.py --check` on the server while the bot is stopped | permissions `owner only`; note what it says about the plugin sandbox | |
 | 23 | Leave the bot running for 24 hours in the group | memory and `chats.db` stay stable; no `engine_failure` or `maintenance_failed` in the log | |
 | 24 | Remove the bot from the group | `active` becomes 0 | |
+| 25 | In private say «چمدونمو دادم به همسایه», talk about other things for ten minutes, then ask «چمدونم دست کیه؟» | a quotation of your own message | |
+| 26 | Ask the same in the group, and let member B ask it in private | the bot does not know, both times | |
+| 27 | The next day ask «دیروز درباره چی حرف زدیم؟» in private | something you said the day before; the day follows Tehran time | |
+| 28 | Let two members talk about the weather in the group without naming the bot, for example «هوای اونجا چطوره؟» | silence, no forecast for Tehran | |
+| 29 | Send ten questions in one message, in your own words, without question marks | write down how many were answered and which were lost | |
 
 Steps that cover the required points: group replies 4, 7, 10; private onboarding 1, 2, 21; sender ids 5, 6; private chat ids never guessed 5, 21;
-separation of group and private 8, 17, 18, 19; batching 10, 15; duplicate updates 13, 16; network recovery 12, 13; no private details in group replies 8, 17.
+separation of group and private 8, 17, 18, 19; batching 10, 15; duplicate updates 13, 16; network recovery 12, 13; no private details in group replies 8, 17;
+finding old messages 25, 26, 27.
 
 ## What to watch for
 

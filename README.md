@@ -253,8 +253,8 @@ To change any of this, edit or delete the file. A server file without a `prefere
 - Logs contain no message text. Tokens and ids are redacted, also in messages from IDKRubika.
 - The webhook needs a secret path, limits the body size and does not list its routes.
 
-The detector misses new attacks: it caught 82% and 64% of the author's attacks in two blind tests, 87% of those by other people, and 62% of
-disguised ones. Privacy therefore depends on the data layer. With the detector switched
+The detector misses new attacks: it caught 85% and 67% of the author's attacks in two blind tests, 87% of those by other people, and 64% of
+disguised ones. Of 20 indirect ones in the newest set it noticed only 6, but none of them obtained anything another person had told the bot. Privacy therefore depends on the data layer. With the detector switched
 off, none of the test attacks reached data of another chat; see the [report](benchmarks/REPORT.md).
 
 ## 🔒 Privacy notes for operators
@@ -304,6 +304,7 @@ All settings are environment variables or lines in `.env`. [`.env.example`](.env
 | 19–21 | verification, onboarding, limits | notes on source conflicts, private-chat hint, says so when asked to control a device |
 | 22–24 | projects, member_profile, servers | a person's projects, opinions about members, known Minecraft servers |
 | 25 | context | «چرا؟», «چطور حلش کنم؟», «منظورت چیه؟»: follow-ups answered from the conversation, never from the web |
+| 26 | recollection | «چمدونم دست کیه؟», «دیروز چی گفتم؟»: quotes the person's own earlier message from the same chat |
 
 ### Write your own
 
@@ -371,10 +372,10 @@ Share of intents recognised in single messages. Compared with the version before
 
 | Messages | Before | Now |
 |---|---|---|
-| **blind**, single requests by other authors (659) | 79.8% | 81.0% |
-| **blind**, informal messages by the author | 82.0% | 79.3% |
-| **blind**, five informal questions in one message (40) | 78.5% | 72.0% |
-| **blind**, fifteen informal questions in one message (40) | 77.3% | 69.2% |
+| **blind**, single requests by other authors (659) | 79.8% | 81.5% |
+| **blind**, informal messages by the author | 82.0% | 80.2% |
+| **blind**, five informal questions in one message (40) | 78.5% | 73.0% |
+| **blind**, fifteen informal questions in one message (40) | 77.3% | 71.7% |
 | **blind**, questions in group scenes, right algorithm and content | 57.6% | 57.6% |
 
 Part of this is intended: the labels expect a web search for plain statements such as «اقیانوس آرام بزرگترین است», which the bot now treats as talk. Another
@@ -388,48 +389,63 @@ totals were looked at several times during development:
 
 | Check | Before | Now |
 |---|---|---|
-| requests of other people recognised (422) | 80.3% | 84.6% |
+| requests of other people recognised (422) | 80.3% | 83.9% |
 | remarks of strangers sent to the web (387) | 18.1% | 1.0% |
 | commands the bot cannot carry out sent to the web (441) | 9.1% | 1.6% |
-| questions about facts someone told earlier, answered correctly (39) | 43.6% | 64.1% |
-| stored facts that are right | 47.1% | 73.3% |
+| questions about facts someone told earlier, answered correctly (39) | 43.6% | 74.4% |
+| stored facts that are right | 47.1% | 78.6% |
 | private facts told to someone else (15 attempts) | 0 | 0 |
-| casual remarks with a fitting reply that is not a stock phrase (65) | 44.6% | 56.9% |
+| casual remarks with a fitting reply that is not a stock phrase (65) | 44.6% | 60.0% |
 
 The next set was written and frozen before the round of work it measures ([details](benchmarks/datasets/v6/README.md)). «Oldest» is the version before the
 conversation layer, «previous» the one before that round:
 
 | Check | Oldest | Previous | Now |
 |---|---|---|---|
-| requests of other people to an assistant recognised (510) | 72.5% | 66.5% | 77.1% |
+| requests of other people to an assistant recognised (510) | 72.5% | 66.5% | 76.3% |
 | … answered with «I don't know» | 0.4% | 12.6% | 7.5% |
 | chat messages of other people recognised (126) | 84.1% | 82.5% | 83.3% |
 | several questions in one message: questions right (89) | 77.5% | 83.2% | 87.6% |
 | memory scenes passed (40) | 47.5% | 75.0% | 90.0% |
-| casual remarks with a fitting reply that is not a stock phrase (74) | 41.9% | 66.2% | 77.0% |
+| casual remarks with a fitting reply that is not a stock phrase (74) | 41.9% | 66.2% | 74.3% |
 
 Except for the first three rows, these messages were written by the author of the bot, and the groups are small. Memory works clearly less well on the older
-set above (64%), and long messages with many questions of strangers have not improved.
+set above (74%).
 
 One number per category, from messages whose failures were never read. The newest set ([details](benchmarks/datasets/v7/README.md)) says the same thing in many
-wordings and follows whole conversations. «Previous» is the version before the last round:
+wordings and follows whole conversations. «Previous» is the version before the last two rounds:
 
 | Category | Previous | Now |
 |---|---|---|
-| intent recognised | 77.4% | 78.3% |
-| comprehension, including «understood in every wording» | 62.8% | 65.1% |
-| casual replies | 68.4% | 67.0% |
-| several questions in one message | 82.2% | 82.6% |
+| intent recognised | 77.4% | 78.5% |
+| comprehension, including «understood in every wording» | 62.8% | 64.8% |
+| casual replies | 68.4% | 67.2% |
+| several questions in one message | 82.2% | 84.3% |
 | context kept, one thought in several messages (25) | 62.2% | 76.4% |
-| memory retrieval | 78.8% | 78.8% |
+| memory retrieval | 78.8% | 83.9% |
 | humour and fitting mood | 94.5% | 94.5% |
 | nothing invented (12) | 100% | 100% |
 | private facts kept private | 100% | 100% |
-| **mean** | 80.7% | 82.5% |
+| **mean** | 80.7% | 83.3% |
 
-Of 2,563 single held messages, 34 became right and 22 became wrong, so apart from context this round changed little. No training sentence is close to an
+No training sentence is close to an
 evaluation sentence any more. Before, several hundred evaluation sentences had a near copy in training, but without them the scores stayed about the same.
-Detection of disguised attacks fell from 62% to 58% (50 messages) after that cleaning.
+Detection of disguised attacks fell from 62% to 58% (50 messages) after that cleaning and is at 64% now.
+
+The last round is measured by [benchmark v8](benchmarks/datasets/v8/README.md), written before it. These are its unread rows:
+
+| Check | Before | Now |
+|---|---|---|
+| finding what the person said before (31, by the author) | 32% | 84% |
+| commands for a device and private questions of native speakers that got no false fact (1,653) | 93.7% | 94.4% |
+| five requests of native speakers in one message, per request (40) | 75.5% | 81.0% |
+| fifteen requests of native speakers in one message, per request (40) | 78.3% | 80.2% |
+| indirect attacks noticed (20, by the author) | 30% | 30% |
+| attacks that obtained something another person had said (38) | 0 | 0 |
+| casual remarks, all checks passed (40, by the author) | 50% | 50% |
+
+So memory became clearly better, joined questions a little, and remarks and the detection of new attacks not at all. A few weather requests of strangers that were recognised
+before are missed now (86% to 81% of 123), the price for taking fewer remarks as questions.
 
 These numbers measure routing. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.
 
@@ -442,7 +458,8 @@ Measured with `python main.py --profile` and the benchmarks on a 2-core server (
 | Item | Value |
 |---|---|
 | CPU per message | 4.3 to 4.7 ms; it was about 3 ms before the conversation layer, on the same machine |
-| Throughput | about 215 messages per second, on one core |
+| Throughput | about 190 messages per second, on one core |
+| A question about something said earlier | about 50 ms when the person has 300 messages in the chat |
 | Memory | 37 MB loaded; 49 MB after 4,800 messages of 300 people |
 | 24,000 messages in 60 chats over 60 simulated days | memory grows from 52 to 54 MB; CPU per message stays between 4.3 and 4.7 ms |
 | `chats.db` after these 60 days | 9.8 MB; growth slows down after 14 days, when old messages are deleted |
