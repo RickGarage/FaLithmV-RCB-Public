@@ -143,6 +143,14 @@ class UserRecall(BaseAlgorithm):
         return 0.9 if x["found"] else 0.92 if x["past"] else 0.0
 
     def run(self, ctx):
+        r = self._recall(ctx)
+        if r and r.confidence <= 0.5 and not ctx.extra["other"]:                 # not among the facts: perhaps in what they wrote
+            query, found = ctx.chat.recollect(ctx.segment, ctx.kind)
+            if found and not query.vague and (query.said or query.wants != "what" or sum(w >= 1 for _, w in query.words) > 1):
+                return Result(ctx.chat.say("you_wrote", x=found[0][:160]), 0.8, data={"recollected": 1})
+        return r
+
+    def _recall(self, ctx):
         chat, key, x = ctx.chat, self._key(ctx), ctx.extra
         if x["other"]:
             member, name, kind = x["other"]
@@ -180,9 +188,6 @@ class UserRecall(BaseAlgorithm):
             return Result(chat.say("you_said", x=phrase(facts[0])) if facts else chat.say("recall_missing"), 0.5, data={"missing": x["wanted"][0]})
         if x.get("found"):
             return Result(chat.say("you_said", x=chat.join([phrase(f) for f in x["found"]])))
-        said = chat.told(ctx.plain) if x.get("past") and not self._noted(ctx) else ""
-        if said:
-            return Result(chat.say("you_wrote", x=said), 0.8)
         if not key:
             noted = self._noted(ctx)[:3]
             return Result(chat.say("you_said", x=chat.join([phrase(f) for f in noted])) if noted else chat.say("recall_missing"), 0.5)

@@ -3,6 +3,7 @@
 import re
 from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import L, plain
+from falithmv.security import deletes_own_data
 from rcb.facts import TYPES, base
 from rcb import things
 from rcb.phrases import phrase
@@ -38,7 +39,7 @@ class UserMemory(BaseAlgorithm):
             return 0.0
         if ctx.chat.pending == "forget" and ctx.raw_is_segment:
             return 1.0
-        if any(rx.search(ctx.plain) for rx in (_FORGET, _NAME_NO, _NAME_OK, _PROFILE_NO, _PROFILE_OK)):
+        if deletes_own_data(ctx.plain) or any(rx.search(ctx.plain) for rx in (_FORGET, _NAME_NO, _NAME_OK, _PROFILE_NO, _PROFILE_OK)):
             return 0.97
         if ctx.chat.focus.kind == "fact" and ctx.raw_is_segment and _TAKE_BACK.search(ctx.plain) and ctx.chat.memory.recall(ctx.chat.focus.relation, 1):
             return 0.98
@@ -96,7 +97,7 @@ class UserMemory(BaseAlgorithm):
             if re.match(r"^(?:نه|نخیر|بیخیال|ولش|no)", ctx.plain):
                 return Result(chat.say("forget_cancel"))
             return None                                  # حرفِ دیگری زده؛ نوبتِ الگوریتم بعدی
-        if _FORGET.search(ctx.plain):
+        if _FORGET.search(ctx.plain) or deletes_own_data(ctx.plain):
             return Result(chat.say("forget_confirm"), data={"pending": "forget"})
         if chat.focus.kind == "fact" and ctx.raw_is_segment and _TAKE_BACK.search(ctx.plain) and chat.memory.forget(chat.focus.relation):
             return Result(chat.say("taken_back"), data={"deleted": True, "focus": {"kind": "", "subject": "", "relation": "", "value": ""}})

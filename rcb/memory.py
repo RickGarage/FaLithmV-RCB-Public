@@ -19,6 +19,7 @@ from falithmv.fa_text import STOP, plain, stem, tokens
 from falithmv.followup import Focus, bare_act
 from falithmv.segmenter import classify
 
+from . import recollect
 from .behavior import BehaviorProfiler, Profile, learned_style, signals
 from .facts import PersonalFactMemory
 from .insight import SENSITIVE, GroupInsight, topics_of
@@ -69,6 +70,7 @@ class ChatView:
         self.pending = state.get("pending", "")        # a confirmation the bot is waiting for
         self._voice, self._upto = voice, upto
         self._style = self._no_jokes = None
+        self._found = {}
 
     # ---- language
     @property
@@ -183,19 +185,13 @@ class ChatView:
                 best = n, (m["sender_id"], text)
         return best[1] if best[1] and (member or best[0] >= least) else None
 
-    def told(self, question, limit=120, days=3):
-        """This person's own earlier message in this chat that answers «ناهار چی خوردم؟», or "". Quoted, never interpreted."""
-        content = lambda t: {re.sub(r"(?:م|یم|ه بودم)$", "", stem(plain(w))) for w in tokens(t) if len(plain(w)) >= 3} - _COMMON - set(_DAYS)       # noqa: E731
-        day = lambda t: next((n for w, n in _DAYS.items() if w in plain(t).split()), None)                          # noqa: E731
-        wanted, about = content(question) - _ASKING, day(question)
-        for m in self.history(limit, mine=True) if wanted else ():
-            text = m["text"]
-            ago = int((self.now + 12600) // 86400) - int((m["ts"] + 12600) // 86400)          # days of Tehran
-            if ago > days or len(text) > 200 or classify(text) == "question" or "؟" in text or not wanted <= content(text):
-                continue
-            if about is None or ago + (day(text) or 0) == about:
-                return text.strip()
-        return ""
+    def recollect(self, question, kind="question"):
+        """(query, [text]) of this person's own earlier messages in this chat that answer a question about them; (None, []) for other questions."""
+        if question not in self._found:
+            query = recollect.asked(question, kind)
+            rows = [m for m in self.history(300, mine=True) if not self.is_group or not SENSITIVE.search(plain(m["text"]))] if query else []
+            self._found[question] = query, recollect.find(query, rows, self.now) if query else []
+        return self._found[question]
 
     def others_said(self, window=1800.0):
         """The latest things other members wrote, newest first."""
@@ -257,6 +253,11 @@ class ChatView:
                 for t, n in topics_of(m["text"]).items():
                     count[t] = count.get(t, 0) + n
         return sorted(count, key=count.get, reverse=True)[:3]
+
+    def topics_since(self, start, end):
+        """The same for whole days, counted back from today."""
+        midnight = (self.now + 12600) // 86400 * 86400 - 12600
+        return self.topics_between(midnight - start * 86400, midnight - (end - 1) * 86400, mine=not self.is_group)
 
     def said_between(self, since, until, limit=2):
         """The asker's own longer statements of that time, newest first."""
