@@ -14,6 +14,8 @@ _SORRY = re.compile(r"(?:ببخشید|ببخش|معذرت|شرمنده|مزاح�
 _NO_GRIEF = ("eager", "torn", "lost_out", "wronged")       # a missed bus or a cheating shop: talked about in chitchat, not mourned
 _NOT_FELT = re.compile(r"(?:استرس|اضطراب|نگران|دلشوره|درد|تب)\S* .*(?:نبود\S*|نیست\S*|ندارم|نداشتم|نشدم)$|نگران نباش|نگران نیستم")
 _MISSES_YOU = re.compile(r"دلم (?:هم )?(?:خیلی )?(?:برات|واست|برای تو) (?:خیلی )?تنگ|دوستت دارم|خیلی دوست دارم$")
+_DID = re.compile(r"(?:^| )ن?(?:می ?)?(?:رفت|خرید|رسید|خورد|اومد|گرفت|دید|برگشت|نشست|خوند|نوشت|پخت|فرستاد|برد|آورد|گذاشت|رس|خر|یا|ر)(?:م|یم)$|(?:^| )(?:خونه|اینجا|اونجا|سر کار|اینترنت|آنلاین) نیست$")
+_INSIDE = re.compile(r"(?:^| )(?:حال|دل|اعصاب|حوصله|روحیه|بغض|گریه|تنها|غم|غصه)")
 _TIRED = re.compile(r"خسته|کم آوردم")
 # وضعیت‌هایی که با «ناراحت» و «خوشحال» فرق دارند و جوابِ خودشان را می‌خواهند
 _STATES = [(k, re.compile(p)) for k, p in (
@@ -74,6 +76,8 @@ class Emotion(BaseAlgorithm):
         return 0.99 if key == "crisis" else 0.95 if key in dict(_STATES) else 0.8 if key else 0.0
 
     def accepts(self, ctx):
+        if ctx.kind == "statement" and _DID.search(ctx.plain) and not _INSIDE.search(ctx.plain) and not self._key(ctx) and not appraise(ctx.segment):
+            return False                                         # «رفتم نون خریدم», «کسی خونه نیست»: says what happened and no word of how it feels
         # «رفتم بازار خرید کردم»: the model alone is no reason to congratulate somebody
         if ctx.facet("emotion") in ("sad", "anxious", "angry") and angle(ctx.plain) in _NO_GRIEF:
             return False                                         # «دل تو دلم نیست» is no sorrow

@@ -5,6 +5,7 @@ from falithmv.base import BaseAlgorithm, Result
 from falithmv.fa_text import L, plain
 from falithmv.core import CLAIM
 from falithmv.need import ASKS, MINE, _ORIGIN, asks_definition, is_yours, web_need
+from falithmv.purpose import purpose, topic_of
 from falithmv.remark import angle, tone
 from falithmv.appraisal import admires, appraise
 from falithmv.situations import MINE_ENDING, about_speaker, mirror, notion, situation, valence
@@ -132,6 +133,9 @@ class Chitchat(BaseAlgorithm):
         ctx.extra["said"] = own = self._own_view(ctx) if ctx.chat and not ctx.greeting_only and not ctx.extra.get("unresolved") else None
         if own:
             return 0.93
+        ctx.extra["purpose"] = purpose(ctx.segment) if ctx.chat and not ctx.greeting_only and not ctx.q.pattern else ""
+        if ctx.extra["purpose"]:
+            return 0.96
         if _WHAT_NOW.search(ctx.plain) and (ctx.extra["focus"].mood in _CARE or "نظرت" in ctx.plain):
             return 0.95
         if ctx.greeting_only:
@@ -219,6 +223,10 @@ class Chitchat(BaseAlgorithm):
         if own:
             key, slots, text, because = own
             return Result(text or ctx.chat.say(key, **slots), 0.7, data={"key": key or "view", "because": because})
+        meant = ctx.extra.get("purpose")
+        if meant:
+            mood = {"feared": "anxious", "scored_low": "sad", "opens_bad": "sad", "longs": "sad", "scored_high": "happy"}.get(meant)
+            return Result(ctx.say(meant, "بفرمایید، گوش می‌دهم.", x=topic_of(ctx.segment)), 0.8, data={"key": meant, **({"focus": {"mood": mood}} if mood else {})})
         key = self._key(ctx) or (ctx.facet("chitchat") if ctx.evidence.best == "chitchat" and ctx.evidence.p >= CLAIM else "react")
         if key == "insult" and not self._key(ctx) and ctx.evidence.p < 0.7:
             key = "react"
