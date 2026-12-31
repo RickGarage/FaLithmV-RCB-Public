@@ -30,7 +30,7 @@ from .research import Researcher
 from .segmenter import VERB_RX, Segment, segment
 from .web import WebClient, domain_of
 
-VERSION = "1.1.0"
+VERSION = "1.1.0-rc.1"
 MIN_SCORE = 0.1                 # زیر این امتیاز، الگوریتم نامربوط است و اجرا نمی‌شود
 CERTAIN = 0.95                  # قانون‌های این‌قدر مطمئن (بحران، حریم خصوصی، حافظه) با آمار زیر سؤال نمی‌روند
 SETTLED = 0.9                   # یک قانون جمله را می‌شناسد؛ الگوریتم‌هایی که سقفِ امتیازشان پایین‌تر است دیگر سنجیده نمی‌شوند

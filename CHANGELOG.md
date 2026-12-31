@@ -2,7 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
-## v1.1.0 (unreleased)
+## v1.1.0-rc.1 (release candidate, not tagged yet)
+
+For testing, not for production: no person has rated the replies, and the [live test](docs/LIVE_SMOKE_TEST.md) on Rubika is still open. See the
+[release notes](docs/releases/v1.1.0-rc.1.md) for the known limitations.
 
 ### Added
 
@@ -28,7 +31,6 @@ This project follows [Semantic Versioning](https://semver.org).
 - An answer that could not be delivered is tried again every 20 seconds until it is too old. Before, it waited for the next start of the bot.
 - Benchmark v7: one intention in many wordings, and conversations. `training/overlap.py` keeps near copies of evaluation sentences out of training.
 - `python -m benchmarks.human sheet FILE --unseen` for rating replies to messages nobody tuned on.
-
 - Questions such as «چمدونم دست کیه؟», «دیروز درباره چی حرف زدیم؟» or «اون چیزی که گفتم چی بود؟» are answered with the person's own earlier words, found by meaning and time
   (algorithm 26). Only that person's messages of the same chat are read, at most the last 300.
 - Sums in words and conversions of units, such as «ده اینچ چند سانته؟».
@@ -49,7 +51,6 @@ This project follows [Semantic Versioning](https://semver.org).
 
 - In a message with several questions the ones without an answer are named, once and together, instead of one «I don't know» that does not say which.
 - Different questions about the clock in one message are all answered. Before, all but the first were taken for repetitions.
-
 - **Web search is the last resort.** Small talk, opinions, statements, follow-ups and questions only the people involved can answer are no longer searched.
   Some real questions are therefore no longer looked up on their own; the bot offers to search instead. See the numbers in the README.
 - Opinions, jokes and remarks get an answer about what was said. The bot asks back less often.
@@ -88,9 +89,17 @@ This project follows [Semantic Versioning](https://semver.org).
 - The bot no longer claims «you never told me» about messages that may have been deleted.
 - «بعد از ظهر», «سی. ان. ان.» and «چه روزی و چه ماهی» were cut into two questions; «مجموع دو عدد چهار و شش» was not calculated.
 
+- `--check` accepted webhook mode without an address or secret, an `RUBIKA_API_BASE` that is no address, and `nan` as a number. It reports them now, and names unknown search sites.
+
+### Security
+
+- `requests` 2.33 or newer is required; older versions have known vulnerabilities (the last one is CVE-2026-25645).
+
 ### Upgrading
 
-`chats.db` is migrated at the first start; messages, facts and projects are kept. Copy the data folder before upgrading. Do not go back to
+Run `pip install -r requirements.txt` again.
+
+`chats.db` is migrated at the first start; messages and facts are kept. What 1.0.0 did not learn as a fact, such as the name of a pet, is not learned afterwards. Copy the data folder before upgrading. Do not go back to
 1.0.0 with a migrated database: it opens the file, but does not see projects, and its deletion command does not cover the new tables.
 
 ## v1.0.0 (2026-12-22)

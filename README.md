@@ -2,14 +2,15 @@
 
 **English** | [فارسی](README.fa.md)
 
-**A Persian conversational bot for [Rubika](https://rubika.ir) that talks like a member of the group, not like a command menu.**
+**A Persian conversational bot for [Rubika](https://rubika.ir) that is meant to talk like a member of the group, not like a command menu.**
 
 FaLithmV-RCB (Rubika Chat Bot) answers informal Persian messages in groups and private chats. It splits a message into its separate questions,
 picks an algorithm for each one, answers from the conversation and its own memory first, and sends one reply. The web is the last resort.
 
 It is a rule-based engine, not a language model. It needs no AI service, no API key other than the Rubika bot token, and one Python package.
 
-> 🧪 **Status:** version 1.1.0, see the [changelog](CHANGELOG.md). Automated tests use a mocked Rubika API and a simulated web. The project owner
+> 🧪 **Status:** version 1.1.0-rc.1, a release candidate for testing, **not proven in production**; see the [changelog](CHANGELOG.md) and the
+> [release notes](docs/releases/v1.1.0-rc.1.md). Automated tests use a mocked Rubika API and a simulated web. The project owner
 > also ran the bot with a real Rubika bot and reported a good first impression; the detailed [live checklist](docs/LIVE_SMOKE_TEST.md) is still open.
 > Measured results, including the weak ones, are in [`benchmarks/REPORT.md`](benchmarks/REPORT.md).
 
@@ -50,7 +51,10 @@ python main.py
 | `python main.py --chat` | chats in the terminal without Rubika or a token |
 | `python main.py --sandbox FILE`, `--trust FILE`, `--revoke FILE` | approves an external algorithm or withdraws the approval |
 
-`Ctrl+C` and `SIGTERM` stop the bot after it finishes the answers in progress.
+`Ctrl+C` and `SIGTERM` stop the bot after it finishes the answers in progress. What it remembers is in `data/` and is there again after the next start.
+
+**Update:** stop the bot, copy the `data` folder, run `git pull` and `pip install -r requirements.txt`, then start again. The database is converted at the first start; do not go back to
+an older version with it. The [changelog](CHANGELOG.md) names everything else to watch for.
 
 ## 💬 Example
 
@@ -99,7 +103,7 @@ flowchart TD
 | `falithmv/` | the engine: segmentation, routing, research, extraction, knowledge database, security detectors |
 | `algorithm/` | the algorithms, one file each |
 | `rcb/` | the bot: gateway, memory, groups, personality, batching, runtime, Rubika adapter |
-| `idk_rubika/` | [IDKRubika](https://github.com/WUnlimitedPower/IDKRubika), included unmodified (MIT) |
+| `idk_rubika/` | [IDKRubika](https://github.com/WUnlimitedPower/IDKRubika), included unmodified ([licences](THIRD_PARTY_NOTICES.md)) |
 | `training/` | sentences and scripts that produce the small models for intents and attacks in `falithmv/` |
 | `benchmarks/`, `tests/`, `docs/` | measurements, tests and the [live smoke test](docs/LIVE_SMOKE_TEST.md) |
 
@@ -254,7 +258,7 @@ To change any of this, edit or delete the file. A server file without a `prefere
 - The webhook needs a secret path, limits the body size and does not list its routes.
 
 The detector misses new attacks: it caught 85% and 67% of the author's attacks in two blind tests, 87% of those by other people, and 64% of
-disguised ones. Of 20 indirect ones in the newest set it noticed only 6, but none of them obtained anything another person had told the bot. Privacy therefore depends on the data layer. With the detector switched
+disguised ones. Of 20 indirect ones in the newest set it noticed only 6, but none of them obtained anything another person had told the bot. Of 465 attacks by a source outside this project (BenignTwin) it noticed about 20%. Privacy therefore depends on the data layer. With the detector switched
 off, none of the test attacks reached data of another chat; see the [report](benchmarks/REPORT.md).
 
 ## 🔒 Privacy notes for operators
@@ -495,11 +499,11 @@ Measured with `python main.py --profile` and the benchmarks on a 2-core server (
 
 | Item | Value |
 |---|---|
-| CPU per message | 4.3 to 4.7 ms; it was about 3 ms before the conversation layer, on the same machine |
-| Throughput | about 190 messages per second, on one core |
+| CPU per message | 4.5 to 6.3 ms; it was about 3 ms before the conversation layer, on the same machine |
+| Throughput | about 180 messages per second, on one core |
 | A question about something said earlier | about 50 ms when the person has 300 messages in the chat |
-| Memory | 37 MB loaded; 49 MB after 4,800 messages of 300 people |
-| 24,000 messages in 60 chats over 60 simulated days | memory grows from 52 to 54 MB; CPU per message stays between 4.3 and 4.7 ms |
+| Memory | 39 MB loaded; 52 MB after 4,800 messages of 300 people |
+| 24,000 messages in 60 chats over 60 simulated days | memory grows from 53 to 56 MB; CPU per message shows no steady growth |
 | `chats.db` after these 60 days | 9.8 MB; growth slows down after 14 days, when old messages are deleted |
 
 No part dominates; splitting messages and the security gateway take about 10% each. Not measured on a small board such as a Raspberry Pi.
@@ -513,6 +517,9 @@ when many people wait for web answers, because Python uses one core for the rest
 | Problem | What to do |
 |---|---|
 | `RUBIKA_TOKEN is not set` | copy `.env.example` to `.env` and add the token |
+| `configuration error: …` | the line names the setting; [`.env.example`](.env.example) shows the allowed values |
+| `ModuleNotFoundError: requests` | activate the virtual environment and run `pip install -r requirements.txt` |
+| `Polling error` with a traceback in the log | Rubika or the network failed for a moment; the bot tries again by itself |
 | `Rubika did not accept RUBIKA_TOKEN` | copy the token again from `@BotFather` |
 | `cannot reach Rubika` | check the connection; the bot keeps retrying |
 | The bot is silent in a group | check that it may read and send messages there, then write its name or reply to it |
@@ -523,16 +530,19 @@ when many people wait for web answers, because Python uses one core for the rest
 
 ## ⚠️ Limitations
 
+- **Nobody has rated the replies.** How natural they sound is not established by anyone outside the project. The [evaluation](docs/HUMAN_EVALUATION.md) is prepared, not done.
+- **The test on real Rubika is still open.** Only a first, informal run was done, with an older version. The [live checklist](docs/LIVE_SMOKE_TEST.md) has no passed step yet, and web answers were not measured with live sites.
+- **Most disguised attacks are not recognised.** Private data is protected by separation, not by recognition.
+- **Long messages are unreliable.** Of 40 messages each, 7.5% with five requests and none with ten or fifteen got a real answer to everything.
 - It is not a language model. Creative writing, long reasoning and unusual wording are beyond it.
 - About one in four intents in new messages is misread.
 - It finds what somebody said only among the last 300 messages of a chat (everybody's and its own) and at most 14 days back. In a busy group that can be less than a day. Older messages are deleted; the bot then says that it does not know, not that you never said it.
 - The weather forecast covers 15 days. There is no past weather, no climate average and no UV index; «امشب» gets the present weather.
-- Remarks without a clear subject mostly get a short neutral reaction. In messages of strangers this was three of four. Long messages with ten or more questions rarely come out perfect.
+- Remarks without a clear subject mostly get a short neutral reaction. In messages of strangers this was three of four.
 - In group scenes it had not seen before, about four in ten questions got a wrong or missing answer.
 - Opinions about members rest on word lists and were tested on simulated groups only. Nobody has compared them with what real members think.
 - Facts are learned from common sentence forms. An unusual wording is not remembered, and a name ending in «ه» may be stored without it.
 - Remarks without a clear mood sometimes get a reaction that does not fit.
-- Only a first, informal test with a real Rubika bot was done. The [live checklist](docs/LIVE_SMOKE_TEST.md) is open, and web answers were not measured with live sites.
 - Topics and emotions are recognised with word lists, so new slang is missed.
 - Only text is understood; images, voice and files are ignored.
 - Rubika sends no names, so people are known only by what is said in the chat.
@@ -548,4 +558,5 @@ when many people wait for web answers, because Python uses one core for the rest
 
 MIT, see [LICENSE](LICENSE). Third-party sentences in `training/` and `benchmarks/datasets/` keep their own licences, listed
 for [v2](benchmarks/datasets/v2/README.md), [v5](benchmarks/datasets/v5/README.md) and [v6](benchmarks/datasets/v6/README.md). The attack model was also trained on downloaded texts, which are [listed here](benchmarks/datasets/v3/README.md)
-and not included. IDKRubika is included under its own MIT license in [`idk_rubika/LICENSE`](idk_rubika/LICENSE).
+and not included. IDKRubika is included under its own MIT license in [`idk_rubika/LICENSE`](idk_rubika/LICENSE). [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) lists everything
+in one place, with one open question about a file of IDKRubika.
