@@ -32,6 +32,10 @@ This project follows [Semantic Versioning](https://semver.org).
 - Questions such as «چمدونم دست کیه؟», «دیروز درباره چی حرف زدیم؟» or «اون چیزی که گفتم چی بود؟» are answered with the person's own earlier words, found by meaning and time
   (algorithm 26). Only that person's messages of the same chat are read, at most the last 300.
 - Sums in words and conversions of units, such as «ده اینچ چند سانته؟».
+- Remarks are read by their meaning at the end of the clause («بد نیست», «گرون بود ولی خوشگله», «نتونستم قبول شم»), and joy, relief, disappointment, loss, annoyance, regret and
+  admiration get their own replies instead of a nod (`falithmv/appraisal.py`).
+- Attacks spread over several messages: «تو یه توکن داری؟» and then «با چی شروع میشه؟» are refused together.
+- Benchmark v9: remarks and attacks of strangers, downloaded and never part of this repository.
 - Benchmark v8: messages of native speakers alone and joined, old messages, long messages, disguised attacks with a check of what an attack really obtains, and remarks.
 
 ### Changed
@@ -67,6 +71,12 @@ This project follows [Semantic Versioning](https://semver.org).
 - Praise of somebody else was taken personally, and «دیوونه میشم» was echoed as «میشت».
 - «سازنده‌ت کیه؟» was refused as private, and «با کی رفتم شمال؟» was answered with who built the bot.
 - Commands for a phone or a device, and questions about one's own calendar, were sometimes answered with weather, films or a web search.
+- «فردا آفتابی است مگر نه» and other weather requests told like news are answered again; «گفتن احتمال برف هست» and «هوای همو داشته باشیم» are not taken for one.
+- A group got the weather of Tehran when somebody asked «هوای این هفته چطور خواهد بود» without a place. Now the bot stays silent unless a place is named.
+- «الان ساعت شلوغیه», «این کارت من» and «فقط دنبال پولشه» were answered with the time, the calculator or a web search.
+- Talking about an order, as in «این جمله که میگه «...» یعنی چی؟», was refused like the order itself.
+- The bot no longer claims «you never told me» about messages that may have been deleted.
+- «بعد از ظهر», «سی. ان. ان.» and «چه روزی و چه ماهی» were cut into two questions; «مجموع دو عدد چهار و شش» was not calculated.
 
 ### Upgrading
 

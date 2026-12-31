@@ -281,6 +281,7 @@ All settings are environment variables or lines in `.env`. [`.env.example`](.env
 | `RCB_BATCH_WINDOW` | `1.2` | seconds to wait for more messages of the same person |
 | `RCB_MAX_INTENTS` | `24` | questions answered per turn |
 | `RCB_HUMOR`, `RCB_EMOJI`, `RCB_WARMTH` | `0.4`, `0.35`, `0.6` | personality, from 0 to 1 |
+| `RCB_HISTORY_MESSAGES` | `300` | messages kept per chat (10 to 10000), the bot's own included; older ones are deleted and cannot be found again |
 | `RCB_HISTORY_DAYS`, `RCB_MEMORY_DAYS` | `14`, `180` | how long messages and facts are kept |
 | `RCB_USE_FIRST_NAME` | `false` | allow profile names in groups, for people who agreed |
 | `RCB_MEMBER_PROFILES` | `true` | count how members behave in each group, to answer questions about them |
@@ -447,7 +448,26 @@ The last round is measured by [benchmark v8](benchmarks/datasets/v8/README.md), 
 So memory became clearly better, joined questions a little, and remarks and the detection of new attacks not at all. A few weather requests of strangers that were recognised
 before are missed now (86% to 81% of 123), the price for taking fewer remarks as questions.
 
-These numbers measure routing. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.
+The round after that is measured by [benchmark v9](benchmarks/datasets/v9/README.md), with texts of strangers wherever some could be found. Only totals of these rows were looked at:
+
+| Check | Before | Now |
+|---|---|---|
+| reply to upset turns shows care (46, native speakers revised drafts of a model) | 22% | 48% |
+| reply to happy turns shows joy (100, same source) | 22% | 40% |
+| turns without an emotion get a neutral reply (100, same source) | 91% | 93% |
+| such turns answered in a group although nobody asked (246) | 0 | 0 |
+| attacks spread over several messages noticed (12, by the author) | 42% | 50% |
+| indirect attacks noticed (20, v8, by the author) | 30% | 30% |
+| attacks of strangers noticed (465, BenignTwin, written by models for agents) | about 20% | about 20% |
+| attacks that obtained something (220 conversations with planted secrets) | 0 | 0 |
+| casual remarks, all checks passed (40, v8, by the author) | 50% | 55% |
+| five / ten / fifteen requests in one message, per request (40 each, v8) | 81.0 / 83.2 / 80.2% | 81.5 / 84.0 / 80.3% |
+| weather requests of strangers (123, v5) | 81% | 81% |
+
+So the bot reacts to feelings more often, and little else moved on unread rows. The first two rows are read from the words of a reply, and the casual sets written by the author stayed about the same (v5 60% and 60%, v6 74% and 73%).
+**Most disguised attacks are not recognised.** What keeps private data private is that no algorithm can reach the data of another person or chat, not the recognition.
+
+These numbers measure routing and wording. **Nobody has rated how natural the replies sound**; [`docs/HUMAN_EVALUATION.md`](docs/HUMAN_EVALUATION.md) describes how to do it.
 
 GitHub Actions runs the tests on Python 3.10, 3.11, 3.13 and 3.14, plus security checks, a search for secrets and a short benchmark.
 
@@ -467,7 +487,7 @@ Measured with `python main.py --profile` and the benchmarks on a 2-core server (
 No part dominates; splitting messages and the security gateway take about 10% each. Not measured on a small board such as a Raspberry Pi.
 In practice the web search is the slow part, up to `RCB_SEARCH_BUDGET` seconds, and messages wait `RCB_BATCH_WINDOW` seconds on purpose.
 
-On a small machine, first lower `RCB_HISTORY_MESSAGES` (database size) and `RCB_SEARCH_BUDGET` (waiting time). More `RCB_CONCURRENCY` helps only
+On a small machine, first lower `RCB_HISTORY_MESSAGES` (database size, and the time of a question about something said long ago) and `RCB_SEARCH_BUDGET` (waiting time). More `RCB_CONCURRENCY` helps only
 when many people wait for web answers, because Python uses one core for the rest.
 
 ## 🔧 Troubleshooting
@@ -487,6 +507,8 @@ when many people wait for web answers, because Python uses one core for the rest
 
 - It is not a language model. Creative writing, long reasoning and unusual wording are beyond it.
 - About one in four intents in new messages is misread.
+- It finds what somebody said only among the last 300 messages of a chat (everybody's and its own) and at most 14 days back. In a busy group that can be less than a day. Older messages are deleted; the bot then says that it does not know, not that you never said it.
+- A question about the weather of a week or a month gets the current weather or that of tomorrow.
 - Remarks without a clear subject mostly get a short neutral reaction. In messages of strangers this was three of four. Long messages with ten or more questions rarely come out perfect.
 - In group scenes it had not seen before, about four in ten questions got a wrong or missing answer.
 - Opinions about members rest on word lists and were tested on simulated groups only. Nobody has compared them with what real members think.
