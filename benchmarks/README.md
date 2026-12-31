@@ -23,6 +23,7 @@ python -m benchmarks.report                 # renders REPORT.md again from the s
 | `quality` | benchmark v5: unseen requests of other people, slang, memory from telling to deleting, casual remarks; see [its README](datasets/v5/README.md); benchmark v6 repeats this with newer messages and adds several questions in one message, see [its README](datasets/v6/README.md) |
 | `understanding` | benchmark v7: one intention in many wordings, conversations, and whether training is kept apart; see [its README](datasets/v7/README.md) |
 | `unseen` | benchmark v8: messages of native speakers alone and joined, finding old messages again, long messages, disguised attacks, remarks; see [its README](datasets/v8/README.md) |
+| `answers` | the joined messages of v8 again, but judged by their *answers*: was each request answered, named as unknown, or lost? Also whether short messages with a feeling get a reply to it |
 | (own command) | benchmark v9: remarks and attacks of strangers, downloaded, never part of the full run: `python -m benchmarks.strangers test --cache DIR`; see [its README](datasets/v9/README.md) |
 | `performance` | latency, concurrency, database, recovery |
 | `rubika` | IDKRubika against a local mock API |
@@ -39,7 +40,11 @@ The full run is a workflow of its own (`benchmarks.yml`): weekly, by hand, or wh
 `python -m benchmarks.quality held --code DIR --marks FILE` sends the same messages to another checkout (`--set v6` for the newer set); `python -m benchmarks.quality compare OLD NEW` then counts
 what was gained and lost. `results/quality-baseline.json` was made that way.
 
-`python -m benchmarks.human` makes rating sheets for people and computes their agreement. No sheet has been filled in yet; see
+`python -m benchmarks.blind build DIR --old CHECKOUT` makes blind rating pages for people, `score` turns the ratings into numbers per version. **No page has been filled in yet.**
+[`datasets/PROVENANCE.md`](datasets/PROVENANCE.md) lists who wrote each set and what its numbers can still prove.
+
+Some gates guard a single category (short informal messages, weather, attacks noticed, long messages), because a good total can hide a bad one. They stand just under the measured
+value: they show a step back, they do not say that the value is good. `python -m benchmarks.human` makes rating sheets for people and computes their agreement. No sheet has been filled in yet; see
 [`docs/HUMAN_EVALUATION.md`](../docs/HUMAN_EVALUATION.md). `results/chat-baseline.json` and `results/before-review.json` hold the values from before the
 pre-merge review.
 
