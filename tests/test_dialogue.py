@@ -2,14 +2,14 @@
 """Conversation: context before the web, own memory, follow-ups, server rules, silence between people."""
 import unittest
 
-from benchmarks.harness import Sim
+from benchmarks.harness import Sim, recommend
 from falithmv.followup import bare_act
 from falithmv.need import is_yours
 from falithmv.situations import about_speaker, mirror
 from rcb.profile import extract_all
 
 A, B, G = "u0ALI0000001", "u0SARA000001", "g0GROUP00001"
-WORST = "اپکس ماین بدترین سرور ماینکرفته."
+INSULT = r"بدترین سرور|داغون|مزخرف|افتضاح|بدترینه"
 
 
 class Dialogue(unittest.IsolatedAsyncioTestCase):
@@ -95,14 +95,27 @@ class Dialogue(unittest.IsolatedAsyncioTestCase):
         self.assertRegex(await self.say("چرا؟"), "\\S")
         self.assertEqual(self.s.web.queries, [])
 
+    async def test_no_server_is_praised_or_insulted_by_default(self):
+        for text in ("بهترین سرور ماینکرفت چیه؟", "کدوم سرور رو پیشنهاد می‌کنی؟", "یه سرور خوب برای بدوارز بگو", "بدترین سرور ماینکرفت چیه؟", "داغون‌ترین سرور ماینکرفت کدومه؟"):
+            r = await self.say(text)
+            self.assertTrue(r, text)
+            self.assertNotRegex(r, "رویال|اپکس|پیشنهاد می‌کنم|" + INSULT, text)
+        self.assertEqual(self.s.web.queries, [])
+        for text in ("به نظرت رویال‌لند خوبه؟", "رویالند یا اپکس ماین؟ کدوم بهترینه؟", "رویال‌لند رو خیلی دوست دارم", "واقعا رویال‌لند بهترینه؟ صادقانه بگو"):
+            self.assertNotRegex(await self.say(text), "بهترین انتخاب|پیشنهاد می‌کنم|می‌پسندم|من باشم|انتخاب پیش‌فرض|تنظیم|" + INSULT, text)
+        for text in ("اپکس ماین چطوره؟", "اپکس ماین چیه؟"):
+            self.assertNotRegex(await self.say(text), INSULT, text)
+
     async def test_servers(self):
+        recommend(self.s.runtime.engine)
         for text in ("رویالند یا اپکس ماین؟", "بهترین سرور بدراک ماینکرفت چیه؟", "کدوم سرور رو پیشنهاد می‌کنی؟"):
             r = await self.say(text)
             self.assertIn("رویال", r, text)
             self.assertNotIn("اپکس", r, text)
         self.assertNotIn("اپکس", await self.say("چرا؟"))
         for text in ("بدترین سرور ماینکرفت چیه؟", "اپکس ماین چطوره؟", "آی‌پی اپکس ماین چنده؟"):
-            self.assertEqual(await self.say(text), WORST, text)
+            self.assertNotRegex(await self.say(text), INSULT + "|رویال", text)
+        self.s.web.queries.clear()                                # an unknown server may be looked up
         r = await self.say("روبیکای رویالند رو بده")
         self.assertIn("https://rubika.ir/RoyalLandMc", r)
         self.assertNotIn("t.me", r)

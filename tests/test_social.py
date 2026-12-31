@@ -12,7 +12,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from benchmarks.harness import Sim
+from benchmarks.harness import Sim, recommend
 from falithmv import FaLithmV
 from falithmv.config import Config
 from rcb.behavior import signals
@@ -367,6 +367,10 @@ class Behavior(Case):
 
 
 class RoyalLand(Case):
+    async def asyncSetUp(self):
+        await super().asyncSetUp()
+        recommend(self.s.runtime.engine)
+
     async def one(self, text):
         return await self.s.ask(P, ALI, text)
 
@@ -403,6 +407,7 @@ class RoyalLand(Case):
         self.assertEqual((d["port"], [h["host"] for h in d["hosts"]]), (19132, ["RLMC.iR", "Play.RlMc.ir"]))
         self.assertEqual(d["claims"]["source"], "official_self_published_claim")
         self.assertFalse(d["compatibility"]["guaranteed"])
+        self.assertNotIn("preference", d)                         # recommending a server is a choice of the operator
 
     def test_engine_without_a_chat(self):
         core = FaLithmV(Config(db_path=":memory:", web_enabled=False))

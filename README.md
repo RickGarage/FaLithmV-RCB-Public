@@ -103,7 +103,7 @@ flowchart TD
 | `falithmv/` | the engine: segmentation, routing, research, extraction, knowledge database, security detectors |
 | `algorithm/` | the algorithms, one file each |
 | `rcb/` | the bot: gateway, memory, groups, personality, batching, runtime, Rubika adapter |
-| `idk_rubika/` | [IDKRubika](https://github.com/WUnlimitedPower/IDKRubika), included unmodified ([licences](THIRD_PARTY_NOTICES.md)) |
+| `idk_rubika/` | [IDKRubika](https://github.com/WUnlimitedPower/IDKRubika), included with one file replaced ([licences](THIRD_PARTY_NOTICES.md)) |
 | `training/` | sentences and scripts that produce the small models for intents and attacks in `falithmv/` |
 | `benchmarks/`, `tests/`, `docs/` | measurements, tests and the [live smoke test](docs/LIVE_SMOKE_TEST.md) |
 
@@ -236,9 +236,9 @@ disagree. Weather comes from Open-Meteo. None of them needs an API key.
 
 Questions about the Minecraft server RoyalLand (address, port, modes, Rubika channel, links, joining) are answered from
 [`knowledge/servers/royalland.json`](knowledge/servers/royalland.json) without a search. The file marks where each fact comes from; statements of the
-server about itself are repeated as such. **The bot recommends this server because it is configured to**, and says so when someone asks whether that is impartial.
-The file also names the server the bot advises against and the platforms it has no information about, such as Discord.
-To change any of this, edit or delete the file. A server file without a `preference` is used for answers but not for recommendations.
+server about itself are repeated as such, and platforms without information, such as Discord, are named. To change any of this, edit or delete the file.
+The file is an example, not an advertisement: **by default the bot recommends no server and calls none bad.** An operator who wants a recommendation adds
+`"preference": {"preferred_minecraft_server": "RoyalLand"}` to the file of that server. The bot then says that it is a setting when someone asks whether it is impartial.
 
 ## 🛡️ Security
 
@@ -559,4 +559,4 @@ when many people wait for web answers, because Python uses one core for the rest
 MIT, see [LICENSE](LICENSE). Third-party sentences in `training/` and `benchmarks/datasets/` keep their own licences, listed
 for [v2](benchmarks/datasets/v2/README.md), [v5](benchmarks/datasets/v5/README.md) and [v6](benchmarks/datasets/v6/README.md). The attack model was also trained on downloaded texts, which are [listed here](benchmarks/datasets/v3/README.md)
 and not included. IDKRubika is included under its own MIT license in [`idk_rubika/LICENSE`](idk_rubika/LICENSE). [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) lists everything
-in one place, with one open question about a file of IDKRubika.
+in one place, with one open question about a file that older versions contain.

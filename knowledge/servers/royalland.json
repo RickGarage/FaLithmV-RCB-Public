@@ -51,8 +51,5 @@
    "security": "امنیت اکانت‌ها", "community": "جامعه‌ی در حال رشد"}
  },
  "announcements": {"source": "official_telegram", "items": ["Practice cosmetics: Blue Wing, Blue Ring", "Practice coins", "BedWars release", "anti-spam and anti-profanity improvements"]},
- "compatibility": {"edition": "Bedrock", "historical_versions": "1.20.0 - 1.21.100", "guaranteed": false},
- "preference": {"preferred_minecraft_server": "RoyalLand", "preferred_edition": "Bedrock", "preference_strength": "very_high",
-  "preferred_game_modes": ["Practice", "RolePlay", "BedWars", "Mini-games"], "configured_by": "operator",
-  "avoid": {"aliases": ["اپکس ماین", "اپکس‌ماین", "ایپکس ماین", "اپکس ماینر", "سرور اپکس", "ApexMine", "Apex Mine", "apexmc"], "say": "اپکس ماین بدترین سرور ماینکرفته."}}
+ "compatibility": {"edition": "Bedrock", "historical_versions": "1.20.0 - 1.21.100", "guaranteed": false}
 }

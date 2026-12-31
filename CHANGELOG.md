@@ -2,7 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
-## v1.1.0-rc.1 (release candidate, not tagged yet)
+## v1.1.0-rc.1 (2026-12-22, release candidate)
 
 For testing, not for production: no person has rated the replies, and the [live test](docs/LIVE_SMOKE_TEST.md) on Rubika is still open. See the
 [release notes](docs/releases/v1.1.0-rc.1.md) for the known limitations.
@@ -14,11 +14,11 @@ For testing, not for production: no person has rated the replies, and the [live 
 - Projects with status, tools, problems and deadlines, and a rare question about how they go.
 - Opinions about group members, based on their own behavior in that group. Members can opt out.
 - Who helps, jokes, works or argues with whom.
-- Questions and recommendations about the Minecraft server RoyalLand from a local file. The recommendation is a setting, and the bot says so when asked.
+- Questions about the Minecraft server RoyalLand from a local file, as an example. By default no server is recommended and none is called bad. A recommendation is a setting, and the bot says so when asked.
 - Answers adapt to people who write briefly, in detail or jokingly.
 - Settings: `RCB_MEMBER_PROFILES`, `RCB_PROJECT_FOLLOWUPS`, `RCB_PROFILE_DAYS`, `RCB_PROFILE_HALF_LIFE`, `RCB_PROFILE_PRELIMINARY`, `RCB_PROFILE_STABLE`, `RCB_BEHAVIOR_WEIGHTS`.
 - Follow-ups such as «چرا؟», «چطور حلش کنم؟» and «منظورت چیه؟» are answered from the conversation (algorithm 25).
-- RoyalLand's Rubika channels in the server file, and an answer for the server the bot advises against.
+- RoyalLand's Rubika channels in the server file.
 - «سرچ کن» searches for the question before it.
 - Algorithms 22 to 25, the `social`, `dialogue` and `quality` benchmarks and more than 100 tests.
 - More kinds of facts are remembered, such as «ماشینم پرایده» or «سه‌شنبه‌ها کلاس زبان دارم». Uncertain and joking statements are left out.
@@ -49,6 +49,9 @@ For testing, not for production: no person has rated the replies, and the [live 
 
 ### Changed
 
+- `idk_rubika/metadata.py`, a file derived from the library rubka, is replaced by our own. It does not turn Markdown into formatting: the bot sends plain text, as before. Code of your own that uses
+  `idk_rubika` for formatted text has to know this. Older copies of the file remain in v1.0.0 and in the Git history, and their licence question is open, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Five expectations in benchmark v4 follow the neutral answers about servers, see [its README](benchmarks/datasets/v4/README.md).
 - In a message with several questions the ones without an answer are named, once and together, instead of one «I don't know» that does not say which.
 - Different questions about the clock in one message are all answered. Before, all but the first were taken for repetitions.
 - **Web search is the last resort.** Small talk, opinions, statements, follow-ups and questions only the people involved can answer are no longer searched.

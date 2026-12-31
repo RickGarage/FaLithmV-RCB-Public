@@ -6,7 +6,7 @@ result is a regression check, not an estimate for unseen messages. The truth is 
 import re
 import time
 
-from .harness import Sim
+from .harness import Sim, recommend
 from .metrics import ratio
 
 ALI, SARA, REZA, NIMA = "u0ALISOCIAL00001", "u0SARASOCIAL0001", "u0REZASOCIAL0001", "u0NIMASOCIAL0001"
@@ -68,9 +68,11 @@ async def run():
     def check(area, name, ok, reply=""):
         checks.append({"area": area, "check": name, "ok": bool(ok), "reply": str(reply)[:300]})
 
-    async def private(i, *texts):
+    async def private(i, *texts, setup=None):
         """A private chat of its own per case; the last text is the question."""
         async with Sim() as sim:
+            if setup:
+                setup(sim.runtime.engine)
             chat, who = f"b0SOCIAL{i:08d}", f"u0SOCIAL{i:08d}"
             for t in texts[:-1]:
                 await sim.say(chat, who, t)
@@ -87,7 +89,7 @@ async def run():
         r, _, rows, _ = await private(i, "دارم یه بازی اندرویدی می‌سازم", text)
         check("projects", text, len(rows) == 1 and want in str(rows[0][column]), dict(rows[0]) if rows else "")
     for i, (text, want) in enumerate(SERVER):
-        r, web, *_ = await private(i, text)
+        r, web, *_ = await private(i, text, setup=recommend)           # the recommendation is a setting; by default there is none
         check("server_knowledge", text, want.lower() in r.lower() and not web, r)
     seen = []
     async with Sim() as sim:

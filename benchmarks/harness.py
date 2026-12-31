@@ -47,6 +47,15 @@ class Clock:
         self.offset += delta.get("days", 0) * 86400 + delta.get("minutes", 0) * 60 + delta.get("seconds", 0)
 
 
+def recommend(engine, name="RoyalLand"):
+    """What an operator does with ``preference`` in the file of a server. Without it the bot recommends none."""
+    for a in engine:
+        if a.name == "servers":
+            for s in a.servers:
+                s.preferred = s.data["name"] == name
+            a.default = next((s for s in a.servers if s.preferred), None)
+
+
 class Sim:
     """``async with Sim() as sim: replies = await sim.say(chat, sender, text)``"""
 

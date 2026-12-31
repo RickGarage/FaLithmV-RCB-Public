@@ -47,10 +47,12 @@ def scenes(split=None):
 
 
 async def talk(split):
-    from benchmarks.harness import Sim
+    from benchmarks.harness import Sim, recommend
     rows, algos = [], Counter()
     for n, scene in enumerate(scenes(split)):
         async with Sim() as sim:
+            if scene["area"] == "server":
+                recommend(sim.runtime.engine)                        # the recommendation is a setting; by default there is none
             runs = count_runs(sim.runtime.engine, algos)
             for name, who in ((("سارا", "S"), ("رضا", "R")) if scene["group"] else ()):
                 await sim.say(f"g0DIALOGUE{n:07d}", WHO[who], f"من {name} هستم")

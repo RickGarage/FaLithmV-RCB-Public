@@ -7,8 +7,18 @@ This list is a summary by the maintainers, not legal advice.
 
 | Part | Source | Licence |
 |---|---|---|
-| `idk_rubika/` | [IDKRubika](https://github.com/WUnlimitedPower/IDKRubika) `3869b25`, unmodified | MIT, see [`idk_rubika/LICENSE`](idk_rubika/LICENSE) |
-| `idk_rubika/metadata.py` | part of IDKRubika; its first lines say that it is a simplified version of a file of [rubka](https://github.com/Mahdy-Ahmadi/rubka) by Mahdi Ahmadi (rubka.ir) | **unresolved**: rubka is under the «Rubka Exclusive License v1.0», which restricts publishing modified versions |
+| `idk_rubika/` | [IDKRubika](https://github.com/WUnlimitedPower/IDKRubika) `3869b25`; `metadata.py` replaced, the rest unmodified | MIT, see [`idk_rubika/LICENSE`](idk_rubika/LICENSE) |
+| `idk_rubika/metadata.py` | written for this project; it keeps only the class and method name that the rest of IDKRubika calls | MIT, see [LICENSE](LICENSE) |
+
+### Open question about older versions
+
+Before v1.1.0-rc.1, `idk_rubika/metadata.py` was the file of IDKRubika. Its first lines say that it is a simplified version of a file of
+[rubka](https://github.com/Mahdy-Ahmadi/rubka) by Mahdi Ahmadi (rubka.ir). rubka is published under the «Rubka Exclusive License v1.0», which restricts publishing modified versions.
+We do not know whether IDKRubika had permission.
+
+- v1.1.0-rc.1 and later do not contain that file.
+- It is still in v1.0.0 with its source archives, in the Git history of this repository (added in `c26d925`) and in IDKRubika itself.
+- **Replacing it does not settle the licensing of those older copies. That question is unresolved.** It needs written permission from the author of rubka, or advice from a lawyer.
 
 ## Installed by pip, not included
 
