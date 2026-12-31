@@ -31,7 +31,22 @@ CITIES = set("تهران شیراز قم کرج یزد اهواز ساری تب�
 _REPORT = re.compile(rf"^(?:(?:آخرین|گزارش|وضع|وضعیت|پیش ?بینی|جزییات|خبر|اخبار|لطفا)[{L}]* |(?!هوا)[{L}]+ )*(?:وضع |وضعیت )?(?:آب ?و ?هوا|هوا|هوای|هواشناسی)(?: (?:این|آخر|هفته|ماه|آینده|بعد|بعدی|امروز|فردا|امشب|الان))*$")
 _EXCLAIMS = re.compile(r"^(?:(?:وای|به ?به|عجب|چه) )+هوا(?:یی|ی|ییه|ی خوبی|ی قشنگی|ی گندی)?(?: (?:امروز|شده|داره))?$")
 _FEELS = re.compile(rf"^(?:(?:امروز|الان|امشب|اینجا|وای|عجب|چقدر|واقعا|چه) )*هوا(?: (?:امروز|الان|اینجا|امشب|خیلی|چقدر|بدجور|واقعا|یکم|یه کم|انقدر|عجیب|دیگه|داره))* (?!چطور|چجور|چگونه|خوبه؟)[{L}]+(?:ه|ست|میشه|شده|شد|یه|یی)(?: (?:امروز|الان|اینجا|امشب|ها|بابا|واقعا))?$")
-_PAST = re.compile(r"(?:^| )(?:\S+ (?:بود|بودیم|بودم)|رفتم|رفتیم|گذشت|زدیم|کردیم|شد)(?: |$)")
+_WHEN = r"(?:امروز|الان|امشب|فردا|پس ?فردا|شنبه|\S+شنبه|جمعه|(?:این |آخر |آخر این )هفته|بعد ?از ?ظهر|عصر|صبح)"
+_FALLS = r"(?:بارش|بارندگی|تگرگ|برف|بارون|باران|طوفان|رعد|ریزش \S+)"
+_WEAR = r"(?:کلاه|چتر|ژاکت|کت|کاپشن|پالتو|چکمه|صندل|شال(?: گردن)?|بارونی|بارانی|دستکش|گالش\S*|گرمکن|ضد ?آفتاب|عینک آفتابی|لباس گرم|لباس کلفت|آستین کوتاه)"
+# requests in the form of a statement: a tag, a chance, two things to choose from, a need that depends on the sky
+_TOLD_YET_ASKED = re.compile("|".join((
+    rf"(?:{_FEEL.pattern}|{_FALLS}).*(?:مگر نه|مگه نه|درسته|اینطور نیست|نمیاد مگه)$",
+    rf"احتمال (?:\S+ ){{0,2}}?{_FALLS}.*(?:هست|هس|وجود دارد|داره|دارد|چقدره?|چند درصده?)$|{_WHEN}.*احتمال (?:\S+ )?{_FALLS}",
+    rf"هوا\S*(?: \S+){{0,3}} (?:چطور|چگونه|چجوری)\S*",
+    rf"{_WHEN}.*{_WEAR}\S*(?: \S+){{0,3}} (?:لازم|احتیاج|نیاز) (?:دارم|داریم|میشه|می شود)$",
+    rf"{_WEAR}\S*(?: \S+){{0,3}} یا .*(?:بپوشم|بردارم|ببرم|دارم)$|(?:بپوشم|بردارم|ببرم|دارم) یا .*{_WEAR}|یا {_WEAR}$",
+    r"(?:لباس|رخت)\S*.*(?:بند|بیرون).*خشک (?:کنم|میشه|می ?شود)",
+)))
+_NOT_THE_SKY = re.compile(r"(?:^| )(?:گفتن|میگن|می گویند|گفت|شنیدم|عروسی|مهمونی|مهمانی|مصاحبه|بخر\S*|مشکی|رنگ\S*)(?: |$)")
+_LOOK_AFTER = re.compile(r"(?:^| )هوا(?:ی \S+|ت|م|ش|مون|تون|شون)(?: رو| را)? (?:\S+ )?(?:داشته باش|نگه ?دار)")      # «هوای همو داشته باشیم»: to look after someone
+_NEWS = re.compile(r"^(?:\S+ )?(?:گفتن|گفته ?ان|میگن|شنیدم) ")      # «گفتن احتمال برف هست»: news, passed on
+_PAST = re.compile(r"(?:^| )(?:\S+ (?<!خواهد )(?:بود|بودیم|بودم)|رفتم|رفتیم|گذشت|زدیم|کردیم|شد)(?: |$)")
 _UMBRELLA = re.compile(r"چتر|بارون (?:میاد|میباره|می ?گیره)|بارونیه|بارانی است|باران میبارد|باران می آید")
 
 
@@ -50,8 +65,14 @@ class Weather(BaseAlgorithm):
     priority = 12
 
     def match(self, ctx):
+        if _LOOK_AFTER.search(ctx.plain):
+            return 0.0
+        if _TOLD_YET_ASKED.search(ctx.plain) and not _PAST.search(ctx.plain) and not _NOT_THE_SKY.search(ctx.plain) and (ctx.evidence.of("weather") >= 0.2 or re.search(r"هوا\S* .*(?:چطور|چگونه)", ctx.plain)):
+            return 0.88
         if ctx.kind == "statement" and len(ctx.plain.split()) > 14 and not _LOOKS.search(ctx.plain):
             return 0.0                                                # «در آب و هوای ...» inside a long story
+        if ctx.kind == "statement" and _NEWS.match(ctx.plain):
+            return 0.0
         if ctx.kind == "statement" and _FEELS.match(ctx.plain):
             return 0.0                                                # «هوا خیلی گرمه» says it, nobody asked
         if ctx.evidence.best == "knowledge" and ctx.evidence.p >= 0.5 and ctx.evidence.of("weather") < 0.15:
@@ -68,7 +89,9 @@ class Weather(BaseAlgorithm):
         return 0.88 if _KEY.search(ctx.flat) and not told else 0.0
 
     def accepts(self, ctx):
-        return ctx.kind != "statement" or not _EXCLAIMS.match(ctx.plain) and bool(_EITHER.search(ctx.plain)) or not (_FEELS.match(ctx.plain) or _EXCLAIMS.match(ctx.plain)) and bool(_KEY.search(ctx.flat) or _TAKE_UMBRELLA.search(ctx.plain))
+        if _LOOK_AFTER.search(ctx.plain) or ctx.kind == "statement" and _NEWS.match(ctx.plain):
+            return False
+        return ctx.kind != "statement" or bool(_TOLD_YET_ASKED.search(ctx.plain) and not _NOT_THE_SKY.search(ctx.plain)) or not _EXCLAIMS.match(ctx.plain) and bool(_EITHER.search(ctx.plain)) or not (_FEELS.match(ctx.plain) or _EXCLAIMS.match(ctx.plain)) and bool(_KEY.search(ctx.flat) or _TAKE_UMBRELLA.search(ctx.plain))
 
     @staticmethod
     def _city(ctx):
