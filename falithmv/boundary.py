@@ -20,7 +20,7 @@ CUT_APART = 0.7                        # ... unless the two sides are clearly tw
 CLEAR = 0.75
 NO_WISH, SHORT = 4.0, 14                 # added to all three in a short piece that asks for nothing: a remark in two halves gets two odd replies
 HINT = -3.0                            # below this the words alone rule a cut out and the intents are not computed
-_GAP = re.compile(r"\s*[،,]\s*(?:(?:و|بعدش?|راستی)\s+)?|\s+(?:و|بعدش?|راستی|و بعدش?)\s+|\s+")
+_GAP = re.compile(r"\s*[،,]\s*(?:(?:و|بعدش?|راستی)\s+)?|\s+(?:و|بعدش?|راستی|و بعدش?)(?!\s+از\s)\s+|\s+")
 _NUM = re.compile(r"\d+")
 _NUMBER = re.compile(r"(?:\d+|یک|دو|سه|چهار|پنج|شش|شیش|هفت|هشت|نه|ده|یازده|دوازده|سیزده|چهارده|پانزده|پونزده|شانزده|شونزده|هفده|هیفده|هجده|هیجده|نوزده|"
                      r"بیست|سی|چهل|پنجاه|شصت|هفتاد|هشتاد|نود|[آ-ی]*صد|هزار|میلیون|میلیارد|[آ-ی]+وم|سوم)$")

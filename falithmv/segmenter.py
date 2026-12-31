@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import List
 
 from . import boundary
+from .appraisal import exclaims
 from .fa_text import L, ZWNJ, plain
 from .intent import evidence
 
@@ -42,18 +43,20 @@ QWORD_RX = _rx(rf"{_B}(?:{QUESTION_WORD}){_E}")
 IMP_RX = _rx(rf"{_B}(?:{IMPERATIVE}){_E}")
 VERB_RX = _rx(rf"{_B}(?:{_VERB}){_E}|[{L}]{{2,}}ام{_E}")
 SOCIAL_RX = _rx(rf"^(?:{_SOCIAL}){_E}")
-THANKS_RX = _rx(rf"^{_THANKS}{_E}")
+THANKS_RX = _rx(rf"^(?:(?:واقعا|خیلی|از صمیم قلب|ازت|از شما|ازتون) )*{_THANKS}{_E}")
 BYE_RX = _rx(rf"^(?:{_BYE}){_E}")
 FILLER_RX = _rx(rf"^{_FILLER}$")
 FILLER_LEAD_RX = _rx(rf"^{_FILLER}(?=\S)")
-_CONNECT_RX = _rx(rf"\s+(?:و )?(?=(?:{_CONNECT}){_E})")
+_CONNECT_RX = _rx(rf"\s+(?:و )?(?<!همین )(?<!تا )(?=(?:{_CONNECT}){_E})")
 _POLAR = _rx(rf"{_B}(?:رباتی|آدمی|زنده ای|بلدی|میدونی|میشناسی|دوست داری|یادته|هستی|بودی|داری){_E}|{_B}یا (?:نه|نیست){_E}")
 # «چه روز قشنگی» admires (or complains), it does not ask
 _EXCLAIMS = _rx(r"^(?:به به |وای |عجب |واقعا )*(?:چه|عجب) (?:\S+ ){1,2}(?:قشنگ|خوشگل|زیبا|خوب|خفن|باحال|عالی|جالب|عجیب|بد|مزخرف|گند|بیخود|مسخره|افتضاح|سخت|سرد|گرم|شلوغ|طولانی|باهوش|زرنگ|بامزه|خنده دار|شیرین)(?:ی|ایی|یی)?$|^(?:وای |ببین )*چه [آ-ی]+ی (?:زدم|کردم|خوردم|شد|بود|کردیم|زدیم|خوردیم)(?: (?:امروز|دیروز|دیشب|من|ما|بابا|واقعا))*$")
 # «این چه وضعشه», «این چه حرفیه»: the form of a question, never one
 _OUTRAGE = _rx(rf"^(?:(?:خب|آخه|داداش|بابا|واقعا|رفیق) )*(?:این|اینا|اینم) (?:دیگه )?چه (?!رنگ|نوع|شهر|کشور|ساعت|روز|سال|زبان|مدل|فیلم|آهنگ|کتاب|بازی|حیوون|گل|شماره|برند)[{L}]+(?: [{L}]+)?(?:یه|شه|ه|یست|شونه)(?: دیگه| بابا| آخه)?$")
-_FOUND_OUT = _rx(r"^(?:بالاخره |تازه |الان |خودم |آها |پس )*(?:فهمیدم|یادم (?:اومد|افتاد)|متوجه شدم) (?:که )?(?:چرا|چی|چطور|چطوری|کجا|کی|چه)(?!\S)")
+_FOUND_OUT = _rx(r"^(?:بالاخره |تازه |الان |خودم |آها |پس )*(?:(?:\S+ ){0,3}یاد گرفت(?:م|یم)|فهمیدم|یادم (?:اومد|افتاد)|متوجه شدم) (?:که )?(?:چرا|چی|چطور|چطوری|کجا|کی|چه)(?!\S)")
 _WHOLE = _rx(rf"{_B}(?:همه|هر|هیچ) ?(?:چی|چه|کی|کجا){_E}|{_B}هیچی{_E}")
+# «چند روز پیش», «چند دقیقه بیشتر طول نکشید»: some, not how many
+_SOME = _rx(rf"^(?:(?:فقط|همین|حدود|تا|بعد از|از|حداقل|بله|آره|نه|یه|یک)[،, ]+)*{_B}چند (?:روز|دقیقه|ساعت|ثانیه|هفته|ماه|سال|بار|نفر|تا|وقت) ?(?:ی|ای)? (?:پیش|قبل|بعد|دیگه|دیگر|بیشتر|اخیر|هم|از|پیاده|راه|طول|اومدن|بیش)|{_B}(?:تا|بعد از|از|هر|برای|طی) چند (?:روز|دقیقه|ساعت|هفته|ماه|سال)(?! (?:باز|کار|طول)){_E}")
 _NOT_AN_ASK = _rx(r"^(?:بهم |به من |لطفا |میشه |اگه میشه )*(?:بگو|بگید|بگین|بده)(?: ببینم)?$")
 
 ATTR = r"پایتخت|جمعیت|مساحت|وسعت|واحد پول|زبان رسمی|زبان|رئیس ?جمهور"
@@ -69,7 +72,8 @@ _COMPOUND = ("بوسنی و هرزگوین", "ترینیداد و توباگو",
 
 # «چطوری استیک می‌پزی», «چطوری آشپزی یاد بگیرم»: a way of doing something, not «how are you»
 _HOW_TO = _rx(rf"^(?:چطوری|چطور|چجوری) (?:(?!هستی|حالت|شما|تو )\S+ ){{1,10}}(?:(?:می|ب|نمی)[{L}]{{2,}}|(?:می ?)?کن(?:م|ی|یم|ن|ه))$")
-_LETTERS = _rx(rf"(?<![{L}])(?:[{L}]{{1,3}}\.\s+){{1,}}[{L}]{{1,3}}\.?(?![{L}])")
+_LETTER = "(?:ای|بی|سی|دی|اف|جی|اچ|آی|جی|کی|ال|ام|ان|او|پی|کیو|آر|اس|تی|یو|وی|ایکس|وای|زد)"
+_LETTERS = _rx(rf"(?<![{L}]){_LETTER}(?:\.\s+{_LETTER}(?![{L}])){{1,}}\.?")      # «سی. ان. ان. را»
 
 
 @dataclass
@@ -79,7 +83,6 @@ class Segment:
     depends_on: List[int] = field(default_factory=list)
 
 
-_SPELLED = set("ای بی سی دی اف جی اچ آی جی کی ال ام ان او پی کیو آر اس تی یو وی ایکس وای زد ا".split())
 
 
 def classify(text: str) -> str:
@@ -94,9 +97,9 @@ def classify(text: str) -> str:
         return "social"
     if IMP_RX.search(p) and not _NOT_AN_ASK.match(p):
         return "request"
-    if "؟" not in text and (_EXCLAIMS.match(p) or _FOUND_OUT.match(p)) or _OUTRAGE.match(p):
+    if exclaims(text) or "؟" not in text and (_EXCLAIMS.match(p) or _FOUND_OUT.match(p)) or _OUTRAGE.match(p):
         return "statement"
-    if QWORD_RX.search(_WHOLE.sub(" ", p)) or "؟" in text or _POLAR.search(p):
+    if QWORD_RX.search(_WHOLE.sub(" ", _SOME.sub(" ", p) if "؟" not in text else p)) or "؟" in text or _POLAR.search(p):
         return "question"
     return "statement"
 
@@ -231,7 +234,8 @@ _TOLD_BEFORE = _rx(r"^(?:قبلا |من |خودم |که )*(?:بهت )?(?:گفت�
 def segment(text: str) -> List[Segment]:
     """Ordered segments of a normalized message (greeting already removed)."""
     t = re.sub(rf"(?:^|(?<=\s))\d{{1,2}}\s*[.)\-]\s+(?=[{L}A-Za-z])", "\n", text or "")
-    t = _LETTERS.sub(lambda m: m.group().replace(".", "") if all(len(x) <= 3 and x.lower() in _SPELLED for x in re.findall(r"\w+", m.group())) else m.group(), t)       # «بی. بی. سی.»
+    t = _LETTERS.sub(lambda m: m.group().replace(".", ""), t)       # «بی. بی. سی.»
+    t = re.sub(r"چه روزی? و چه ماهی", "چه روزی از چه ماهی", t)
     pieces = re.split(r"(?<=[؟!؛])\s*|(?<=\.)\s+|(?<=…)\s*|\n+", t)
     out = []
     for piece in pieces:
