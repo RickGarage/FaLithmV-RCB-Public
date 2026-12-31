@@ -2,8 +2,8 @@
 """Algorithm(3): ساعت و تاریخ (شمسی + میلادی) به وقت تهران — بدون نیاز به اینترنت"""
 import re
 from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from falithmv.base import BaseAlgorithm, Result
+from falithmv.moments import UNKNOWN, YES_NO, digits, special
 
 TEHRAN = timezone(timedelta(hours=3, minutes=30))     # از ۱۴۰۱ ساعت تابستانی لغو شده
 MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
@@ -22,9 +22,6 @@ _BUSY_HOUR = re.compile(r"ساعت ?(?:های? ?)?(?:شلوغ|خلوت|بد|خو
 _SHIFT = [(re.compile(p), d) for p, d in ((r"پس ?فردا", 2), (r"فردا", 1), (r"پریروز", -2), (r"دیروز", -1))]
 _IN_DAYS = re.compile(r"(\d{1,3}) روز (دیگر|بعد|پیش|قبل)")
 _WEEKDAY = re.compile(r"(یک|دو|سه|چهار|پنج)? ?(شنبه|جمعه)")
-_CITIES = {"لندن": "Europe/London", "پاریس": "Europe/Paris", "برلین": "Europe/Berlin", "استانبول": "Europe/Istanbul", "دبی": "Asia/Dubai",
-           "نیویورک": "America/New_York", "توکیو": "Asia/Tokyo", "پکن": "Asia/Shanghai", "سیدنی": "Australia/Sydney", "مسکو": "Europe/Moscow",
-           "تورنتو": "America/Toronto", "لس آنجلس": "America/Los_Angeles", "کابل": "Asia/Kabul", "بغداد": "Asia/Baghdad"}
 
 
 def to_jalali(gy, gm, gd):
@@ -54,6 +51,13 @@ _ORDINAL = {"اول": 1, "یکم": 1, "دوم": 2, "سوم": 3, "چهارم": 4,
 _NAMED = re.compile(rf"(?<![آ-ی\d])(?:(?P<n>\d{{1,2}}) ?(?:ام|م)?|(?:(?P<t>بیست|سی) و )?(?P<o>{'|'.join(sorted(_ORDINAL, key=len, reverse=True))})) (?P<m>{'|'.join(MONTHS)})(?: ?ماه)?(?: (?:سال )?(?P<y>1[34]\d\d))?(?![آ-ی])")
 
 
+def find_day(now, day, month, year):
+    """The moment of the clock on a day of the Persian calendar; None when that month has no such day."""
+    first = now.replace(year=year + 621, month=3, day=19)          # 1 Farvardin is one of the next days
+    guess = first + timedelta(days=(month - 1) * 31 - max(0, month - 7) + day - 3)
+    return next((x for x in (guess + timedelta(days=i) for i in range(8)) if tuple(to_jalali(x.year, x.month, x.day)) == (year, month, day)), None)
+
+
 def named_day(now, t):
     """The day «بیست و سوم خرداد» is, this year unless «سال بعد» or a year is said; None without such a date."""
     m = _NAMED.search(t)
@@ -63,9 +67,7 @@ def named_day(now, t):
     year = to_jalali(now.year, now.month, now.day)[0]
     year = int(m.group("y")) if m.group("y") else year + (1 if re.search(r"سال (?:بعد|دیگه|آینده)", t) else -1 if re.search(r"پارسال|سال (?:قبل|پیش|گذشته)", t) else 0)
     month = MONTHS.index(m.group("m")) + 1
-    first = now.replace(year=year + 621, month=3, day=19)          # 1 Farvardin is one of the next days
-    guess = first + timedelta(days=(month - 1) * 31 - max(0, month - 7) + d - 3)
-    return next((x for x in (guess + timedelta(days=i) for i in range(8)) if tuple(to_jalali(x.year, x.month, x.day)) == (year, month, d)), None)
+    return find_day(now, d, month, year)
 
 
 class DateTimeAlgo(BaseAlgorithm):
@@ -78,13 +80,14 @@ class DateTimeAlgo(BaseAlgorithm):
 
     def match(self, ctx):
         t = ctx.flat
-        return 0.9 if (_TIME.search(t) or _DATE.search(t)) else 0.0
+        asked = ctx.kind == "question" or t.startswith(("ایا ", "آیا ", "چند "))
+        return 0.9 if _TIME.search(t) or _DATE.search(t) or asked and YES_NO.search(digits(t)) else 0.0
 
     def accepts(self, ctx):
         if ctx.kind == "statement" and (_LASTS.search(ctx.plain) or _BUSY_HOUR.search(ctx.plain)):
             return False                                             # «هنوز چهار ساعت مونده»: how long, not when
         """فقط وقتی واقعاً ساعت یا روز پرسیده شده؛ «نوروز چند روز دیگه است» را بلد نیستیم."""
-        return bool(_CLOCK.search(ctx.flat) or _DAY.search(ctx.flat))
+        return bool(_CLOCK.search(ctx.flat) or _DAY.search(ctx.flat) or YES_NO.search(digits(ctx.flat)))
 
     @staticmethod
     def _day(now, t):
@@ -107,17 +110,6 @@ class DateTimeAlgo(BaseAlgorithm):
             return now + timedelta(days=(target - now.weekday()) % 7 or 7), m.group().strip()
         return now, ""
 
-    def _other_city(self, ctx, t):
-        city = next((c for c in _CITIES if c in t), None)
-        if not city:
-            return None
-        try:
-            now = datetime.now(ZoneInfo(_CITIES[city]))
-        except ZoneInfoNotFoundError:             # ویندوز بدون بسته‌ی tzdata
-            return None
-        return Result(ctx.say("time_city", f"ساعت {city} اکنون {now:%H:%M} است.", c=city, t=f"{now:%H:%M}"),
-                      data={"key": f"clock:{city}", "iso": now.isoformat(timespec="seconds")})
-
     def run(self, ctx):
         now = datetime.now(TEHRAN)
         t = ctx.flat
@@ -126,14 +118,18 @@ class DateTimeAlgo(BaseAlgorithm):
             w = WEEKDAYS[now.weekday()]
             same = re.sub(r"[\u200c ]", "", m.group(1)) == re.sub(r"[\u200c ]", "", w)
             return Result(ctx.say("day_yes" if same else "day_no", f"{'بله' if same else 'نه'}، امروز {w} است.", w=w), data={"key": "clock:day", "iso": now.isoformat(timespec="seconds")})
+        found = special(now, t, to_jalali, lambda d, mon, y: find_day(now, d, mon, y))
+        if found == UNKNOWN:                                         # the present time would sound sure and be wrong
+            return Result(ctx.say("clock_cannot", "این را از روی ساعت و تقویم نمی‌توانم بگویم."), confidence=0.0, status="no_answer", data={"key": "clock_cannot"})
+        if found and found[0] != "both":
+            key, slots, text = found
+            return Result(ctx.say(key, text, **slots), data={"key": f"clock:{key}:" + ":".join(str(v) for v in slots.values()), "iso": now.isoformat(timespec="seconds")})
         want_time, want_date = bool(_TIME.search(t)), bool(_DATE.search(t))
         if not (want_time or want_date):
             want_time = bool(_CLOCK.search(t)) and not re.search(r"روز|شنبه|جمعه", t)
             want_date = not want_time
-        if want_time and not want_date:
-            other = self._other_city(ctx, t)
-            if other:
-                return other
+        if found:
+            want_time = want_date = True
         day, label = self._day(now, t) if want_date else (now, "")
         jy, jm, jd = to_jalali(day.year, day.month, day.day)
         parts = []

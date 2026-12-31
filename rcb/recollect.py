@@ -34,7 +34,7 @@ _OPEN_WAY = re.compile(rf"{_B}(?:چرا|چطور|چطوری|چجوری|چگون�
 # «رفته بودم», «خریدم», «دعوام شد», «قطارم ... بود»: something of the speaker's, over or already told
 _MINE = re.compile(rf"{_B}(?:من|منو|برام|واسم|بهم|ازم|خودم|ما|خونمون){_E}|[{L}]{{2,}}(?:م|مو|مون|مونو){_E}")
 _OVER = re.compile(rf"{_B}(?:بود|بودم|بودن|بودیم|نبود|شد|شده|شدم|داشتم|داشتیم)(?:{_E})|[{L}]+(?:ست|فت|خت|شت|ید|اد|رد|ند|ود)(?:م|ه|یم|ن|ه بودم|ه بودن)?{_E}")
-_IS_NOW = re.compile(rf"{_B}(?:الان|هنوز|حالا){_E}.*(?:کجاست|چیه|کیه|چنده|چیکارم|کجام)|{_B}[{L}]+م(?:ون)? (?:کجاست|کیه|چیه|چنده|چیکارهست|کدومه)$")
+_IS_NOW = re.compile(rf"{_B}(?:الان|هنوز|حالا){_E}.*(?:کجاست|چیه|کیه|چنده|چیکارم|کجام)|{_B}[{L}]+م(?:ون)? (?:کجاست|کیه|چیه|چنده|چیکارهست|کدومه|(?:چه (?:روز|ساعت|شب|ماه|تاریخ)|چند ?شنبه)[{L}]*(?: است| هست)?)$")
 _HIS = re.compile(rf"^(?:راستی )?[{L}]{{3,}}ش (?:چی|کی|کجا|چند|کدوم) بود$|^چش (?:شده ?)?بود$")
 _YOU_DID = re.compile(rf"{_B}(?:گفتی|گفته بودی|کردی|رفتی|بودی|داشتی|هستی|جوابت|تو چی){_E}")
 _ELSE_SAID = re.compile(rf"{_B}(?:بهم|به من) .*(?:گفت|گفته|گفتن){_E}")
@@ -131,6 +131,7 @@ def asked(question, kind="question"):
             q.span, q.word = (a, b), m.group()
             p = p[:m.start()] + p[m.end():]
             break
+    p = re.sub(rf"چه (?:روز|ساعت|شب|ماه|تاریخ)[{L}]*|چند ?شنبه[{L}]*", "", p) if wants else p          # what is asked for was not said in these words
     q.words = _content(re.sub(rf"{_B}(?:دست|پیش) (?=کی)", "", p))                 # «چمدونم دست کیه؟» is about the suitcase, not about a hand
     q.order = "first" if _FIRST.search(p) else "last" if _LAST.search(p) else ""
     q.named = bool(re.search(rf"{_B}اسم[{L}]*{_E}", p))
