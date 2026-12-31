@@ -7,6 +7,7 @@ __pycache__/
 # secrets and runtime data
 .env
 data/
+data-*/
 offsets/
 *.db
 *.db-wal
