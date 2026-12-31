@@ -57,6 +57,9 @@ async def check(settings, redact) -> int:
     runtime = Runtime(settings, ConsoleTransport(), redact=redact)
     errors = runtime.engine.load_errors
     print(f"algorithms: {len(runtime.engine)}  databases: ok  mode: {settings.mode}  token: {'set' if settings.token else 'MISSING'}")
+    unknown = [p for p in settings.engine.providers if p not in runtime.engine.web.providers]
+    if unknown:
+        print("unknown search sites in RCB_SEARCH_PROVIDERS, ignored:", ", ".join(unknown))
     for name, why in runtime.engine.skipped.items():
         print(f"external algorithm {name}: {why}")
     print("plugin sandbox:", runtime.engine.sandbox.problem((settings.db_path,)) or "works on this machine")
@@ -134,6 +137,9 @@ def main() -> int:
         return 2
     if args.trust or args.sandbox or args.revoke:
         return approve(settings, args)
+    if settings.mode == "webhook" and not args.chat and args.profile is None and not (settings.webhook_url.startswith("https://") and len(settings.webhook_secret) >= 16):
+        print("webhook mode needs RCB_WEBHOOK_URL (https://...) and RCB_WEBHOOK_SECRET (16+ characters)", file=sys.stderr)
+        return 2
     if args.check:
         return asyncio.run(check(settings, redact))
     if args.profile is not None:
@@ -149,9 +155,6 @@ def main() -> int:
         return 0
     if not settings.token:
         print("RUBIKA_TOKEN is not set. Copy .env.example to .env and fill it in, or try: python main.py --chat", file=sys.stderr)
-        return 2
-    if settings.mode == "webhook" and not (settings.webhook_url.startswith("https://") and len(settings.webhook_secret) >= 16):
-        print("webhook mode needs RCB_WEBHOOK_URL (https://...) and RCB_WEBHOOK_SECRET (16+ characters)", file=sys.stderr)
         return 2
 
     from rcb.rubika import InvalidToken, RubikaBridge, RubikaTransport

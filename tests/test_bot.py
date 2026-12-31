@@ -390,6 +390,14 @@ class Startup(unittest.TestCase):
         with self.assertRaises(ConfigError):
             Settings(mode="carrier-pigeon")
 
+    def test_the_check_finds_what_would_stop_the_start(self):
+        for env in ({"RCB_MODE": "webhook"}, {"RUBIKA_API_BASE": "botapi.rubika.ir"}, {"RCB_HUMOR": "nan"}):
+            with self.subTest(env=env):
+                r = self.run_main("--check", env=env)
+                self.assertEqual(r.returncode, 2)
+                self.assertIn(next(iter(env)).replace("RCB_MODE", "RCB_WEBHOOK_URL"), r.stderr)
+        self.assertIn("gogle", self.run_main("--check", env={"RCB_SEARCH_PROVIDERS": "wikipedia,gogle"}).stdout)
+
     def test_terminal_chat(self):
         r = self.run_main("--chat", env={"RCB_WEB_SEARCH": "false"}, stdin="۲+۲ چنده؟\n")
         self.assertEqual(r.returncode, 0, r.stderr)

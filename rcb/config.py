@@ -41,7 +41,7 @@ def _env(name, default, kind=str, low=None, high=None):
         value = kind(raw)
     except ValueError:
         raise ConfigError(f"{name} must be a valid {kind.__name__}") from None
-    if (low is not None and value < low) or (high is not None and value > high):
+    if (low is not None and not value >= low) or (high is not None and not value <= high):       # «not >=» also catches nan
         raise ConfigError(f"{name} must be between {low} and {high}")
     return value
 
@@ -132,6 +132,8 @@ class Settings:
             raise ConfigError("RCB_MODE must be polling or webhook")
         if self.participation not in ("quiet", "balanced", "active"):
             raise ConfigError("RCB_PARTICIPATION must be quiet, balanced or active")
+        if not self.api_base.startswith(("https://", "http://")):
+            raise ConfigError("RUBIKA_API_BASE must be an address that starts with https://")
 
     @property
     def db_path(self) -> Path:
