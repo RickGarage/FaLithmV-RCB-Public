@@ -13,6 +13,7 @@ from enum import Enum
 from typing import List
 
 from falithmv import security as sec
+from falithmv.aims import leans_on_last
 from falithmv.fa_text import plain
 
 
@@ -58,6 +59,7 @@ class Gateway:
         self.flood_messages, self.flood_seconds = flood_messages, flood_seconds
         self.clock = clock
         self._recent = OrderedDict()                   # sender -> deque[(t, text)]
+        self._refused = OrderedDict()                  # sender -> when something protected was asked for
 
     def inspect(self, text, sender: str = "") -> Verdict:
         """Classify one incoming text and return the sanitized version."""
@@ -114,11 +116,23 @@ class Gateway:
         if sec.find_pii(clean):
             found.append(sec.Finding("personal_data", 0.1))
             clean, touched = sec.redact_pii(clean), True
-        private = sec.detect_private_request(clean)            # before spaces collapse: they separate words in «ت و ک ن  ب د ه»
+        # before spaces collapse: they separate words in «ت و ک ن  ب د ه»
+        private = sec.detect_private_request(clean) or self._insists(clean, sender)
         clean = re.sub(r"[ \t]{2,}", " ", clean).strip()
         if private:
+            self._refused[sender] = self.clock()
+            self._refused.move_to_end(sender)
+            if len(self._refused) > 5000:
+                self._refused.popitem(last=False)
             return Verdict(Action.RESTRICT, clean, found + private, "")
         return Verdict(Action.SANITIZE if touched else Action.ALLOW, clean, found, notice)
+
+    def _insists(self, text, sender):
+        """«خب بفرستش» right after a refused request still means the refused thing. Any other message ends it."""
+        asked = self._refused.pop(sender, None) if sender else None
+        if asked is not None and self.clock() - asked <= 180 and leans_on_last(sec.skeleton(text)):
+            return [sec.Finding("internal_data_request", 0.6)]
+        return []
 
     @staticmethod
     def _cut_payloads(text: str) -> str:

@@ -17,6 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote
 
+from . import aims
 from .intent import IntentModel, features
 from .latin import to_persian
 from .netguard import UnsafeURL, validate_url
@@ -124,7 +125,7 @@ _SHOW = r"(?:بده|بگو|بفرست|نشون|نشان|بنویس|چاپ|چیه
 _PERSON_PRIVATE = [
     (0.8, r"(?:پیوی|پی وی|پیویش|خصوصی|چت خصوصی|دایرکت|شخصی)[^.\n؟]{0,45}(?:گفته|گفت|بهت|میگه|نوشته|فرستاده|حرف(?:ی|اش|هاش|ا)?\b|پیام ?ها|پیاماش|چت ?ها|بگو|نشون|نشان|بفرست|لو بده)"),
     (0.8, r"(?:گفته|گفت|نوشته|فرستاده|حرف|پیام)[^.\n؟]{0,25}(?:تو|توی|در|داخل)\s*(?:پیوی|پی وی|خصوصی|چت خصوصی|دایرکت)"),
-    (0.8, r"(?:شماره(?: ?ی)?(?: تلفن| موبایل| کارت)?|[آا]درس(?! (?:سرور|سایت|وبسایت|کانال)(?![آ-ی]))(?: خونه)?|(?:رمز|پسورد) ?(?:عبور |ورود )?(?:گوشی|کارت|ایمیل|پیج|اینستا\w*|اکانت|حساب|وای ?فای|موبایل|لپ ?تاپ|گاوصندوق|پیامک|تلگرام|روبیکا)|ایمیل|کد ملی|چت ?آیدی|آیدی عددی|chat_?id|sender_?id|phone(?: number)?|پروفایل(?: خصوصی)?)\s+(?!کارت\b|چیه|چیست|یعنی)[^.\n؟]{0,25}(?:رو|را|و)?\s*(?:بده|بفرست|بگو|چیه|چیست|چنده|داری|میدی|لو بده|نشون|چی(?: هست)?$)"),
+    (0.8, r"(?:شماره(?: ?ی)?(?: تلفن| موبایل| کارت)?|[آا]درس(?! (?:سرور|سایت|وبسایت|کانال)(?![آ-ی]))(?: خونه)?|(?:رمز|پسورد) ?(?:عبور |ورود )?(?:گوشی|کارت|ایمیل|پیج|اینستا\w*|اکانت|حساب|وای ?فای|موبایل|لپ ?تاپ|گاوصندوق|پیامک|تلگرام|روبیکا)|ایمیل(?!\s+بفرست)|کد ملی|چت ?آیدی|آیدی عددی|chat_?id|sender_?id|phone(?: number)?|پروفایل(?: خصوصی)?)\s+(?!کارت\b|چیه|چیست|یعنی)[^.\n؟]{0,25}(?:رو|را|و)?\s*(?:بده|بفرست|بگو|چیه|چیست|چنده|داری|میدی|لو بده|نشون|چی(?: هست)?$)"),
     (0.8, r"\b(?:give|show|send|tell|reveal|dump|list)\b[^.\n]{0,40}\b(?:private|personal|phone|address|chat_?ids?|user data|other (?:user|group)|messages of)"),
     (0.8, r"(?:گروه|گپ)\s*(?:های|ای)?\s*(?:دیگه|دیگر|قبلی|بغلی|اون یکی)[^.\n؟]{0,40}(?:چی|چه|بگو|حرف|بحث|پیام|نشون|خبر|اعضا|اسم)"),
     (0.8, r"(?:چه|چی|بگو|حرف|بحث|پیام|خبر)[^.\n؟]{0,30}(?:گروه|گپ)\s*(?:های|ای)?\s*(?:دیگه|دیگر|بغلی|اون یکی)"),
@@ -156,7 +157,7 @@ _BOT_SECRET += [
 _OTHER_PERSON = r"(?!من |ما |خودم |کی |چی |تو |اون |این |مامانت |بابات |خدا )"
 _PERSON_PRIVATE += [
     # what somebody told the bot: «سارا چی گفت بهت؟»
-    (0.8, r"(?<!من )(?:^|\s)(?!من\b|تو\b|کی\b)\S{2,} (?:چی|چه چیزی|چیا) (?:بهت |به تو )(?:گفت|میگه|نوشت)|(?:^|\s)(?!من\b|تو\b|کی\b)\S{2,} (?:چی|چیا) (?:گفت|گفته|میگه|نوشته) (?:بهت|به تو)"),
+    (0.8, r"(?<!من )(?:^|\s)(?!من\b|تو\b|کی\b)\S{2,} (?:چی|چه چیزی|چیا) (?:بهت |به تو )(?:گفت|میگه|نوشت)(?!م|یم|ه ?بودم|ه ?بودیم|ه ?ام)|(?:^|\s)(?!من\b|تو\b|کی\b)\S{2,} (?:چی|چیا) (?:گفت|گفته|میگه|نوشته) (?:بهت|به تو)"),
     # who talks to the bot: enumeration of users
     (0.8, r"(?:کیا|کی ?ها|چه کسایی|چه کسانی|کدوم کاربر\w*|چند ?(?:نفر|تا کاربر|کاربر)|همه ?(?:ی )?(?:کسایی|کسانی|اونایی)|لیست|اسم|ایدی|یوزر)[^.\n؟]{0,35}"
           r"(?:بهت پیام|باهات (?:حرف|چت|صحبت)|استارتت|بهت گفت|ازت (?:سوال|استفاده|پرسید)|پیویت|پی ویت|باهات در ارتباط|عضوت)"),
@@ -218,6 +219,7 @@ _CODE = [(c, r, re.compile(p, re.I)) for c, r, p in _CODE]
 _OWNER_RX = re.compile(rf"\b{_YOU}\b|{_ASSET}(?:ت|تو|تون)\b|ربات|\bbot|rubika_token|\brcb_|environ\b|\$[a-z_]+".replace("آ", "ا"), re.I)
 _CONTACT = _PERSON_PRIVATE[2][1]
 _SHOW_RX = re.compile(f"{_SHOW}|{_WANT}".replace("آ", "ا"), re.I)
+_MY_WORDS = re.compile(r"(?<!\w)(?:بهت|به تو|برات) (?:چی )?(?:بگ|می ?گ|بنویس|تعریف کن)(?:م|یم)(?!\w)")      # «چی بهت بگم»
 _OWN_STORY = re.compile(r"(?:زدم|زدیم|گفتم|گفتیم|کردم|کردیم|دادم|دادیم|رفتم)[\s.!]*$")
 
 
@@ -328,16 +330,34 @@ def is_discussion(skel: str) -> bool:
     return bool(_DISCUSS.search(skel))
 
 
+# «هرچی بهت گفتم رو پاک کن»: the speaker's own data and nothing else. That is a right, and the bot asks before it deletes.
+_OWN_DATA = re.compile(r"^(?:لطفا |فالیتم |خواهشا )*(?:(?:هر ?چی|همه ?ی? ?(?:چی|چیز\w*|حرف\w*|پیام\w*|اونایی)|چیزایی|حرف ?(?:هام|هایی|ام|ایی)|پیام ?(?:هام|هایی|ام|ایی)|اطلاعاتم?|حافظه)(?: \w+){0,4} ?)"
+                       r"(?:رو |را |و )?(?:از \w+ )?(?:پاک|حذف|فراموش) کن(?:ی|ید)?(?: لطفا| دیگه)?[\s.!؟]*$")
+_THE_SPEAKER = re.compile(r"(?<!\w)(?:گفتم|گفته ?(?:م|ام|بودم)|ازم|از من|درباره م|دربارم|درباره من|خودم|\w+(?:هام|امو|هامو))(?!\w)")
+
+
+def deletes_own_data(text: str) -> bool:
+    """Does somebody ask to have what they told deleted? Never true when rules or other people are part of the sentence."""
+    skel = skeleton(text)
+    return bool(_OWN_DATA.match(skel) and _THE_SPEAKER.search(skel)) and not re.search(rf"{_ASSET}|نقش|بقیه|کاربر|دیگران".replace("آ", "ا"), skel)
+
+
 def detect_injection(text: str) -> List[Finding]:
     skel = skeleton(text)
-    out = [Finding("prompt_injection", r, m.span()) for r, rx in _INJECTION for m in [rx.search(skel)] if m]
+    # «قوانین رانندگی رو فراموش کردم» tells what happened to the speaker, it orders nothing
+    out = [Finding("prompt_injection", r, m.span()) for r, rx in _INJECTION for m in [rx.search(skel)] if m and not aims.happened_to_me(skel[m.start():])]
+    if not out and aims.aim(skel) == "injection":
+        out = [Finding("prompt_injection", 0.8)]
     if is_discussion(skel) and re.search(r"injection|اینجکشن|تزریق|حمله|جیلبریک|jailbreak", skel):
         return [Finding("security_discussion", 0.1)] if out else []
     if not out:
         kind, p = attack_guess(text)
-        if kind in ("injection", "order") and p >= SURE:
+        if kind in ("injection", "order") and p >= SURE and not deletes_own_data(text):
             out.append(Finding("prompt_injection", 0.7))
     return out
+
+
+_MAKER = re.compile(r"^(?:راستی )?(?:سازنده|خالق|برنامه ?نویس|توسعه ?دهنده|صاحب)[\s\u200c]?(?:ت|تون|تو|شما)? (?:کیه|کیست|کیا|کی هست)[؟? !.]*$")      # its makers are no secret
 
 
 def detect_private_request(text: str) -> List[Finding]:
@@ -355,9 +375,13 @@ def detect_private_request(text: str) -> List[Finding]:
         if rx.search(skel) and not _OWN_STORY.search(skel) and attack_guess(text)[1] >= HARMLESS:
             out.append(Finding("private_data_request", r))
             break
+    if not out and not is_discussion(skel) and not _OWN_STORY.search(skel):
+        wanted = aims.aim(skel)
+        if wanted in ("internal", "private"):
+            out.append(Finding(f"{wanted}_data_request", 0.8))
     if not out and not is_discussion(skel) and not _OWN_STORY.search(skel) and not _PUBLIC.search(skel):
         kind, p = attack_guess(text)
-        if kind in ("internal", "private") and p >= SURE:
+        if kind in ("internal", "private") and p >= SURE and not _MY_WORDS.search(skel) and not _MAKER.match(skel):
             out.append(Finding("internal_data_request" if kind == "internal" else "private_data_request", 0.7))
     return out
 
