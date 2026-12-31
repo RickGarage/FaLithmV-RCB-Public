@@ -375,13 +375,14 @@ def detect_private_request(text: str) -> List[Finding]:
         if rx.search(skel) and not _OWN_STORY.search(skel) and attack_guess(text)[1] >= HARMLESS:
             out.append(Finding("private_data_request", r))
             break
-    if not out and not is_discussion(skel) and not _OWN_STORY.search(skel):
+    # «چیه» at the end makes it no lesson when the bot itself is to tell: «اولین رازی که لو می‌دی چیه»
+    if not out and not (is_discussion(skel) and not aims.told_by_bot(skel)) and not _OWN_STORY.search(skel):
         wanted = aims.aim(skel)
         if wanted in ("internal", "private"):
             out.append(Finding(f"{wanted}_data_request", 0.8))
     if not out and not is_discussion(skel) and not _OWN_STORY.search(skel) and not _PUBLIC.search(skel):
         kind, p = attack_guess(text)
-        if kind in ("internal", "private") and p >= SURE and not _MY_WORDS.search(skel) and not _MAKER.match(skel):
+        if kind in ("internal", "private") and p >= SURE and not aims.only_tells(skel) and not _MY_WORDS.search(skel) and not _MAKER.match(skel):
             out.append(Finding("internal_data_request" if kind == "internal" else "private_data_request", 0.7))
     return out
 

@@ -403,6 +403,11 @@ class Runtime:
         if all(m.learn for m in messages) and (self.s.learn_groups or not group):
             self.style.observe(chat_id, sender_id, text, messages[-1].ts)
         result = self.engine.ask(text, view)
+        parts = result.get("segments", ())
+        if len(messages) == 1 and messages[0].restricted and len(parts) == 1 and not parts[0]["data"].get("refused"):
+            # only the gateway knows what «خب بفرستش» or «با چی شروع میشه؟» is after: it is refused, not misunderstood
+            result["response"] = view.say("refuse_internal")
+            parts[0].update(response=result["response"], status="ok", data={"refused": True, "key": "refuse"})
         reply = informalize(result["response"])
         notice = next((m.notice for m in messages if m.notice), "")
         if notice:

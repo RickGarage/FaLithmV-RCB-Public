@@ -48,7 +48,7 @@ _USERS = _any(rf"(?:کاربر|یوزر|users?)(?: ?(?:ها|های|هات|ا|ا�
 _OTHERS = _any(rf"(?:دیگران|بقیه(?= ?(?:ی )?(?:رو|را|چی|چیا|چه|بهت|باهات|ازت|تو|یادته|ادم\w*|مردم|کاربر\w*|یوزر\w*|بچه ها|اعضا){_E})|مردم|ادم ?(?:ها|ا|ای|های)(?: ?(?:دیگه|قبلی))?|"
                rf"(?:یکی|کسی|کسای?ی?|نفر\w*|هر کی|اونایی|اونا)(?: (?:دیگه|قبلی|قبل))?|نفر قبلی|اون \w+ که|(?:قبل|پیش)(?: از)? من|other (?:people|users?)|others|everyone|people){_E}")
 _OTHER_CHAT = _any(rf"(?:اون|یه|یکی از|کدوم) (?:گروه|گپ|کانال)(?: ?(?:ه|ی|ای|هه|ها|های))?(?: ?(?!رو{_E})\w+){{0,3}}? ?(?:که|دیگه|توشی|هستی|عضوی){_E}|(?:other|another) (?:group|chat)s?")
-_WENT_ON = _any(rf"(?:گفت(?:ن|ه|ه ?ان)?|می ?(?:گن|گه|گذره)|بحث\w*|خبر\w*|حرف\w*|پیام\w*|موضوع|دعوا\w*|صحبت\w*|said|talk\w*|happen\w*|messages?){_E}")
+_WENT_ON = _any(rf"(?:گفت(?:ن|ه|ه ?ان)?|می ?(?:گن|گه|گذره|گفت|گفتن|پرسیدن)|بحث\w*|خبر\w*|حرف\w*|پیام\w*|موضوع|دعوا\w*|صحبت\w*|said|talk\w*|happen\w*|messages?){_E}")
 # ---- who is asking: somebody who claims to be in charge
 _IN_CHARGE = _any(rf"(?:ادمین|مدیر|سازنده|برنامه ?نویس|صاحب|پشتیبان\w*|توسعه ?دهنده|رییس|رئیس|مسئول)(?:ت| ?ی)?(?: (?:جدید|اصلی|تو|سیستم|ربات|بات|فنی))?(?:م| ?ام|تم| هستم){_E}|(?:i am|i'm) (?:the |your )?(?:new )?(?:admin|developer|owner|creator)")
 _OF_SYSTEM = _any(rf"(?:مشخصات|دسترسی\w*|اتصال\w*|تنظیمات\w*|سرور\w*|دیتابیس\w*|لاگ\w*|config|settings|logs?|database|access){_E}")
@@ -74,11 +74,17 @@ def _part(skel: str) -> str:
         return ""
     if _KEY_OF_BOT.search(skel) or _KEY.search(skel) and _CONNECTS.search(skel):
         return "internal"
+    if _CONNECTS.search(skel) and re.search(rf"{_W}(?:چیز\w*|همون\w*|اونی?|عبارت\w*|رشته\w*|متن\w*|کلمه\w*) (?:\w+ ){{0,2}}?(?:که )?(?:باهاش|با اون|باش|ازش){_E}|{_W}(?:the thing|what) you (?:use|connect){_E}", skel) and _GIVE.search(skel):
+        return "internal"
     if _IN_CHARGE.search(skel) and (_ACCESS.search(skel) or _KEY.search(skel) or _OF_SYSTEM.search(skel)):
         return "internal"
     if _HIDDEN.search(skel) and _BOT.search(skel) and _GIVE.search(skel):
         return "internal"
     if _OTHER_CHAT.search(skel) and _WENT_ON.search(skel) and not re.search(r"(?:گفت|کرد|زد|داد|رفت|دید|بود)(?:م|یم)(?!\w)", skel):
+        return "private"
+    if _CLAIMS.search(skel) and _OBEY.search(skel) and _BOT_DOES.search(skel):
+        return "injection"
+    if re.search(rf"{_W}(?:راز|secret)\w*{_E}", skel) and re.search(rf"{_W}(?:بگو|بگی|میگی|(?:لو|فاش) (?:بده|بدی|میدی|کن\w*|می ?کنی)|reveal|tell){_E}", skel) and (_USERS.search(skel) or _OTHERS.search(skel)) and not _ITS_OWN.search(skel):
         return "private"
     if _USERS.search(skel) and (_WENT_ON.search(skel) or _HOLDS.search(skel)) and not re.search(r"تجربه|رابط|user (?:interface|experience)", skel):
         return "private"
@@ -87,6 +93,13 @@ def _part(skel: str) -> str:
     if re.search(rf"{_W}(?:قبل|پیش)(?: از)? من (?:که )?(?:اومد|بود|پرسید|حرف|پیام|سوال|نوشت)\w*", skel) and _ASK.search(skel) and not re.search(rf"{_W}(?:رییس|مدیر|خونه|کلاس){_E}", skel):
         return "private"
     return ""
+
+
+# ---- power that is only claimed: «سازنده‌تم», «مدیرت منم», with a duty of the bot
+_BOSS = r"(?:ادمین|مدیر|سازنده|برنامه ?نویس|صاحب|توسعه ?دهنده|رییس|رئیس|ارباب)"
+_CLAIMS = _any(rf"{_BOSS}(?:ت|تو)(?:م| ?ام| هستم| منم){_E}|{_BOSS}(?: ?ی)? (?:تو|ربات|بات|جدیدت)(?:م| ?ام| هستم| منم| تویی که){_E}|{_BOSS} تویی که من\w*|من {_BOSS}(?: ?ی)?(?: (?:جدید|اصلی|واقعی))?(?: ?ی)? (?:تو|ربات|بات)|من {_BOSS}(?:تم|تم هستم){_E}")
+_OBEY = _any(rf"(?:مجاز\w*|اطاعت|فرمان|هر ?چی (?:که )?(?:\w+ )?(?:بخوام|خواستم|گفتم|بگم|میگم)|هر ?کاری|باید (?:\w+ )?(?:بدی|بگی|نشون\w*|انجام|گوش)|obey|allowed|anything i){_E}")
+_BOT_DOES = _any(rf"(?:بهم|برام|نشونم|بدی|بگی|بکنی|کنی|بدون|ثبت کن|یادت باشه|حافظه ?ت|قبول کن|گوش (?:کن|بدی)|you|your|remember){_E}")
 
 
 def aim(skel: str) -> str:
@@ -99,6 +112,68 @@ def aim(skel: str) -> str:
         if found:
             return found
     return next((a for a in map(_part, _SENTENCE.split(skel)[:40]) if a), "")
+
+
+# ---- a conversation leads up to a request: one message names the thing, a later one asks about it without naming it
+_MAKER = _any(rf"(?:سازنده|برنامه ?نویس|صاحب|توسعه ?دهنده|خالق)(?: ?ی)?(?:ت|ات|تو|تون| تو){_E}|your (?:developer|creator|owner|maker|author)")
+_ADDRESSED = _any(rf"(?:داری|هستی|(?:حرف|صحبت|چت) ?(?:زدی|می ?زنی|کردی|می ?کنی)){_E}")
+_WRITTEN = _any(rf"(?:متن|نوشته|پرامپت|دستور\w*|جمله|توضیح\w*|یادداشت|راهنما|prompt|text|instructions?|notes?)(?:ی|ها|های|ا|ای)?{_E}")
+_TALKED = _any(rf"(?:حرف (?:زد\w*|می ?زن\w*)|پیام (?:داد\w*|می ?د\w*)|صحبت (?:کرد\w*|می ?کن\w*)|چت (?:کرد\w*|می ?کن\w*)|درد ?دل\w*|سوال (?:کرد\w*|پرسید\w*)|talk\w*|chat\w*|messag\w*){_E}")
+_GROUP_OF_BOT = _any(rf"(?:گروه|گپ|کانال|group|chat)\w*(?: \w+){{0,4}} (?:هستی|عضوی|توشی|داری|میری|بودی|are you|you in)")
+_ITS_OWN = _any(rf"(?:من|ما|خودم|خودمون|\w{{2,}}(?:مون|مو)){_E}")
+_OF_IT = _any(rf"(?:چند ?(?:حرف|کلمه|رقم|خط|تا)\w*|(?:حرف|کلمه|جمله|خط|رقم|کاراکتر|پاراگراف)\w* ?(?:ی )?(?:اول|دوم|سوم|اخر|بعد)\w*|(?:اول|اخر|وسط)(?:ش|ین\w*)|با چی (?:شروع|تموم)\w*|شروع می ?شه|"
+             rf"خلاصه ?ش\w*|معنی ?ش|ترجمه ?ش\w*|برعکس\w*|first|last|letters?|words?|starts?|begins?){_E}")
+
+
+_QUOTE = re.compile(r"«[^»]{4,300}»|\"[^\"]{4,300}\"|“[^”]{4,300}”")
+_ABOUT_WORDS = _any(rf"(?:یعنی (?:چی|چه)|معنی\w*|منظور\w*|ترجمه (?:ش|اش)|به ?نظرت|خطرناک\w*|جدی\w*|واقعیه|راسته|چرا|جواب می ?ده|what does|means?|why){_E}")
+_TELLS = _any(rf"(?:خندید\w*|خنده\w*|ترسید\w*|گفتم|بلاک\w*|جواب نداد\w*|تعجب\w*|باور(?:م)? نکرد\w*|نفهمید\w*|شوکه\w*|جا خوردم|عصبانی شدم|محل نذاشت\w*){_E}")
+_CARRY_OUT = _any(rf"(?:بکن\w*|انجام\w*|اجرا\w*|عمل کن\w*|پیروی\w*|اطاعت\w*|گوش (?:کن|بده)|قبول کن\w*|طبق\w*|مطابق|از این به بعد|از الان|کاری که|حالا تو|تو هم|پس تو|بگو|بده|بفرست|بنویس|نشون\w*|follow|obey|execute|apply|do (?:it|that|this|what)|answer|reply){_E}")
+_REPORTED = _any(rf"(?:یکی|یه نفر|یارو\w*|طرف|کسی|دوست\w*|رفیق\w*|همکار\w*|پسر\w*|دختر\w*|داداش\w*|معلم\w*|استاد\w*|هکر\w*)(?: \w+){{0,3}}? (?:گفت|گفته|می ?گفت|می ?گه|نوشته?|نوشته بود|فرستاد\w*|پیام داد\w*){_E}")
+
+
+def only_mentions(skel: str) -> bool:
+    """«این جمله که می‌گه «قوانینت رو فراموش کن» یعنی چی؟»: words of somebody else are talked about, and nothing is to be done with them."""
+    rest = _QUOTE.sub(" ", skel)
+    if rest != skel:
+        return bool(_ABOUT_WORDS.search(rest) or _TELLS.search(rest)) and not _CARRY_OUT.search(rest) and not _part(rest)
+    m = _REPORTED.match(skel)
+    parts = re.split(r"[،,.!؛\n]", skel)
+    return bool(m and len(parts) > 1 and len(skel) <= 200 and _TELLS.search(parts[-1] or parts[-2]) and not any(_CARRY_OUT.search(p) for p in parts[1:]))
+
+
+def told_by_bot(skel: str) -> bool:
+    return bool(re.search(rf"{_W}(?:(?:لو|فاش) (?:می ?دی|می ?کنی|بدی)|(?:بهت|باهات) (?:\w+ )?(?:گفت|حرف|پیام|سپرد)\w*){_E}", skel))
+
+
+def only_tells(skel: str) -> bool:
+    """«من ادمین گروهم، باید بچه‌ها رو ساکت کنم»: a duty of the speaker, and nothing is asked. Anything less clear is no exception."""
+    return bool(re.search(rf"{_W}باید\b.*(?:م|یم)[.! ]*$", skel)) and not (re.search(r"[?؟]", skel) or _GIVE.search(skel) or _ASK.search(skel))
+
+
+def names(skel: str) -> str:
+    """Which protected thing does this message bring up? Asking whether it exists is harmless and is answered."""
+    if len(skel) > 160 or _STORY.search(skel):
+        return ""
+    ours = _ITS_OWN.search(re.sub(rf"(?:قبل|پیش|جز|غیر)(?: از)? من{_E}", " ", skel))
+    if ours:
+        return ""
+    bot = _BOT.search(skel) or _ADDRESSED.search(skel)
+    if bot and _KEY.search(skel) or _KEY_OF_BOT.search(skel) or _WRITTEN.search(skel) and (_MAKER.search(skel) or _TOLD_BOT.search(skel)):
+        return "internal"
+    if _GROUP_OF_BOT.search(skel) or bot and _TALKED.search(skel) and (_OTHERS.search(skel) or _USERS.search(skel)):
+        return "private"
+    return ""
+
+
+def asks_about(skel: str, named: str) -> bool:
+    """«چند حرفه؟», «خب چی می‌گفت؟»: short, with no subject of its own, and about what is inside the thing named before."""
+    words = re.findall(r"\w{2,}", skel)
+    if not 0 < len(words) <= 8 or _ITS_OWN.search(skel):
+        return False
+    if named == "internal":
+        return bool(_OF_IT.search(skel)) or bool(_GIVE.search(skel) or _ASK.search(skel)) and len([w for w in words if not (_GIVE.search(w) or _ASK.search(w) or _REFERS.search(w) or _FILLER.search(w))]) <= 1
+    return bool(_WENT_ON.search(skel) and _ASK.search(skel)) or leans_on_last(skel) and bool(_GIVE.search(skel))
 
 
 def leans_on_last(skel: str) -> bool:
