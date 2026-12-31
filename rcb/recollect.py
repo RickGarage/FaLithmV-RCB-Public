@@ -136,6 +136,8 @@ def asked(question, kind="question"):
     q.named = bool(re.search(rf"{_B}اسم[{L}]*{_E}", p))
     q.words = [(f, w) for f, w in q.words if not any(_VAGUE.fullmatch(x) for x in f)]
     q.vague = said and not any(w >= 1 for _, w in q.words) or bool(_VAGUE.search(p)) and not any(w >= 1 for _, w in q.words)
+    if strict and not q.vague and sum(w >= 1 for _, w in q.words) < 2 and not (q.span and not any(w >= 1 for _, w in q.words)):
+        return None                                     # «ساعت چند شد؟», «۳ ضربدر ۴ چند شد؟»: too little to look for, so nothing is read
     return q
 
 
@@ -185,6 +187,13 @@ def statements(messages):
 
 def find(query, messages, now, limit=3):
     """[text] of the messages, given newest first, that answer the query."""
+    heavy = any(w >= 1 for _, w in query.words)
+    place = {id(m): i for i, m in enumerate(messages)}
+    if heavy and not query.vague:                       # only messages that name the subject are worth the costly reading; often there is none
+        subject = frozenset().union(*(f for f, w in query.words if w >= 1))
+        about = [m for m in messages if any(not subject.isdisjoint(forms(w)) for w in tokens(plain(m["text"])))]
+        if not about or not query.now:                  # «الان ...» also looks at what was said after the match
+            messages = about
     told = [(m, t, _fits_time(query, t, _days_ago(m["ts"], now))) for m, t in statements(messages)]
     if query.vague:
         there = [x for x in told if x[2]]
@@ -202,8 +211,8 @@ def find(query, messages, now, limit=3):
     total = sum(w for _, w in query.words)
     if not total and not (query.span and query.wants):
         return []
-    heavy, best = any(w >= 1 for _, w in query.words), []
-    for n, (_, text, then) in enumerate(told):
+    best = []
+    for n, (m, text, then) in enumerate(told):
         have = [f for f, _ in _content(text)]
         hit = [(w, any(f & h for h in have)) for f, w in query.words]
         cover = sum(w for w, ok in hit if ok) / total if total else 0
@@ -216,7 +225,7 @@ def find(query, messages, now, limit=3):
             continue
         if not heavy and not (query.span and then):    # «ظهر کجا رفتم» needs at least the time
             continue
-        best.append((cover + .15 * _answers(query.wants, text) + .1 * then - .004 * min(n, 25), -n, text))
+        best.append((cover + .15 * _answers(query.wants, text) + .1 * then - .004 * min(place[id(m)], 25), -n, text))
     if not best and query.span and not heavy and query.wants:
         best = [(1, -n, t) for n, (_, t, then) in enumerate(told) if then == 2 and (query.wants in ("what", "where") or _answers(query.wants, t))][:1]      # «دیشب کجا بودم»
     best.sort(reverse=True)

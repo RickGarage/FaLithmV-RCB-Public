@@ -4,6 +4,7 @@ import ast
 import math
 import operator as op
 import re
+from functools import lru_cache
 from falithmv.base import BaseAlgorithm, Result
 
 _OPS = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv,
@@ -112,6 +113,7 @@ def numbers(text: str) -> list:
     return out
 
 
+@lru_cache(maxsize=16)                                  # several checks of one message ask for the same sentence
 def spoken(text: str) -> str:
     """«پنج ضربدر دو» -> «5 ضربدر 2»، «۲۰ درصد ۴۵۰» -> «20/100*450»."""
     out = numbers(text)
