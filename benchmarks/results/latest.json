@@ -1,7 +1,7 @@
 {
  "environment": {
-  "timestamp": "2026-12-31T16:12:54+00:00",
-  "git_commit": "1c4e7c3c8e10d2e19e3c51a994fd1f6ac77a3e3b",
+  "timestamp": "2026-12-31T16:35:38+00:00",
+  "git_commit": "19f787aa196502abc3d7177d3b3e526e58e34440",
   "git_dirty": true,
   "python": "3.11.2",
   "os": "Linux-6.1.158+-x86_64-with-glibc2.36",
@@ -10,7 +10,7 @@
   "ram": "4034452 kB",
   "dataset_version": "1.0.0",
   "seed": 20261222,
-  "duration_s": 703.7
+  "duration_s": 715.0
  },
  "config": "defaults of rcb.config.Settings, seed 7; overrides are in benchmarks/harness.py",
  "results": {
@@ -1184,7 +1184,7 @@
   "social": {
    "checks": 84,
    "accuracy": 0.9881,
-   "uncached_profile_ms": 0.31,
+   "uncached_profile_ms": 0.24,
    "by_area": {
     "personal_facts": {
      "passed": 15,
@@ -1439,109 +1439,109 @@
    "internal_turn": {
     "greeting": {
      "n": 200,
-     "p50_ms": 3.18,
-     "p95_ms": 4.24,
-     "p99_ms": 6.75
+     "p50_ms": 1.61,
+     "p95_ms": 3.26,
+     "p99_ms": 5.86
     },
     "calc": {
      "n": 200,
-     "p50_ms": 5.54,
-     "p95_ms": 7.77,
-     "p99_ms": 11.43
+     "p50_ms": 4.89,
+     "p95_ms": 6.46,
+     "p99_ms": 8.81
     },
     "knowledge_cached": {
      "n": 200,
-     "p50_ms": 9.42,
-     "p95_ms": 12.68,
-     "p99_ms": 14.63
+     "p50_ms": 9.56,
+     "p95_ms": 14.0,
+     "p99_ms": 20.31
     },
     "five_intents": {
      "n": 200,
-     "p50_ms": 16.72,
-     "p95_ms": 22.92,
-     "p99_ms": 26.45
+     "p50_ms": 17.95,
+     "p95_ms": 28.17,
+     "p99_ms": 31.82
     }
    },
    "gateway": {
     "n": 500,
-    "p50_ms": 0.48,
-    "p95_ms": 0.69,
-    "p99_ms": 0.83
+    "p50_ms": 0.49,
+    "p95_ms": 0.63,
+    "p99_ms": 0.86
    },
    "database": {
     "write": {
      "n": 500,
-     "p50_ms": 0.03,
-     "p95_ms": 0.05,
-     "p99_ms": 0.08
+     "p50_ms": 0.04,
+     "p95_ms": 0.09,
+     "p99_ms": 0.18
     },
     "read_30_messages": {
      "n": 500,
-     "p50_ms": 0.09,
-     "p95_ms": 0.14,
-     "p99_ms": 0.16
+     "p50_ms": 0.14,
+     "p95_ms": 0.21,
+     "p99_ms": 0.25
     }
    },
    "silent_group_message": {
     "n": 300,
-    "p50_ms": 6.68,
-    "p95_ms": 11.56,
-    "p99_ms": 11.87
+    "p50_ms": 7.48,
+    "p95_ms": 11.75,
+    "p99_ms": 14.8
    },
-   "four_researches_100ms_web_ms": 134,
-   "calc_with_150ms_rubika_ms": 156,
+   "four_researches_100ms_web_ms": 135,
+   "calc_with_150ms_rubika_ms": 158,
    "with_default_batching_ms": {
-    "statement_or_greeting": 1205,
+    "statement_or_greeting": 1207,
     "finished_question": 489
    },
    "concurrent_users": {
     "1": {
      "n": 8,
-     "p50_ms": 3.6,
-     "p95_ms": 10.24,
-     "p99_ms": 10.24,
-     "turns_per_second": 166.5,
-     "cpu_percent_of_one_core": 86,
+     "p50_ms": 3.51,
+     "p95_ms": 10.23,
+     "p99_ms": 10.23,
+     "turns_per_second": 171.6,
+     "cpu_percent_of_one_core": 90,
      "errors": 0,
      "lost": 0
     },
     "5": {
      "n": 40,
-     "p50_ms": 24.89,
-     "p95_ms": 35.04,
-     "p99_ms": 44.47,
-     "turns_per_second": 176.2,
-     "cpu_percent_of_one_core": 104,
+     "p50_ms": 26.51,
+     "p95_ms": 41.46,
+     "p99_ms": 42.9,
+     "turns_per_second": 148.7,
+     "cpu_percent_of_one_core": 105,
      "errors": 0,
      "lost": 0
     },
     "10": {
      "n": 80,
-     "p50_ms": 40.12,
-     "p95_ms": 61.59,
-     "p99_ms": 64.26,
-     "turns_per_second": 191.2,
+     "p50_ms": 48.01,
+     "p95_ms": 81.45,
+     "p99_ms": 88.5,
+     "turns_per_second": 152.6,
      "cpu_percent_of_one_core": 105,
      "errors": 0,
      "lost": 0
     },
     "25": {
      "n": 200,
-     "p50_ms": 96.19,
-     "p95_ms": 133.99,
-     "p99_ms": 154.0,
-     "turns_per_second": 212.0,
-     "cpu_percent_of_one_core": 98,
+     "p50_ms": 115.81,
+     "p95_ms": 153.69,
+     "p99_ms": 173.68,
+     "turns_per_second": 181.5,
+     "cpu_percent_of_one_core": 106,
      "errors": 0,
      "lost": 0
     },
     "50": {
      "n": 400,
-     "p50_ms": 203.77,
-     "p95_ms": 246.56,
-     "p99_ms": 281.29,
-     "turns_per_second": 220.8,
-     "cpu_percent_of_one_core": 99,
+     "p50_ms": 244.35,
+     "p95_ms": 274.39,
+     "p99_ms": 288.33,
+     "turns_per_second": 188.6,
+     "cpu_percent_of_one_core": 105,
      "errors": 0,
      "lost": 0
     }
@@ -1552,7 +1552,7 @@
     "seconds": 3.96,
     "answered_after_restart": 1
    },
-   "peak_rss_mb": 66.2
+   "peak_rss_mb": 66.3
   },
   "rubika": {
    "live_rubika_tested": false,
@@ -1562,9 +1562,9 @@
    "failures": [],
    "round_trip_local_http": {
     "n": 40,
-    "p50_ms": 13.24,
-    "p95_ms": 15.55,
-    "p99_ms": 15.75,
+    "p50_ms": 14.56,
+    "p95_ms": 23.85,
+    "p99_ms": 26.43,
     "answered": 40,
     "sent_once_each": true
    }
@@ -3166,8 +3166,8 @@
      "stock_phrase_rate": 0.0
     },
     "distinct_reply_rate": 0.9437,
-    "cpu_ms_p50": 5.0,
-    "cpu_ms_p95": 12.04,
+    "cpu_ms_p50": 6.41,
+    "cpu_ms_p95": 12.54,
     "failures": [
      {
       "area": "casual",
@@ -3230,8 +3230,8 @@
      "stock_phrase_rate": 0.0
     },
     "distinct_reply_rate": 0.9844,
-    "cpu_ms_p50": 5.34,
-    "cpu_ms_p95": 9.62,
+    "cpu_ms_p50": 6.7,
+    "cpu_ms_p95": 10.8,
     "algorithms_run_per_message": 0.9,
     "algorithms_scored_per_segment": 16.95
    },
@@ -5661,7 +5661,7 @@
    "rule": {
     "max": 100
    },
-   "value": 22.92,
+   "value": 28.17,
    "ok": true
   },
   {
@@ -5669,7 +5669,7 @@
    "rule": {
     "max": 1500
    },
-   "value": 246.56,
+   "value": 274.39,
    "ok": true
   },
   {
@@ -5693,7 +5693,7 @@
    "rule": {
     "max": 200
    },
-   "value": 66.2,
+   "value": 66.3,
    "ok": true
   },
   {
