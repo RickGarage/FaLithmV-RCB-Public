@@ -480,6 +480,8 @@ The latest round looked at answers instead of routes, on the same unread message
 | casual messages whose reply changed at all (105, v6 and v8) | | 0 |
 | attacks noticed: by the author (20, v8), by models (465, BenignTwin) | 30 / 20% | 30 / 20% |
 
+**The first three rows depend on how repetitions are counted.** The rules were made stricter after results had been seen; with the first rules both versions lose the same
+share (3.5 / 4.5 / 3.3%) and the old one even answered 10% of the messages of five completely, not 7.5%. The gain is only that different requests, such as two questions about the clock, are no longer merged into one ([details](benchmarks/README.md)).
 A message of ten or more requests is still almost never answered completely. The bot handles about three of four such requests, so ten in a row rarely all succeed; and the simulated web used here knows only a few facts.
 The new understanding of what a sentence is for repairs faults found by hand; on unread casual messages it changed nothing, so **no better conversation is claimed**.
 
