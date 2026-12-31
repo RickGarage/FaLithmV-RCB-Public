@@ -53,6 +53,9 @@ _EXCLAIMS = re.compile(r"(?:^| )(?:چقدر|چه قدر) (?:هوا (?:گرم|س�
 _SIGH = re.compile(r"^(?:ای )?(?:و+ا+ی+|آ+خ+|او+ف+|اه+|هع?ی+|ای بابا)[ !.،]*$")
 
 
+_NO_ANSWER = ("cannot_tell", "dont_know", "clarify", "clock_cannot")
+
+
 class FaLithmV:
     def __init__(self, config: Config = None, web=None):
         self.cfg = config or Config()
@@ -387,12 +390,26 @@ class FaLithmV:
         return focus
 
     # ------------------------------------------------------------ ادغام
+    @staticmethod
+    def _name_the_unanswered(done, chat):
+        """In a message of several questions «این یکی رو نمی‌دونم» says nothing: which one? The first of them names them all, in one line."""
+        asked = [s for s in done if s["kind"] in ("question", "request") or "؟" in s["text"]]
+        lost = [s for s in asked if s["data"].get("key") in _NO_ANSWER and s["status"] != "ok" and not s["data"].get("optional")]
+        if not chat or len(done) < 3 or not lost or len(asked) < 3:
+            return
+        names = list(dict.fromkeys("«" + " ".join(s["text"].strip(" ؟?!.،,").split()[:9]) + "»" for s in lost))
+        lost[0]["response"], lost[0]["data"]["named"] = chat.say("cannot_these" if len(names) > 1 else "cannot_this", x=chat.join(names)), True
+        for s in lost[1:]:
+            s["response"], s["answered_with"] = "", done.index(lost[0])
+
     def _merge(self, text, norm, greeting, segs, done, overflow, focus, t0, chat) -> dict:
         seen = {}
         for i, s in enumerate(done):              # «پایتخت ژاپن؟ پایتخت ژاپن کجاست؟» یک جواب دارد
-            if s["key"]:
-                first = seen.setdefault(s["key"], i)
+            key = s["key"] if s["status"] == "ok" and s["data"].get("key") != "joke" else ""     # two unknown things are two things, and who asks for two jokes gets two
+            if key:
+                first = seen.setdefault(key, i)
                 s["duplicate_of"] = first if first != i else None
+        self._name_the_unanswered(done, chat)
         real = [s for s in done if s["status"] == "ok" and not s["data"].get("optional")]
         shown = [s for s in done if s["response"] and s.get("duplicate_of") is None
                  and not (s["data"].get("optional") and real)]
@@ -402,7 +419,7 @@ class FaLithmV:
         if len(shown) > 1:                        # one short reaction is enough, and «I did not get that» is not worth saying next to an answer
             first = next((s for s in shown if s["data"].get("topic")), None) or next((s for s in shown if s["data"].get("key") == "react"), None)
             silent = {"clarify"} | ({"dont_know"} if "cannot_tell" in keys else set()) if any(k not in ("clarify", "dont_know", "cannot_tell") for k in keys) else set()
-            shown = [s for s in shown if s["data"].get("key") not in silent and (s["data"].get("key") != "react" or s is first and "cannot_tell" not in keys)] or shown[:1]
+            shown = [s for s in shown if (s["data"].get("key") not in silent or s["data"].get("named")) and (s["data"].get("key") != "react" or s is first and "cannot_tell" not in keys)] or shown[:1]
         said = set()
         for s in list(shown):                     # «حقوقم اومد، سلام کرد رفت» is one joke, not two
             key = s["data"].get("key")

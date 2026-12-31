@@ -23,7 +23,7 @@ HINT = -3.0                            # below this the words alone rule a cut o
 _GAP = re.compile(r"\s*[،,]\s*(?:(?:و|بعدش?|راستی)\s+)?|\s+(?:و|بعدش?|راستی|و بعدش?)(?!\s+از\s)\s+|\s+")
 _NUM = re.compile(r"\d+")
 _NUMBER = re.compile(r"(?:\d+|یک|دو|سه|چهار|پنج|شش|شیش|هفت|هشت|نه|ده|یازده|دوازده|سیزده|چهارده|پانزده|پونزده|شانزده|شونزده|هفده|هیفده|هجده|هیجده|نوزده|"
-                     r"بیست|سی|چهل|پنجاه|شصت|هفتاد|هشتاد|نود|[آ-ی]*صد|هزار|میلیون|میلیارد|[آ-ی]+وم|سوم)$")
+                     r"بیست|سی|چهل|پنجاه|شصت|هفتاد|هشتاد|نود|[آ-ی]*صد|هزار|میلیون|میلیارد|[آ-ی]+وم|سوم|(?:یک|چهار|پنج|شش|شیش|هفت|هشت|نه|ده)م)$")
 _OTHERWISE = re.compile(r"^(?:یه|یک) (?:چیز|جور|حال|عالم|دنیا)[آ-ی]? (?:و حال )?(?:دیگست|دیگه ?ا?ست|دیگه ای|دیگه داره|دیگری)")
 _WISH = re.compile(r"؟|(?<![آ-ی])(?:چی|چیه|چیست|چه|کی|کیه|کجا|کجاست|چرا|چطور|چطوره|چطوری|چجوری|چند|چنده|چندمه|چقدر|چقدره|کدوم|آیا|یعنی|معنی|بگو|بده|کن|بزن|بخون|بساز|تعریف|هوا|هوای|ساعت|پایتخت|سلام|جوک)(?![آ-ی])")
 # «تاریخ بیست و هشت اسفند | یک قرار بساز»: when it should happen, not a wish of its own
@@ -37,12 +37,27 @@ _CONDITION = re.compile(r"^(?:اگه|اگر|وقتی|چون|هر وقت|تا و�
 # «فیلمی را که دوست دارم | پخش کن», «جوک درباره پرتقال و | موز را پیدا کن»: the verb that everything before it waits for has not come yet
 _WAITS = re.compile(r"(?:^| )(?:را|رو|\S{2,}(?:ی|یی)) که (?:\S+ ){0,4}\S+$|(?:^| )(?:درباره|درباره ی|راجع به|در مورد) (?!چی|چه)\S+(?: \S+)?$")
 _VERB_LEFT = re.compile(r"(?<![آ-ی])(?:بگو|بده|کن|بزن|بخون|چیه|چیست|چیا|بگی|می ?گی|کنی|بدی)(?![آ-ی])")
-_ORDERS = re.compile(r"^(?:\S+ (?:را|رو) )?(?:\S+ )?(?:کن|بده|بگو|بذار|بزن|بفرست|بخون|بیار)(?:ید|ین|ی)?(?: |$)")
+_ORDERS = re.compile(r"^(?:به (?:طور|صورت|شکل) \S+ |(?:کمی|یه کم|خلاصه|بیشتر|کامل) )?(?:\S+ (?:را|رو) )?(?:\S+ )?(?:کن|بده|بگو|بذار|بزن|بفرست|بخون|بیار)(?:ید|ین|ی)?(?: |$)")
+
+
+# «فاصله زمانی بین تهران و | توکیو چقدره», «اختلاف ساعت ژاپن و | ایران»: one question about two places
+_BETWEEN = re.compile(r"(?:^| )(?:(?:ما)?بین|میان|(?:فاصله|اختلاف|تفاوت) ?(?:ی )?(?:زمانی|ساعت|قیمت|سنی?)?) (?!.*(?:چقدر|چند|چیه|چیست))(?:\S+ ){0,2}\S+$")
+
+
+_CLAUSE = re.compile(r"[،,؟!؛]\s*|(?:^| )(?:راستی|بعدش|ضمنا|همچنین) ")
+_ABOUT = re.compile(r"(?:^| )(?:درباره|درباره ی|راجع به|در مورد|در باره)$")
+_ABOUT_ONE = re.compile(r"(?:^| )(?:درباره|درباره ی|راجع به|در مورد) (?!چی|من |تو )\S+$")                  # «درباره پرتقال | و موز یه جوک بگو»
+# «به من بگو | الان ساعت چنده»: it introduces the wish and is none
+_INTRODUCES = re.compile(r"^(?:(?:لطفا|راستی|خب|بعدش|میشه|سلام) )*(?:(?:به من|بهم|برام) )?(?:بگو|بگید|نشان بده|نشون بده|نشانم بده|نشونم بده)$")
 
 
 def waits(left: str, right: str) -> bool:
     """Does the left side still need the verb that the right side brings?"""
-    a = plain(left).strip()
+    a = _CLAUSE.split(plain(left).strip())[-1]                   # a verb of an earlier wish does not finish this one
+    if _ABOUT.search(a):
+        return True
+    if _BETWEEN.search(a) and not _VERB_LEFT.search(re.sub(r"^.*?(?=(?:بین|میان|فاصله|اختلاف|تفاوت))", "", a)):
+        return True
     return bool(_WAITS.search(a) and not _VERB_LEFT.search(a) and _ORDERS.match(plain(right).strip()))
 
 
@@ -108,7 +123,7 @@ def split(piece: str, weights=None, message: str = "") -> list:
             continue
         if _OTHERWISE.match(" ".join(right)) or _WHEN.match(" ".join(left)) and _ORDER.search(plain(piece[b:])):
             continue                                                       # «بوی نون یه چیز دیگه‌ست» is one remark, a date belongs to its order
-        if joint in ("و", "_") and waits(piece[start:a], piece[b:]):
+        if joint in ("و", "_") and (waits(piece[start:a], piece[b:]) or _INTRODUCES.match(" ".join(left)) or joint == "و" and _ABOUT_ONE.search(plain(piece[start:a]).strip())):
             continue
         if joint == "و" and _NUMBER.match(left[-1]) and _NUMBER.match(right[0]):
             continue                                                       # «صد و نود و شش» is one number
